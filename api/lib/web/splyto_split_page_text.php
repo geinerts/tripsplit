@@ -327,7 +327,27 @@ function splyto_split_money(int $cents, string $currency, string $language): str
             return $out;
         }
     }
-    return $currency . ' ' . number_format($cents / 100, $noDecimals ? 0 : 2, '.', ' ');
+    return splyto_split_money_plain($cents, $currency, $language, $noDecimals);
+}
+
+/** Without the intl extension: the usual symbol, and the separators each language uses. */
+function splyto_split_money_plain(int $cents, string $currency, string $language, bool $noDecimals = false): string
+{
+    $symbols = ['EUR' => '€', 'USD' => '$', 'GBP' => '£', 'JPY' => '¥', 'CHF' => 'CHF', 'PLN' => 'zł',
+        'CZK' => 'Kč', 'SEK' => 'kr', 'NOK' => 'kr', 'DKK' => 'kr', 'UAH' => '₴', 'RUB' => '₽', 'TRY' => '₺'];
+    $symbol = $symbols[$currency] ?? $currency;
+    $english = $language === 'en';
+    $number = number_format(
+        abs($cents) / 100,
+        $noDecimals ? 0 : 2,
+        $english ? '.' : ',',
+        $english ? ',' : "\u{00A0}"
+    );
+    $sign = $cents < 0 ? '-' : '';
+    if ($english && in_array($currency, ['EUR', 'USD', 'GBP', 'JPY'], true)) {
+        return $sign . $symbol . $number;
+    }
+    return $sign . $number . "\u{00A0}" . $symbol;
 }
 
 function splyto_split_date(string $date, string $language): string
@@ -348,5 +368,6 @@ function splyto_split_date(string $date, string $language): string
             return $out;
         }
     }
-    return gmdate('j M Y', $time);
+    // Without intl: English month names only for English, numbers for the rest.
+    return $language === 'en' ? gmdate('j M Y', $time) : gmdate('j.m.Y', $time);
 }
