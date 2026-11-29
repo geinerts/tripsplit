@@ -58,7 +58,7 @@ if ($bill !== null) {
     $imageUrl = share_absolute_url('/share-image.php', [
         'type' => 'quick_split',
         'code' => $token,
-        'v' => $bill['version'],
+        'v' => 'card2-' . $bill['version'],
     ]);
     $peopleById = [];
     foreach ($bill['people'] as $person) {
