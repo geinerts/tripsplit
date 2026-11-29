@@ -58,7 +58,7 @@ if ($bill !== null) {
     $imageUrl = share_absolute_url('/share-image.php', [
         'type' => 'quick_split',
         'code' => $token,
-        'v' => $bill['version'],
+        'v' => 'card2-' . $bill['version'],
     ]);
     $peopleById = [];
     foreach ($bill['people'] as $person) {
@@ -101,7 +101,7 @@ if ($bill !== null) {
   <title><?= share_html($bill !== null ? $title . ' · SPLYTO' : 'SPLYTO') ?></title>
   <meta name="description" content="<?= share_html($ogDescription) ?>" />
   <?= share_open_graph_tags($ogTitle, $ogDescription, $pageUrl, $imageUrl, 'image/jpeg') ?>
-  <link rel="stylesheet" href="/site/css/split.css?v=3">
+  <link rel="stylesheet" href="/site/css/split.css?v=4">
   <script src="/site/js/split.js?v=1" defer></script>
 </head>
 <body>
@@ -201,10 +201,18 @@ if ($bill !== null) {
 
     <section class="cta">
       <p><?= share_html($t('cta')) ?></p>
+      <div class="stores">
 <?php if ($install['ios'] !== ''): ?>
-      <a class="btn" href="<?= share_html($install['ios']) ?>">App Store</a>
+        <a class="store" href="<?= share_html($install['ios']) ?>">
+          <svg class="store__logo" aria-hidden="true"><use href="/site/images/icons.svg?v=2#apple"/></svg>
+          <b>App Store</b>
+        </a>
 <?php endif; ?>
-      <a class="btn<?= $install['ios'] !== '' ? ' btn-outline' : '' ?>" href="<?= share_html($install['android']) ?>">Google Play</a>
+        <a class="store" href="<?= share_html($install['android']) ?>">
+          <svg class="store__logo" aria-hidden="true"><use href="/site/images/icons.svg?v=2#google-play"/></svg>
+          <b>Google Play</b>
+        </a>
+      </div>
     </section>
   </main>
 </body>
