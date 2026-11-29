@@ -39,3 +39,11 @@ WhatsApp's small card shows the middle square of the image. The invite card's lo
 trip name now stay inside the central 630 pixels, so they read in both card sizes. Long
 names shrink to fit two lines, then end in `...`. Preview URLs use `trip6` for newly
 fetched metadata. Friend and fallback cards don't change.
+
+## Friend card in the bill style (29 November 2026)
+
+WhatsApp picks the large or the small card itself; a site can't choose. The small card keeps
+only the middle square, which cut the friend card's QR code and text in half. The friend card
+now uses the quick split card's look (real ribbons, Inter) with the photo or initials, the name
+and "Add me on SPLYTO" centred in the middle 630 pixels. The QR code is gone from the preview:
+in a chat the link itself adds the friend. Preview URLs use `myqr6`.

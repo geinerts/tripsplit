@@ -606,7 +606,8 @@ function share_render_trip_card(string $tripName, string $imagePath)
     $panelBottom = min(630, $titleBaselineY + ((max(1, count($lines)) - 1) * $titleLineHeight) + 54);
 
     imagefilledrectangle($image, 0, 0, 1200, 630, share_hex_color($image, '#000000', 52));
-    imagefilledrectangle($image, 0, $panelTop, 1200, $panelBottom, share_hex_color($image, '#000000', 34));
+    // The band is 44% black (GD alpha 71 of 127): 40% lighter than the earlier 73%.
+    imagefilledrectangle($image, 0, $panelTop, 1200, $panelBottom, share_hex_color($image, '#000000', 71));
     share_draw_logo($image, 440, 92, 320, true);
 
     $label = 'Trip invite';
@@ -1111,65 +1112,60 @@ function share_draw_app_qr($image, string $data, int $x, int $y, int $size): voi
     share_draw_launch_symbol($image, $centerX, $centerY, (int) round($size * 0.28));
 }
 
+/** Profile photo or initials in the app's style, with a white ring, for the light cards. */
+function share_draw_light_avatar($image, string $displayName, string $avatarPath, int $centerX, int $centerY, int $diameter): void
+{
+    imagefilledellipse($image, $centerX, $centerY, $diameter + 12, $diameter + 12, share_hex_color($image, '#FFFFFF'));
+    $avatar = $avatarPath !== '' ? share_load_image_from_path($avatarPath) : null;
+    if ($avatar) {
+        share_draw_circle_image($image, $avatar, $centerX, $centerY, $diameter);
+        return;
+    }
+    imagefilledellipse($image, $centerX, $centerY, $diameter, $diameter, share_hex_color($image, '#DDF5FA'));
+    $initials = share_initials($displayName);
+    $size = (int) round($diameter * 0.3);
+    $box = imagettfbbox($size, 0, share_inter_font(600), $initials);
+    $width = is_array($box) ? abs($box[2] - $box[0]) : 0;
+    $height = is_array($box) ? abs($box[7] - $box[1]) : $size;
+    imagettftext($image, $size, 0, $centerX - (int) ($width / 2), $centerY + (int) ($height / 2), share_hex_color($image, '#00836B'), share_inter_font(600), $initials);
+}
+
 function share_render_friend_qr_card(string $friendUrl, array $friendMeta = [])
 {
+    // Same look as the quick split card. WhatsApp's small card keeps only the middle 630 px,
+    // so the name, photo and "Add me on SPLYTO" all sit there. The link itself adds the
+    // friend, so the preview needs no QR code ($friendUrl is kept for older callers).
     $image = share_create_canvas();
-    share_fill_gradient($image, '#03100b', '#173825');
-    imagefilledellipse($image, 980, 68, 520, 250, share_hex_color($image, '#57b487', 105));
-    imagefilledellipse($image, 160, 620, 460, 210, share_hex_color($image, '#2eaf6e', 110));
-
-    $panel = share_hex_color($image, '#07120d', 10);
-    share_draw_rounded_rect($image, 62, 56, 1138, 574, 40, $panel);
-
+    $background = @imagecreatefrompng(__DIR__ . '/../../assets/share/quick-split-card-bg.png');
+    if ($background) {
+        imagecopy($image, $background, 0, 0, 0, 0, 1200, 630);
+    } else {
+        share_fill_gradient($image, '#BFEFEA', '#FFF8EC');
+    }
     $displayName = trim((string) ($friendMeta['display_name'] ?? 'Splyto friend'));
     if ($displayName === '') {
         $displayName = 'Splyto friend';
     }
     $avatarPath = trim((string) ($friendMeta['avatar_path'] ?? ''));
+    if (!function_exists('imagettftext') || share_inter_font(400) === '') {
+        return $image;
+    }
 
-    $cardSize = 428;
-    $cardX = 92;
-    $cardY = 86;
-    $white = share_hex_color($image, '#ffffff');
-    share_draw_rounded_rect($image, $cardX, $cardY, $cardX + $cardSize, $cardY + $cardSize, 38, $white);
-    $qrPadding = 50;
-    share_draw_app_qr(
-        $image,
-        $friendUrl,
-        $cardX + $qrPadding,
-        $cardY + $qrPadding,
-        $cardSize - ($qrPadding * 2)
-    );
+    $ink = share_hex_color($image, '#0B1220');
+    $center = 600;
+    $name = $displayName;
+    while (mb_strlen($name) > 1 && share_inter_width($name, 30, 600) > 540) {
+        $name = rtrim(mb_substr($name, 0, -1));
+    }
+    if ($name !== $displayName) {
+        $name .= '…';
+    }
 
-    $rightCenterX = 818;
-    $text = share_hex_color($image, '#f4fbf7');
-    $nameSize = share_text_width($displayName, 27, true) > 400 ? 23 : 27;
-    $nameWidth = share_text_width($displayName, $nameSize, true);
-    share_draw_text(
-        $image,
-        $displayName,
-        $nameSize,
-        $rightCenterX - (int) ($nameWidth / 2),
-        140,
-        $text,
-        true
-    );
-    share_draw_avatar($image, $displayName, $avatarPath, $rightCenterX, 198, 70);
-
-    $addMeOn = 'Add me on';
-    $addMeOnSize = 48;
-    $addMeOnWidth = share_text_width($addMeOn, $addMeOnSize, true);
-    share_draw_text(
-        $image,
-        $addMeOn,
-        $addMeOnSize,
-        $rightCenterX - (int) ($addMeOnWidth / 2),
-        316,
-        $text,
-        true
-    );
-    $logoWidth = 280;
-    share_draw_logo($image, $rightCenterX - (int) ($logoWidth / 2), 352, $logoWidth, true);
+    share_draw_light_avatar($image, $displayName, $avatarPath, $center, 150, 132);
+    imagettftext($image, 30, 0, $center - (int) (share_inter_width($name, 30, 600) / 2), 278, $ink, share_inter_font(600), $name);
+    $addMe = 'Add me on';
+    imagettftext($image, 56, 0, $center - (int) (share_inter_width($addMe, 56, 700) / 2), 384, $ink, share_inter_font(700), $addMe);
+    share_draw_logo($image, $center - 150, 418, 300, false);
     return $image;
 }
 
