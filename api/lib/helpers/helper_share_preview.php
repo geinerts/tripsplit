@@ -606,7 +606,8 @@ function share_render_trip_card(string $tripName, string $imagePath)
     $panelBottom = min(630, $titleBaselineY + ((max(1, count($lines)) - 1) * $titleLineHeight) + 54);
 
     imagefilledrectangle($image, 0, 0, 1200, 630, share_hex_color($image, '#000000', 52));
-    imagefilledrectangle($image, 0, $panelTop, 1200, $panelBottom, share_hex_color($image, '#000000', 34));
+    // The band is 44% black (GD alpha 71 of 127): 40% lighter than the earlier 73%.
+    imagefilledrectangle($image, 0, $panelTop, 1200, $panelBottom, share_hex_color($image, '#000000', 71));
     share_draw_logo($image, 440, 92, 320, true);
 
     $label = 'Trip invite';
