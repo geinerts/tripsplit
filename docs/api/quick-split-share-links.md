@@ -70,8 +70,12 @@ Served like `/invite` (`split.php` at the site root), so no Nginx change is need
   only when the page loads with a valid link.
 - "Get the app" with App Store and Google Play links. No "Open in SPLYTO": the app has no
   screen for a link like this yet, and `/split` is not an app link, so it always opens in the
-  browser. The page needs no JavaScript (the person switcher is plain links, the receipt
-  opens with `#receipt`).
+  browser. The page works without JavaScript (the person switcher is plain links, the
+  receipt opens with `#receipt`); `site/js/split.js` only scrolls the chosen person into view.
+- Look: like the app's Home card for one active trip (white canvas, the app's green, status
+  line with initials avatars, Total and the chosen person's part, a segmented switcher, flat
+  rows). Amounts use the server's `intl` when present, otherwise the currency symbol with
+  each language's separators.
 - Language from `Accept-Language`, all 16 app languages, like the invite page.
 - Not found, revoked, expired, deleted, or added to a trip: one neutral page "This bill is no
   longer shared" with no details and the same status (404), so a token can't be probed.
