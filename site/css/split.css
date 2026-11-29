@@ -71,6 +71,8 @@ a:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .cta { margin-top: 32px; text-align: center; }
 .cta p { margin-bottom: 12px; color: var(--muted); font-size: 15px; }
-.btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 16px; border-radius: 12px; border: 1px solid transparent; background: var(--primary); color: #FFFFFF; font-weight: 600; text-decoration: none; }
-.btn + .btn { margin-top: 10px; }
-.btn-outline { background: transparent; border-color: var(--stroke); color: var(--fg); }
+.stores { display: flex; gap: 10px; }
+.store { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 9px 16px; border-radius: 16px; background: #0B1B3A; color: #FFFFFF; text-decoration: none; }
+.store__logo { flex: none; width: 24px; height: 24px; fill: currentColor; }
+.store b { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+@media (max-width: 340px) { .stores { flex-direction: column; } }
