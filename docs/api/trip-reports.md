@@ -184,3 +184,13 @@ needs the PHP extensions `dom`, `mbstring` and `gd`. dompdf is committed under
 
 The PDF font, DejaVu Sans, covers all 15 app languages. Emoji and scripts such as Chinese in
 names or notes don't render in the PDF. The CSV keeps them.
+
+## Size limits (approved 30 November 2026)
+
+- Category rows: custom categories are free text, so one trip can have thousands.
+  Every report (emailed PDF and exports) lists the 29 largest categories and adds all
+  others to one "Other" row, 30 rows at most; totals are unchanged.
+- `trip_export` with `format=pdf` lists every expense and is drawn inside the
+  request. Above 3000 expenses it answers
+  `409 {"ok":false,"code":"trip_too_large_for_pdf","error":"This trip has too many expenses for a PDF. Export a CSV instead."}`.
+  CSV export has no such limit.
