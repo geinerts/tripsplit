@@ -92,6 +92,24 @@ Synthetic safety checks:
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -p test_backup_retention.py
 ```
 
+## Off-site backup
+
+`offsite_backup.sh` (root, daily 03:50 UTC, after `backup_vps.sh`) copies the local
+backup sets (`db`, `app_state`, `meta`) and `/etc/splyto` with restic to a Hetzner
+Storage Box in another location than the server. The copy is encrypted; the restic
+password lives in `TRIP_OFFSITE_RESTIC_PASSWORD_FILE` (default
+`/etc/splyto/restic.pass`, root 0600) and a copy must be kept outside the server,
+or the backups cannot be restored. The repository is
+`TRIP_OFFSITE_RESTIC_REPOSITORY` (default `sftp:splyto-storagebox:restic`, an SSH host
+alias in `/root/.ssh/config` with the Storage Box user, port 23 and a key used only for
+this). History: 14 daily, 8 weekly, 12 monthly snapshots; every Sunday a 5% sample of
+the data is read back. The Storage Box's own daily snapshots protect against a
+compromised server deleting the repository. Heartbeat job `offsite_backup`; the daily
+digest shows its age.
+
+Restore test (as root): `restic -r <repository> --password-file <file> snapshots`, then
+`restic restore latest --target /tmp/restore-test --include /var/backups/splyto/db`.
+
 ## Job heartbeats
 
 Scheduled jobs write `<job>.json` (time, ok flag, integer counts only) to

@@ -154,6 +154,22 @@ latest_maintenance_status="$(tail -n 1 /var/log/splyto_weekly_maintenance.log 2>
 disk_summary="$(df -h / 2>/dev/null | awk 'NR==2 {print $5 " used, " $4 " free"}')"
 load_summary="$(cut -d' ' -f1-3 /proc/loadavg 2>/dev/null || true)"
 
+describe_offsite_backup() {
+  local file="${TRIP_OPS_STATUS_DIR:-/var/lib/splyto/status}/offsite_backup.json"
+  if [[ ! -r "$file" ]]; then
+    printf 'not set up'
+    return 0
+  fi
+  python3 - "$file" <<'PYEOF' 2>/dev/null || printf 'unreadable'
+import json, sys, datetime
+data = json.load(open(sys.argv[1]))
+at = datetime.datetime.strptime(data["at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+hours = int((datetime.datetime.now(datetime.timezone.utc) - at).total_seconds() // 3600)
+state = "OK" if data.get("ok") else "FAILED"
+print(f"{state}, {hours} h ago, {data.get('details', {}).get('snapshots', '?')} snapshots", end="")
+PYEOF
+}
+
 MESSAGE="SPLYTO DAILY OPS
 Host: ${HOSTNAME_SHORT}
 Generated: ${GENERATED_AT}
@@ -172,7 +188,8 @@ System:
 
 Backups:
 - DB: $(describe_file_age "$latest_db_backup")
-- App state: $(describe_file_age "$latest_app_backup")"
+- App state: $(describe_file_age "$latest_app_backup")
+- Off-site: $(describe_offsite_backup)"
 
 if [[ -n "$reboot_reason" ]]; then
   MESSAGE="${MESSAGE}

@@ -24,6 +24,7 @@ function ops_status_jobs(): array
         'trip_report_delivery' => ['label' => 'Trip report emails', 'schedule' => 'every minute', 'max_age' => 5 * 60],
         'live_location_cleanup' => ['label' => 'Live location cleanup', 'schedule' => 'every minute', 'max_age' => 5 * 60],
         'backup' => ['label' => 'Database & files backup', 'schedule' => 'daily 03:20 UTC', 'max_age' => 26 * 3600],
+        'offsite_backup' => ['label' => 'Off-site backup copy', 'schedule' => 'daily 03:50 UTC', 'max_age' => 26 * 3600],
         'backup_restore_check' => ['label' => 'Backup restore test', 'schedule' => 'weekly, Sunday', 'max_age' => 8 * 86400],
         'image_originals_cleanup' => ['label' => 'Image originals cleanup', 'schedule' => 'weekly, Sunday', 'max_age' => 8 * 86400],
     ];
