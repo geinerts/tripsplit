@@ -115,6 +115,7 @@ CREATE TABLE IF NOT EXISTS trip_friends (
   requested_by INT UNSIGNED NOT NULL,
   status ENUM('pending','accepted','rejected') NOT NULL DEFAULT 'pending',
   responded_at TIMESTAMP NULL DEFAULT NULL,
+  closed_by INT UNSIGNED NULL DEFAULT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -125,6 +126,16 @@ CREATE TABLE IF NOT EXISTS trip_friends (
   CONSTRAINT fk_trip_friends_user_a FOREIGN KEY (user_a_id) REFERENCES trip_users(id) ON DELETE CASCADE,
   CONSTRAINT fk_trip_friends_user_b FOREIGN KEY (user_b_id) REFERENCES trip_users(id) ON DELETE CASCADE,
   CONSTRAINT fk_trip_friends_requested_by FOREIGN KEY (requested_by) REFERENCES trip_users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS trip_friend_link_resolutions (
+  actor_user_id INT UNSIGNED NOT NULL,
+  target_user_id INT UNSIGNED NOT NULL,
+  resolved_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (actor_user_id, target_user_id),
+  KEY idx_trip_friend_link_resolutions_resolved (resolved_at),
+  CONSTRAINT fk_trip_friend_link_resolutions_actor FOREIGN KEY (actor_user_id) REFERENCES trip_users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_trip_friend_link_resolutions_target FOREIGN KEY (target_user_id) REFERENCES trip_users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS trip_friend_link_tokens (

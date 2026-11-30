@@ -109,11 +109,10 @@ function invitation_test_setup(bool $mysql, bool $migrated = true): PDO {
             $pdo->exec('ALTER TABLE trip_trip_invites ADD COLUMN response VARCHAR(20) NULL');
         }
     }
-    $pdo->exec('INSERT INTO trip_users(id,nickname,account_status) VALUES (1,"Owner","active"),(2,"Invitee","active"),(3,"Other","active"),
-        (4,"Stranger","active"),(5,"Suspended friend","suspended"),(6,"Old trip mate","active")');
+    $pdo->exec('INSERT INTO trip_users(id,nickname,account_status) VALUES (1,"Owner","active"),(2,"Invitee","active"),(3,"Other","active")');
     // Invitations may only reach accepted friends or people who already share a trip.
     $pdo->exec('INSERT INTO trip_friends(user_a_id,user_b_id,requested_by,status) VALUES
-        (1,2,1,"accepted"),(1,3,1,"accepted"),(2,3,2,"accepted"),(1,5,1,"accepted"),(1,4,4,"pending")');
+        (1,2,1,"accepted"),(1,3,1,"accepted"),(2,3,2,"accepted")');
     return $pdo;
 }
 
@@ -240,6 +239,9 @@ if ($case === 'unmigrated') {
             invitation_expect(invitation_call('add_trip_members_action', 1, ['member_ids'=>[2]])['body']['invited_count'] === 1, 'Fresh invitation allowed');
             break;
         case 'invitee_rules':
+            $pdo->exec('INSERT INTO trip_users(id,nickname,account_status) VALUES
+                (4,"Stranger","active"),(5,"Suspended friend","suspended"),(6,"Old trip mate","active")');
+            $pdo->exec('INSERT INTO trip_friends(user_a_id,user_b_id,requested_by,status) VALUES (1,5,1,"accepted"),(1,4,4,"pending")');
             $stranger = invitation_call('add_trip_members_action', 1, ['member_ids'=>[4]]);
             invitation_expect($stranger['status'] === 400, 'Stranger (only a pending friend request) cannot be invited');
             $missing = invitation_call('add_trip_members_action', 1, ['member_ids'=>[999]]);

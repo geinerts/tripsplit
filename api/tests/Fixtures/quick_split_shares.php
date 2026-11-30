@@ -18,6 +18,8 @@ require __DIR__ . '/../../lib/actions/quick_splits_actions.php';
 $pdo = invitation_test_setup(false);
 $GLOBALS['pdo'] = $pdo;
 $call = static fn (string $handler, int $user, array $input = []): array => invitation_call($handler, $user, $input);
+// invitation_test_setup() already made a friends table for the invitation rules.
+$pdo->exec('DROP TABLE IF EXISTS trip_friends');
 $pdo->exec('CREATE TABLE trip_friends (id INTEGER PRIMARY KEY AUTOINCREMENT, user_a_id INT, user_b_id INT, requested_by INT, status VARCHAR(20))');
 $pdo->exec('CREATE TABLE trip_quick_splits (id INTEGER PRIMARY KEY AUTOINCREMENT, created_by INT NOT NULL,
     amount_cents INT NOT NULL, currency_code CHAR(3) NOT NULL DEFAULT "EUR", category VARCHAR(64) NOT NULL DEFAULT "other",

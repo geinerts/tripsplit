@@ -33,6 +33,10 @@ function erase_account_for_deletion(PDO $pdo, array $user): array
     delete_user_ai_scans($pdo, $userId);
     $pdo->prepare('DELETE FROM ' . table_name('friends')
         . ' WHERE user_a_id = :a OR user_b_id = :b')->execute(['a' => $userId, 'b' => $userId]);
+    if (function_exists('friend_link_resolutions_table_available') && friend_link_resolutions_table_available($pdo)) {
+        $pdo->prepare('DELETE FROM ' . table_name('friend_link_resolutions')
+            . ' WHERE actor_user_id = :a OR target_user_id = :b')->execute(['a' => $userId, 'b' => $userId]);
+    }
     if (social_auth_identity_table_available($pdo)) {
         $providerTokens = social_tokens_for_user($pdo, $userId);
         $pdo->prepare('DELETE FROM ' . table_name('user_identities') . ' WHERE user_id = :id')
