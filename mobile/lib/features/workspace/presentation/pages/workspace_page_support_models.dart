@@ -90,19 +90,3 @@ class _ExpenseShareLine {
 
   double get net => paid - owes;
 }
-
-class _ExpenseTransferLine {
-  const _ExpenseTransferLine({
-    required this.fromUserId,
-    required this.fromNickname,
-    required this.toUserId,
-    required this.toNickname,
-    required this.amount,
-  });
-
-  final int fromUserId;
-  final String fromNickname;
-  final int toUserId;
-  final String toNickname;
-  final double amount;
-}

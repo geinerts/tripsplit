@@ -190,9 +190,8 @@ extension _MainShellPageNavigation on _MainShellPageState {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   t.addExpensesAction,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800),
                 ),
               ),
             ),
@@ -391,32 +390,6 @@ extension _MainShellPageNavigation on _MainShellPageState {
         return t.profileTitle;
       default:
         return t.yourTrips;
-    }
-  }
-
-  void _onRefreshPressed() {
-    if (_isLoggingOut) {
-      return;
-    }
-    unawaited(_refreshGlobalNotifications(showErrorSnack: false));
-    if (_isWorkspaceOpen) {
-      _workspaceCommandController.requestRefresh();
-      return;
-    }
-    if (_selectedTabIndex == _MainShellPageState._tabProfile) {
-      _profileCommandController.requestRefresh();
-      return;
-    }
-    if (_selectedTabIndex == _MainShellPageState._tabActivities) {
-      _analyticsCommandController?.requestRefresh();
-      return;
-    }
-    if (_selectedTabIndex == _MainShellPageState._tabFriends) {
-      _friendsCommandController.requestRefresh();
-      return;
-    }
-    if (_selectedTabIndex == _MainShellPageState._tabHome) {
-      _tripsCommandController.requestRefresh();
     }
   }
 }

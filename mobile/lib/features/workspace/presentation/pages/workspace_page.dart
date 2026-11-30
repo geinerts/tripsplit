@@ -3,10 +3,10 @@ import '../../../../core/ui/trip_cover_image.dart';
 import '../../../live_location/presentation/live_location_controller.dart';
 import '../../../live_location/presentation/live_map_page.dart';
 import '../../../trips/presentation/widgets/trip_form_page.dart';
+
 import 'dart:async';
 import 'dart:collection';
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +14,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/cupertino.dart' show CupertinoIcons;
 import 'package:share_plus/share_plus.dart';
 import 'package:flutter/services.dart';
+
 import '../../../../core/ui/splyto_illustration.dart';
+
 import 'package:image_picker/image_picker.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -28,7 +30,6 @@ import '../../../../core/expenses/expense_category_catalog.dart';
 import '../../../../core/expenses/expense_type_catalog.dart';
 import '../../../../core/expenses/expense_type_label.dart';
 import '../../../../core/l10n/l10n.dart';
-import '../../../../core/l10n/notification_localizer.dart';
 import '../../../../core/currency/app_currency.dart';
 import '../../../../core/media/app_image_cropper.dart';
 import '../../../../core/media/image_crop.dart';
@@ -82,7 +83,6 @@ import '../../domain/entities/settlement_item.dart';
 import '../../domain/entities/trip_expense.dart';
 import '../../domain/entities/uploaded_receipt.dart';
 import '../../domain/entities/workspace_activity_event.dart';
-import '../../domain/entities/workspace_notification.dart';
 import '../../domain/entities/workspace_shared_trip.dart';
 import '../../domain/entities/workspace_snapshot.dart';
 import '../../domain/entities/workspace_user.dart';

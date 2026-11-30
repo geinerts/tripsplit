@@ -371,17 +371,15 @@ extension _WorkspacePageBalancesTab on _WorkspacePageState {
           const SizedBox(height: 8),
           Text(
             statusLabel,
-            style: Theme.of(
-              context,
-            ).textTheme.bodySmall?.copyWith(color: statusForeground),
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: statusForeground),
           ),
           if (payment.note.trim().isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
               payment.note.trim(),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppDesign.mutedColor(context),
-              ),
+              style: Theme.of(context).textTheme.bodySmall
+                  ?.copyWith(color: AppDesign.mutedColor(context)),
             ),
           ],
           if (payment.isRequested &&
@@ -548,9 +546,8 @@ extension _WorkspacePageBalancesTab on _WorkspacePageState {
           children: [
             Text(
               sheetContext.l10n.paymentRequestReviewBody(payment.to, amount),
-              style: Theme.of(
-                sheetContext,
-              ).textTheme.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+              style: Theme.of(sheetContext).textTheme.bodyLarge
+                  ?.copyWith(color: colors.onSurfaceVariant),
             ),
             if (payment.note.trim().isNotEmpty) ...[
               const SizedBox(height: 14),
@@ -739,37 +736,6 @@ extension _WorkspacePageBalancesTab on _WorkspacePageState {
     return (parts.first.characters.first + parts.last.characters.first)
         .toUpperCase();
   }
-
-  Color _settlementStatusColor(BuildContext context, String status) {
-    switch (status.trim().toLowerCase()) {
-      case 'confirmed':
-        return Theme.of(context).colorScheme.primary;
-      case 'sent':
-        return Theme.of(context).colorScheme.tertiary;
-      case 'pending':
-        return Theme.of(context).colorScheme.error;
-      default:
-        return Theme.of(context).colorScheme.secondary;
-    }
-  }
-
-  String _settlementStatusLabel(BuildContext context, String status) {
-    final t = context.l10n;
-    switch (status.trim().toLowerCase()) {
-      case 'confirmed':
-        return t.statusConfirmed;
-      case 'sent':
-        return t.statusSent;
-      case 'pending':
-        return t.statusPending;
-      case 'suggested':
-        return t.statusSuggested;
-      default:
-        return status.trim();
-    }
-  }
-
-  String _settlementPairText(String from, String to) => '$from • $to';
 
   Widget _settlementPairTitle(BuildContext context, String from, String to) {
     return Row(
