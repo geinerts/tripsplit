@@ -2,7 +2,6 @@ import '../../support/receipt_camera_fake.dart';
 import 'package:tripsplit/features/live_location/presentation/live_location_controller.dart';
 import 'package:tripsplit/features/live_location/domain/live_location.dart';
 import 'package:tripsplit/features/workspace/data/datasources/workspace_remote_parsers.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:tripsplit/features/workspace/domain/entities/comment_mention_text.dart';
 import 'package:tripsplit/features/workspace/domain/entities/payment_details.dart';
 import 'package:tripsplit/features/workspace/domain/entities/receipt_upload_payload.dart';
@@ -5387,7 +5386,6 @@ void main() {
         const photoChannel = MethodChannel('plugins.flutter.io/image_picker');
         const fileChannel = MethodChannel(
           'miguelruivo.flutter.plugins.filepicker',
-          JSONMethodCodec(),
         );
         final messenger =
             TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -5408,7 +5406,6 @@ void main() {
           photoArgs = call.arguments as Map<dynamic, dynamic>;
           return file.path;
         });
-        FilePickerIO.registerWith();
         messenger.setMockMethodCallHandler(
           fileChannel,
           (call) async => [

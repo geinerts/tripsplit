@@ -281,7 +281,7 @@ Future<_PickedFile?> _pickReceiptPhoto(
       return _PickedFile(fileName: photo.fileName, bytes: photo.bytes);
     }
     if (source == _ReceiptSource.files) {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: const <String>[
           'jpg',
