@@ -24,7 +24,7 @@ final class RefreshTokenSecurityTest extends TestCase
             $pdo->expects(self::once())->method('commit');
             $pdo->method('prepare')->willReturnCallback(function (string $sql) use ($state): PDOStatement {
                 self::assertStringNotContainsString('INSERT INTO', $sql);
-                $statement = $this->createMock(PDOStatement::class);
+                $statement = $this->createStub(PDOStatement::class);
                 if (str_contains($sql, 'information_schema')) {
                     $statement->method('fetchColumn')->willReturn(1);
                 } elseif (str_starts_with($sql, 'SELECT user_id')) {
@@ -55,7 +55,10 @@ final class RefreshTokenSecurityTest extends TestCase
         $pdo->expects(self::once())->method('commit');
         $pdo->method('lastInsertId')->willReturn('11');
         $pdo->method('prepare')->willReturnCallback(function (string $sql) use ($plain, &$inserted, &$revoked): PDOStatement {
-            $statement = $this->createMock(PDOStatement::class);
+            // Only the token lookup checks how it is called; the rest are stubs.
+            $statement = str_contains($sql, 'SELECT id, user_id')
+                ? $this->createMock(PDOStatement::class)
+                : $this->createStub(PDOStatement::class);
             if (str_contains($sql, 'information_schema')) {
                 $statement->method('fetchColumn')->willReturn(1);
             } elseif (str_starts_with($sql, 'SELECT user_id')) {
@@ -117,12 +120,12 @@ final class RefreshTokenSecurityTest extends TestCase
     public function test_logout_hashes_token_and_only_revokes_matching_session(): void
     {
         $plain = str_repeat('a', 96);
-        $schema = $this->createMock(PDOStatement::class);
+        $schema = $this->createStub(PDOStatement::class);
         $schema->method('fetchColumn')->willReturn(1);
         $revoke = $this->createMock(PDOStatement::class);
         $revoke->expects(self::once())->method('execute')->with(['token_hash' => hash('sha256', $plain)]);
         $revoke->method('rowCount')->willReturn(1);
-        $pdo = $this->createMock(PDO::class);
+        $pdo = $this->createStub(PDO::class);
         $owner = $this->createMock(PDOStatement::class);
         $owner->expects(self::once())->method('execute')->with(['hash' => hash('sha256', $plain)]);
         $owner->method('fetchColumn')->willReturn(7);
