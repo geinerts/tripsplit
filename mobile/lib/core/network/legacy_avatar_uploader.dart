@@ -27,12 +27,10 @@ class UploadedAvatar {
 class LegacyAvatarUploader {
   LegacyAvatarUploader({
     required String baseUrl,
-    required DeviceTokenStore tokenStore,
-    required AuthSessionStore authSessionStore,
+    required this._tokenStore,
+    required this._authSessionStore,
     http.Client? httpClient,
   }) : _baseUrl = _ensureTrailingSlash(baseUrl),
-       _tokenStore = tokenStore,
-       _authSessionStore = authSessionStore,
        _httpClient = httpClient ?? http.Client();
 
   final String _baseUrl;

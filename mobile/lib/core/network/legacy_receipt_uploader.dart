@@ -22,15 +22,12 @@ class UploadedReceipt {
 class LegacyReceiptUploader {
   LegacyReceiptUploader({
     required String baseUrl,
-    required DeviceTokenStore tokenStore,
-    required AuthSessionStore authSessionStore,
+    required this._tokenStore,
+    required this._authSessionStore,
     http.Client? httpClient,
-    Future<bool> Function()? isOffline,
+    this._isOffline,
   }) : _baseUrl = _ensureTrailingSlash(baseUrl),
-       _tokenStore = tokenStore,
-       _authSessionStore = authSessionStore,
-       _httpClient = httpClient ?? http.Client(),
-       _isOffline = isOffline;
+       _httpClient = httpClient ?? http.Client();
 
   final Future<bool> Function()? _isOffline;
 
@@ -48,9 +45,8 @@ class LegacyReceiptUploader {
       throw const ApiException('Network unavailable.', isNetworkError: true);
     }
     final token = await _tokenStore.getOrCreateToken();
-    final uri = Uri.parse(
-      _baseUrl,
-    ).resolve('api/api.php?action=upload_receipt');
+    final uri = Uri.parse(_baseUrl)
+        .resolve('api/api.php?action=upload_receipt');
 
     final request = http.MultipartRequest('POST', uri)
       ..headers['Accept'] = 'application/json'

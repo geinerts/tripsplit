@@ -10,12 +10,11 @@ import 'package:http/http.dart' as http;
 /// background without credentials or replaying a user's mutation.
 class NetworkConnection {
   NetworkConnection({
-    required Future<bool> Function() probe,
+    required this._probe,
     Future<List<ConnectivityResult>> Function()? check,
     Stream<List<ConnectivityResult>>? changes,
     DateTime Function()? now,
-  }) : _probe = probe,
-       _now = now ?? DateTime.now {
+  }) : _now = now ?? DateTime.now {
     final connectivity = Connectivity();
     _subscription = (changes ?? connectivity.onConnectivityChanged).listen(
       _update,

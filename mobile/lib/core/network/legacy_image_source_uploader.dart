@@ -26,12 +26,10 @@ void addImageCropSource(
 class LegacyTravelPhotoSourceUploader {
   LegacyTravelPhotoSourceUploader({
     required String baseUrl,
-    required DeviceTokenStore tokenStore,
-    required AuthSessionStore authSessionStore,
+    required this._tokenStore,
+    required this._authSessionStore,
     http.Client? httpClient,
   }) : _baseUrl = baseUrl.endsWith('/') ? baseUrl : '$baseUrl/',
-       _tokenStore = tokenStore,
-       _authSessionStore = authSessionStore,
        _httpClient = httpClient ?? http.Client();
 
   final String _baseUrl;
@@ -43,9 +41,8 @@ class LegacyTravelPhotoSourceUploader {
     required int placeId,
     required ImageCropSourceUpload source,
   }) async {
-    final uri = Uri.parse(
-      _baseUrl,
-    ).resolve('api/api.php?action=upload_travel_photo_source');
+    final uri = Uri.parse(_baseUrl)
+        .resolve('api/api.php?action=upload_travel_photo_source');
     final request = http.MultipartRequest('POST', uri)
       ..headers['Accept'] = 'application/json'
       ..headers['X-Device-Token'] = await _tokenStore.getOrCreateToken()

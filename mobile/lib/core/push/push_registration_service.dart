@@ -11,16 +11,12 @@ import 'push_registration_store.dart';
 
 class PushRegistrationService {
   PushRegistrationService({
-    required ApiClient apiClient,
-    required DeviceTokenStore deviceTokenStore,
-    required PushNativeBridge nativeBridge,
-    required PushRegistrationStore registrationStore,
-    required String Function() localeCodeProvider,
-  }) : _apiClient = apiClient,
-       _deviceTokenStore = deviceTokenStore,
-       _nativeBridge = nativeBridge,
-       _registrationStore = registrationStore,
-       _localeCodeProvider = localeCodeProvider;
+    required this._apiClient,
+    required this._deviceTokenStore,
+    required this._nativeBridge,
+    required this._registrationStore,
+    required this._localeCodeProvider,
+  });
 
   final ApiClient _apiClient;
   final DeviceTokenStore _deviceTokenStore;
