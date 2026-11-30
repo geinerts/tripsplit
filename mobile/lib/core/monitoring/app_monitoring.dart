@@ -91,6 +91,9 @@ class AppMonitoring {
             options.attachStacktrace = true;
             options.sendDefaultPii = false;
             options.tracesSampleRate = tracesSampleRate;
+            // Sentry 10 streams spans by default; keep sending whole
+            // transactions as version 9 did.
+            options.traceLifecycle = SentryTraceLifecycle.static;
             // Crash reports carry only what is needed to fix the crash: no
             // console output, screenshots, screen trees, IP or request data.
             options.enablePrintBreadcrumbs = false;
