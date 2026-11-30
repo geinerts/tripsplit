@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Builds the daily Telegram digest in Latvian (send_daily_ops_digest.sh sends it).
+
+The first line says whether anything needs doing. Below it: API, push, services,
+scheduled jobs, backups, server load, security signals, updates and receipt AI use.
+Anything wrong is listed under "Jārīkojas" with what to do. The shell script passes the
+values it measured with its own tools (HTTP checks, MySQL, apt, systemctl); this script
+reads job heartbeats, certificates, fail2ban and nginx logs itself.
+"""
+import argparse
+import datetime as dt
+import glob
+import json
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+UTC = dt.timezone.utc
+MONTHS = ['janv.', 'febr.', 'marts', 'apr.', 'maijs', 'jūn.', 'jūl.', 'aug.', 'sept.', 'okt.', 'nov.', 'dec.']
+
+# Job heartbeats (helper_ops_status.php writes the same keys): Latvian name and the age
+# after which a missing run counts as late.
+JOBS = {
+    'push_delivery': ('Push sūtīšana', 5 * 60, 'sudo journalctl -u splyto-push-delivery -n 50'),
+    'settlement_reminders': ('Norēķinu atgādinājumi', 20 * 60, 'sudo journalctl -u splyto-settlement-reminders -n 50'),
+    'trip_start_reminders': ('Brauciena sākuma atgādinājumi', 26 * 3600, 'sudo journalctl -u splyto-trip-start-reminders -n 50'),
+    'email_verification_cleanup': ('Neapstiprināto kontu tīrīšana', 40 * 60, 'sudo journalctl -u splyto-email-verification-cleanup -n 50'),
+    'trip_report_delivery': ('Atskaišu e-pasti', 5 * 60, 'sudo journalctl -u splyto-trip-report-delivery -n 50'),
+    'live_location_cleanup': ('Lokāciju tīrīšana', 5 * 60, 'sudo journalctl -u splyto-live-location-cleanup -n 50'),
+    'backup': ('Nakts backups', 26 * 3600, 'skaties /var/log/splyto_backup.log'),
+    'offsite_backup': ('Off-site backups', 26 * 3600, 'skaties /var/log/splyto_offsite_backup.log'),
+    'backup_restore_check': ('Backupa atjaunošanas tests', 8 * 86400, 'skaties /var/log/splyto_backup_restore_check.log'),
+    'image_originals_cleanup': ('Attēlu oriģinālu tīrīšana', 8 * 86400, 'sudo journalctl -u splyto-image-originals-cleanup -n 50'),
+}
+
+DISK_WARN = 80
+RAM_WARN = 85
+TLS_WARN_DAYS = 14
+
+
+def ago(seconds):
+    seconds = max(0, int(seconds))
+    if seconds < 3600:
+        return f'{max(1, seconds // 60)} min'
+    if seconds < 2 * 86400:
+        return f'{seconds // 3600} h'
+    return f'{seconds // 86400} d'
+
+
+def read_jobs(status_dir, now):
+    """Per job: state (ok, late, failed, missing) and age in seconds."""
+    result = {}
+    for key, (_, max_age, _) in JOBS.items():
+        path = Path(status_dir) / f'{key}.json'
+        try:
+            data = json.loads(path.read_text())
+            at = dt.datetime.strptime(data['at'], '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=UTC)
+        except (OSError, ValueError, KeyError, TypeError):
+            result[key] = ('missing', None)
+            continue
+        age = (now - at).total_seconds()
+        if data.get('ok') is not True:
+            result[key] = ('failed', age)
+        elif age > max_age:
+            result[key] = ('late', age)
+        else:
+            result[key] = ('ok', age)
+    return result
+
+
+def tls_days_left(now, pattern='/etc/letsencrypt/live/*/cert.pem'):
+    """Fewest days left among the server's certificates, or None."""
+    lowest = None
+    for path in glob.glob(pattern):
+        try:
+            out = subprocess.run(['openssl', 'x509', '-enddate', '-noout', '-in', path],
+                                 capture_output=True, text=True, timeout=10, check=True).stdout
+            end = dt.datetime.strptime(out.strip().split('=', 1)[1], '%b %d %H:%M:%S %Y %Z').replace(tzinfo=UTC)
+        except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+            continue
+        days = (end - now).days
+        lowest = days if lowest is None else min(lowest, days)
+    return lowest
+
+
+def fail2ban_bans(now, paths=('/var/log/fail2ban.log', '/var/log/fail2ban.log.1')):
+    since = now - dt.timedelta(hours=24)
+    count = 0
+    for path in paths:
+        try:
+            lines = Path(path).read_text(errors='replace').splitlines()
+        except OSError:
+            continue
+        for line in lines:
+            if ' Ban ' not in line:
+                continue
+            try:
+                stamp = dt.datetime.strptime(line[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=UTC)
+            except ValueError:
+                continue
+            if stamp >= since:
+                count += 1
+    return count
+
+
+NGINX_LINE = re.compile(r'\[(\d{2}/\w{3}/\d{4}:\d{2}:\d{2}:\d{2} [+-]\d{4})\] "[^"]*" (\d{3}) ')
+
+
+def nginx_status_count(now, status='429', paths=('/var/log/nginx/access.log', '/var/log/nginx/access.log.1')):
+    since = now - dt.timedelta(hours=24)
+    count = 0
+    for path in paths:
+        try:
+            handle = open(path, errors='replace')
+        except OSError:
+            continue
+        with handle:
+            for line in handle:
+                match = NGINX_LINE.search(line)
+                if not match or match.group(2) != status:
+                    continue
+                try:
+                    stamp = dt.datetime.strptime(match.group(1), '%d/%b/%Y:%H:%M:%S %z')
+                except ValueError:
+                    continue
+                if stamp >= since:
+                    count += 1
+    return count
+
+
+def ram_percent():
+    try:
+        info = {}
+        for line in Path('/proc/meminfo').read_text().splitlines():
+            key, value = line.split(':', 1)
+            info[key] = int(value.split()[0])
+        return 100 * (1 - info['MemAvailable'] / info['MemTotal'])
+    except (OSError, KeyError, ValueError, ZeroDivisionError):
+        return None
+
+
+def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent, ram, load):
+    """values: measured by the shell script (strings)."""
+    issues = []
+
+    api_ok = values.get('api_unknown') == '404' and values.get('api_me') == '401'
+    if not api_ok:
+        issues.append(f"API atbild nepareizi (unknown={values.get('api_unknown')}, me={values.get('api_me')}) "
+                      '→ sudo systemctl status nginx php8.3-fpm mysql')
+
+    push_ok = None
+    if values.get('push_pending', '') != '':
+        pending, failed, oldest = (int(values[k]) for k in ('push_pending', 'push_failed', 'push_oldest'))
+        push_ok = pending < 20 and failed < 5 and oldest < 10
+        if not push_ok:
+            issues.append(f'Push kavējas (gaida {pending}, neizdevās {failed}, vecākais {oldest} min) '
+                          '→ sudo journalctl -u splyto-push-delivery -n 50')
+    else:
+        issues.append('Push rindu neizdevās nolasīt → pārbaudi MySQL')
+
+    down = [s for s in values.get('services_down', '').split(',') if s]
+    if down:
+        issues.append(f"Neiet: {', '.join(down)} → sudo systemctl restart {' '.join(down)}")
+
+    jobs_ok = sum(1 for state, _ in jobs.values() if state == 'ok')
+    for key, (state, age) in jobs.items():
+        name, _, action = JOBS[key]
+        if state == 'failed':
+            issues.append(f'{name}: pēdējā reize neizdevās → {action}')
+        elif state == 'late':
+            issues.append(f'{name}: nav gājis {ago(age)} → {action}')
+        elif state == 'missing':
+            issues.append(f'{name}: nav datu → {action}')
+
+    if disk_percent is not None and disk_percent >= DISK_WARN:
+        issues.append(f'Disks aizņemts {disk_percent:.0f}% → atbrīvo vietu (vecie logi, backupi)')
+    if ram is not None and ram >= RAM_WARN:
+        issues.append(f'RAM aizņemta {ram:.0f}% → pārbaudi ar top')
+    if tls_days is not None and tls_days < TLS_WARN_DAYS:
+        issues.append(f'TLS sertifikāts beidzas pēc {tls_days} d → sudo certbot renew')
+
+    security_updates = int(values.get('security_updates') or 0)
+    total_updates = int(values.get('total_updates') or 0)
+    reboot = values.get('reboot_required') == 'yes'
+    if security_updates > 0:
+        issues.append(f'{security_updates} drošības atjauninājumi nav uzlikti → sudo apt-get upgrade')
+    if reboot:
+        issues.append('Serverim vajag restartu → klusā brīdī sudo reboot, pēc tam pārbaudi lapu')
+
+    date = f'{now.day}. {MONTHS[now.month - 1]}'
+    lines = [f'⚠️ SPLYTO · {date} · jārīkojas ({len(issues)})' if issues else f'✅ SPLYTO · {date} · viss kārtībā']
+
+    def mark(ok):
+        return '✓' if ok else '⚠️'
+
+    lines.append(f"API {mark(api_ok)}  Push {mark(bool(push_ok))}  Serviss {mark(not down)}  Darbi {jobs_ok}/{len(jobs)}")
+
+    def job_age(key):
+        state, age = jobs.get(key, ('missing', None))
+        return 'nav datu' if age is None else f'pirms {ago(age)}' + ('' if state == 'ok' else ' ⚠️')
+
+    lines.append(f"Backups: lokāli {job_age('backup')} · off-site {job_age('offsite_backup')} · tests {job_age('backup_restore_check')}")
+    parts = []
+    if disk_percent is not None:
+        parts.append(f'disks {disk_percent:.0f}%')
+    if ram is not None:
+        parts.append(f'RAM {ram:.0f}%')
+    if load is not None:
+        parts.append(f'slodze {load:.1f}'.replace('.', ','))
+    lines.append('Serveris: ' + ' · '.join(parts))
+    security = [f"SSH mēģinājumi {values.get('ssh_failures', '?')}", f'bloķēti {bans}', f'429: {rate_limited}']
+    if tls_days is not None:
+        security.append(f'TLS vēl {tls_days} d')
+    lines.append('Drošība: ' + ' · '.join(security))
+    if total_updates == 0 and not reboot:
+        lines.append('Atjauninājumi: nav')
+    else:
+        text = f'Atjauninājumi: {total_updates} (drošības {security_updates})'
+        if reboot:
+            text += ' · vajag restartu'
+        lines.append(text)
+    if values.get('ai_scans', '') != '':
+        cost = int(values.get('ai_cost_microusd') or 0) / 1_000_000
+        text = f"AI čeki: {values['ai_scans']} · ${cost:.2f}".replace('.', ',')
+        if int(values.get('ai_failed') or 0) > 0:
+            text += f" · kļūdas {values['ai_failed']}"
+        lines.append(text)
+
+    if issues:
+        lines.append('')
+        lines.append('Jārīkojas:')
+        lines.extend(f'• {issue}' for issue in issues)
+    return '\n'.join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--value', action='append', default=[], metavar='KEY=VALUE')
+    parser.add_argument('--status-dir', default=os.environ.get('TRIP_OPS_STATUS_DIR', '/var/lib/splyto/status'))
+    args = parser.parse_args()
+    values = dict(item.split('=', 1) for item in args.value if '=' in item)
+    now = dt.datetime.now(UTC)
+    usage = shutil.disk_usage('/')
+    load = os.getloadavg()[0] if hasattr(os, 'getloadavg') else None
+    print(build_message(
+        now, values, read_jobs(args.status_dir, now), tls_days_left(now), fail2ban_bans(now),
+        nginx_status_count(now), 100 * usage.used / usage.total, ram_percent(), load,
+    ))
+
+
+if __name__ == '__main__':
+    main()

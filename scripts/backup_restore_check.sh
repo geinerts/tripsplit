@@ -49,9 +49,11 @@ cleanup() {
 
 on_error() {
   local line="$1"
-  local msg="[SPLYTO][BACKUP_RESTORE][FAIL] line=${line} backup=${LATEST_DB_BACKUP}"
-  echo "$msg" >&2
-  send_alert_with_cooldown "backup_restore_check" "$msg" "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
+  echo "[SPLYTO][BACKUP_RESTORE][FAIL] line=${line} backup=${LATEST_DB_BACKUP}" >&2
+  ops_alert "backup_restore_check" "Backupa atjaunošanas tests neizdevās" \
+    "Jaunāko DB backupu ($(basename "${LATEST_DB_BACKUP:-?}")) neizdevās atjaunot testa datubāzē (rinda ${line})." \
+    "skaties /var/log/splyto_backup_restore_check.log; backups var būt bojāts, pārbaudi arī nākamo nakts backupu" \
+    "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
   write_ops_status backup_restore_check false || true
 }
 trap 'cleanup' EXIT
@@ -70,4 +72,5 @@ fi
 cleanup
 
 write_ops_status backup_restore_check true "{\"table_count\":${TABLE_COUNT}}" || true
+ops_resolved "backup_restore_check" "Backupa atjaunošanas tests" "$ENV_FILE"
 echo "[SPLYTO][BACKUP_RESTORE][OK] backup=${LATEST_DB_BACKUP} restore_db=${RESTORE_DB} table_count=${TABLE_COUNT}"

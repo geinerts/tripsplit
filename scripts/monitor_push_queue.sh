@@ -33,12 +33,7 @@ STALE_WARN_MIN="$(int_or_default "$STALE_WARN_MIN" 10)"
 FAILED_WINDOW_MIN="$(int_or_default "$FAILED_WINDOW_MIN" 30)"
 ALERT_COOLDOWN_SEC="$(int_or_default "$ALERT_COOLDOWN_SEC" 900)"
 
-MYSQL_AUTH=(-h"$DB_HOST" -u"$DB_USER")
-if [[ -n "$DB_PASS" ]]; then
-  MYSQL_AUTH+=(-p"$DB_PASS")
-fi
-
-read -r pending_count failed_recent_count oldest_pending_min <<<"$(mysql "${MYSQL_AUTH[@]}" -N -B "$DB_NAME" -e "
+read -r pending_count failed_recent_count oldest_pending_min <<<"$(mysql_with_password "$DB_HOST" "$DB_USER" "$DB_PASS" -N -B "$DB_NAME" -e "
 SELECT
   SUM(status='pending') AS pending_count,
   SUM(status='failed' AND updated_at >= UTC_TIMESTAMP() - INTERVAL ${FAILED_WINDOW_MIN} MINUTE) AS failed_recent_count,
@@ -52,46 +47,16 @@ oldest_pending_min="$(int_or_default "$oldest_pending_min" 0)"
 
 echo "[SPLYTO][PUSH_QUEUE] pending=${pending_count} failed_recent_${FAILED_WINDOW_MIN}m=${failed_recent_count} oldest_pending_min=${oldest_pending_min}"
 
-HOSTNAME_SHORT="$(hostname -s 2>/dev/null || hostname)"
-problems=()
-if (( pending_count >= PENDING_WARN )); then
-  problems+=("pending=${pending_count}>=${PENDING_WARN}")
-fi
-if (( failed_recent_count >= FAILED_WARN )); then
-  problems+=("failed_recent_${FAILED_WINDOW_MIN}m=${failed_recent_count}>=${FAILED_WARN}")
-fi
-if (( oldest_pending_min >= STALE_WARN_MIN )); then
-  problems+=("oldest_pending_min=${oldest_pending_min}>=${STALE_WARN_MIN}")
-fi
-
-if (( ${#problems[@]} > 0 )); then
-  msg="SPLYTO PUSH QUEUE ALERT
-Host: ${HOSTNAME_SHORT}
-
-Summary:
-- Status: WARN
-- Pending: ${pending_count} (warn >= ${PENDING_WARN})
-- Failed last ${FAILED_WINDOW_MIN}m: ${failed_recent_count} (warn >= ${FAILED_WARN})
-- Oldest pending: ${oldest_pending_min} min (warn >= ${STALE_WARN_MIN})
-
-Problems:"
-  for problem in "${problems[@]}"; do
-    msg="${msg}
-- ${problem}"
-  done
-  echo "$msg" >&2
-  mark_alert_unhealthy "push_queue"
-  send_alert_with_cooldown "push_queue" "$msg" "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
+if (( pending_count >= PENDING_WARN || failed_recent_count >= FAILED_WARN || oldest_pending_min >= STALE_WARN_MIN )); then
+  details="Gaida: ${pending_count} (robeža ${PENDING_WARN})
+Neizdevās pēdējās ${FAILED_WINDOW_MIN} min: ${failed_recent_count} (robeža ${FAILED_WARN})
+Vecākais gaida: ${oldest_pending_min} min (robeža ${STALE_WARN_MIN})"
+  echo "[SPLYTO][PUSH_QUEUE][WARN] pending=${pending_count} failed=${failed_recent_count} oldest=${oldest_pending_min}" >&2
+  ops_alert "push_queue" "Push paziņojumi kavējas" "$details" \
+    "sudo journalctl -u splyto-push-delivery -n 50; ja daudz kļūdu, pārbaudi APNs/FCM atslēgas /etc/splyto/keys" \
+    "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
   exit 2
 fi
 
-send_recovery_alert_if_needed "push_queue" "SPLYTO PUSH QUEUE RECOVERED
-Host: ${HOSTNAME_SHORT}
-
-Summary:
-- Status: OK
-- Pending: ${pending_count}
-- Failed last ${FAILED_WINDOW_MIN}m: ${failed_recent_count}
-- Oldest pending: ${oldest_pending_min} min" "$ENV_FILE"
-
+ops_resolved "push_queue" "Push paziņojumi" "$ENV_FILE"
 exit 0

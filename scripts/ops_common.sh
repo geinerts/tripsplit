@@ -74,99 +74,107 @@ int_or_default() {
   fi
 }
 
+# Telegram messages are in Latvian and short enough to read on a phone: a title line,
+# what is wrong, since when, and what to do. The bot token goes to curl on stdin, never
+# on the command line, so it does not show up in the process list.
 send_alert_now() {
   local message="$1"
   local env_file="$2"
-  local escaped
-  local webhook_url
-  local tg_token
-  local tg_chat_id
+  local tg_token tg_chat_id
 
-  webhook_url="$(env_value "$env_file" "TRIP_ALERT_WEBHOOK_URL")"
   tg_token="$(env_value "$env_file" "TRIP_ALERT_TELEGRAM_BOT_TOKEN")"
   tg_chat_id="$(env_value "$env_file" "TRIP_ALERT_TELEGRAM_CHAT_ID")"
-
-  # Telegram-first mode: if Telegram is configured, send only to Telegram.
-  if [[ -n "$tg_token" && -n "$tg_chat_id" ]]; then
-    curl -fsS --max-time 12 \
-      -X POST \
-      "https://api.telegram.org/bot${tg_token}/sendMessage" \
-      --data-urlencode "chat_id=${tg_chat_id}" \
-      --data-urlencode "text=${message}" >/dev/null || true
+  if [[ -z "$tg_token" || -z "$tg_chat_id" ]]; then
+    echo "send_alert_now: Telegram is not configured" >&2
     return 0
   fi
+  printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$tg_token" \
+    | curl -fsS --max-time 12 -K - -X POST \
+        --data-urlencode "chat_id=${tg_chat_id}" \
+        --data-urlencode "text=${message}" >/dev/null || true
+  return 0
+}
 
-  # Fallback for legacy setup (webhook).
-  if [[ -n "$webhook_url" ]]; then
-    escaped="$(json_escape "$message")"
-    curl -fsS --max-time 12 \
-      -H "Content-Type: application/json" \
-      -d "{\"text\":\"$escaped\",\"content\":\"$escaped\"}" \
-      "$webhook_url" >/dev/null || true
+# Root-only state for alert cooldowns and open incidents. Not /tmp: anyone on the
+# host could create these names there and silence the alerts.
+ops_alert_state_dir() {
+  local dir="${TRIP_OPS_ALERT_STATE_DIR:-/var/lib/splyto-ops/alerts}"
+  mkdir -p "$dir" 2>/dev/null || true
+  chmod 0700 "$dir" 2>/dev/null || true
+  printf '%s' "$dir"
+}
+
+# Duration in Latvian: "2 d 3 h", "3 h 5 min", "12 min", "mazāk par 1 min".
+format_duration_lv() {
+  local total="${1:-0}"
+  [[ "$total" =~ ^[0-9]+$ ]] || total=0
+  local days=$((total / 86400)) hours=$(((total % 86400) / 3600)) minutes=$(((total % 3600) / 60))
+  if (( days > 0 )); then
+    printf '%s d %s h' "$days" "$hours"
+  elif (( hours > 0 )); then
+    printf '%s h %s min' "$hours" "$minutes"
+  elif (( minutes > 0 )); then
+    printf '%s min' "$minutes"
+  else
+    printf 'mazāk par 1 min'
   fi
 }
 
-send_alert_with_cooldown() {
-  local key="$1"
-  local message="$2"
-  local env_file="$3"
-  local cooldown_seconds="${4:-900}"
-  local state_file="/tmp/splyto_alert_${key}.stamp"
-  local now epoch_last delta
-
+# Opens or repeats an incident: "⚠️ SPLYTO · <title>", the details, since when, and
+# what to do. Repeats at most once per cooldown while the problem lasts.
+ops_alert() {
+  local key="$1" title="$2" details="$3" action="$4" env_file="$5" cooldown="${6:-900}"
+  [[ "$key" =~ ^[a-z0-9_]{1,64}$ ]] || return 0
+  local dir now first last since message
+  dir="$(ops_alert_state_dir)"
   now="$(date +%s)"
-  if [[ -f "$state_file" ]]; then
-    epoch_last="$(cat "$state_file" 2>/dev/null || printf '0')"
-    if [[ "$epoch_last" =~ ^[0-9]+$ ]]; then
-      delta=$((now - epoch_last))
-      if (( delta < cooldown_seconds )); then
-        return 0
-      fi
-    fi
+  if [[ ! -f "$dir/$key.open" ]]; then
+    printf '%s' "$now" > "$dir/$key.open"
   fi
-
-  printf '%s' "$now" > "$state_file"
-  send_alert_now "$message" "$env_file"
-}
-
-alert_health_state_file() {
-  local key="$1"
-  printf '/tmp/splyto_alert_%s.unhealthy' "$key"
-}
-
-mark_alert_unhealthy() {
-  local key="$1"
-  local state_file
-  state_file="$(alert_health_state_file "$key")"
-
-  if [[ ! -f "$state_file" ]]; then
-    date +%s > "$state_file"
-  fi
-}
-
-send_recovery_alert_if_needed() {
-  local key="$1"
-  local message="$2"
-  local env_file="$3"
-  local state_file first_seen now duration pretty_duration
-
-  state_file="$(alert_health_state_file "$key")"
-  if [[ ! -f "$state_file" ]]; then
+  first="$(cat "$dir/$key.open" 2>/dev/null || printf '%s' "$now")"
+  [[ "$first" =~ ^[0-9]+$ ]] || first="$now"
+  last="$(cat "$dir/$key.sent" 2>/dev/null || printf '0')"
+  [[ "$last" =~ ^[0-9]+$ ]] || last=0
+  if (( now - last < cooldown )); then
     return 0
   fi
-
-  first_seen="$(cat "$state_file" 2>/dev/null || printf '0')"
-  rm -f "$state_file"
-
-  if [[ "$first_seen" =~ ^[0-9]+$ && "$first_seen" -gt 0 ]]; then
-    now="$(date +%s)"
-    duration=$((now - first_seen))
-    pretty_duration="$(format_duration "$duration")"
+  printf '%s' "$now" > "$dir/$key.sent"
+  since="$(date -u -d "@$first" +'%d.%m. %H:%M UTC' 2>/dev/null || printf '?')"
+  message="⚠️ SPLYTO · ${title}"
+  if [[ -n "$details" ]]; then
     message="${message}
-- Incident duration: ${pretty_duration}"
+${details}"
   fi
-
+  message="${message}
+Kopš: ${since} (ilgst $(format_duration_lv $((now - first))))"
+  if [[ -n "$action" ]]; then
+    message="${message}
+Ko darīt: ${action}"
+  fi
   send_alert_now "$message" "$env_file"
+}
+
+# Closes an open incident with "✅ SPLYTO · <title> — atrisināts". Silent when none is open.
+ops_resolved() {
+  local key="$1" title="$2" env_file="$3"
+  [[ "$key" =~ ^[a-z0-9_]{1,64}$ ]] || return 0
+  local dir first now
+  dir="$(ops_alert_state_dir)"
+  [[ -f "$dir/$key.open" ]] || return 0
+  first="$(cat "$dir/$key.open" 2>/dev/null || printf '0')"
+  rm -f "$dir/$key.open" "$dir/$key.sent"
+  now="$(date +%s)"
+  [[ "$first" =~ ^[0-9]+$ && "$first" -gt 0 ]] || first="$now"
+  send_alert_now "✅ SPLYTO · ${title} — atrisināts
+Ilga: $(format_duration_lv $((now - first)))" "$env_file"
+}
+
+# MySQL client with the password in a defaults file on a pipe, not on the command line.
+mysql_with_password() {
+  local host="$1" user="$2" password="$3"
+  shift 3
+  mysql --defaults-extra-file=<(printf '[client]\npassword="%s"\n' "${password//\"/\\\"}") \
+    -h"$host" -u"$user" "$@"
 }
 
 # Heartbeat for the admin panel's System page. Only times, counts and an ok flag.

@@ -36,9 +36,10 @@ TIMESTAMP="$(date -u +%Y%m%d_%H%M%S)"
 
 on_error() {
   local line="$1"
-  local msg="[SPLYTO][OFFSITE_BACKUP][FAIL] line=${line} ts=${TIMESTAMP}"
-  echo "$msg" >&2
-  send_alert_with_cooldown "offsite_backup" "$msg" "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
+  echo "[SPLYTO][OFFSITE_BACKUP][FAIL] line=${line} ts=${TIMESTAMP}" >&2
+  ops_alert "offsite_backup" "Off-site backups neizdevās" "Kopija uz Storage Box neizdevās (offsite_backup.sh, rinda ${line})." \
+    "skaties /var/log/splyto_offsite_backup.log; bieži iemesls ir savienojums ar Storage Box (ssh splyto-storagebox)" \
+    "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
   write_ops_status offsite_backup false || true
 }
 trap 'on_error $LINENO' ERR
@@ -74,4 +75,5 @@ fi
 snapshots="$(restic snapshots --quiet --json --tag nightly | python3 -c 'import json,sys
 print(len(json.load(sys.stdin)))')"
 write_ops_status offsite_backup true "{\"added_bytes\":${added},\"snapshots\":${snapshots}}" || true
+ops_resolved "offsite_backup" "Off-site backups" "$ENV_FILE"
 echo "[SPLYTO][OFFSITE_BACKUP][OK] added_bytes=${added} snapshots=${snapshots} ts=${TIMESTAMP}"

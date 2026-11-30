@@ -27,11 +27,22 @@ Available:
 - `backup_restore_check.sh` performs restore smoke-test from latest DB backup into temp DB.
 - `weekly_maintenance.sh` runs weekly apt maintenance (upgrade/autoremove/autoclean) with alerts.
 
-Alert routing:
-- Preferred: set `TRIP_ALERT_TELEGRAM_BOT_TOKEN` + `TRIP_ALERT_TELEGRAM_CHAT_ID` in `.env`.
-- If Telegram is configured, alerts are sent only to Telegram.
-- `TRIP_ALERT_WEBHOOK_URL` is kept as legacy fallback when Telegram is not configured.
-- `TRIP_SYSTEM_MONITOR_MAX_UPDATE_LINES` limits how many package names are shown per update group in one Telegram alert.
+Alerts (Telegram only, in Latvian; since 2026-11-30):
+- Set `TRIP_ALERT_TELEGRAM_BOT_TOKEN` + `TRIP_ALERT_TELEGRAM_CHAT_ID` in the env file. The token is
+  passed to curl on stdin, never on the command line. The old webhook fallback is gone.
+- An incident (`ops_alert` in `ops_common.sh`) reads "⚠️ SPLYTO · <what>", the details, since
+  when and "Ko darīt"; it repeats at most once per cooldown, and `ops_resolved` sends
+  "✅ … atrisināts" with how long it lasted. State lives in `/var/lib/splyto-ops/alerts`
+  (root only), not in `/tmp`.
+- Alerted at once: API down, push queue backlog, failed backup, off-site copy, restore test
+  or weekly apt run, CPU/RAM over the limit for 5 minutes.
+- Daily digest 09:30 UTC (`send_daily_ops_digest.sh`, message built by
+  `ops_digest_message.py`): verdict on the first line, then API/push/services/jobs,
+  backups, disk/RAM/load, SSH attempts, fail2ban bans, HTTP 429s, TLS days, updates and
+  receipt AI use, and "Jārīkojas" with what to do. `--print` shows it without sending.
+  Updates, a needed restart and stopped services appear only here; `monitor_system_updates.sh`
+  only writes its log.
+- MySQL passwords go to the client in a defaults file on a pipe (`mysql_with_password`).
 
 Usage:
 - Dry run: `php scripts/backfill_legacy_expense_owed_cents.php --dry-run`

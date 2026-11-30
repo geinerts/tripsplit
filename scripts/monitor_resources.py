@@ -5,7 +5,6 @@ import fcntl
 import json
 import os
 from pathlib import Path
-import socket
 import time
 import urllib.parse
 import urllib.request
@@ -111,11 +110,14 @@ def main():
         events, cpu = evaluate(state, now, boot, counters, ram)
         failed = False
         for key, kind, value in events:
+            name = 'CPU' if key == 'cpu' else 'RAM'
             if kind == 'alert':
-                detail = f'{key.upper()} noslodze pārsniedz {THRESHOLDS[key]}% vismaz 5 minūtes.'
+                message = (f'⚠️ SPLYTO · Augsta {name} slodze\n'
+                           f'Pašreiz: {value:.0f}% (robeža {THRESHOLDS[key]}%, vismaz 5 min)\n'
+                           f'Ko darīt: pārbaudi, kas noslogo serveri (top, sudo journalctl -n 50); '
+                           f'ja tas ir uzbrukums, skaties nginx piekļuves logu')
             else:
-                detail = f'{key.upper()} noslodze atkal ir normas robežās.'
-            message = f'SPLYTO — {"slodzes brīdinājums" if kind == "alert" else "slodze normalizējusies"}\nServeris: {socket.gethostname()}\n{detail}\nPašreiz: {value:.1f}%'
+                message = f'✅ SPLYTO · {name} slodze atkal normā\nPašreiz: {value:.0f}%'
             try:
                 send_telegram(token, chat, message)
             except Exception:

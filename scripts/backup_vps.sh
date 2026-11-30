@@ -43,9 +43,10 @@ META_FILE="${META_DIR}/backup_${TIMESTAMP}.sha256"
 
 on_error() {
   local line="$1"
-  local msg="[SPLYTO][BACKUP][FAIL] line=${line} ts=${TIMESTAMP}"
-  echo "$msg" >&2
-  send_alert_with_cooldown "backup_vps" "$msg" "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
+  echo "[SPLYTO][BACKUP][FAIL] line=${line} ts=${TIMESTAMP}" >&2
+  ops_alert "backup" "Nakts backups neizdevās" "Kļūda skriptā backup_vps.sh, rinda ${line}." \
+    "skaties /var/log/splyto_backup.log; pēc labojuma palaid sudo bash /var/www/splyto/scripts/backup_vps.sh" \
+    "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
   write_ops_status backup false || true
 }
 trap 'on_error $LINENO' ERR
@@ -82,4 +83,5 @@ python3 "$SCRIPT_DIR/backup_retention.py" \
   --root "$BACKUP_ROOT" --database "$DB_NAME" --days "$RETENTION_DAYS" --apply
 
 write_ops_status backup true "{\"db_bytes\":$(stat -c %s "$DB_FILE" 2>/dev/null || echo 0),\"app_bytes\":$(stat -c %s "$APP_FILE" 2>/dev/null || echo 0)}" || true
+ops_resolved "backup" "Nakts backups" "$ENV_FILE"
 echo "[SPLYTO][BACKUP][OK] db=${DB_FILE} app=${APP_FILE} retention_days=${RETENTION_DAYS}"

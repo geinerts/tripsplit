@@ -114,64 +114,9 @@ if (( TOTAL_UPDATES >= NONSEC_WARN )); then
   ISSUES+=("high_pending_updates=${TOTAL_UPDATES}")
 fi
 
+# Updates, a needed restart and stopped services are reported once a day in the
+# daily digest (send_daily_ops_digest.sh), so this job only writes its log line.
+# A down API is alerted within minutes by monitor_api_health.sh.
 if [[ "${#ISSUES[@]}" -gt 0 ]]; then
-  HOSTNAME_SHORT="$(hostname -s 2>/dev/null || hostname)"
-  MESSAGE="SPLYTO VPS ALERT
-Host: ${HOSTNAME_SHORT}
-
-Summary:
-- Pending updates: ${TOTAL_UPDATES}
-- Security updates: ${SECURITY_UPDATES}
-- Reboot required: ${REBOOT_REQUIRED}"
-
-  if [[ "${#UNHEALTHY_SERVICES[@]}" -gt 0 ]]; then
-    MESSAGE="${MESSAGE}
-- Services: ${UNHEALTHY_SERVICES[*]}"
-  else
-    MESSAGE="${MESSAGE}
-- Services: OK"
-  fi
-
-  if [[ "${#SECURITY_UPDATE_DETAILS[@]}" -gt 0 ]]; then
-    MESSAGE="${MESSAGE}
-
-Security updates:"
-    count=0
-    for detail in "${SECURITY_UPDATE_DETAILS[@]}"; do
-      count=$((count + 1))
-      if (( count > MAX_UPDATE_LINES )); then
-        MESSAGE="${MESSAGE}
-- ... and $((${#SECURITY_UPDATE_DETAILS[@]} - MAX_UPDATE_LINES)) more"
-        break
-      fi
-      MESSAGE="${MESSAGE}
-- ${detail}"
-    done
-  fi
-
-  if [[ "${#OTHER_UPDATE_DETAILS[@]}" -gt 0 ]]; then
-    MESSAGE="${MESSAGE}
-
-Other updates:"
-    count=0
-    for detail in "${OTHER_UPDATE_DETAILS[@]}"; do
-      count=$((count + 1))
-      if (( count > MAX_UPDATE_LINES )); then
-        MESSAGE="${MESSAGE}
-- ... and $((${#OTHER_UPDATE_DETAILS[@]} - MAX_UPDATE_LINES)) more"
-        break
-      fi
-      MESSAGE="${MESSAGE}
-- ${detail}"
-    done
-  fi
-
-  if [[ "$REBOOT_REQUIRED" -eq 1 && -n "$REBOOT_REASON" ]]; then
-    MESSAGE="${MESSAGE}
-
-Reboot packages:
-- ${REBOOT_REASON}"
-  fi
-
-  send_alert_with_cooldown "system_updates" "$MESSAGE" "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
+  echo "[SPLYTO][SYSTEM][WARN] ${ISSUES[*]}"
 fi
