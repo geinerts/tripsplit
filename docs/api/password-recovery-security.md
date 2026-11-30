@@ -21,10 +21,16 @@ Request limits run before user lookup, also for unknown addresses:
 | Confirmation IP | 20 per 15-minute fixed window |
 | Confirmation token | 5 per 15-minute fixed window |
 
-A global budget of 100 links per rolling hour counts only links actually created for
-eligible accounts (since 2026-11-19). Requests with unknown or ineligible addresses no
-longer count, so random addresses cannot block recovery for everyone. Over budget the
-response is unchanged (`ok: true`), no mail is sent and the server logs the event.
+A global budget of 1000 links per rolling hour counts only links actually created for
+eligible accounts (since 2026-11-19; raised from 100 on 2026-11-30, because about 34
+attacker-owned verified accounts could use up 100 and block recovery for everyone).
+It only bounds mail cost; reaching 100 in an hour is logged as an alert. Requests with
+unknown or ineligible addresses do not count. Over budget the response is unchanged
+(`ok: true`), no mail is sent and the server logs the event.
+
+Since 2026-11-30 the reset email is sent after the response has been returned
+(`after_response()`, `fastcgi_finish_request()` under PHP-FPM), so the response time
+no longer shows whether the address belongs to an eligible account.
 Use the existing rate-limiter store. Recovery opts into fail-closed behavior if that table
 is missing; other callers retain their previous default. Missing reset-state migration or
 refresh-session storage also fails closed. Database/infrastructure errors do not grant access.

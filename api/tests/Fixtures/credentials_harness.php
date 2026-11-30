@@ -74,7 +74,8 @@ function reset_credentials_test_schema(PDO $pdo): void
         token_hash VARCHAR(64) UNIQUE, expires_at DATETIME, revoked_at DATETIME NULL,
         user_agent VARCHAR(255), ip_address VARCHAR(45), last_used_at DATETIME)');
     $pdo->exec('CREATE TABLE trip_email_verification_tokens (id ' . $id . ', user_id INT,
-        email VARCHAR(255), token_hash VARCHAR(64) UNIQUE, expires_at DATETIME, used_at DATETIME NULL)');
+        email VARCHAR(255), token_hash VARCHAR(64) UNIQUE, expires_at DATETIME, used_at DATETIME NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)');
 }
 
 $requestBody = $mail = $rates = [];

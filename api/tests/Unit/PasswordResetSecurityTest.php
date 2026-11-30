@@ -72,7 +72,8 @@ final class PasswordResetSecurityTest extends TestCase
         yield ['request_failed_mail', 1, 1, 0]; yield ['request_cooldown', 1, 1, 1];
         yield ['request_preserves_link', 1, 2, 2]; yield ['request_rolling_limit', 0, 3, 3];
         // Over the global link budget the answer is unchanged and no mail is sent.
-        yield ['request_global_budget', 0, 100, 0];
+        yield ['request_global_budget', 0, 1000, 0];
+        yield ['request_above_alert_level', 1, 101, 1];
     }
     #[DataProvider('requests')]
     public function test_requests_are_bounded_without_revealing_accounts_or_invalidating_delivered_links(

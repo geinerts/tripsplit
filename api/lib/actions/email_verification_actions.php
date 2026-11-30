@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/../helpers/helper_after_response.php';
+
 function email_verification_token_is_well_formed(string $token): bool
 {
     return (bool) preg_match('/^[a-f0-9]{64}$/', strtolower(trim($token)));
@@ -158,8 +160,41 @@ function request_email_verification_link_action(): void
         json_out(['ok' => true]);
     }
 
-    send_email_verification_link_for_user($pdo, (array) $user, true);
+    if (!email_verification_resend_allowed($pdo, (int) $user['id'])) {
+        json_out(['ok' => true]);
+    }
+    // Create and send after answering, so the response time does not show which
+    // addresses have an unverified account.
+    after_response(static function () use ($pdo, $user): void {
+        send_email_verification_link_for_user($pdo, (array) $user, true);
+    });
     json_out(['ok' => true]);
+}
+
+// Public resends: at most 3 per account per rolling hour, 60 s apart, and a global
+// hourly cap that bounds mail cost (docs/api/registration-security.md).
+const EMAIL_VERIFICATION_RESEND_PER_ACCOUNT_HOUR = 3;
+const EMAIL_VERIFICATION_GLOBAL_LINKS_PER_HOUR = 500;
+
+function email_verification_resend_allowed(PDO $pdo, int $userId): bool
+{
+    $table = table_name('email_verification_tokens');
+    $cutoff = gmdate('Y-m-d H:i:s', time() - 3600);
+    $recent = $pdo->prepare('SELECT created_at FROM ' . $table . '
+        WHERE user_id = :user_id AND created_at > :cutoff ORDER BY created_at DESC');
+    $recent->execute(['user_id' => $userId, 'cutoff' => $cutoff]);
+    $times = $recent->fetchAll(PDO::FETCH_COLUMN);
+    if (count($times) >= EMAIL_VERIFICATION_RESEND_PER_ACCOUNT_HOUR
+        || ($times !== [] && (string) $times[0] > gmdate('Y-m-d H:i:s', time() - 60))) {
+        return false;
+    }
+    $global = $pdo->prepare('SELECT COUNT(*) FROM ' . $table . ' WHERE created_at > :cutoff');
+    $global->execute(['cutoff' => $cutoff]);
+    if ((int) $global->fetchColumn() >= EMAIL_VERIFICATION_GLOBAL_LINKS_PER_HOUR) {
+        error_log('Email verification global hourly link budget reached.');
+        return false;
+    }
+    return true;
 }
 
 function confirm_email_verification_action(): void

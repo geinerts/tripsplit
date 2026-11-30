@@ -180,8 +180,10 @@ function request_account_deletion_link_action(): void
                 'error' => 'Confirm your current password to request the deletion email.'], 403);
         }
         // The global mail budget counts only eligible, reauthenticated
-        // requests, so guest accounts cannot use it up for everyone.
-        enforce_rate_limit($pdo, 'delete_link_global', 'all', 100, 3600, true);
+        // requests, so guest accounts cannot use it up for everyone. It only
+        // bounds mail cost and sits far above normal use, so a few dozen
+        // attacker accounts cannot block deletion for everyone (2026-11-30).
+        enforce_rate_limit($pdo, 'delete_link_global', 'all', 1000, 3600, true);
         $proof = create_account_action_link_token($pdo, $user);
         $pdo->commit();
     } catch (Throwable $error) {
