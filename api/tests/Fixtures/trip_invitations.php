@@ -77,7 +77,7 @@ function invitation_test_setup(bool $mysql, bool $migrated = true): PDO {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     if ($mysql) $pdo->exec('SET FOREIGN_KEY_CHECKS=0');
-    foreach (['trip_invite_preview_tokens','trip_invites','notifications','expense_participants','expenses','settlements','payments','trip_members','trips','users'] as $table) {
+    foreach (['friends','trip_invite_preview_tokens','trip_invites','notifications','expense_participants','expenses','settlements','payments','trip_members','trips','users'] as $table) {
         $pdo->exec('DROP TABLE IF EXISTS trip_' . $table);
     }
     if ($mysql) $pdo->exec('SET FOREIGN_KEY_CHECKS=1');
@@ -98,6 +98,9 @@ function invitation_test_setup(bool $mysql, bool $migrated = true): PDO {
     $pdo->exec('CREATE TABLE trip_expense_participants (expense_id INT UNSIGNED, user_id INT UNSIGNED)');
     $pdo->exec('CREATE TABLE trip_settlements (trip_id INT UNSIGNED, from_user_id INT UNSIGNED, to_user_id INT UNSIGNED)');
     $pdo->exec('CREATE TABLE trip_payments (trip_id INT UNSIGNED, from_user_id INT UNSIGNED, to_user_id INT UNSIGNED)');
+    $pdo->exec('CREATE TABLE trip_friends (id ' . $id . ', user_a_id INT UNSIGNED, user_b_id INT UNSIGNED,
+        requested_by INT UNSIGNED, status VARCHAR(20), responded_at TIMESTAMP NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)');
     if ($migrated) {
         if ($mysql) {
             $pdo->exec(file_get_contents(__DIR__ . '/../../../sql/migrations/2026-10-05-add-directed-trip-invitations.sql'));
@@ -106,7 +109,11 @@ function invitation_test_setup(bool $mysql, bool $migrated = true): PDO {
             $pdo->exec('ALTER TABLE trip_trip_invites ADD COLUMN response VARCHAR(20) NULL');
         }
     }
-    $pdo->exec('INSERT INTO trip_users(id,nickname,account_status) VALUES (1,"Owner","active"),(2,"Invitee","active"),(3,"Other","active")');
+    $pdo->exec('INSERT INTO trip_users(id,nickname,account_status) VALUES (1,"Owner","active"),(2,"Invitee","active"),(3,"Other","active"),
+        (4,"Stranger","active"),(5,"Suspended friend","suspended"),(6,"Old trip mate","active")');
+    // Invitations may only reach accepted friends or people who already share a trip.
+    $pdo->exec('INSERT INTO trip_friends(user_a_id,user_b_id,requested_by,status) VALUES
+        (1,2,1,"accepted"),(1,3,1,"accepted"),(2,3,2,"accepted"),(1,5,1,"accepted"),(1,4,4,"pending")');
     return $pdo;
 }
 
@@ -231,6 +238,21 @@ if ($case === 'unmigrated') {
             invitation_expect(invitation_call('join_trip_invite_action', 2, $join)['status'] === 409, 'Cannot accept declined token');
             invitation_expect(find_trip_for_user($pdo, 2, $tripId) === null, 'Declining grants no access');
             invitation_expect(invitation_call('add_trip_members_action', 1, ['member_ids'=>[2]])['body']['invited_count'] === 1, 'Fresh invitation allowed');
+            break;
+        case 'invitee_rules':
+            $stranger = invitation_call('add_trip_members_action', 1, ['member_ids'=>[4]]);
+            invitation_expect($stranger['status'] === 400, 'Stranger (only a pending friend request) cannot be invited');
+            $missing = invitation_call('add_trip_members_action', 1, ['member_ids'=>[999]]);
+            invitation_expect($missing['status'] === 400 && $missing['body'] === $stranger['body'], 'Unknown id and stranger get the same answer');
+            $inactive = invitation_call('add_trip_members_action', 1, ['member_ids'=>[5]]);
+            invitation_expect($inactive['status'] === 400 && $inactive['body'] === $stranger['body'], 'Inactive friend gets the same answer');
+            invitation_expect(invitation_call('add_trip_members_action', 1, ['member_ids'=>[3, 4]])['status'] === 400, 'One stranger rejects the whole list');
+            invitation_expect((int) $pdo->query('SELECT COUNT(*) FROM trip_trip_invites WHERE target_user_id IN (3,4,5)')->fetchColumn() === 0, 'Rejected list invites nobody');
+            $pdo->exec('INSERT INTO trip_trips(id,name,created_by) VALUES (900,"Old trip",1)');
+            $pdo->exec('INSERT INTO trip_trip_members(trip_id,user_id,role) VALUES (900,1,"owner"),(900,6,"member")');
+            invitation_expect(invitation_call('add_trip_members_action', 1, ['member_ids'=>[6]])['body']['invited_count'] === 1, 'Person from a shared trip can be invited');
+            invitation_expect(invitation_call('create_trip_action', 4, ['name'=>'Spam','member_ids'=>[1, 2]])['status'] === 400, 'create_trip applies the same rule');
+            invitation_expect(invitation_call('add_trip_members_action', 1, ['member_ids'=>[1]])['status'] === 400, 'Inviting only yourself is an empty list');
             break;
         case 'wrong_user':
             invitation_expect(invitation_call('preview_trip_invite_action', 3, ['invite_token'=>$code])['status'] === 404, 'Other user cannot preview');
