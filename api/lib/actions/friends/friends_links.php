@@ -215,9 +215,91 @@ function resolve_friend_link_action(): void
              WHERE id = :id'
         )->execute(['id' => $tokenId]);
     }
+    friend_link_record_resolution($pdo, (int) ($me['id'] ?? 0), $targetUserId);
 
     json_out([
         'ok' => true,
         'user' => friend_user_payload_from_row($targetUser),
     ]);
+}
+
+/** How long an opened friend link or QR code lets its viewer send a friend invite. */
+function friend_link_resolution_ttl_seconds(): int
+{
+    return 3600;
+}
+
+/**
+ * Remembers that $actorId opened $targetUserId's friend link, so a following
+ * send_friend_invite by user id is allowed (docs/api/friend-invites.md).
+ */
+function friend_link_record_resolution(PDO $pdo, int $actorId, int $targetUserId): void
+{
+    if ($actorId <= 0 || $targetUserId <= 0 || $actorId === $targetUserId) {
+        return;
+    }
+    $table = table_name('friend_link_resolutions');
+    $pdo->prepare('DELETE FROM ' . $table . ' WHERE actor_user_id = :actor AND (target_user_id = :target
+        OR resolved_at < :stale)')->execute([
+        'actor' => $actorId,
+        'target' => $targetUserId,
+        'stale' => gmdate('Y-m-d H:i:s', time() - friend_link_resolution_ttl_seconds()),
+    ]);
+    $pdo->prepare('INSERT INTO ' . $table . ' (actor_user_id, target_user_id, resolved_at)
+        VALUES (:actor, :target, :now)')->execute([
+        'actor' => $actorId,
+        'target' => $targetUserId,
+        'now' => gmdate('Y-m-d H:i:s'),
+    ]);
+}
+
+/**
+ * A friend invite by user id needs a known path to that person: the actor opened their
+ * friend link or QR code within the last hour, they share a trip, or the person already
+ * invited the actor. Without one the person is answered as not found.
+ */
+function friend_invite_target_reachable(PDO $pdo, int $actorId, int $targetUserId): bool
+{
+    if ($actorId <= 0 || $targetUserId <= 0 || $actorId === $targetUserId) {
+        return false;
+    }
+    $resolved = $pdo->prepare('SELECT 1 FROM ' . table_name('friend_link_resolutions') . '
+        WHERE actor_user_id = :actor AND target_user_id = :target AND resolved_at >= :since LIMIT 1');
+    $resolved->execute([
+        'actor' => $actorId,
+        'target' => $targetUserId,
+        'since' => gmdate('Y-m-d H:i:s', time() - friend_link_resolution_ttl_seconds()),
+    ]);
+    if ($resolved->fetchColumn()) {
+        return true;
+    }
+    $shared = $pdo->prepare('SELECT 1 FROM ' . table_name('trip_members') . ' mine
+        JOIN ' . table_name('trip_members') . ' theirs ON theirs.trip_id = mine.trip_id
+        WHERE mine.user_id = :actor AND theirs.user_id = :target LIMIT 1');
+    $shared->execute(['actor' => $actorId, 'target' => $targetUserId]);
+    if ($shared->fetchColumn()) {
+        return true;
+    }
+    [$userAId, $userBId] = friend_pair_ids($actorId, $targetUserId);
+    $incoming = $pdo->prepare('SELECT 1 FROM ' . table_name('friends') . '
+        WHERE user_a_id = :a AND user_b_id = :b AND status IN ("pending", "accepted") LIMIT 1');
+    $incoming->execute(['a' => $userAId, 'b' => $userBId]);
+    return (bool) $incoming->fetchColumn();
+}
+
+function friend_link_resolutions_table_available(PDO $pdo): bool
+{
+    static $cached = null;
+    if (is_bool($cached)) {
+        return $cached;
+    }
+    try {
+        $stmt = $pdo->prepare('SELECT COUNT(1) FROM information_schema.tables
+            WHERE table_schema = DATABASE() AND table_name = :table_name');
+        $stmt->execute(['table_name' => trim(table_name('friend_link_resolutions'), '`')]);
+        $cached = ((int) ($stmt->fetchColumn() ?: 0)) >= 1;
+    } catch (Throwable $error) {
+        $cached = false;
+    }
+    return $cached;
 }

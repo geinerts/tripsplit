@@ -629,6 +629,56 @@ function remind_settlement_action(): void
     ]);
 }
 
+/** Status changes (sent, not sent, not received) use the same limits as reminders. */
+function enforce_settlement_status_rate_limits(PDO $pdo, array $me): void
+{
+    enforce_rate_limit(
+        $pdo,
+        'trip_write_ip',
+        client_ip_address(),
+        RATE_LIMIT_TRIP_WRITE_IP_MAX,
+        RATE_LIMIT_MUTATION_WINDOW_SEC
+    );
+    enforce_rate_limit(
+        $pdo,
+        'trip_write_user',
+        (string) ((int) ($me['id'] ?? 0)),
+        RATE_LIMIT_TRIP_WRITE_USER_MAX,
+        RATE_LIMIT_MUTATION_WINDOW_SEC
+    );
+}
+
+/** Seconds during which one settlement sends its other side at most one status notification. */
+function settlement_status_notification_quiet_seconds(): int
+{
+    return 15 * 60;
+}
+
+/**
+ * True when $userId already got a status notification (sent, not sent, not received)
+ * for this settlement within the quiet period. Toggling the status back and forth then
+ * changes the status but notifies nobody again (docs/api/settlement-status.md).
+ */
+function settlement_status_notified_recently(PDO $pdo, int $tripId, int $userId, int $settlementId): bool
+{
+    $stmt = $pdo->prepare(
+        'SELECT 1 FROM ' . table_name('notifications') . '
+         WHERE trip_id = :trip_id
+           AND user_id = :user_id
+           AND type IN ("settlement_sent", "settlement_sent_cancelled", "settlement_not_received")
+           AND created_at >= :since
+           AND CAST(JSON_EXTRACT(payload_json, "$.settlement_id") AS UNSIGNED) = :settlement_id
+         LIMIT 1'
+    );
+    $stmt->execute([
+        'trip_id' => $tripId,
+        'user_id' => $userId,
+        'since' => gmdate('Y-m-d H:i:s', time() - settlement_status_notification_quiet_seconds()),
+        'settlement_id' => $settlementId,
+    ]);
+    return (bool) $stmt->fetchColumn();
+}
+
 function mark_settlement_sent_action(): void
 {
     require_post();
@@ -645,6 +695,7 @@ function mark_settlement_sent_action(): void
     if (normalize_trip_status($trip['status'] ?? 'active') !== 'settling') {
         json_out(['ok' => false, 'error' => 'Trip is not in settling mode.'], 409);
     }
+    enforce_settlement_status_rate_limits($pdo, $me);
 
     $settlementsTable = table_name('settlements');
     $usersTable = table_name('users');
@@ -704,7 +755,7 @@ function mark_settlement_sent_action(): void
             $sentNow = true;
         }
 
-        if ($sentNow) {
+        if ($sentNow && !settlement_status_notified_recently($pdo, $tripId, (int) ($row['to_user_id'] ?? 0), $settlementId)) {
             $fromName = trim((string) ($row['from_nickname'] ?? ''));
             if ($fromName === '') {
                 $fromName = 'Trip member';
@@ -770,6 +821,7 @@ function cancel_settlement_sent_action(): void
     if (normalize_trip_status($trip['status'] ?? 'active') !== 'settling') {
         json_out(['ok' => false, 'error' => 'Trip is not in settling mode.'], 409);
     }
+    enforce_settlement_status_rate_limits($pdo, $me);
 
     $settlementsTable = table_name('settlements');
     $usersTable = table_name('users');
@@ -828,7 +880,7 @@ function cancel_settlement_sent_action(): void
             $changedNow = true;
         }
 
-        if ($changedNow) {
+        if ($changedNow && !settlement_status_notified_recently($pdo, $tripId, (int) ($row['to_user_id'] ?? 0), $settlementId)) {
             $fromName = trim((string) ($row['from_nickname'] ?? ''));
             if ($fromName === '') {
                 $fromName = 'Trip member';
@@ -897,6 +949,7 @@ function report_settlement_not_received_action(): void
     if (normalize_trip_status($trip['status'] ?? 'active') !== 'settling') {
         json_out(['ok' => false, 'error' => 'Trip is not in settling mode.'], 409);
     }
+    enforce_settlement_status_rate_limits($pdo, $me);
 
     $settlementsTable = table_name('settlements');
     $usersTable = table_name('users');
@@ -955,7 +1008,7 @@ function report_settlement_not_received_action(): void
             $changedNow = true;
         }
 
-        if ($changedNow) {
+        if ($changedNow && !settlement_status_notified_recently($pdo, $tripId, (int) ($row['from_user_id'] ?? 0), $settlementId)) {
             $toName = trim((string) ($row['to_nickname'] ?? ''));
             if ($toName === '') {
                 $toName = 'Trip member';

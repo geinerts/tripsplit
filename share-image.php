@@ -13,6 +13,29 @@ if (!function_exists('imagecreatetruecolor')) {
 }
 
 $type = strtolower(trim((string) ($_GET['type'] ?? '')));
+
+// Drawing a card costs real CPU and memory (QR code, decoding a trip photo, PNG
+// encoding), and anyone can ask for one. Over the per-IP limit, or if the limiter is
+// unavailable, send the ready-made picture instead of drawing (docs/api/share-preview-delivery.md).
+const SHARE_IMAGE_RENDER_IP_MAX = 60;
+const SHARE_IMAGE_RENDER_WINDOW_SEC = 60;
+if ($type === 'friend' || $type === 'trip' || $type === 'invite') {
+    $mayRender = false;
+    try {
+        $mayRender = rate_limit_try(db(), 'share_image_render', client_ip_address(),
+            SHARE_IMAGE_RENDER_IP_MAX, SHARE_IMAGE_RENDER_WINDOW_SEC);
+    } catch (Throwable $error) {
+        $mayRender = false;
+    }
+    if (!$mayRender) {
+        header('Content-Type: image/jpeg');
+        header('Cache-Control: public, max-age=60');
+        header('X-Content-Type-Options: nosniff');
+        readfile(__DIR__ . '/site/images/share/splyto-share-v2.jpg');
+        exit;
+    }
+}
+
 if ($type === 'friend') {
     $token = share_normalize_friend_token(share_param(['code', 'friend_token', 'friend_code']));
     $friendUrl = share_absolute_url('/friend', $token !== null ? ['code' => $token] : []);

@@ -218,6 +218,55 @@ function require_valid_user_ids(PDO $pdo, array $ids, bool $requireAtLeastOne = 
     return $ids;
 }
 
+/**
+ * Trip invitations may target only people the actor already knows: accepted friends,
+ * or people who already share a trip with the actor. Any other id, and inactive or
+ * guest accounts, get the same answer as an id that does not exist, so the endpoint
+ * cannot be used to list users (docs/api/trip-invitations.md).
+ */
+function require_invitable_user_ids(PDO $pdo, int $actorId, array $ids, bool $requireAtLeastOne = true): array
+{
+    $ids = array_values(array_filter(normalize_user_ids($ids), static fn(int $id): bool => $id !== $actorId));
+    if ($requireAtLeastOne && count($ids) < 1) {
+        json_out(['ok' => false, 'error' => 'Pick at least one user.'], 400);
+    }
+    if (!$ids) {
+        return [];
+    }
+    if (count($ids) > 100) {
+        json_out(['ok' => false, 'error' => 'Invite at most 100 people at a time.'], 400);
+    }
+
+    $placeholders = implode(',', array_fill(0, count($ids), '?'));
+    $hasAccountStatus = function_exists('users_account_status_column_available')
+        && users_account_status_column_available($pdo);
+    $statusSql = $hasAccountStatus ? ' AND u.account_status = "active"' : '';
+    $stmt = $pdo->prepare(
+        'SELECT u.id
+         FROM ' . table_name('users') . ' u
+         WHERE u.id IN (' . $placeholders . ') AND u.guest_trip_id IS NULL' . $statusSql . '
+           AND (
+             EXISTS (SELECT 1 FROM ' . table_name('friends') . ' f
+                     WHERE f.status = "accepted"
+                       AND ((f.user_a_id = ? AND f.user_b_id = u.id)
+                         OR (f.user_b_id = ? AND f.user_a_id = u.id)))
+             OR EXISTS (SELECT 1 FROM ' . table_name('trip_members') . ' mine
+                        JOIN ' . table_name('trip_members') . ' theirs ON theirs.trip_id = mine.trip_id
+                        WHERE mine.user_id = ? AND theirs.user_id = u.id)
+           )'
+    );
+    $stmt->execute(array_merge($ids, [$actorId, $actorId, $actorId]));
+    $allowed = array_map('intval', array_column($stmt->fetchAll(), 'id'));
+    sort($allowed);
+    $copy = $ids;
+    sort($copy);
+    if ($allowed !== $copy) {
+        json_out(['ok' => false, 'error' => 'Some selected users do not exist.'], 400);
+    }
+
+    return $ids;
+}
+
 function all_registered_user_ids(PDO $pdo): array
 {
     $usersTable = table_name('users');

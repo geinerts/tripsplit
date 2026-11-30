@@ -97,7 +97,7 @@ function trip_report_html(array $report, array $s, string $locale, bool $detaile
 
     if ($report['categories']) {
         $rows = [];
-        foreach ($report['categories'] as $category) {
+        foreach (trip_report_top_categories($report['categories']) as $category) {
             $percent = $report['total_cents'] > 0 ? (int) round($category['cents'] * 100 / $report['total_cents']) : 0;
             $rows[] = [trip_report_category_label($s, $category['key']), $money($category['cents']), $percent . '%'];
         }

@@ -42,6 +42,8 @@ if (in_array($scenario, ['legacy', 'missing_deactivated'], true)) {
 }
 if ($scenario === 'deleted') { $pdo->exec("UPDATE trip_users SET account_status = 'deleted' WHERE id = 1"); }
 $proof = create_email_verification_token($pdo, 1, 'owner@example.invalid');
+// The seeded link is older than the 60 s resend gap, so the resend below still sends.
+$pdo->exec("UPDATE trip_email_verification_tokens SET created_at = '" . gmdate('Y-m-d H:i:s', time() - 120) . "'");
 $admin = null;
 if (in_array($scenario, ['admin', 'proof_before_admin', 'cleanup_then_admin', 'admin_reactivate', 'stale_timestamp'], true)) {
     if ($scenario === 'stale_timestamp') { $pdo->exec("UPDATE trip_users SET deactivated_at = '2020-01-02' WHERE id = 1"); }

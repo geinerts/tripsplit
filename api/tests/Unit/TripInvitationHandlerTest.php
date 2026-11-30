@@ -7,7 +7,7 @@ final class TripInvitationHandlerTest extends TestCase
 {
     public static function scenarios(): iterable
     {
-        foreach (['accept','decline','wrong_user','pending_access','expired','closed','nonce','remove','leave','rotate','unmigrated','revoke','roles','financial_history','rollback','runtime_flow'] as $case) yield [$case];
+        foreach (['accept','decline','wrong_user','pending_access','expired','closed','nonce','remove','leave','rotate','unmigrated','revoke','roles','financial_history','rollback','runtime_flow','invitee_rules'] as $case) yield [$case];
     }
 
     #[DataProvider('scenarios')]

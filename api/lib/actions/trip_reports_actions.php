@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+// Above this many expenses the detailed PDF export answers with a CSV suggestion.
+const TRIP_EXPORT_PDF_MAX_EXPENSES = 3000;
+
 require_once __DIR__ . '/../helpers/helper_trip_report.php';
 require_once __DIR__ . '/../helpers/helper_trip_report_render.php';
 require_once __DIR__ . '/../helpers/helper_trip_report_delivery.php';
@@ -53,6 +56,11 @@ function trip_export_action(): void
     $report = trip_report_load($pdo, (int) $trip['id'], (int) $me['id']);
     if ($report === null) {
         json_out(['ok' => false, 'error' => 'Trip not found.'], 404);
+    }
+    // The detailed PDF lists every expense and is drawn inside the request.
+    if ($format === 'pdf' && (int) $report['expense_count'] > TRIP_EXPORT_PDF_MAX_EXPENSES) {
+        json_out(['ok' => false, 'code' => 'trip_too_large_for_pdf',
+            'error' => 'This trip has too many expenses for a PDF. Export a CSV instead.'], 409);
     }
     $requested = trim((string) ($_GET['locale'] ?? ''));
     $locale = $requested !== '' ? normalize_push_locale_code($requested) : trip_report_user_locale($pdo, (int) $me['id']);

@@ -92,6 +92,35 @@ function trip_report_category_label(array $strings, string $key): string
         : trim($key);
 }
 
+/** Category rows a report shows: the largest ones, the rest added to "other". */
+const TRIP_REPORT_MAX_CATEGORY_ROWS = 30;
+
+/**
+ * Custom categories are free text, so one trip can have thousands. Reports list the
+ * TRIP_REPORT_MAX_CATEGORY_ROWS largest and add all others to "other", which keeps
+ * the PDF small enough to render (docs/api/trip-reports.md).
+ */
+function trip_report_top_categories(array $categories, int $max = TRIP_REPORT_MAX_CATEGORY_ROWS): array
+{
+    if (count($categories) <= $max) {
+        return $categories;
+    }
+    usort($categories, static fn(array $a, array $b): int => $b['cents'] <=> $a['cents']);
+    $kept = array_slice($categories, 0, $max - 1);
+    $restCents = 0;
+    foreach (array_slice($categories, $max - 1) as $category) {
+        $restCents += (int) $category['cents'];
+    }
+    foreach ($kept as $index => $category) {
+        if (strtolower(trim((string) $category['key'])) === 'other') {
+            $kept[$index]['cents'] += $restCents;
+            return $kept;
+        }
+    }
+    $kept[] = ['key' => 'other', 'cents' => $restCents];
+    return $kept;
+}
+
 /** One person's share of each expense, matching how balances treat legacy rows. */
 function trip_report_expense_shares(int $amountCents, array $participants): array
 {

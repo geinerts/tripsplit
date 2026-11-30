@@ -62,6 +62,7 @@ function table_name(string $key): string
         'random_draw_state' => DB_TABLE_PREFIX . 'random_draw_state',
         'friends' => DB_TABLE_PREFIX . 'friends',
         'friend_link_tokens' => DB_TABLE_PREFIX . 'friend_link_tokens',
+        'friend_link_resolutions' => DB_TABLE_PREFIX . 'friend_link_resolutions',
         'request_limits' => DB_TABLE_PREFIX . 'request_limits',
         'upload_daily_usage' => DB_TABLE_PREFIX . 'upload_daily_usage',
         'refresh_tokens' => DB_TABLE_PREFIX . 'refresh_tokens',

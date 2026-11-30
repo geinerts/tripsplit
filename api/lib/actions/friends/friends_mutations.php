@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/** After someone refuses or removes a sender, that sender cannot invite them again for this long. */
+function friend_invite_refusal_cooldown_seconds(): int
+{
+    return 30 * 86400;
+}
+
 function send_friend_invite_action(): void
 {
     require_post();
@@ -29,6 +35,12 @@ function send_friend_invite_action(): void
     );
 
     [$userAId, $userBId] = friend_pair_ids($meId, $targetUserId);
+    // Only people the sender reached by friend link or QR code, shares a trip with, or
+    // who already invited the sender. Everyone else looks like an unknown id, so the
+    // endpoint cannot list users or reach strangers (docs/api/friend-invites.md).
+    if (!friend_invite_target_reachable($pdo, $meId, $targetUserId)) {
+        json_out(['ok' => false, 'error' => 'User not found.'], 404);
+    }
     $targetUser = find_public_user_by_id($pdo, $targetUserId, true);
     if (!$targetUser) {
         json_out(['ok' => false, 'error' => 'User not found.'], 404);
@@ -43,7 +55,7 @@ function send_friend_invite_action(): void
     $pdo->beginTransaction();
     try {
         $existingStmt = $pdo->prepare(
-            'SELECT id, requested_by, status
+            'SELECT id, requested_by, status, closed_by, responded_at
              FROM ' . $friendsTable . '
              WHERE user_a_id = :user_a_id
                AND user_b_id = :user_b_id
@@ -96,11 +108,21 @@ function send_friend_invite_action(): void
                 $status = 'accepted';
                 $autoAccepted = true;
             } else {
+                // The other person refused or removed the sender: no new invite from
+                // the sender for 30 days.
+                $closedBy = (int) ($existing['closed_by'] ?? 0);
+                $closedAt = strtotime((string) ($existing['responded_at'] ?? '') . ' UTC');
+                if ($closedBy === $targetUserId && $closedAt !== false
+                    && $closedAt > time() - friend_invite_refusal_cooldown_seconds()) {
+                    $pdo->rollBack();
+                    json_out(['ok' => false, 'error' => 'Invite already sent.'], 409);
+                }
                 $update = $pdo->prepare(
                     'UPDATE ' . $friendsTable . '
                      SET requested_by = :requested_by,
                          status = "pending",
                          responded_at = NULL,
+                         closed_by = NULL,
                          created_at = UTC_TIMESTAMP()
                      WHERE id = :id'
                 );
@@ -225,11 +247,13 @@ function respond_friend_invite_action(): void
         $update = $pdo->prepare(
             'UPDATE ' . $friendsTable . '
              SET status = :status,
-                 responded_at = UTC_TIMESTAMP()
+                 responded_at = UTC_TIMESTAMP(),
+                 closed_by = :closed_by
              WHERE id = :id'
         );
         $update->execute([
             'status' => $nextStatus,
+            'closed_by' => $nextStatus === 'rejected' ? $meId : null,
             'id' => $requestId,
         ]);
 
@@ -339,10 +363,11 @@ function cancel_friend_invite_action(): void
         $update = $pdo->prepare(
             'UPDATE ' . $friendsTable . '
              SET status = "rejected",
-                 responded_at = UTC_TIMESTAMP()
+                 responded_at = UTC_TIMESTAMP(),
+                 closed_by = :closed_by
              WHERE id = :id'
         );
-        $update->execute(['id' => $requestId]);
+        $update->execute(['id' => $requestId, 'closed_by' => $meId]);
 
         mark_friend_invitation_notification_read($pdo, $otherUserId, $requestId);
 
@@ -423,10 +448,12 @@ function remove_friend_action(): void
             'UPDATE ' . $friendsTable . '
              SET requested_by = :requested_by,
                  status = "rejected",
-                 responded_at = UTC_TIMESTAMP()
+                 responded_at = UTC_TIMESTAMP(),
+                 closed_by = :closed_by
              WHERE id = :id'
         );
         $update->execute([
+            'closed_by' => $meId,
             'requested_by' => $meId,
             'id' => (int) ($request['id'] ?? 0),
         ]);

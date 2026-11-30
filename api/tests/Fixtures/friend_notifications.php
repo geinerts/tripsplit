@@ -7,6 +7,7 @@ require __DIR__ . '/../../lib/helpers/helper_pagination.php';
 require __DIR__ . '/../../lib/actions/notifications_actions.php';
 require __DIR__ . '/../../lib/actions/friends/friends_helpers.php';
 require __DIR__ . '/../../lib/actions/friends/friends_mutations.php';
+require __DIR__ . '/../../lib/actions/friends/friends_links.php';
 require __DIR__ . '/../../lib/actions/friends/friends_search.php';
 if (!function_exists('ids_from_csv')) { function ids_from_csv(string $csv): array { return []; } }
 if (!function_exists('str_length')) { function str_length(string $v): int { return mb_strlen($v); } }
@@ -46,7 +47,7 @@ $mysql = getenv('SPLYTO_ISOLATED_MYSQL') === '1';
 $pdo = $mysql ? isolated_test_mysql() : new FriendSQLite('sqlite::memory:', null, null,
     [PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
 if ($mysql) {
-    foreach (['trip_notifications','trip_friends','trip_trip_members','trip_trips','trip_users'] as $table) $pdo->exec('DROP TABLE IF EXISTS '.$table);
+    foreach (['trip_notifications','trip_friend_link_resolutions','trip_friends','trip_trip_members','trip_trips','trip_users'] as $table) $pdo->exec('DROP TABLE IF EXISTS '.$table);
 } else {
     $pdo->exec('PRAGMA foreign_keys=ON');
 }
@@ -54,8 +55,9 @@ $idType = $mysql ? 'INT UNSIGNED' : 'INTEGER';
 $id = $idType . ' PRIMARY KEY ' . ($mysql ? 'AUTO_INCREMENT' : 'AUTOINCREMENT');
 $pdo->exec('CREATE TABLE trip_users (id '.$idType.' PRIMARY KEY, nickname VARCHAR(64), avatar_path TEXT, guest_trip_id INT NULL, email VARCHAR(190) NULL)');
 $pdo->exec('INSERT INTO trip_users VALUES (1,"One",NULL,NULL,NULL),(2,"Two",NULL,NULL,"two.person@example.test"),(3,"Three",NULL,NULL,NULL),(4,"Guest",NULL,99,NULL)');
-$pdo->exec('CREATE TABLE trip_friends (id '.$id.',user_a_id INT,user_b_id INT,requested_by INT,status VARCHAR(20),responded_at TIMESTAMP NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,UNIQUE(user_a_id,user_b_id))');
+$pdo->exec('CREATE TABLE trip_friends (id '.$id.',user_a_id INT,user_b_id INT,requested_by INT,status VARCHAR(20),responded_at TIMESTAMP NULL,closed_by INT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,UNIQUE(user_a_id,user_b_id))');
 $pdo->exec('CREATE TABLE trip_trips (id '.$idType.' PRIMARY KEY,name TEXT,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)');
+$pdo->exec('CREATE TABLE trip_friend_link_resolutions (actor_user_id INT, target_user_id INT, resolved_at TIMESTAMP, PRIMARY KEY(actor_user_id,target_user_id))');
 $pdo->exec('CREATE TABLE trip_trip_members (trip_id INT, user_id INT)');
 $pdo->exec('CREATE TABLE trip_notifications (id '.$id.',trip_id '.$idType.($mysql ? ' NOT NULL' : ' NULL').',user_id '.$idType.',type VARCHAR(48),title TEXT,body TEXT,payload_json '.($mysql ? 'JSON' : 'TEXT').',is_read INT DEFAULT 0,read_at TIMESTAMP NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
  FOREIGN KEY(trip_id) REFERENCES trip_trips(id), FOREIGN KEY(user_id) REFERENCES trip_users(id))');
@@ -74,6 +76,15 @@ function inbox(int $actor, array $query=[]): array { return callAction('list_not
 $guestInvite=callAction('send_friend_invite_action',1,['user_id'=>4]);
 check($guestInvite[0]===404 && !str_contains(json_encode($guestInvite[1]),'Guest'));
 check((int)$pdo->query('SELECT COUNT(*) FROM trip_friends')->fetchColumn()===0);
+// Without a friend link, QR code, shared trip or incoming invite a person cannot be
+// invited, and the answer is the same as for an id that does not exist.
+$stranger=callAction('send_friend_invite_action',1,['user_id'=>2]);
+$unknown=callAction('send_friend_invite_action',1,['user_id'=>999]);
+check($stranger[0]===404 && $stranger===$unknown && !str_contains(json_encode($stranger[1]),'Two'));
+check((int)$pdo->query('SELECT COUNT(*) FROM trip_friends')->fetchColumn()===0 && count($pushes)===0);
+// Opening the person's friend link (resolve_friend_link) opens the path for an hour.
+friend_link_record_resolution($pdo,1,2);
+friend_link_record_resolution($pdo,1,3);
 // A new account with no trips receives one durable notification and one push.
 check(callAction('send_friend_invite_action',1,['user_id'=>2])[0]===200);
 $first=inbox(2); $id=$first['notifications'][0]['id'];
@@ -149,6 +160,23 @@ foreach ([['type'=>'trip_ready_to_settle', 'payload'=>['user_id'=>2]],
           ['type'=>'trip_finished', 'payload'=>['ended_by_user_id'=>'invalid']]] as $item) {
     check(notifications_with_actor_avatars($pdo, [$item])[0]['actor_avatar_url']===null);
 }
+// A refusal blocks the same sender for 30 days; cancelling your own invite does not.
+friend_link_record_resolution($pdo,3,2);
+check(callAction('send_friend_invite_action',3,['user_id'=>2])[0]===200);
+$refusedId=(int)$pdo->query('SELECT id FROM trip_friends WHERE user_a_id=2 AND user_b_id=3')->fetchColumn();
+check(callAction('respond_friend_invite_action',2,['request_id'=>$refusedId,'accept'=>false])[0]===200);
+$pushCount=count($pushes);
+$again=callAction('send_friend_invite_action',3,['user_id'=>2]);
+check($again[0]===409 && $again[1]['error']==='Invite already sent.' && count($pushes)===$pushCount);
+$pdo->exec("UPDATE trip_friends SET responded_at='".gmdate('Y-m-d H:i:s', time()-31*86400)."' WHERE id=".$refusedId);
+check(callAction('send_friend_invite_action',3,['user_id'=>2])[0]===200);
+check(callAction('cancel_friend_invite_action',3,['request_id'=>$refusedId])[0]===200);
+check(callAction('send_friend_invite_action',3,['user_id'=>2])[0]===200);
+// An expired link no longer opens the path.
+$pdo->exec("DELETE FROM trip_friend_link_resolutions");
+$pdo->exec("INSERT INTO trip_friend_link_resolutions VALUES (2,1,'".gmdate('Y-m-d H:i:s', time()-7200)."')");
+$pdo->exec("UPDATE trip_friends SET status='rejected', closed_by=1 WHERE user_a_id=1 AND user_b_id=2");
+check(callAction('send_friend_invite_action',2,['user_id'=>1])[0]===404);
 // Friend search only covers people you share a trip with: no global name,
 // email or "newest users" listing (2026-11-19). New friends come by QR or link.
 $searchIds = static fn(string $q): array => array_column(callAction('search_users_action',1,[],['q'=>$q])[1]['users'],'id');
@@ -159,4 +187,7 @@ $pdo->exec('INSERT INTO trip_trip_members VALUES (7,1),(7,3)');
 check($searchIds('')===[3]);
 check($searchIds('Three')===[3]);
 check($searchIds('Two')===[] && $searchIds('two.person@example.test')===[]);
+// Sharing a trip opens the path without a link.
+$pdo->exec("DELETE FROM trip_friend_link_resolutions");
+check(callAction('send_friend_invite_action',1,['user_id'=>3])[0]===200);
 echo json_encode(['assertions'=>$assertions]);

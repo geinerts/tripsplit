@@ -47,3 +47,12 @@ only the middle square, which cut the friend card's QR code and text in half. Th
 now uses the quick split card's look (real ribbons, Inter) with the photo or initials, the name
 and "Add me on SPLYTO" centred in the middle 630 pixels. The QR code is gone from the preview:
 in a chat the link itself adds the friend. Preview URLs use `myqr6`.
+
+## Drawing limit (30 November 2026)
+
+Drawing a friend, trip or invite card costs real CPU and memory (decoding the trip
+photo, PNG encoding) and needs no sign-in. `share-image.php` now draws at most 60
+cards per client IP per minute (`share_image_render` in the request limiter). Over the
+limit, or when the limiter is unavailable, it answers with the ready-made
+`site/images/share/splyto-share-v2.jpg` (1200 x 630, cached 60 s) instead of drawing.
+Quick split cards keep their own view limit. Card URLs and query fields are unchanged.

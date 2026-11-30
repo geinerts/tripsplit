@@ -637,7 +637,7 @@ function create_trip_action(bool $solo = false): void
         RATE_LIMIT_MUTATION_WINDOW_SEC
     );
 
-    $memberIds = require_valid_user_ids($pdo, (array) ($body['member_ids'] ?? []), false);
+    $memberIds = require_invitable_user_ids($pdo, $meId, (array) ($body['member_ids'] ?? []), false);
     $memberIds[] = $meId;
     $memberIds = normalize_user_ids($memberIds);
     if ($tripMode === 'solo' && $memberIds !== [$meId]) {
@@ -1098,7 +1098,7 @@ function add_trip_members_action(): void
         RATE_LIMIT_MUTATION_WINDOW_SEC
     );
 
-    $memberIds = require_valid_user_ids($pdo, (array) ($body['member_ids'] ?? []), true);
+    $memberIds = require_invitable_user_ids($pdo, (int) $me['id'], (array) ($body['member_ids'] ?? []), true);
     $memberIds = normalize_user_ids($memberIds);
     if (count($memberIds) < 1) {
         json_out(['ok' => false, 'error' => 'Pick at least one user.'], 400);

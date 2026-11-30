@@ -33,6 +33,10 @@ function erase_account_for_deletion(PDO $pdo, array $user): array
     delete_user_ai_scans($pdo, $userId);
     $pdo->prepare('DELETE FROM ' . table_name('friends')
         . ' WHERE user_a_id = :a OR user_b_id = :b')->execute(['a' => $userId, 'b' => $userId]);
+    if (function_exists('friend_link_resolutions_table_available') && friend_link_resolutions_table_available($pdo)) {
+        $pdo->prepare('DELETE FROM ' . table_name('friend_link_resolutions')
+            . ' WHERE actor_user_id = :a OR target_user_id = :b')->execute(['a' => $userId, 'b' => $userId]);
+    }
     if (social_auth_identity_table_available($pdo)) {
         $providerTokens = social_tokens_for_user($pdo, $userId);
         $pdo->prepare('DELETE FROM ' . table_name('user_identities') . ' WHERE user_id = :id')
@@ -176,8 +180,10 @@ function request_account_deletion_link_action(): void
                 'error' => 'Confirm your current password to request the deletion email.'], 403);
         }
         // The global mail budget counts only eligible, reauthenticated
-        // requests, so guest accounts cannot use it up for everyone.
-        enforce_rate_limit($pdo, 'delete_link_global', 'all', 100, 3600, true);
+        // requests, so guest accounts cannot use it up for everyone. It only
+        // bounds mail cost and sits far above normal use, so a few dozen
+        // attacker accounts cannot block deletion for everyone (2026-11-30).
+        enforce_rate_limit($pdo, 'delete_link_global', 'all', 1000, 3600, true);
         $proof = create_account_action_link_token($pdo, $user);
         $pdo->commit();
     } catch (Throwable $error) {

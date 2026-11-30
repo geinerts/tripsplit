@@ -9,6 +9,14 @@ of new invitations; the legacy `added_count` aliases that count for old clients.
 `members_count` always counts actual members. Existing memberships are preserved;
 this migration does not retroactively remove people from existing trips.
 
+Who can be invited (approved 2026-11-30): `create_trip` and `add_trip_members`
+accept `member_ids` only for accepted friends of the actor or people who already
+share a trip with the actor (the app offers only friends). The actor's own ID is
+ignored. Any other ID, an inactive or guest account, or an ID that does not exist
+gets the same answer, `400 {"ok":false,"error":"Some selected users do not
+exist."}`, and nobody in that request is invited, so the endpoint cannot be used to
+list users or to send them notifications. At most 100 IDs per request.
+
 Personal invitations use `trip_invites.target_user_id`. NULL means a shareable
 link. A personal invitation is bound to its authenticated recipient, is omitted
 from public share previews, and expires after 14 days. Deleting the recipient

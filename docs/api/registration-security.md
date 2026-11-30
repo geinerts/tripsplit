@@ -89,6 +89,11 @@ revokes it, including when the account was already automatically deactivated.
 Confirmation checks the locked account row. Administrative/unknown suspensions return
 the existing HTTP 403 account-block response and cannot receive new verification mail.
 Public resend retains its generic successful response to avoid account enumeration.
+Since 2026-11-30 a public resend (`request_email_verification_link`) sends at most 3
+links per account per rolling hour, at least 60 seconds apart, with a global cap of 500
+links per rolling hour; beyond that the answer is still `{"ok":true}` and no mail is
+sent. The link is created and mailed after the response has been returned, so the
+response time no longer shows which addresses have an unverified account.
 
 ### 2026-11-18 rollout
 
