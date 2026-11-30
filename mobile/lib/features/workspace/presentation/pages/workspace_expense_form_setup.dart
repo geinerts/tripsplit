@@ -298,7 +298,7 @@ Future<_PickedFile?> _pickReceiptPhoto(
           : file.name.trim();
       final bytes = await file.readAsBytes();
       if (!stillHere() || bytes.isEmpty) return null;
-      return prepare(name, bytes);
+      return await prepare(name, bytes);
     }
     final photo = await ImagePicker().pickImage(
       source: ImageSource.gallery,
@@ -310,7 +310,7 @@ Future<_PickedFile?> _pickReceiptPhoto(
     if (!stillHere() || photo == null) return null;
     final bytes = await photo.readAsBytes();
     if (!stillHere() || bytes.isEmpty) return null;
-    return prepare(
+    return await prepare(
       photo.name.trim().isEmpty ? 'receipt.jpg' : photo.name,
       bytes,
     );

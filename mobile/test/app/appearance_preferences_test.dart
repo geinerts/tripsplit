@@ -59,90 +59,84 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  test(
-    'new and legacy system preferences follow device; explicit choices survive reload',
-    () async {
-      for (final raw in [null, 'system', 'invalid']) {
-        SharedPreferences.setMockInitialValues({
-          if (raw != null) 'app.locale': raw,
-          if (raw != null) 'app.theme_mode': raw,
-        });
-        final locale = AppLocaleController();
-        final theme = ThemeModeController();
-        expect(locale.mode, AppLocaleMode.system);
-        expect(theme.themeMode, ThemeMode.system);
-        await locale.load();
-        await theme.load();
-        expect(locale.mode, AppLocaleMode.system);
-        expect(locale.locale, isNull);
-        expect(theme.themeMode, ThemeMode.system);
-        locale.dispose();
-        theme.dispose();
-      }
+  test('new and legacy system preferences follow device; explicit choices survive reload', () async {
+    for (final raw in [null, 'system', 'invalid']) {
+      SharedPreferences.setMockInitialValues({
+        'app.locale': ?raw,
+        'app.theme_mode': ?raw,
+      });
       final locale = AppLocaleController();
       final theme = ThemeModeController();
-      await locale.setMode(AppLocaleMode.latvian);
-      await theme.setThemeMode(ThemeMode.light);
-      final restoredLocale = AppLocaleController();
-      final restoredTheme = ThemeModeController();
-      await restoredLocale.load();
-      await restoredTheme.load();
-      expect(restoredLocale.locale, const Locale('lv'));
-      expect(restoredTheme.themeMode, ThemeMode.light);
-      await restoredLocale.setMode(AppLocaleMode.system);
-      await restoredTheme.setThemeMode(ThemeMode.system);
+      expect(locale.mode, AppLocaleMode.system);
+      expect(theme.themeMode, ThemeMode.system);
       await locale.load();
       await theme.load();
       expect(locale.mode, AppLocaleMode.system);
+      expect(locale.locale, isNull);
       expect(theme.themeMode, ThemeMode.system);
       locale.dispose();
       theme.dispose();
-      restoredLocale.dispose();
-      restoredTheme.dispose();
-    },
-  );
+    }
+    final locale = AppLocaleController();
+    final theme = ThemeModeController();
+    await locale.setMode(AppLocaleMode.latvian);
+    await theme.setThemeMode(ThemeMode.light);
+    final restoredLocale = AppLocaleController();
+    final restoredTheme = ThemeModeController();
+    await restoredLocale.load();
+    await restoredTheme.load();
+    expect(restoredLocale.locale, const Locale('lv'));
+    expect(restoredTheme.themeMode, ThemeMode.light);
+    await restoredLocale.setMode(AppLocaleMode.system);
+    await restoredTheme.setThemeMode(ThemeMode.system);
+    await locale.load();
+    await theme.load();
+    expect(locale.mode, AppLocaleMode.system);
+    expect(theme.themeMode, ThemeMode.system);
+    locale.dispose();
+    theme.dispose();
+    restoredLocale.dispose();
+    restoredTheme.dispose();
+  });
 
-  test(
-    'phone language matches regional variants and otherwise falls back to English',
-    () {
-      for (final code in [
-        'en',
-        'lv',
-        'es',
-        'de',
-        'fr',
-        'it',
-        'pt',
-        'pl',
-        'nl',
-        'sv',
-        'da',
-        'nb',
-        'fi',
-        'cs',
-        'uk',
-        'ru',
-      ]) {
-        expect(
-          AppLocaleController.resolveDeviceLocale([Locale(code, 'XX')]),
-          Locale(code),
-        );
-      }
+  test('phone language matches regional variants and otherwise falls back to English', () {
+    for (final code in [
+      'en',
+      'lv',
+      'es',
+      'de',
+      'fr',
+      'it',
+      'pt',
+      'pl',
+      'nl',
+      'sv',
+      'da',
+      'nb',
+      'fi',
+      'cs',
+      'uk',
+      'ru',
+    ]) {
       expect(
-        AppLocaleController.resolveDeviceLocale([
-          const Locale('ja'),
-          const Locale('es'),
-        ]),
-        const Locale('en'),
+        AppLocaleController.resolveDeviceLocale([Locale(code, 'XX')]),
+        Locale(code),
       );
-      expect(
-        AppLocaleController.resolveDeviceLocale([const Locale('no', 'NO')]),
-        const Locale('nb'),
-      );
-      expect(AppLocaleController.resolveDeviceLocale([]), const Locale('en'));
-      expect(AppLocaleController.resolveDeviceLocale(null), const Locale('en'));
-    },
-  );
+    }
+    expect(
+      AppLocaleController.resolveDeviceLocale([
+        const Locale('ja'),
+        const Locale('es'),
+      ]),
+      const Locale('en'),
+    );
+    expect(
+      AppLocaleController.resolveDeviceLocale([const Locale('no', 'NO')]),
+      const Locale('nb'),
+    );
+    expect(AppLocaleController.resolveDeviceLocale([]), const Locale('en'));
+    expect(AppLocaleController.resolveDeviceLocale(null), const Locale('en'));
+  });
 
   test('every offered language persists and has a generated catalog', () async {
     for (final mode in AppLocaleMode.values.where(

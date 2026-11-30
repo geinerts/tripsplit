@@ -58,7 +58,7 @@ class WorkspaceOfflineQueue {
       'id': _newQueueId(),
       'type': typeAddExpense,
       'trip_id': tripId,
-      if (normalizedMutationId != null) 'mutation_id': normalizedMutationId,
+      'mutation_id': ?normalizedMutationId,
       'payload': <String, dynamic>{
         'amount': amount,
         'currency_code': currencyCode,
@@ -114,7 +114,7 @@ class WorkspaceOfflineQueue {
       'id': _newQueueId(),
       'type': typeUpdateExpense,
       'trip_id': tripId,
-      if (normalizedMutationId != null) 'mutation_id': normalizedMutationId,
+      'mutation_id': ?normalizedMutationId,
       'payload': <String, dynamic>{
         'expense_id': expenseId,
         'amount': amount,
@@ -157,7 +157,7 @@ class WorkspaceOfflineQueue {
       'id': _newQueueId(),
       'type': typeDeleteExpense,
       'trip_id': tripId,
-      if (normalizedMutationId != null) 'mutation_id': normalizedMutationId,
+      'mutation_id': ?normalizedMutationId,
       'payload': <String, dynamic>{'expense_id': expenseId},
       'created_at': DateTime.now().millisecondsSinceEpoch,
     });

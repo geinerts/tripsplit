@@ -11,14 +11,6 @@ String _tagQueuedNote(String note) {
   return '$trimmed [queued]';
 }
 
-String _todayIsoDate() {
-  final now = DateTime.now();
-  final year = now.year.toString().padLeft(4, '0');
-  final month = now.month.toString().padLeft(2, '0');
-  final day = now.day.toString().padLeft(2, '0');
-  return '$year-$month-$day';
-}
-
 double _parseAmount(String raw) {
   final normalized = raw.trim().replaceAll(',', '.');
   return double.tryParse(normalized) ?? 0;
@@ -31,20 +23,6 @@ String _formatMoney(
 }) {
   final rounded = value.abs() < 0.005 ? 0.0 : value;
   return AppFormatters.currency(context, rounded, currencyCode: currencyCode);
-}
-
-String _signedMoney(
-  BuildContext context,
-  double value, {
-  String currencyCode = AppCurrencyCatalog.defaultCode,
-}) {
-  final rounded = value.abs() < 0.005 ? 0.0 : value;
-  return AppFormatters.currency(
-    context,
-    rounded,
-    currencyCode: currencyCode,
-    signed: true,
-  );
 }
 
 String _splitModeShortLabel(BuildContext context, String splitMode) {
@@ -93,15 +71,6 @@ String _expenseDayHeading(BuildContext context, String raw) {
     return context.l10n.workspaceExpensesToday;
   }
   return _formatDisplayDate(context, raw);
-}
-
-String _formatCompactNumber(double value) {
-  final rounded = value.abs() < 0.000001 ? 0.0 : value;
-  final whole = rounded.roundToDouble();
-  if ((rounded - whole).abs() < 0.000001) {
-    return whole.toInt().toString();
-  }
-  return rounded.toStringAsFixed(2);
 }
 
 String _formatFxRateSummary(BuildContext context, TripExpense expense) {

@@ -23,7 +23,7 @@ Future<String> _resolveInitialRoute(AppDependencies dependencies) async {
     final hasSession = await dependencies.authController
         .hasRecoverableSession();
     if (!hasSession) {
-      return _signedOutRoute(dependencies);
+      return await _signedOutRoute(dependencies);
     }
     // Whoever already has an account never needs the guide before signing in again.
     unawaited(dependencies.quickStartSeenStore.markSeen());
