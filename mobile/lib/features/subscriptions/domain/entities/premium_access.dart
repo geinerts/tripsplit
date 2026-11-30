@@ -13,11 +13,9 @@ class PremiumAccess {
     required this.source,
     required this.expiresAt,
     required this.billingEnabled,
-    required Map<String, bool>? features,
-    required Duration validFor,
-  }) : _features = features,
-       _validFor = validFor,
-       _age = Stopwatch()..start();
+    required this._features,
+    required this._validFor,
+  }) : _age = Stopwatch()..start();
 
   static final _sourcePattern = RegExp(r'^[a-z][a-z0-9_]{0,39}$');
 

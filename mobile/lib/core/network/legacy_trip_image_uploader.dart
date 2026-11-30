@@ -25,12 +25,10 @@ class UploadedTripImage {
 class LegacyTripImageUploader {
   LegacyTripImageUploader({
     required String baseUrl,
-    required DeviceTokenStore tokenStore,
-    required AuthSessionStore authSessionStore,
+    required this._tokenStore,
+    required this._authSessionStore,
     http.Client? httpClient,
   }) : _baseUrl = _ensureTrailingSlash(baseUrl),
-       _tokenStore = tokenStore,
-       _authSessionStore = authSessionStore,
        _httpClient = httpClient ?? http.Client();
 
   final String _baseUrl;
@@ -52,9 +50,8 @@ class LegacyTripImageUploader {
     }
 
     final token = await _tokenStore.getOrCreateToken();
-    final uri = Uri.parse(
-      _baseUrl,
-    ).resolve('api/api.php?action=upload_trip_image');
+    final uri = Uri.parse(_baseUrl)
+        .resolve('api/api.php?action=upload_trip_image');
 
     final request = http.MultipartRequest('POST', uri)
       ..headers['Accept'] = 'application/json'

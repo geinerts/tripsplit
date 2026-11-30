@@ -7,11 +7,7 @@ import '../datasources/workspace_remote_data_source.dart';
 import '../local/workspace_local_store.dart';
 
 class WorkspaceOfflineQueue {
-  WorkspaceOfflineQueue({
-    required WorkspaceRemoteDataSource remote,
-    required WorkspaceLocalStore localStore,
-  }) : _remote = remote,
-       _localStore = localStore;
+  WorkspaceOfflineQueue({required this._remote, required this._localStore});
 
   static const String typeAddExpense = 'add_expense';
   static const String typeUpdateExpense = 'update_expense';

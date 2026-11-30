@@ -19,21 +19,15 @@ import 'http_method.dart';
 class LegacyApiClient implements SlowApiClient {
   LegacyApiClient({
     required String baseUrl,
-    required DeviceTokenStore tokenStore,
-    required AuthSessionStore authSessionStore,
-    required bool enableVerboseLogs,
-    required Duration requestTimeout,
+    required this._tokenStore,
+    required this._authSessionStore,
+    required this._enableVerboseLogs,
+    required this._requestTimeout,
     http.Client? httpClient,
-    Future<bool> Function()? isOffline,
-    void Function()? onNetworkFailure,
+    this._isOffline,
+    this._onNetworkFailure,
   }) : _baseUrl = _ensureTrailingSlash(baseUrl),
-       _tokenStore = tokenStore,
-       _authSessionStore = authSessionStore,
-       _enableVerboseLogs = enableVerboseLogs,
-       _requestTimeout = requestTimeout,
-       _httpClient = httpClient ?? http.Client(),
-       _isOffline = isOffline,
-       _onNetworkFailure = onNetworkFailure;
+       _httpClient = httpClient ?? http.Client();
 
   final Future<bool> Function()? _isOffline;
   final void Function()? _onNetworkFailure;

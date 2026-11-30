@@ -1,17 +1,37 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class AuthSessionStore {
-  AuthSessionStore({FlutterSecureStorage? storage})
-    : _storage =
-          storage ??
-          const FlutterSecureStorage(
-            aOptions: AndroidOptions(encryptedSharedPreferences: true),
-            iOptions: IOSOptions(
-              accessibility: KeychainAccessibility.unlocked_this_device,
-            ),
-          );
+  AuthSessionStore({
+    FlutterSecureStorage? storage,
+    @visibleForTesting FlutterSecureStorage? anyAccessibilityStorage,
+  }) : _storage = storage ?? _secureStorage,
+       _anyAccessibilityStorage =
+           anyAccessibilityStorage ??
+           (storage == null && defaultTargetPlatform == TargetPlatform.iOS
+               ? _anyAccessibilityKeychain
+               : null);
+
+  // Android: version 10 moves data saved by version 9 (EncryptedSharedPreferences)
+  // to its own ciphers on first access; `encryptedSharedPreferences` is ignored
+  // now. `resetOnError: false` keeps version 9's behaviour of never deleting the
+  // stored session by itself after a storage error.
+  static const _secureStorage = FlutterSecureStorage(
+    aOptions: AndroidOptions(resetOnError: false),
+    iOptions: IOSOptions(
+      accessibility: KeychainAccessibility.unlocked_this_device,
+    ),
+  );
+
+  // iOS: version 10 finds a Keychain item only when its accessibility matches,
+  // while version 9 found it whatever it was. This one reads without that
+  // filter, for an item saved with another accessibility (see [_read]).
+  static const _anyAccessibilityKeychain = FlutterSecureStorage(
+    aOptions: AndroidOptions(resetOnError: false),
+    iOptions: IOSOptions(accessibility: null),
+  );
 
   static const String _accessTokenKey = 'trip_access_token_v1';
   static const String _accessExpiryKey = 'trip_access_expiry_epoch_ms_v1';
@@ -20,6 +40,7 @@ class AuthSessionStore {
   static const String _sessionKey = 'trip_auth_session_v2';
 
   final FlutterSecureStorage _storage;
+  final FlutterSecureStorage? _anyAccessibilityStorage;
   String? _memoryAccessToken;
   int _memoryAccessExpiryMs = 0;
   String? _memoryRefreshToken;
@@ -85,13 +106,12 @@ class AuthSessionStore {
       return memoryAccess;
     }
 
-    final accessToken = (await _storage.read(key: _accessTokenKey) ?? '')
-        .trim();
+    final accessToken = (await _read(_accessTokenKey) ?? '').trim();
     if (accessToken.isEmpty) {
       return null;
     }
 
-    final expiryRaw = (await _storage.read(key: _accessExpiryKey) ?? '').trim();
+    final expiryRaw = (await _read(_accessExpiryKey) ?? '').trim();
     final expiryMs = int.tryParse(expiryRaw) ?? 0;
     if (expiryMs <= 0) {
       return null;
@@ -128,14 +148,12 @@ class AuthSessionStore {
       return memoryRefresh;
     }
 
-    final refreshToken = (await _storage.read(key: _refreshTokenKey) ?? '')
-        .trim();
+    final refreshToken = (await _read(_refreshTokenKey) ?? '').trim();
     if (refreshToken.isEmpty) {
       return null;
     }
 
-    final expiryRaw = (await _storage.read(key: _refreshExpiryKey) ?? '')
-        .trim();
+    final expiryRaw = (await _read(_refreshExpiryKey) ?? '').trim();
     final expiryMs = int.tryParse(expiryRaw) ?? 0;
     if (expiryMs <= 0) {
       return null;
@@ -166,8 +184,32 @@ class AuthSessionStore {
     await _storage.delete(key: _sessionKey);
   }
 
+  /// Reads [key]; on iOS an item that only the accessibility-blind lookup finds
+  /// is saved again with this store's accessibility, so that both reading and
+  /// writing it work from then on and the account stays signed in.
+  Future<String?> _read(String key) async {
+    final value = await _storage.read(key: key);
+    final fallback = _anyAccessibilityStorage;
+    if (value != null || fallback == null) return value;
+    final String? stored;
+    try {
+      stored = await fallback.read(key: key);
+    } catch (_) {
+      return null;
+    }
+    if (stored == null) return null;
+    try {
+      // Deleting ignores accessibility; writing then adds the item anew.
+      await _storage.delete(key: key);
+      await _storage.write(key: key, value: stored);
+    } catch (_) {
+      // The value is still usable now; the next save writes it again.
+    }
+    return stored;
+  }
+
   Future<Map<String, dynamic>?> _readRecord() async {
-    final raw = await _storage.read(key: _sessionKey);
+    final raw = await _read(_sessionKey);
     if (raw == null) return null;
     try {
       final value = jsonDecode(raw);

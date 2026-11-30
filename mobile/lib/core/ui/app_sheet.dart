@@ -95,7 +95,15 @@ class AppBottomSheetSurface extends StatelessWidget {
                   child: const SizedBox(width: 42, height: 4),
                 ),
               ),
-            Flexible(child: child),
+            // A transparent Material, so list tiles and ink splashes in the
+            // sheet draw above this surface's colour instead of under it.
+            Flexible(
+              child: Material(
+                type: MaterialType.transparency,
+                textStyle: DefaultTextStyle.of(context).style,
+                child: child,
+              ),
+            ),
             if (bottomSafePadding > 0) SizedBox(height: bottomSafePadding),
           ],
         ),

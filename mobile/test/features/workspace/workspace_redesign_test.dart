@@ -1,8 +1,10 @@
 import '../../support/receipt_camera_fake.dart';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:image_picker/image_picker.dart' show XFile;
 import 'package:tripsplit/features/live_location/presentation/live_location_controller.dart';
 import 'package:tripsplit/features/live_location/domain/live_location.dart';
 import 'package:tripsplit/features/workspace/data/datasources/workspace_remote_parsers.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:tripsplit/features/workspace/domain/entities/comment_mention_text.dart';
 import 'package:tripsplit/features/workspace/domain/entities/payment_details.dart';
 import 'package:tripsplit/features/workspace/domain/entities/receipt_upload_payload.dart';
@@ -17,6 +19,7 @@ import 'package:tripsplit/features/trips/domain/entities/trip_invite_link.dart';
 import 'package:tripsplit/features/trips/domain/entities/pending_trip_invitation.dart';
 import 'package:tripsplit/features/friends/domain/entities/friends_snapshot.dart';
 import 'package:tripsplit/features/friends/domain/entities/friend_user.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -1621,10 +1624,8 @@ void main() {
       });
       expect(parsed.isGuest, isTrue);
       expect(
-        WorkspaceRemoteParsers.parseUser(const {
-          'id': 8,
-          'nickname': 'Anna',
-        }).isGuest,
+        WorkspaceRemoteParsers.parseUser(const {'id': 8, 'nickname': 'Anna'})
+            .isGuest,
         isFalse,
       );
     });
@@ -3702,9 +3703,8 @@ void main() {
     'record payment form calls original mutation with exact payee amount and note',
     (tester) async {
       final controller = _Workspace()
-        ..data = snapshot(
-          preview: true,
-        ).copyWith(settlements: [settlement('suggested')]);
+        ..data = snapshot(preview: true)
+            .copyWith(settlements: [settlement('suggested')]);
       await _mount(tester, controller);
       await tester.pumpAndSettle();
       final t = AppLocalizations.of(
@@ -5288,8 +5288,7 @@ void main() {
                 expenses: [
                   expense(
                     1,
-                    name:
-                        'A very long dinner description that must be readable in full',
+                    name: 'A very long dinner description that must be readable in full',
                     currency: 'USD',
                   ),
                 ],
@@ -5385,10 +5384,6 @@ void main() {
           ..writeAsBytesSync(receiptBytes!);
         final camera = ReceiptCameraFake(receiptBytes, dir)..install();
         const photoChannel = MethodChannel('plugins.flutter.io/image_picker');
-        const fileChannel = MethodChannel(
-          'miguelruivo.flutter.plugins.filepicker',
-          JSONMethodCodec(),
-        );
         final messenger =
             TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
         const cropChannel = MethodChannel('plugins.hunghd.vn/image_cropper');
@@ -5408,21 +5403,13 @@ void main() {
           photoArgs = call.arguments as Map<dynamic, dynamic>;
           return file.path;
         });
-        FilePickerIO.registerWith();
-        messenger.setMockMethodCallHandler(
-          fileChannel,
-          (call) async => [
-            {
-              'name': 'receipt.png',
-              'path': file.path,
-              'size': receiptBytes.length,
-              'bytes': null,
-            },
-          ],
+        final realFilePicker = FilePickerPlatform.instance;
+        FilePickerPlatform.instance = _FakeFilePicker(
+          _PickedReceiptFile('receipt.png', file),
         );
         addTearDown(() {
           messenger.setMockMethodCallHandler(photoChannel, null);
-          messenger.setMockMethodCallHandler(fileChannel, null);
+          FilePickerPlatform.instance = realFilePicker;
         });
         final commands = WorkspacePageCommandController();
         final controller = _Workspace();
@@ -7260,9 +7247,8 @@ void main() {
     tester,
   ) async {
     final controller = _Workspace()
-      ..data = snapshot(
-        preview: true,
-      ).copyWith(settlements: [settlement('suggested')]);
+      ..data = snapshot(preview: true)
+          .copyWith(settlements: [settlement('suggested')]);
     await _mount(tester, controller);
     await tester.pumpAndSettle();
     final t = AppLocalizations.of(tester.element(find.byType(WorkspacePage)))!;
@@ -7297,9 +7283,8 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.tap(
         find.byTooltip(
-          MaterialLocalizations.of(
-            tester.element(find.byType(WorkspacePage)),
-          ).closeButtonTooltip,
+          MaterialLocalizations.of(tester.element(find.byType(WorkspacePage)))
+              .closeButtonTooltip,
         ),
       );
       await tester.pumpAndSettle();
@@ -7311,9 +7296,8 @@ void main() {
     tester,
   ) async {
     final controller = _Workspace()
-      ..data = snapshot(
-        preview: true,
-      ).copyWith(payments: [payment('confirmed')]);
+      ..data = snapshot(preview: true)
+          .copyWith(payments: [payment('confirmed')]);
     await _mount(tester, controller);
     await tester.pumpAndSettle();
     final t = AppLocalizations.of(tester.element(find.byType(WorkspacePage)))!;
@@ -7353,9 +7337,8 @@ void main() {
       expect(tester.takeException(), isNull);
       await tester.tap(
         find.byTooltip(
-          MaterialLocalizations.of(
-            tester.element(find.byType(WorkspacePage)),
-          ).closeButtonTooltip,
+          MaterialLocalizations.of(tester.element(find.byType(WorkspacePage)))
+              .closeButtonTooltip,
         ),
       );
       await tester.pumpAndSettle();
@@ -8399,4 +8382,56 @@ class _QuickSplitsFake implements QuickSplitsRepository {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeFilePicker extends FilePickerPlatform {
+  _FakeFilePicker(this.file);
+
+  final PlatformFile file;
+
+  @override
+  Future<PlatformFile?> pickFile({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    int compressionQuality = 0,
+    AndroidOptions androidOptions = const AndroidOptions(),
+    DarwinOptions darwinOptions = const DarwinOptions(),
+    WindowsOptions windowsOptions = const WindowsOptions(),
+    LinuxOptions linuxOptions = const LinuxOptions(),
+    WebOptions webOptions = const WebOptions(),
+  }) async {
+    expect(type, FileType.custom);
+    expect(allowedExtensions, contains('heic'));
+    return file;
+  }
+}
+
+final class _PickedReceiptFile extends PlatformFile {
+  _PickedReceiptFile(this.name, this._file);
+
+  @override
+  final String name;
+  final File _file;
+
+  @override
+  Uri get uri => _file.uri;
+
+  @override
+  XFile get xFile => XFile(_file.path);
+
+  @override
+  int? lengthSync() => _file.lengthSync();
+
+  @override
+  Future<int?> length() => _file.length();
+
+  @override
+  Future<Uint8List> readAsBytes() => _file.readAsBytes();
+
+  @override
+  Stream<Uint8List> readAsByteStream() =>
+      _file.openRead().map(Uint8List.fromList);
 }
