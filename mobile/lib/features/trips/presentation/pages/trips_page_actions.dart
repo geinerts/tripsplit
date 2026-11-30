@@ -102,6 +102,8 @@ extension _TripsPageActions on _TripsPageState {
       if (result == null || !mounted) {
         return;
       }
+      // Read before the uploads below, while the page is certainly mounted.
+      final t = context.l10n;
 
       _updateState(() {
         _isMutating = true;
@@ -137,16 +139,11 @@ extension _TripsPageActions on _TripsPageState {
             );
           } on ApiException catch (error) {
             _showSnack(
-              context.l10n.tripsTripCreatedButImageUploadFailedWithReason(
-                error.message,
-              ),
+              t.tripsTripCreatedButImageUploadFailedWithReason(error.message),
               isError: true,
             );
           } catch (_) {
-            _showSnack(
-              context.l10n.tripsTripCreatedButImageUploadFailed,
-              isError: true,
-            );
+            _showSnack(t.tripsTripCreatedButImageUploadFailed, isError: true);
           }
         }
         if (!mounted) {
@@ -529,9 +526,8 @@ extension _TripsPageActions on _TripsPageState {
       if (!mounted) {
         return;
       }
-      Navigator.of(
-        context,
-      ).pushNamedAndRemoveUntil(AppRouter.authIntro, (route) => false);
+      Navigator.of(context)
+          .pushNamedAndRemoveUntil(AppRouter.authIntro, (route) => false);
     } finally {
       if (mounted) {
         _updateState(() {

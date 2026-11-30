@@ -164,6 +164,8 @@ extension _LoginPageActions on _LoginPageState {
   }
 
   Future<_SocialAuthCredential> _signInWithGoogle() async {
+    // Messages are read before the sign-in sheet, while the page is mounted.
+    final t = context.l10n;
     final env = AppEnv.current;
     final serverClientId = env.googleServerClientId.trim();
 
@@ -181,7 +183,7 @@ extension _LoginPageActions on _LoginPageState {
       final auth = await account.authentication;
       final idToken = (auth.idToken ?? '').trim();
       if (idToken.isEmpty) {
-        throw StateError(context.l10n.authGoogleSignDidNotReturnIdToken);
+        throw StateError(t.authGoogleSignDidNotReturnIdToken);
       }
 
       final fullName = (account.displayName ?? '').trim();
@@ -204,11 +206,13 @@ extension _LoginPageActions on _LoginPageState {
   }
 
   Future<_SocialAuthCredential> _signInWithApple() async {
+    // Messages are read before the sign-in sheet, while the page is mounted.
+    final t = context.l10n;
     if (!Platform.isIOS) {
-      throw StateError(context.l10n.authAppleSignAvailableIosDevices);
+      throw StateError(t.authAppleSignAvailableIosDevices);
     }
     if (!await SignInWithApple.isAvailable()) {
-      throw StateError(context.l10n.authAppleSignNotAvailableDevice);
+      throw StateError(t.authAppleSignNotAvailableDevice);
     }
 
     try {
@@ -221,7 +225,7 @@ extension _LoginPageActions on _LoginPageState {
 
       final idToken = (credential.identityToken ?? '').trim();
       if (idToken.isEmpty) {
-        throw StateError(context.l10n.authAppleSignDidNotReturnIdentityToken);
+        throw StateError(t.authAppleSignDidNotReturnIdentityToken);
       }
 
       final nameParts = [
