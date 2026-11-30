@@ -100,5 +100,7 @@ panel's System page reads them. PHP jobs call `ops_heartbeat()`
 (`api/lib/helpers/helper_ops_status.php`, which also lists each job and when it
 counts as late); `backup_vps.sh` and `backup_restore_check.sh` call
 `write_ops_status` from `ops_common.sh`, including `ok:false` from their error traps.
-Dry runs write nothing. The first job creates the directory owned by `www-data`
-(0750, files 0640). Writing never fails the job.
+Dry runs write nothing. The directory belongs to `www-data` (0750, files 0640). PHP
+jobs run as `www-data` from the systemd units in `ops/systemd`; when the backup
+scripts run as root, `write_ops_status` writes through `runuser -u www-data`. Root
+never touches paths in that directory. Writing never fails the job.

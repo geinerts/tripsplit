@@ -1,0 +1,11 @@
+[Unit]
+Description=Send Splyto push notifications every minute
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=60s
+AccuracySec=5s
+Unit=splyto-push-delivery.service
+
+[Install]
+WantedBy=timers.target

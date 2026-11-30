@@ -3,7 +3,9 @@ declare(strict_types=1);
 
 // Scheduled jobs leave a small heartbeat file after each run; the admin panel's
 // System page reads them. Files contain only times, counts and an ok flag.
-// The directory is owned by www-data so PHP-FPM can read what root cron jobs write.
+// The directory is owned by www-data. PHP jobs run as www-data (systemd units in
+// ops/systemd); a PHP job started as root writes no heartbeat, because root acting on
+// paths in a www-data directory can be redirected by a symlink to any file.
 
 function ops_status_dir(): string
 {
@@ -33,15 +35,14 @@ function ops_heartbeat(string $job, bool $ok = true, array $details = [], ?strin
     if (!preg_match('/^[a-z_]{1,64}$/', $job)) {
         return;
     }
+    if (function_exists('posix_geteuid') && posix_geteuid() === 0) {
+        error_log('ops heartbeat skipped for ' . $job . ': job runs as root, run it as www-data');
+        return;
+    }
     try {
         $dir ??= ops_status_dir();
         if (!is_dir($dir) && !@mkdir($dir, 0750, true) && !is_dir($dir)) {
             return;
-        }
-        $runningAsRoot = function_exists('posix_geteuid') && posix_geteuid() === 0;
-        if ($runningAsRoot) {
-            @chown($dir, 'www-data');
-            @chgrp($dir, 'www-data');
         }
         $clean = [];
         foreach ($details as $key => $value) {
@@ -57,10 +58,6 @@ function ops_heartbeat(string $job, bool $ok = true, array $details = [], ?strin
             return;
         }
         @chmod($tmp, 0640);
-        if ($runningAsRoot) {
-            @chown($tmp, 'www-data');
-            @chgrp($tmp, 'www-data');
-        }
         if (!@rename($tmp, $file)) {
             @unlink($tmp);
         }

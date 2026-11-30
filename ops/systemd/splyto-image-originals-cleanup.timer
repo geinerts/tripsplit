@@ -1,0 +1,10 @@
+[Unit]
+Description=Remove unreferenced Splyto image originals weekly
+
+[Timer]
+OnCalendar=Sun *-*-* 05:10:00 UTC
+Persistent=true
+Unit=splyto-image-originals-cleanup.service
+
+[Install]
+WantedBy=timers.target

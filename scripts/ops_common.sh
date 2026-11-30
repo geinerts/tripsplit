@@ -171,6 +171,10 @@ send_recovery_alert_if_needed() {
 
 # Heartbeat for the admin panel's System page. Only times, counts and an ok flag.
 # Never fails the calling script.
+#
+# The status directory belongs to www-data. Root must never create, chmod, chown or
+# write paths inside it: www-data could swap a path for a symlink and make root act on
+# any file. So when this runs as root, the write itself runs as www-data.
 write_ops_status() {
   local job="$1" ok="$2" details="${3:-}"
   local dir="${TRIP_OPS_STATUS_DIR:-/var/lib/splyto/status}"
@@ -178,17 +182,28 @@ write_ops_status() {
   [[ "$ok" == "true" || "$ok" == "false" ]] || return 0
   [[ -n "$details" ]] || details='{}'
   [[ "$details" =~ ^\{[a-z_0-9\":,]*\}$ ]] || details='{}'
-  if [[ ! -d "$dir" ]]; then
-    mkdir -p "$dir" 2>/dev/null || return 0
-    chmod 0750 "$dir" 2>/dev/null || true
-    chown www-data:www-data "$dir" 2>/dev/null || true
+  local at
+  at="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  if [[ "$(id -u)" -eq 0 ]]; then
+    command -v runuser >/dev/null 2>&1 || return 0
+    runuser -u www-data -- bash -c "$(declare -f _write_ops_status_file); _write_ops_status_file \"\$@\"" \
+      _ "$dir" "$job" "$ok" "$at" "$details" 2>/dev/null || true
+    return 0
   fi
+  _write_ops_status_file "$dir" "$job" "$ok" "$at" "$details" || true
+  return 0
+}
+
+# Writes one heartbeat file as the current user (www-data when called from root).
+_write_ops_status_file() {
+  local dir="$1" job="$2" ok="$3" at="$4" details="$5"
+  umask 027
+  mkdir -p "$dir" 2>/dev/null || return 0
   local tmp
   tmp="$(mktemp "$dir/.${job}.XXXXXX" 2>/dev/null)" || return 0
   printf '{"job":"%s","ok":%s,"at":"%s","details":%s}\n' \
-    "$job" "$ok" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$details" > "$tmp" 2>/dev/null || { rm -f "$tmp"; return 0; }
+    "$job" "$ok" "$at" "$details" > "$tmp" 2>/dev/null || { rm -f "$tmp"; return 0; }
   chmod 0640 "$tmp" 2>/dev/null || true
-  chown www-data:www-data "$tmp" 2>/dev/null || true
   mv -f "$tmp" "$dir/$job.json" 2>/dev/null || rm -f "$tmp"
   return 0
 }
