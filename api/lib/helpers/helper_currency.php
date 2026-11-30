@@ -290,7 +290,17 @@ function fx_rate_via_bgn_peg(string $from, string $to, string $date): ?array
     return null;
 }
 
-function fetch_historical_fx_rate(string $fromCurrency, string $toCurrency, string $dateIso): float
+/** Provider calls one read request (such as the trips list) may make for rates not yet stored. */
+const FX_READ_PROVIDER_CALLS_PER_REQUEST = 20;
+
+/**
+ * Rate for $dateIso. Past days' rates never change, so they are stored in
+ * fx_rate_cache once fetched and shared by every request. With $readOnlyBudget the
+ * caller is a read path (trips list, totals): after FX_READ_PROVIDER_CALLS_PER_REQUEST
+ * provider calls in one request it throws instead of calling the provider again, and
+ * the caller shows no converted amount. Writes (adding an expense) are never limited.
+ */
+function fetch_historical_fx_rate(string $fromCurrency, string $toCurrency, string $dateIso, bool $readOnlyBudget = false): float
 {
     $from = normalize_currency_code($fromCurrency);
     $to = normalize_currency_code($toCurrency);
@@ -303,26 +313,85 @@ function fetch_historical_fx_rate(string $fromCurrency, string $toCurrency, stri
     $date = min(validate_date_iso($dateIso), gmdate('Y-m-d'));
     $viaEuro = fx_rate_via_bgn_peg($from, $to, $date);
     if ($viaEuro !== null) {
-        return fetch_historical_fx_rate($viaEuro['from'], $viaEuro['to'], $date) * $viaEuro['multiplier'];
+        return fetch_historical_fx_rate($viaEuro['from'], $viaEuro['to'], $date, $readOnlyBudget) * $viaEuro['multiplier'];
     }
     static $memoryCache = [];
+    static $failed = [];
+    static $readProviderCalls = 0;
     $cacheKey = $date . '|' . $from . '|' . $to;
     if (isset($memoryCache[$cacheKey])) {
         return (float) $memoryCache[$cacheKey];
     }
-
-    $payload = http_get_json_assoc(fx_rate_url($from, $to, $date), fx_timeout_seconds());
-    $rateRaw = $payload['rate'] ?? null;
-    if (!is_numeric($rateRaw)) {
-        throw new RuntimeException('FX rate response is invalid.');
+    if (isset($failed[$cacheKey])) {
+        throw new RuntimeException('FX rate is unavailable.');
     }
-    $rate = (float) $rateRaw;
-    if ($rate <= 0) {
-        throw new RuntimeException('FX rate must be positive.');
+    $isPastDay = $date < gmdate('Y-m-d');
+    if ($isPastDay) {
+        $stored = fx_rate_cache_get($date, $from, $to);
+        if ($stored !== null) {
+            $memoryCache[$cacheKey] = $stored;
+            return $stored;
+        }
+    }
+    if ($readOnlyBudget) {
+        if ($readProviderCalls >= FX_READ_PROVIDER_CALLS_PER_REQUEST) {
+            throw new RuntimeException('FX lookups for this request are used up.');
+        }
+        $readProviderCalls++;
+    }
+
+    try {
+        $payload = http_get_json_assoc(fx_rate_url($from, $to, $date), fx_timeout_seconds());
+        $rateRaw = $payload['rate'] ?? null;
+        if (!is_numeric($rateRaw)) {
+            throw new RuntimeException('FX rate response is invalid.');
+        }
+        $rate = (float) $rateRaw;
+        if ($rate <= 0) {
+            throw new RuntimeException('FX rate must be positive.');
+        }
+    } catch (Throwable $error) {
+        // Do not ask the provider again for the same rate within this request.
+        $failed[$cacheKey] = true;
+        throw $error;
     }
 
     $memoryCache[$cacheKey] = $rate;
+    if ($isPastDay) {
+        fx_rate_cache_put($date, $from, $to, $rate);
+    }
     return $rate;
+}
+
+/** Stored rate, or null when none is stored or the table is not reachable. */
+function fx_rate_cache_get(string $date, string $from, string $to): ?float
+{
+    if (!function_exists('db') || !function_exists('table_name')) {
+        return null;
+    }
+    try {
+        $stmt = db()->prepare('SELECT rate FROM ' . table_name('fx_rate_cache')
+            . ' WHERE rate_date = :d AND from_currency = :f AND to_currency = :t');
+        $stmt->execute(['d' => $date, 'f' => $from, 't' => $to]);
+        $rate = $stmt->fetchColumn();
+        return $rate !== false && (float) $rate > 0 ? (float) $rate : null;
+    } catch (Throwable $error) {
+        return null;
+    }
+}
+
+function fx_rate_cache_put(string $date, string $from, string $to, float $rate): void
+{
+    if (!function_exists('db') || !function_exists('table_name')) {
+        return;
+    }
+    try {
+        db()->prepare('INSERT INTO ' . table_name('fx_rate_cache')
+            . ' (rate_date, from_currency, to_currency, rate) VALUES (:d, :f, :t, :r)')
+            ->execute(['d' => $date, 'f' => $from, 't' => $to, 'r' => number_format($rate, 10, '.', '')]);
+    } catch (Throwable $error) {
+        // Stored by a concurrent request first, or the table is absent.
+    }
 }
 
 function convert_amount_to_trip_currency(
@@ -391,7 +460,7 @@ function convert_expense_amount_to_target_currency_cents(
 
     if ($sourceAmountCents > 0) {
         try {
-            $rate = fetch_historical_fx_rate($from, $target, $date);
+            $rate = fetch_historical_fx_rate($from, $target, $date, true);
             $converted = (int) round($sourceAmountCents * $rate);
             if ($converted > 0) {
                 return $converted;
@@ -403,7 +472,7 @@ function convert_expense_amount_to_target_currency_cents(
 
     if ($tripAmountCents > 0) {
         try {
-            $rate = fetch_historical_fx_rate($trip, $target, $date);
+            $rate = fetch_historical_fx_rate($trip, $target, $date, true);
             $converted = (int) round($tripAmountCents * $rate);
             if ($converted > 0) {
                 return $converted;

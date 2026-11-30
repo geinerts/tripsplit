@@ -68,3 +68,13 @@ the user's share (`my_owed_cents`) in the profile currency.
 
 Older apps ignore the field. The Home screen shows the sum as an approximate total
 ("≈") in the profile currency, with the totals per trip currency under it.
+
+## Rate storage and read budget (30 November 2026)
+
+Rates for past days never change, so `fetch_historical_fx_rate()` stores every fetched
+past-day rate in `trip_fx_rate_cache` and every request reads it from there first (the
+year summary already did this). Read paths that convert many expenses at once (the
+trips list totals in the profile currency) may call the rate provider at most 20 times
+per request; beyond that the amount is returned as `null`, as when a rate is missing.
+A rate that failed once is not asked for again in the same request. Adding or editing
+an expense is not limited. Responses are unchanged.

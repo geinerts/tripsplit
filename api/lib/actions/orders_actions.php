@@ -11,6 +11,11 @@ function generate_order_action(): void
     $trip = get_current_trip($pdo, $me, true);
     assert_trip_is_active($trip);
     $tripId = (int) $trip['id'];
+    // Each draw stores rows, so it gets the usual trip write limits.
+    enforce_rate_limit($pdo, 'trip_write_ip', client_ip_address(),
+        RATE_LIMIT_TRIP_WRITE_IP_MAX, RATE_LIMIT_MUTATION_WINDOW_SEC);
+    enforce_rate_limit($pdo, 'trip_write_user', (string) ((int) $me['id']),
+        RATE_LIMIT_TRIP_WRITE_USER_MAX, RATE_LIMIT_MUTATION_WINDOW_SEC);
     $usersTable = table_name('users');
     $ordersTable = table_name('random_orders');
     $orderMembersTable = table_name('random_order_members');
