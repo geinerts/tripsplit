@@ -15,6 +15,7 @@ ProtectHome=true
 # The admin System page reads job heartbeats from /var/lib/splyto/status
 # (scripts/README.md); API errors go to /var/www/splyto/logs.
 ReadWritePaths=/var/lib/splyto/status -/var/www/splyto/logs
-# A runaway run must not take memory from MySQL and PHP-FPM, or run forever.
+# A runaway run must not take memory from MySQL and PHP-FPM, or run forever
+# (for Type=oneshot the run-time limit is TimeoutStartSec, not RuntimeMaxSec).
 MemoryMax=512M
-RuntimeMaxSec=900
+TimeoutStartSec=900

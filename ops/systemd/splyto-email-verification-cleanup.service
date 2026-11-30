@@ -16,6 +16,7 @@ ProtectHome=true
 # (scripts/README.md); API errors go to /var/www/splyto/logs.
 # Erasing an account also removes its uploaded images.
 ReadWritePaths=/var/lib/splyto/status -/var/www/splyto/logs -/var/www/splyto/uploads -/var/lib/splyto/image-originals
-# A runaway run must not take memory from MySQL and PHP-FPM, or run forever.
+# A runaway run must not take memory from MySQL and PHP-FPM, or run forever
+# (for Type=oneshot the run-time limit is TimeoutStartSec, not RuntimeMaxSec).
 MemoryMax=512M
-RuntimeMaxSec=600
+TimeoutStartSec=600
