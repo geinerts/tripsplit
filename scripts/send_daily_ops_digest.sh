@@ -75,6 +75,23 @@ done < <(apt list --upgradable 2>/dev/null | tail -n +2)
 values+=(--value "total_updates=${total_updates}" --value "security_updates=${security_updates}")
 values+=(--value "reboot_required=$([[ -f /var/run/reboot-required ]] && echo yes || echo no)")
 
+# The automation that refreshes apt lists and installs security updates must itself be
+# alive, or "no updates" above would be stale.
+apt_failed=()
+for unit in apt-daily.service apt-daily-upgrade.service; do
+  if systemctl is-failed --quiet "$unit" 2>/dev/null; then
+    apt_failed+=("$unit")
+  fi
+done
+apt_timers_down=()
+for unit in apt-daily.timer apt-daily-upgrade.timer; do
+  if ! systemctl is-active --quiet "$unit" 2>/dev/null; then
+    apt_timers_down+=("$unit")
+  fi
+done
+values+=(--value "apt_failed=$(IFS=,; printf '%s' "${apt_failed[*]}")")
+values+=(--value "apt_timers_down=$(IFS=,; printf '%s' "${apt_timers_down[*]}")")
+
 ssh_failures="$(journalctl -u ssh --since '24 hours ago' --no-pager 2>/dev/null \
   | grep -c -E 'Invalid user|Failed password|authenticating user' || true)"
 values+=(--value "ssh_failures=$(int_or_default "$ssh_failures" 0)")

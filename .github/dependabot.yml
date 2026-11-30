@@ -1,0 +1,36 @@
+# Opens pull requests when a dependency has a newer version. Nothing merges by itself:
+# each PR is reviewed and tested like any other change.
+# - api/lib/dompdf is vendored: after merging its PR, rebuild the bundle with
+#   `composer install --no-dev` in that folder (see its composer.json) and commit packages/.
+# - api/lib/verot is not a package; .github/workflows/vendored-versions.yml watches it.
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directories:
+      - "/api/lib/dompdf"
+      - "/api"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      composer-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "pub"
+    directory: "/mobile"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      pub-minor-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]

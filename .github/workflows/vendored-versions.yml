@@ -1,0 +1,61 @@
+name: Vendored library versions
+
+# api/lib/verot/class.upload.php is copied into the repository, not a package, so Dependabot
+# cannot see it. Each week this compares its version with upstream and opens an issue when
+# a newer one exists (one open issue at most; it is closed again once we are current).
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: vendored-versions
+  cancel-in-progress: true
+
+jobs:
+  class-upload:
+    name: class.upload.php
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Compare with upstream
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          UPSTREAM_URL: https://raw.githubusercontent.com/verot/class.upload.php/master/src/class.upload.php
+          TITLE: "class.upload.php: newer upstream version available"
+        run: |
+          set -euo pipefail
+          version_of() { grep -oE "this->version *= *'[0-9]{2}/[0-9]{2}/[0-9]{4}'" | grep -oE "[0-9]{2}/[0-9]{2}/[0-9]{4}" | head -1; }
+          # Versions are dates written dd/mm/yyyy; compare them as yyyymmdd.
+          sortable() { awk -F/ '{ printf "%s%s%s", $3, $2, $1 }'; }
+          local_version="$(version_of < api/lib/verot/class.upload.php)"
+          upstream_version="$(curl -fsSL --max-time 30 "$UPSTREAM_URL" | version_of)"
+          if [[ -z "$local_version" || -z "$upstream_version" ]]; then
+            echo "::error::Could not read a version (local='${local_version}', upstream='${upstream_version}')"
+            exit 1
+          fi
+          echo "local=${local_version} upstream=${upstream_version}"
+          open_issue="$(gh issue list --state open --search "in:title \"${TITLE}\"" --json number --jq '.[0].number // empty')"
+          if [[ "$(sortable <<<"$upstream_version")" -gt "$(sortable <<<"$local_version")" ]]; then
+            body="Vendored api/lib/verot/class.upload.php is ${local_version}; upstream master is ${upstream_version}.
+
+          Update: copy src/class.upload.php from https://github.com/verot/class.upload.php into api/lib/verot/, read the upstream changes, and test image uploads (avatar, trip and expense images) before deploying."
+            if [[ -n "$open_issue" ]]; then
+              gh issue edit "$open_issue" --body "$body"
+            else
+              gh issue create --title "$TITLE" --body "$body"
+            fi
+          elif [[ -n "$open_issue" ]]; then
+            gh issue close "$open_issue" --comment "Vendored copy is current (${local_version})."
+          fi

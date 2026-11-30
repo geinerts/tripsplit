@@ -5,7 +5,9 @@ The first line says whether anything needs doing. Below it: API, push, services,
 scheduled jobs, backups, server load, security signals, updates and receipt AI use.
 Anything wrong is listed under "Jārīkojas" with what to do. The shell script passes the
 values it measured with its own tools (HTTP checks, MySQL, apt, systemctl); this script
-reads job heartbeats, certificates, fail2ban and nginx logs itself.
+reads job heartbeats, certificates, fail2ban and nginx logs, and the health of the update
+pipeline itself (when apt last refreshed its lists, unattended-upgrades errors, expiry of
+the keys that sign the apt repositories), so "no updates" can be trusted.
 """
 import argparse
 import datetime as dt
@@ -15,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 UTC = dt.timezone.utc
@@ -38,6 +41,8 @@ JOBS = {
 DISK_WARN = 80
 RAM_WARN = 85
 TLS_WARN_DAYS = 14
+APT_STALE_HOURS = 48
+APT_KEY_WARN_DAYS = 60
 
 
 def ago(seconds):
@@ -130,6 +135,97 @@ def nginx_status_count(now, status='429', paths=('/var/log/nginx/access.log', '/
     return count
 
 
+def apt_list_age(now, stamp='/var/lib/apt/periodic/update-success-stamp'):
+    """Seconds since apt last refreshed its package lists without errors, or None.
+
+    apt-daily touches the stamp only when every repository answered, so a failing mirror
+    or an expired repository key makes it age even though apt keeps running."""
+    try:
+        return max(0.0, now.timestamp() - os.stat(stamp).st_mtime)
+    except OSError:
+        return None
+
+
+def unattended_upgrade_errors(now, path='/var/log/unattended-upgrades/unattended-upgrades.log'):
+    """ERROR lines unattended-upgrades logged in the last 24 hours, or None if unreadable."""
+    since = now - dt.timedelta(hours=24)
+    try:
+        lines = Path(path).read_text(errors='replace').splitlines()
+    except OSError:
+        return None
+    count = 0
+    for line in lines:
+        if ' ERROR ' not in line:
+            continue
+        try:
+            stamp = dt.datetime.strptime(line[:19], '%Y-%m-%d %H:%M:%S').replace(tzinfo=UTC)
+        except ValueError:
+            continue
+        if stamp >= since:
+            count += 1
+    return count
+
+
+SIGNED_BY = re.compile(r'(?:^Signed-By:\s*|signed-by=)(/[^\s\]]+)', re.IGNORECASE | re.MULTILINE)
+
+
+def apt_keyring_files(paths=None):
+    """Keyring files named by Signed-By in the apt sources."""
+    if paths is None:
+        paths = ['/etc/apt/sources.list'] + sorted(glob.glob('/etc/apt/sources.list.d/*.list')) \
+            + sorted(glob.glob('/etc/apt/sources.list.d/*.sources'))
+    found = []
+    for path in paths:
+        try:
+            text = Path(path).read_text(errors='replace')
+        except OSError:
+            continue
+        for match in SIGNED_BY.finditer(text):
+            if match.group(1) not in found:
+                found.append(match.group(1))
+    return found
+
+
+def signing_key_expiry(colons):
+    """When a keyring stops being able to verify its repository, from gpg --with-colons.
+
+    Returns the latest expiry (epoch) among its valid signing keys, None when one of them
+    never expires, and raises ValueError when it has no usable signing key at all."""
+    latest = 0
+    for line in colons.splitlines():
+        fields = line.split(':')
+        if len(fields) < 12 or fields[0] not in ('pub', 'sub'):
+            continue
+        if fields[1] in ('r', 'e', 'i', 'd') or 's' not in fields[11]:
+            continue
+        if not fields[6]:
+            return None
+        latest = max(latest, int(fields[6]))
+    if latest == 0:
+        raise ValueError('no usable signing key')
+    return latest
+
+
+def apt_key_days_left(now, files=None):
+    """(keyring file, days left) for the apt keyring that expires first, or None."""
+    soonest = None
+    with tempfile.TemporaryDirectory() as home:
+        for path in apt_keyring_files() if files is None else files:
+            try:
+                out = subprocess.run(['gpg', '--homedir', home, '--show-keys', '--with-colons', path],
+                                     capture_output=True, text=True, timeout=10, check=True).stdout
+                expiry = signing_key_expiry(out)
+            except (OSError, subprocess.SubprocessError, ValueError):
+                days = -1  # unreadable or already expired: apt cannot verify this repository
+            else:
+                if expiry is None:
+                    continue
+                days = int((expiry - now.timestamp()) // 86400)
+            if soonest is None or days < soonest[1]:
+                soonest = (path, days)
+    return soonest
+
+
 def ram_percent():
     try:
         info = {}
@@ -141,8 +237,11 @@ def ram_percent():
         return None
 
 
-def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent, ram, load):
-    """values: measured by the shell script (strings)."""
+def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent, ram, load,
+                  apt_age=None, upgrade_errors=0, apt_key=None):
+    """values: measured by the shell script (strings). apt_age: seconds since apt last
+    refreshed its lists (None = unknown); upgrade_errors: unattended-upgrades errors in 24 h;
+    apt_key: (keyring file, days left) for the repository key that expires first."""
     issues = []
 
     api_ok = values.get('api_unknown') == '404' and values.get('api_me') == '401'
@@ -191,6 +290,32 @@ def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent,
     if reboot:
         issues.append('Serverim vajag restartu → klusā brīdī sudo reboot, pēc tam pārbaudi lapu')
 
+    apt_stale = apt_age is None or apt_age > APT_STALE_HOURS * 3600
+    if apt_age is None:
+        issues.append('Nav zināms, kad apt pēdējo reizi pārbaudīja atjauninājumus '
+                      '→ sudo apt-get update un skaties kļūdas')
+    elif apt_stale:
+        issues.append(f'apt nav varējis pārbaudīt atjauninājumus {ago(apt_age)}, saraksts var būt novecojis '
+                      '→ sudo apt-get update un skaties kļūdas (repo atslēga, mirror)')
+    apt_failed = [u for u in values.get('apt_failed', '').split(',') if u]
+    if apt_failed:
+        issues.append(f"Automātiskā atjaunināšana neizdevās ({', '.join(apt_failed)}) "
+                      f'→ sudo journalctl -u {apt_failed[0]} -n 50')
+    apt_timers_down = [u for u in values.get('apt_timers_down', '').split(',') if u]
+    if apt_timers_down:
+        issues.append(f"Automātiskā atjaunināšana izslēgta ({', '.join(apt_timers_down)}) "
+                      f"→ sudo systemctl enable --now {' '.join(apt_timers_down)}")
+    if upgrade_errors is None:
+        issues.append('Nevar nolasīt unattended-upgrades logu → sudo ls -l /var/log/unattended-upgrades/')
+    elif upgrade_errors > 0:
+        issues.append(f'Automātiskajos atjauninājumos {upgrade_errors} kļūdas 24 h '
+                      '→ sudo tail -n 50 /var/log/unattended-upgrades/unattended-upgrades.log')
+    if apt_key is not None and apt_key[1] < APT_KEY_WARN_DAYS:
+        path, days = apt_key
+        when = 'ir beigusies vai nav nolasāma' if days < 0 else f'beidzas pēc {days} d'
+        issues.append(f'apt repozitorija atslēga {os.path.basename(path)} {when}, pēc tam no tā '
+                      f'atjauninājumi vairs nenāks → ielādē jaunu atslēgu {path} no repozitorija mājaslapas')
+
     date = f'{now.day}. {MONTHS[now.month - 1]}'
     lines = [f'⚠️ SPLYTO · {date} · jārīkojas ({len(issues)})' if issues else f'✅ SPLYTO · {date} · viss kārtībā']
 
@@ -217,12 +342,14 @@ def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent,
         security.append(f'TLS vēl {tls_days} d')
     lines.append('Drošība: ' + ' · '.join(security))
     if total_updates == 0 and not reboot:
-        lines.append('Atjauninājumi: nav')
+        text = 'Atjauninājumi: nav'
     else:
         text = f'Atjauninājumi: {total_updates} (drošības {security_updates})'
         if reboot:
             text += ' · vajag restartu'
-        lines.append(text)
+    if apt_age is not None:
+        text += f' · pārbaudīts pirms {ago(apt_age)}' + (' ⚠️' if apt_stale else '')
+    lines.append(text)
     if values.get('ai_scans', '') != '':
         cost = int(values.get('ai_cost_microusd') or 0) / 1_000_000
         text = f"AI čeki: {values['ai_scans']} · ${cost:.2f}".replace('.', ',')
@@ -249,6 +376,7 @@ def main():
     print(build_message(
         now, values, read_jobs(args.status_dir, now), tls_days_left(now), fail2ban_bans(now),
         nginx_status_count(now), 100 * usage.used / usage.total, ram_percent(), load,
+        apt_list_age(now), unattended_upgrade_errors(now), apt_key_days_left(now),
     ))
 
 

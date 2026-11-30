@@ -20,8 +20,10 @@ def jobs(**overrides):
 
 
 class DigestMessageTest(unittest.TestCase):
-    def build(self, values=None, job_states=None, tls=41, disk=8.0, ram=14.0):
-        return digest.build_message(NOW, values or GOOD, job_states or jobs(), tls, 37, 12, disk, ram, 0.04)
+    def build(self, values=None, job_states=None, tls=41, disk=8.0, ram=14.0, apt_age=5 * 3600,
+              upgrade_errors=0, apt_key=('/etc/apt/keyrings/mysql-oracle.asc', 326)):
+        return digest.build_message(NOW, values or GOOD, job_states or jobs(), tls, 37, 12, disk, ram, 0.04,
+                                    apt_age, upgrade_errors, apt_key)
 
     def test_all_good_is_one_short_message(self):
         message = self.build()
@@ -29,7 +31,7 @@ class DigestMessageTest(unittest.TestCase):
         self.assertEqual(lines[0], '✅ SPLYTO · 1. dec. · viss kārtībā')
         self.assertIn('API ✓  Push ✓  Serviss ✓  Darbi 10/10', message)
         self.assertIn('Drošība: SSH mēģinājumi 474 · bloķēti 37 · 429: 12 · TLS vēl 41 d', message)
-        self.assertIn('Atjauninājumi: nav', message)
+        self.assertIn('Atjauninājumi: nav · pārbaudīts pirms 5 h', message)
         self.assertIn('AI čeki: 23 · $0,18', message)
         self.assertNotIn('Jārīkojas', message)
         self.assertLessEqual(len(lines), 8)
@@ -54,6 +56,48 @@ class DigestMessageTest(unittest.TestCase):
     def test_missing_push_data_is_a_problem_not_a_crash(self):
         values = {k: v for k, v in GOOD.items() if not k.startswith('push_')}
         self.assertIn('Push rindu neizdevās nolasīt', self.build(values))
+
+    def test_broken_update_pipeline_is_not_reported_as_no_updates(self):
+        values = dict(GOOD, apt_failed='apt-daily-upgrade.service', apt_timers_down='apt-daily.timer')
+        message = self.build(values, apt_age=3 * 86400, upgrade_errors=2,
+                             apt_key=('/etc/apt/keyrings/mysql-oracle.asc', 45))
+        self.assertTrue(message.startswith('⚠️ SPLYTO · 1. dec. · jārīkojas (5)'))
+        self.assertIn('Atjauninājumi: nav · pārbaudīts pirms 3 d ⚠️', message)
+        self.assertIn('apt nav varējis pārbaudīt atjauninājumus 3 d', message)
+        self.assertIn('sudo journalctl -u apt-daily-upgrade.service -n 50', message)
+        self.assertIn('sudo systemctl enable --now apt-daily.timer', message)
+        self.assertIn('Automātiskajos atjauninājumos 2 kļūdas 24 h', message)
+        self.assertIn('mysql-oracle.asc beidzas pēc 45 d', message)
+        self.assertIn('Nav zināms, kad apt', self.build(apt_age=None))
+        self.assertIn('ir beigusies vai nav nolasāma', self.build(apt_key=('/k.gpg', -1)))
+        self.assertIn('Nevar nolasīt unattended-upgrades logu', self.build(upgrade_errors=None))
+        self.assertNotIn('Jārīkojas', self.build(apt_key=('/k.gpg', 60)))
+
+    def test_signing_key_expiry(self):
+        mysql = ('pub:-:4096:1:B7B3B788A8D3785C:1698082010:1824293027::-:::scESC::::::23::0:\n'
+                 'sub:-:4096:1:C952C9BCDC49A81A:1698082010:1824293037:::::e::::::23:\n')
+        self.assertEqual(digest.signing_key_expiry(mysql), 1824293027)
+        ubuntu = 'pub:-:4096:1:3B4FE6ACC0B21F32:1336770936:::-:::scSC::::::23::0:\n'
+        self.assertIsNone(digest.signing_key_expiry(ubuntu))
+        rotated = 'pub:e:4096:1:A:1:1700000000::-:::sc::\npub:-:4096:1:B:1:1900000000::-:::sc::\n'
+        self.assertEqual(digest.signing_key_expiry(rotated), 1900000000)
+        with self.assertRaises(ValueError):
+            digest.signing_key_expiry('pub:e:4096:1:A:1:1700000000::-:::sc::\n')
+
+    def test_keyring_files_and_log_reading(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            sources = Path(tmp) / 'mysql.sources'
+            sources.write_text('Types: deb\nURIs: https://repo.mysql.com/apt/ubuntu\nSigned-By: /etc/apt/keyrings/mysql.asc\n')
+            listing = Path(tmp) / 'x.list'
+            listing.write_text('deb [arch=amd64 signed-by=/usr/share/keyrings/x.gpg] https://x noble main\n')
+            self.assertEqual(digest.apt_keyring_files([str(sources), str(listing)]),
+                             ['/etc/apt/keyrings/mysql.asc', '/usr/share/keyrings/x.gpg'])
+            log = Path(tmp) / 'uu.log'
+            log.write_text('2026-12-01 06:00:00,1 ERROR dpkg failed\n2026-11-29 06:00:00,1 ERROR old\n'
+                           '2026-12-01 06:00:01,1 INFO All upgrades installed\n')
+            self.assertEqual(digest.unattended_upgrade_errors(NOW, str(log)), 1)
+            self.assertIsNone(digest.unattended_upgrade_errors(NOW, str(Path(tmp) / 'missing.log')))
 
     def test_job_reading(self):
         self.assertEqual(digest.ago(90), '1 min')
