@@ -185,7 +185,9 @@ def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent,
     total_updates = int(values.get('total_updates') or 0)
     reboot = values.get('reboot_required') == 'yes'
     if security_updates > 0:
-        issues.append(f'{security_updates} drošības atjauninājumi nav uzlikti → sudo apt-get upgrade')
+        noun = 'drošības atjauninājums nav uzlikts' if security_updates % 10 == 1 and security_updates % 100 != 11 \
+            else 'drošības atjauninājumi nav uzlikti'
+        issues.append(f'{security_updates} {noun} → sudo apt-get upgrade')
     if reboot:
         issues.append('Serverim vajag restartu → klusā brīdī sudo reboot, pēc tam pārbaudi lapu')
 
@@ -201,7 +203,7 @@ def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent,
         state, age = jobs.get(key, ('missing', None))
         return 'nav datu' if age is None else f'pirms {ago(age)}' + ('' if state == 'ok' else ' ⚠️')
 
-    lines.append(f"Backups: lokāli {job_age('backup')} · off-site {job_age('offsite_backup')} · tests {job_age('backup_restore_check')}")
+    lines.append(f"Backupi: lokāli {job_age('backup')} · off-site {job_age('offsite_backup')} · tests {job_age('backup_restore_check')}")
     parts = []
     if disk_percent is not None:
         parts.append(f'disks {disk_percent:.0f}%')

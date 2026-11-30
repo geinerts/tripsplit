@@ -45,6 +45,9 @@ class DigestMessageTest(unittest.TestCase):
         self.assertIn('TLS sertifikāts beidzas pēc 9 d → sudo certbot renew', message)
         self.assertIn('Serverim vajag restartu', message)
         self.assertIn('Darbi 8/10', message)
+        self.assertIn('2 drošības atjauninājumi nav uzlikti', message)
+        one = self.build(dict(GOOD, security_updates='1', total_updates='1'))
+        self.assertIn('1 drošības atjauninājums nav uzlikts', one)
         for line in message.split('Jārīkojas:')[1].strip().splitlines():
             self.assertIn('→', line)
 
