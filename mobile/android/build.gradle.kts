@@ -15,22 +15,6 @@ subprojects {
     val newSubprojectBuildDir: Directory = newBuildDir.dir(project.name)
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
-// file_picker 11 skips the Kotlin plugin under AGP 9, expecting built-in Kotlin,
-// which this app turns off (android.builtInKotlin=false). Flutter does not add
-// the plugin either, because file_picker's build file names it. Without this
-// its Kotlin sources are not compiled and GeneratedPluginRegistrant fails.
-subprojects {
-    if (name == "file_picker") {
-        pluginManager.withPlugin("com.android.library") {
-            if (!pluginManager.hasPlugin("org.jetbrains.kotlin.android")) {
-                pluginManager.apply("org.jetbrains.kotlin.android")
-                extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinAndroidProjectExtension> {
-                    compilerOptions.jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
-                }
-            }
-        }
-    }
-}
 subprojects {
     project.evaluationDependsOn(":app")
 }

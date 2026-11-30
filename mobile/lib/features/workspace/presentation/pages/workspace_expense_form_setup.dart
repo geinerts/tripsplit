@@ -224,9 +224,8 @@ Future<_PickedFile?> _pickReceiptPhoto(
   bool stillHere() => pickerContext.mounted && account == currentAccountId();
   void fail(String message) {
     if (!pickerContext.mounted) return;
-    ScaffoldMessenger.maybeOf(
-      pickerContext,
-    )?.showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.maybeOf(pickerContext)
+        ?.showSnackBar(SnackBar(content: Text(message)));
   }
 
   // Gallery/files use the same Flutter crop editor as our receipt camera.
@@ -281,7 +280,7 @@ Future<_PickedFile?> _pickReceiptPhoto(
       return _PickedFile(fileName: photo.fileName, bytes: photo.bytes);
     }
     if (source == _ReceiptSource.files) {
-      final result = await FilePicker.pickFiles(
+      final file = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: const <String>[
           'jpg',
@@ -292,21 +291,13 @@ Future<_PickedFile?> _pickReceiptPhoto(
           'heif',
           'hif',
         ],
-        withData: true,
       );
-      if (!stillHere() || result == null || result.files.isEmpty) return null;
-      final file = result.files.first;
+      if (!stillHere() || file == null) return null;
       final name = file.name.trim().isEmpty
           ? t.receiptFallbackName
           : file.name.trim();
-      var bytes = file.bytes;
-      final path = file.path;
-      if ((bytes == null || bytes.isEmpty) &&
-          path != null &&
-          path.trim().isNotEmpty) {
-        bytes = await File(path).readAsBytes();
-      }
-      if (!stillHere() || bytes == null || bytes.isEmpty) return null;
+      final bytes = await file.readAsBytes();
+      if (!stillHere() || bytes.isEmpty) return null;
       return prepare(name, bytes);
     }
     final photo = await ImagePicker().pickImage(
@@ -464,10 +455,8 @@ class _ExpenseTargetChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final style = Theme.of(context).textTheme.labelLarge?.copyWith(
-      color: colors.primary,
-      fontWeight: FontWeight.w700,
-    );
+    final style = Theme.of(context).textTheme.labelLarge
+        ?.copyWith(color: colors.primary, fontWeight: FontWeight.w700);
     return Semantics(
       button: true,
       label: '$label, ${context.l10n.expenseTargetChange}',
