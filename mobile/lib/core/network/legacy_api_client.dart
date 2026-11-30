@@ -207,6 +207,10 @@ class LegacyApiClient implements SlowApiClient {
           AccountDataSession.boundLease?.check();
           if (refreshed) {
             trace.stop(success: false, statusCode: response.statusCode);
+            // Not awaited on purpose: the retry records its own metrics and
+            // crash report, so its errors must not pass through the catch
+            // blocks below a second time.
+            // ignore: unawaited_return_in_try_block
             return _requestWithOptionalRefresh(
               path: path,
               method: method,

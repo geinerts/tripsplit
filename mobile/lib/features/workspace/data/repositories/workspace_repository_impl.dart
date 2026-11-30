@@ -402,7 +402,7 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
     try {
       final snapshot = await _remote.loadSnapshot(tripId: tripId);
       await _localStore.writeSnapshot(tripId: tripId, snapshot: snapshot);
-      return _withPendingExpenses(snapshot, tripId);
+      return await _withPendingExpenses(snapshot, tripId);
     } on ApiException catch (error) {
       if (!error.isNetworkError || !allowOfflineCache) {
         rethrow;
