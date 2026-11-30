@@ -18,6 +18,9 @@ class AppImageCropper {
     required XFile source,
   }) async {
     final scheme = Theme.of(context).colorScheme;
+    // The cropper draws edge to edge: system bar icons must contrast with
+    // the toolbar, which uses the surface colour.
+    final lightBars = scheme.brightness == Brightness.light;
     final cropped = await _cropper.cropImage(
       sourcePath: source.path,
       compressQuality: 100,
@@ -25,6 +28,8 @@ class AppImageCropper {
         AndroidUiSettings(
           toolbarTitle: context.l10n.receiptPhotoLabel,
           toolbarColor: scheme.surface,
+          statusBarLight: lightBars,
+          navBarLight: lightBars,
           toolbarWidgetColor: scheme.onSurface,
           activeControlsWidgetColor: scheme.primary,
           cropFrameColor: scheme.primary,

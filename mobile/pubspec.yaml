@@ -42,7 +42,7 @@ dependencies:
   flutter_secure_storage: ^10.3.4
   file_picker: ^11.0.3
   image_picker: ^1.1.2
-  image_cropper: ^9.1.0
+  image_cropper: ^14.0.0
   flutter_svg: ^2.2.1
   url_launcher: ^6.3.2
   sentry_flutter: ^10.7.0
