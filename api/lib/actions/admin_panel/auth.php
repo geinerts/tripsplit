@@ -81,10 +81,12 @@ function admin_panel_login_action(): void
                 ]
             );
         } else {
+            // Never the typed name: a mistyped password often ends up in the
+            // username field, and ops admins can read the audit log.
             admin_audit_event(
                 $pdo,
                 null,
-                $username !== '' ? $username : 'unknown',
+                'unknown',
                 'admin.auth.login_failed_unknown_user',
                 null,
                 null,

@@ -107,6 +107,11 @@ switch ($scenario) {
         $out['wrong'] = login('owner', 'wrong-password-1', '192.0.2.21');
         break;
 
+    case 'unknown_name_not_logged':
+        login('correct horse typed here', 'x', '192.0.2.30');
+        $out['log'] = $pdo->query("SELECT admin_username, action, details FROM trip_admin_audit_log")->fetchAll();
+        break;
+
     case 'others_cannot_lock_out_owner':
         for ($i = 0; $i < 12; $i++) {
             $out['attacker'][] = login('owner', 'guess-' . $i, '198.51.100.7')['status'];

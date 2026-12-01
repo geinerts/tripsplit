@@ -34,6 +34,15 @@ final class AdminLoginSecurityTest extends TestCase
         self::assertSame($r['unknown'], $r['wrong']);
     }
 
+    public function test_unknown_username_is_not_written_to_the_audit_log(): void
+    {
+        $r = $this->scenario('unknown_name_not_logged');
+        self::assertCount(1, $r['log']);
+        self::assertSame('unknown', $r['log'][0]['admin_username']);
+        self::assertSame('admin.auth.login_failed_unknown_user', $r['log'][0]['action']);
+        self::assertStringNotContainsString('correct horse', json_encode($r['log']));
+    }
+
     public function test_failed_logins_elsewhere_do_not_lock_out_the_owner(): void
     {
         $r = $this->scenario('others_cannot_lock_out_owner');
