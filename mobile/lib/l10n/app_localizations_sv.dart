@@ -4442,6 +4442,21 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get appUpdateRequiredTitle => 'Uppdatera Splyto';
+
+  @override
+  String get appUpdateRequiredBody => 'Den här versionen av Splyto stöds inte längre. Uppdatera appen för att fortsätta använda den. Dina resor och utgifter är säkra.';
+
+  @override
+  String get appUpdateRecommendedBody => 'En ny version av Splyto finns tillgänglig.';
+
+  @override
+  String get appUpdateAction => 'Uppdatera';
+
+  @override
+  String get appUpdateLaterAction => 'Senare';
+
+  @override
   String get receiptPhotoAccessDenied => 'Bevilja Splyto åtkomst till kameran eller fotobiblioteket i Inställningar och försök sedan igen.';
 
   @override

@@ -1941,6 +1941,11 @@
       "total": {"type": "int"}
     }
   },
+  "appUpdateRequiredTitle": "Update Splyto",
+  "appUpdateRequiredBody": "This version of Splyto is no longer supported. Update the app to keep using it. Your trips and expenses are safe.",
+  "appUpdateRecommendedBody": "A new version of Splyto is available.",
+  "appUpdateAction": "Update",
+  "appUpdateLaterAction": "Later",
   "receiptPhotoAccessDenied": "Allow camera or photo library access for Splyto in Settings, then try again.",
   "receiptPhotoLabel": "Receipt photo",
   "replaceReceiptAction": "Replace receipt",

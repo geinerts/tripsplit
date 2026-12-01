@@ -5,6 +5,7 @@ import '../features/quick_splits/presentation/quick_splits_controller.dart';
 
 import 'package:flutter/foundation.dart';
 
+import '../core/app_update/app_update_checker.dart';
 import '../core/network/network_connection.dart';
 import '../core/media/trip_image_cache.dart';
 import 'router/app_router.dart';
@@ -105,11 +106,15 @@ class AppDependencies {
     required this.themeModeController,
     required this.localeController,
     this.prepareSession,
+    this.appUpdateChecker,
   });
 
   /// Runs once before the first screen: clears a session a reinstalled iOS app
   /// found in the Keychain, then sends logouts the server has not confirmed.
   final Future<void> Function()? prepareSession;
+
+  /// Asks the server whether this build must or should update (docs/api/app-update.md).
+  final AppUpdateChecker? appUpdateChecker;
 
   final TripImageCache? tripImageCache;
   final AuthController authController;
@@ -287,6 +292,7 @@ class AppDependencies {
     };
 
     return AppDependencies(
+      appUpdateChecker: AppUpdateChecker(apiClient: apiClient),
       tripImageCache: tripImageCache,
       liveLocationController: liveLocationController,
       quickSplitsController: quickSplitsController,

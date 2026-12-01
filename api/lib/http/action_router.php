@@ -22,6 +22,7 @@ function api_action_handlers(): array
         'set_credentials' => 'set_credentials_action',
         'update_profile' => 'update_profile_action',
         'me' => 'me_action',
+        'app_status' => 'app_status_action',
         'claim_quick_start' => 'claim_quick_start_action',
         'scan_receipt' => 'scan_receipt_action',
         'admin_panel_premium_mutate' => 'admin_panel_premium_mutate_action',

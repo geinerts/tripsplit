@@ -131,6 +131,12 @@ define('RESEND_API_KEY', env_string('TRIP_RESEND_API_KEY', ''));
 define('RESEND_FROM_ADDRESS', env_string('TRIP_RESEND_FROM_ADDRESS', 'Splyto <noreply@splyto.eu>'));
 define('APP_BASE_URL', env_string('TRIP_APP_BASE_URL', 'https://splyto.eu'));
 
+// App update check (docs/api/app-update.md). 0 = not set.
+define('APP_MIN_BUILD_IOS', max(0, env_int('TRIP_APP_MIN_BUILD_IOS', 0)));
+define('APP_MIN_BUILD_ANDROID', max(0, env_int('TRIP_APP_MIN_BUILD_ANDROID', 0)));
+define('APP_RECOMMENDED_BUILD_IOS', max(0, env_int('TRIP_APP_RECOMMENDED_BUILD_IOS', 0)));
+define('APP_RECOMMENDED_BUILD_ANDROID', max(0, env_int('TRIP_APP_RECOMMENDED_BUILD_ANDROID', 0)));
+
 define('UPLOAD_USER_MAX_FILES_PER_DAY', env_int('TRIP_UPLOAD_USER_MAX_FILES_PER_DAY', 60));
 define('UPLOAD_USER_MAX_BYTES_PER_DAY', env_int('TRIP_UPLOAD_USER_MAX_BYTES_PER_DAY', 251_658_240)); // 240 MB
 define('UPLOAD_TRIP_MAX_FILES_PER_DAY', env_int('TRIP_UPLOAD_TRIP_MAX_FILES_PER_DAY', 300));

@@ -4450,6 +4450,21 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get appUpdateRequiredTitle => 'Aktualizujte Splyto';
+
+  @override
+  String get appUpdateRequiredBody => 'Tato verze Splyto již není podporována. Aktualizujte aplikaci, abyste ji mohli dál používat. Vaše cesty a výdaje jsou v bezpečí.';
+
+  @override
+  String get appUpdateRecommendedBody => 'Je k dispozici nová verze Splyto.';
+
+  @override
+  String get appUpdateAction => 'Aktualizovat';
+
+  @override
+  String get appUpdateLaterAction => 'Později';
+
+  @override
   String get receiptPhotoAccessDenied => 'V nastaveních povolte aplikaci Splyto přístup k fotoaparátu nebo knihovně fotografií a zkuste to znovu.';
 
   @override

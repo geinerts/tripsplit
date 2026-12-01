@@ -4458,6 +4458,21 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get appUpdateRequiredTitle => 'Zaktualizuj Splyto';
+
+  @override
+  String get appUpdateRequiredBody => 'Ta wersja Splyto nie jest już obsługiwana. Zaktualizuj aplikację, aby dalej z niej korzystać. Twoje podróże i wydatki są bezpieczne.';
+
+  @override
+  String get appUpdateRecommendedBody => 'Dostępna jest nowa wersja Splyto.';
+
+  @override
+  String get appUpdateAction => 'Aktualizuj';
+
+  @override
+  String get appUpdateLaterAction => 'Później';
+
+  @override
   String get receiptPhotoAccessDenied => 'W Ustawieniach zezwól aplikacji Splyto na dostęp do aparatu lub biblioteki zdjęć, a następnie spróbuj ponownie.';
 
   @override

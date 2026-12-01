@@ -4458,6 +4458,21 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get appUpdateRequiredTitle => 'Оновіть Splyto';
+
+  @override
+  String get appUpdateRequiredBody => 'Ця версія Splyto більше не підтримується. Оновіть застосунок, щоб і далі ним користуватися. Ваші подорожі та витрати в безпеці.';
+
+  @override
+  String get appUpdateRecommendedBody => 'Доступна нова версія Splyto.';
+
+  @override
+  String get appUpdateAction => 'Оновити';
+
+  @override
+  String get appUpdateLaterAction => 'Пізніше';
+
+  @override
   String get receiptPhotoAccessDenied => 'Надайте Splyto доступ до камери або фотогалереї в налаштуваннях, а потім спробуйте ще раз.';
 
   @override
