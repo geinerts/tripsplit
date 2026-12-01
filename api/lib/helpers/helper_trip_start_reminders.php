@@ -40,12 +40,28 @@ function process_trip_start_reminders(PDO $pdo, array $options = []): array
     }
 
     $type = trip_start_reminder_type();
+    // Only trips that still have an active member without the reminder, and one
+    // trip per creator before anyone's second: trips that are already done, or
+    // many trips made by one account, cannot fill the batch and starve others.
     $trips = $pdo->prepare(
-        'SELECT t.id, t.name FROM ' . table_name('trips') . ' t
-         WHERE t.date_from = :tomorrow AND t.status = "active"
-         ORDER BY t.id ASC LIMIT ' . $limit
+        'SELECT id, name FROM (
+            SELECT t.id, t.name,
+                   ROW_NUMBER() OVER (PARTITION BY COALESCE(t.created_by, 0) ORDER BY t.id) AS creator_rank
+            FROM ' . table_name('trips') . ' t
+            WHERE t.date_from = :tomorrow AND t.status = "active"
+              AND EXISTS (
+                SELECT 1 FROM ' . table_name('trip_members') . ' m
+                JOIN ' . table_name('users') . ' u ON u.id = m.user_id AND u.account_status = "active"
+                WHERE m.trip_id = t.id
+                  AND NOT EXISTS (
+                    SELECT 1 FROM ' . table_name('notifications') . ' n
+                    WHERE n.trip_id = t.id AND n.user_id = m.user_id AND n.type = :type
+                  )
+              )
+         ) pending
+         ORDER BY creator_rank ASC, id ASC LIMIT ' . $limit
     );
-    $trips->execute(['tomorrow' => $tomorrow]);
+    $trips->execute(['tomorrow' => $tomorrow, 'type' => $type]);
     $members = $pdo->prepare(
         'SELECT m.user_id FROM ' . table_name('trip_members') . ' m
          JOIN ' . table_name('users') . ' u ON u.id = m.user_id AND u.account_status = "active"
