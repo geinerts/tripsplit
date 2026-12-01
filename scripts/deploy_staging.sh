@@ -18,6 +18,9 @@ MIGRATOR_CNF=/etc/splyto-staging/migrations.cnf
 HOST=staging.splyto.eu
 
 fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+# HTTP status through Cloudflare; retried, because the first request right after an
+# nginx reload can fail. Prints 000 instead of stopping the script on a network error.
+status() { curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-all-errors --retry-delay 2 "$1" || true; }
 as_staging() { sudo -u "$USER_NAME" env -i HOME=/var/lib/splyto-staging PATH=/usr/bin:/bin "$@"; }
 
 [[ $EUID -eq 0 ]] || fail "Run with sudo."
@@ -36,7 +39,7 @@ as_staging TRIP_ENV_FILE="$ENV_FILE" TRIP_MIGRATION_CREDENTIALS_FILE="$MIGRATOR_
 as_staging TRIP_ENV_FILE="$ENV_FILE" php "$APP_DIR/scripts/check_security_limits.php" >/dev/null \
   || fail "Security limits check failed on staging."
 
-me=$(curl -s -o /dev/null -w '%{http_code}' "https://$HOST/api/api.php?action=me")
-unknown=$(curl -s -o /dev/null -w '%{http_code}' "https://$HOST/api/api.php?action=unknown")
+me=$(status "https://$HOST/api/api.php?action=me")
+unknown=$(status "https://$HOST/api/api.php?action=unknown")
 echo "staging me=$me (expect 401), unknown=$unknown (expect 404)"
 [[ $me == 401 && $unknown == 404 ]] || fail "Staging did not answer as expected."
