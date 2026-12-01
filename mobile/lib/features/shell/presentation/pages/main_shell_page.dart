@@ -674,6 +674,7 @@ class _MainShellPageState extends State<MainShellPage>
           : context.l10n.friendsInviteAction,
       cancelLabel: context.l10n.cancelAction,
       icon: Icons.person_add_alt_1_rounded,
+      overlaySafe: true,
     );
   }
 

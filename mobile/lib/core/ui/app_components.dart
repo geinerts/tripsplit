@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme/app_design.dart';
 import 'app_sheet.dart';
+import 'overlay_safe_confirmation.dart';
 
 class AppSurfaceCard extends StatelessWidget {
   const AppSurfaceCard({
@@ -472,12 +473,15 @@ Future<bool> showAppConfirmationDialog({
   IconData icon = Icons.help_outline_rounded,
   Widget? illustration,
   bool destructive = false,
+  /// For confirmations a link from another app can bring up: see
+  /// [OverlaySafeConfirmation].
+  bool overlaySafe = false,
 }) async {
   final result = await showDialog<bool>(
     context: context,
     builder: (dialogContext) {
       final colors = Theme.of(dialogContext).colorScheme;
-      return Dialog(
+      Widget dialog(bool armed) => Dialog(
         key: const ValueKey('app-confirmation-dialog'),
         insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -501,7 +505,9 @@ Future<bool> showAppConfirmationDialog({
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(true),
+                  onPressed: armed
+                      ? () => Navigator.of(dialogContext).pop(true)
+                      : null,
                   style: destructive
                       ? FilledButton.styleFrom(
                           backgroundColor: colors.error,
@@ -523,6 +529,9 @@ Future<bool> showAppConfirmationDialog({
           ),
         ),
       );
+      return overlaySafe
+          ? OverlaySafeConfirmation(builder: (_, armed) => dialog(armed))
+          : dialog(true);
     },
   );
 
