@@ -291,6 +291,16 @@ main() {
   api_request "POST" "delete_expense" "$DEVICE_A" "$ACCESS_A" "$TRIP_SHARED_ID" "$(jq -nc --argjson id "$personal_id" '{id:$id}')"
   assert_status "200"
 
+  # Quick splits take friends only; sharing a trip lets A invite B (docs/api/friend-invites.md).
+  log "Friends: A invites B, B accepts"
+  local friend_request_id
+  api_request "POST" "send_friend_invite" "$DEVICE_A" "$ACCESS_A" "" "$(jq -nc --argjson id "$USER_B_ID" '{user_id:$id}')"
+  assert_status "200"
+  friend_request_id="$(json_get '.request_id')"
+  api_request "POST" "respond_friend_invite" "$DEVICE_B" "$ACCESS_B" "" \
+    "$(jq -nc --argjson id "$friend_request_id" '{request_id:$id,accept:true}')"
+  assert_status "200"
+
   log "Quick split: A splits a bill with B, B sees it, the share link works until stopped"
   local quick_body quick_id share_url page_status
   quick_body="$(jq -nc --arg note "Smoke quick ${RUN_ID}" --arg date "$(date +%F)" \
