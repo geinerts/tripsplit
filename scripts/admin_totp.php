@@ -37,7 +37,8 @@ function admin_totp_cli(array $args): int
         $rows = $pdo->query("SELECT username, role, is_active, totp_enabled,
                 totp_pending_secret IS NOT NULL AS pending FROM {$table} ORDER BY id")->fetchAll(PDO::FETCH_ASSOC);
         foreach ($rows as $row) {
-            printf("%-24s %-10s active=%d 2fa=%d pending=%d\n", $row['username'], $row['role'],
+            printf("%-24s %-10s active=%d 2fa=%d pending=%d\n", ops_terminal_text((string) $row['username']),
+                ops_terminal_text((string) $row['role']),
                 (int) $row['is_active'], (int) $row['totp_enabled'], (int) $row['pending']);
         }
         return 0;
@@ -48,7 +49,7 @@ function admin_totp_cli(array $args): int
         echo 'Accounts with stored secrets: ' . $result['accounts'] . "\n";
         if ($result['unreadable'] !== []) {
             echo 'Unreadable with current or previous key (nothing changed): '
-                . implode(', ', $result['unreadable']) . "\n";
+                . ops_terminal_text(implode(', ', $result['unreadable'])) . "\n";
             return 2;
         }
         echo $result['applied']
@@ -66,7 +67,8 @@ function admin_totp_cli(array $args): int
             return 1;
         }
         if (!$apply) {
-            echo "Dry run: would remove 2FA from {$username} and sign out all sessions. Re-run with --apply.\n";
+            echo 'Dry run: would remove 2FA from ' . ops_terminal_text($username)
+                . " and sign out all sessions. Re-run with --apply.\n";
             return 0;
         }
         $pdo->beginTransaction();
@@ -74,7 +76,8 @@ function admin_totp_cli(array $args): int
         admin_audit_event($pdo, null, 'operator-cli', 'admin.totp.reset', 'admin_user', $id,
             ['revoked_sessions' => $revoked], true);
         $pdo->commit();
-        echo "2FA removed from {$username}; {$revoked} session(s) signed out. Log in and enrol a new authenticator.\n";
+        echo '2FA removed from ' . ops_terminal_text($username)
+            . "; {$revoked} session(s) signed out. Log in and enrol a new authenticator.\n";
         return 0;
     }
 

@@ -107,6 +107,36 @@ switch ($scenario) {
         $out['wrong'] = login('owner', 'wrong-password-1', '192.0.2.21');
         break;
 
+    case 'password_only_logins_keep_verified_sessions':
+        $verified = [];
+        for ($i = 0; $i < ADMIN_MAX_SESSIONS; $i++) {
+            $hash = hash('sha256', 'verified-' . $i);
+            $verified[] = $hash;
+            $pdo->prepare("INSERT INTO trip_admin_sessions (token, admin_user_id, is_2fa_verified, expires_at, last_active_at)
+                VALUES (?, 1, 1, datetime('now', '+1 hour'), datetime('now', ?))")->execute([$hash, '-' . (10 - $i) . ' minutes']);
+        }
+        for ($i = 0; $i < 6; $i++) {
+            login('owner', ADMIN_TEST_PASSWORD, '198.51.100.' . (40 + $i));
+        }
+        $count = static fn (int $verifiedFlag): int => (int) $pdo->query(
+            'SELECT COUNT(*) FROM trip_admin_sessions WHERE is_2fa_verified = ' . $verifiedFlag)->fetchColumn();
+        $out['verified_after_logins'] = $count(1);
+        $out['pending_after_logins'] = $count(0);
+        // Passing 2FA on one more session pushes out only the oldest verified one.
+        $_COOKIE[ADMIN_SESSION_COOKIE] = newest_session_token($pdo);
+        $out['verify'] = call_admin('admin_panel_verify_2fa_action',
+            ['code' => admin_totp_code($secret, intdiv(time(), 30))], '203.0.113.6')['status'];
+        $out['verified_after_2fa'] = $count(1);
+        $left = $pdo->query('SELECT token FROM trip_admin_sessions WHERE is_2fa_verified = 1')->fetchAll(PDO::FETCH_COLUMN);
+        $out['oldest_verified_gone'] = !in_array($verified[0], $left, true);
+        $out['newest_verified_kept'] = in_array($verified[ADMIN_MAX_SESSIONS - 1], $left, true);
+        break;
+
+    case 'unknown_name_not_logged':
+        login('correct horse typed here', 'x', '192.0.2.30');
+        $out['log'] = $pdo->query("SELECT admin_username, action, details FROM trip_admin_audit_log")->fetchAll();
+        break;
+
     case 'others_cannot_lock_out_owner':
         for ($i = 0; $i < 12; $i++) {
             $out['attacker'][] = login('owner', 'guess-' . $i, '198.51.100.7')['status'];

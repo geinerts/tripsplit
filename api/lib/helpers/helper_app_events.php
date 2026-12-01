@@ -44,7 +44,8 @@ function app_events_trip_activity_available(PDO $pdo): bool
         && app_events_column_available($pdo, 'payload_json');
 }
 
-// Logs a privacy-safe app-level event — no personal content, only IDs and compact metadata.
+// Logs an app-level event: IDs and compact metadata. Member events also carry the
+// member's name for the activity feed; app_events_scrub_user_names() removes it on erasure.
 function app_event(
     PDO     $pdo,
     ?int    $userId,

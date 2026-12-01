@@ -34,13 +34,12 @@ function admin_panel_login_action(): void
     $stmt->execute([$username]);
     $user = $stmt->fetch();
 
-    // The account limit is keyed on the resolved account (so case or accent
-    // variants of a username share one counter) and on the client IP (so
-    // nobody can lock a real admin out from elsewhere). Unknown names get the
-    // same treatment, keyed on the lower-cased name.
-    $accountKey = is_array($user)
-        ? 'id:' . (int) $user['id']
-        : 'name:' . strtolower($username);
+    // The account limit is keyed on the typed name as the database compares
+    // usernames (so case or accent variants share one counter, whether the
+    // account exists or not, and the limit cannot tell real names from unknown
+    // ones) and on the client IP (so nobody can lock a real admin out from
+    // elsewhere).
+    $accountKey = 'name:' . admin_username_limit_key($pdo, $username);
     enforce_rate_limit(
         $pdo,
         'admin_panel_login_account_ip',
@@ -81,10 +80,12 @@ function admin_panel_login_action(): void
                 ]
             );
         } else {
+            // Never the typed name: a mistyped password often ends up in the
+            // username field, and ops admins can read the audit log.
             admin_audit_event(
                 $pdo,
                 null,
-                $username !== '' ? $username : 'unknown',
+                'unknown',
                 'admin.auth.login_failed_unknown_user',
                 null,
                 null,

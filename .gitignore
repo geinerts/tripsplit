@@ -66,3 +66,6 @@ mobile/ios/Runner/GoogleService-Info.plist
 /docs/privacy/
 __pycache__/
 *.pyc
+
+# Tester lists hold personal email addresses; keep them out of this public repository.
+testers*.csv

@@ -8,7 +8,8 @@ define(
     'ADMIN_SESSION_TTL',
     defined('ADMIN_PANEL_SESSION_TTL_SEC') ? (int) ADMIN_PANEL_SESSION_TTL_SEC : 7200
 ); // 2 h sliding by default (configurable via TRIP_ADMIN_PANEL_SESSION_TTL_SEC)
-define('ADMIN_MAX_SESSIONS',     5);      // concurrent sessions per admin user
+define('ADMIN_MAX_SESSIONS',     5);      // concurrent 2FA-verified sessions per admin user
+define('ADMIN_MAX_PENDING_SESSIONS', 3);  // password-only sessions still waiting for 2FA
 define('ADMIN_PASSWORD_BCRYPT_COST', 12);
 // A bcrypt hash of a random, discarded secret, checked when the username is
 // unknown or inactive so that path costs the same as a real admin login.
@@ -94,13 +95,10 @@ function admin_create_session(PDO $pdo, int $adminUserId, bool $is2faVerified): 
     $pdo->prepare("DELETE FROM {$sessTable} WHERE admin_user_id = ? AND expires_at < UTC_TIMESTAMP()")
         ->execute([$adminUserId]);
 
-    // Enforce max concurrent sessions — evict oldest
-    $stmt = $pdo->prepare("SELECT COUNT(*) FROM {$sessTable} WHERE admin_user_id = ?");
-    $stmt->execute([$adminUserId]);
-    if ((int) $stmt->fetchColumn() >= ADMIN_MAX_SESSIONS) {
-        $pdo->prepare("DELETE FROM {$sessTable} WHERE admin_user_id = ? ORDER BY last_active_at ASC LIMIT 1")
-            ->execute([$adminUserId]);
-    }
+    // Make room in the new session's own group. A password-only login never
+    // signs out a session that passed 2FA; the verified cap is applied when a
+    // session passes 2FA (admin_trim_sessions after verification).
+    admin_trim_sessions($pdo, $adminUserId, $is2faVerified, null, 1);
 
     $pdo->prepare("
         INSERT INTO {$sessTable} (token, admin_user_id, ip_address, user_agent, is_2fa_verified, expires_at)
@@ -108,6 +106,65 @@ function admin_create_session(PDO $pdo, int $adminUserId, bool $is2faVerified): 
     ")->execute([$tokenHash, $adminUserId, $ip, $ua, $is2faVerified ? 1 : 0, $expiresAt]);
 
     return $token;
+}
+
+/**
+ * Keeps at most the cap of verified (or of password-only) sessions for an
+ * admin, leaving room for $reserve new ones; the least recently active go
+ * first. $keepTokenHash is never removed.
+ */
+function admin_trim_sessions(
+    PDO $pdo,
+    int $adminUserId,
+    bool $verified,
+    ?string $keepTokenHash = null,
+    int $reserve = 0
+): void {
+    $sessTable = table_name('admin_sessions');
+    $cap = ($verified ? ADMIN_MAX_SESSIONS : ADMIN_MAX_PENDING_SESSIONS) - $reserve;
+    $stmt = $pdo->prepare("SELECT token FROM {$sessTable}
+        WHERE admin_user_id = ? AND is_2fa_verified = ?
+        ORDER BY last_active_at DESC, created_at DESC");
+    $stmt->execute([$adminUserId, $verified ? 1 : 0]);
+    $tokens = array_values(array_filter(
+        $stmt->fetchAll(PDO::FETCH_COLUMN),
+        static fn ($token): bool => $token !== $keepTokenHash
+    ));
+    $keep = max(0, $cap - ($keepTokenHash !== null ? 1 : 0));
+    $delete = $pdo->prepare("DELETE FROM {$sessTable} WHERE token = ?");
+    foreach (array_slice($tokens, $keep) as $token) {
+        $delete->execute([$token]);
+    }
+}
+
+/**
+ * A key for the typed username that is equal exactly when the database treats
+ * two names as the same username: the collation weight of the username
+ * column. Outside MySQL (tests) it falls back to the lower-cased name.
+ */
+function admin_username_limit_key(PDO $pdo, string $username): string
+{
+    static $collation = null;
+    try {
+        if ($collation === null) {
+            $stmt = $pdo->prepare('SELECT COLLATION_NAME FROM information_schema.COLUMNS
+                WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?');
+            $stmt->execute([trim(table_name('admin_users'), '`'), 'username']);
+            $name = (string) ($stmt->fetchColumn() ?: '');
+            $collation = preg_match('/^[a-z0-9_]+$/', $name) === 1 ? $name : '';
+        }
+        if ($collation !== '') {
+            $weight = $pdo->prepare('SELECT HEX(WEIGHT_STRING(CONVERT(? USING utf8mb4) COLLATE ' . $collation . '))');
+            $weight->execute([$username]);
+            $key = (string) ($weight->fetchColumn() ?: '');
+            if ($key !== '') {
+                return 'w:' . $key;
+            }
+        }
+    } catch (Throwable) {
+        $collation = '';
+    }
+    return mb_strtolower($username, 'UTF-8');
 }
 
 function admin_resolve_session(PDO $pdo, string $token): ?array

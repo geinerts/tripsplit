@@ -122,7 +122,14 @@ $r['balances'] = array_map(static fn (array $b): array => [$b['id'], $b['paid'],
 $r['settlements'] = $balances['recommended_settlements'];
 
 // Comments: only the payer may open a personal expense.
+// 2 commented while the expense was still shared; it is personal now.
+$pdo->prepare('INSERT INTO trip_expense_comments (expense_id, trip_id, user_id, body) VALUES (?, 1, 2, ?)')
+    ->execute([$personalId, 'Earlier note']);
+$earlierCommentId = (int) $pdo->lastInsertId();
 $r['comments'] = [
+    'other_edit_earlier' => $error($call('update_expense_comment_action', 2,
+        ['comment_id' => $earlierCommentId, 'expense_id' => $personalId, 'body' => 'Changed'])),
+    'earlier_body' => $pdo->query('SELECT body FROM trip_expense_comments WHERE id = ' . $earlierCommentId)->fetchColumn(),
     'other_add' => $error($call('add_expense_comment_action', 2, ['expense_id' => $personalId, 'body' => 'Nice'])),
     'other_list' => $error($call('list_expense_comments_action', 2, ['expense_id' => $personalId] + ($_GET = ['expense_id' => $personalId]))),
     'other_reactions' => $error($call('list_expense_reactions_action', 2)),

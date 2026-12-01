@@ -34,6 +34,26 @@ final class AdminLoginSecurityTest extends TestCase
         self::assertSame($r['unknown'], $r['wrong']);
     }
 
+    public function test_password_only_logins_never_sign_out_a_verified_session(): void
+    {
+        $r = $this->scenario('password_only_logins_keep_verified_sessions');
+        self::assertSame(ADMIN_MAX_SESSIONS, $r['verified_after_logins']);
+        self::assertSame(ADMIN_MAX_PENDING_SESSIONS, $r['pending_after_logins']);
+        self::assertSame(200, $r['verify']);
+        self::assertSame(ADMIN_MAX_SESSIONS, $r['verified_after_2fa']);
+        self::assertTrue($r['oldest_verified_gone']);
+        self::assertTrue($r['newest_verified_kept']);
+    }
+
+    public function test_unknown_username_is_not_written_to_the_audit_log(): void
+    {
+        $r = $this->scenario('unknown_name_not_logged');
+        self::assertCount(1, $r['log']);
+        self::assertSame('unknown', $r['log'][0]['admin_username']);
+        self::assertSame('admin.auth.login_failed_unknown_user', $r['log'][0]['action']);
+        self::assertStringNotContainsString('correct horse', json_encode($r['log']));
+    }
+
     public function test_failed_logins_elsewhere_do_not_lock_out_the_owner(): void
     {
         $r = $this->scenario('others_cannot_lock_out_owner');

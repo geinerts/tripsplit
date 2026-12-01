@@ -49,6 +49,10 @@ if (in_array($scenario, ['admin', 'proof_before_admin', 'cleanup_then_admin', 'a
     if ($scenario === 'stale_timestamp') { $pdo->exec("UPDATE trip_users SET deactivated_at = '2020-01-02' WHERE id = 1"); }
     $requestBody = ['user_id' => 1, 'reason' => 'Synthetic suspension'];
     $admin = credential_test_response('admin_panel_user_suspend_action');
+    $admin['active_sessions'] = (int) $pdo->query(
+        'SELECT COUNT(*) FROM trip_refresh_tokens WHERE user_id = 1 AND revoked_at IS NULL')->fetchColumn();
+    $admin['other_active_sessions'] = (int) $pdo->query(
+        'SELECT COUNT(*) FROM trip_refresh_tokens WHERE user_id = 2 AND revoked_at IS NULL')->fetchColumn();
     if ($scenario === 'admin_reactivate') { credential_test_response('admin_panel_user_reactivate_action'); }
 }
 if ($scenario !== 'proof_before_admin') {
