@@ -21,7 +21,10 @@ switch ($scenario) {
         require_once __DIR__ . '/../../lib/helpers/push/push_tokens.php';
         // The app sends its push token; one of another account must stay on.
         $pdo->exec('ALTER TABLE trip_push_tokens ADD COLUMN push_token TEXT NULL');
-        $pdo->exec("UPDATE trip_push_tokens SET push_token = 'device-token-of-user-' || user_id");
+        $setToken = $pdo->prepare('UPDATE trip_push_tokens SET push_token = ? WHERE user_id = ?');
+        foreach ([1, 2] as $tokenUserId) {
+            $setToken->execute(['device-token-of-user-' . $tokenUserId, $tokenUserId]);
+        }
         logout_refresh_session($pdo, str_repeat('1', 96), 'device-token-of-user-2');
         $result['other_push_after_foreign'] = (int) $pdo->query('SELECT is_active FROM trip_push_tokens WHERE user_id = 2')->fetchColumn();
         logout_refresh_session($pdo, str_repeat('1', 96), 'device-token-of-user-1');
