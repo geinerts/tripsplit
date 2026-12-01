@@ -65,16 +65,16 @@ header('Vary: Accept-Language');
       <?php else: ?>
         <h1 class="alone"><?= share_html($hasInvite ? $text['invite_unavailable'] : $text['invite_missing']) ?></h1>
       <?php endif; ?>
-      <button id="openAppBtn" type="button" class="open-app"<?= $isValid && $hasInvite ? '' : ' hidden' ?>><?= share_html($text['open_app']) ?></button>
+      <!-- The script sets a verified https link on phones; hidden elsewhere. -->
+      <a id="openAppLink" class="open-app" href="#" hidden><?= share_html($text['open_app']) ?></a>
     </div>
   </main>
   <script>
     (function () {
-      var invite = <?= json_encode($hasInvite ? $inviteForApp : '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-      var openBtn = document.getElementById('openAppBtn');
+      var invite = <?= json_encode($isValid && $hasInvite ? $inviteForApp : '', JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+      var openLink = document.getElementById('openAppLink');
       var ua = navigator.userAgent.toLowerCase();
       var isAndroid = ua.indexOf('android') >= 0;
-
       var isIos = /iphone|ipad|ipod/.test(ua);
       var installIos = document.getElementById('installIos');
       var installAndroid = document.getElementById('installAndroid');
@@ -85,35 +85,20 @@ header('Vary: Accept-Language');
       // Nothing to install yet, so don't talk about installing.
       if (returnHint && isIos && !installIos) returnHint.hidden = true;
 
-      var fallbackTimer;
-      function cancelOpen() {
-        window.clearTimeout(fallbackTimer);
+      // The app opens only through verified https links, never a custom scheme
+      // that another app could claim. iOS opens a verified link only when it
+      // leads to another host, hence www; Android names the app's package.
+      if (!invite || !(isIos || isAndroid)) return;
+      var path = '/invite?invite=' + encodeURIComponent(invite);
+      if (isAndroid) {
+        openLink.href = 'intent://splyto.eu' + path +
+          '#Intent;scheme=https;package=com.tripsplit.app.tripsplit;S.browser_fallback_url=' +
+          encodeURIComponent('https://play.google.com/store/apps/details?id=com.tripsplit.app.tripsplit') +
+          ';end';
+      } else {
+        openLink.href = 'https://www.splyto.eu' + path;
       }
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) cancelOpen();
-      });
-      window.addEventListener('pagehide', cancelOpen);
-
-      function openApp() {
-        cancelOpen();
-        if (!invite || document.hidden) return;
-        var encoded = encodeURIComponent(invite);
-        if (isAndroid) {
-          window.location.href =
-            'intent://join?invite=' + encoded +
-            '#Intent;scheme=splyto;package=com.tripsplit.app.tripsplit;end';
-          fallbackTimer = window.setTimeout(function () {
-            if (!document.hidden) window.location.href = 'splyto://join?invite=' + encoded;
-          }, 650);
-          return;
-        }
-        window.location.href = 'splyto://join?invite=' + encoded;
-        fallbackTimer = window.setTimeout(function () {
-          if (!document.hidden) window.location.href = 'tripsplit://join?invite=' + encoded;
-        }, 650);
-      }
-
-      openBtn.addEventListener('click', openApp);
+      openLink.hidden = false;
     })();
   </script>
 </body>
