@@ -17,4 +17,6 @@ regexes = [
   '''^profileEditBankTransferIbanSwift$''',
   # Synthetic TOTP setup key from the mocked admin 2FA browser test (commit 3f51abb).
   '''^KRSXG5CTMVRXEZLUKRSXG5CTMVRXEZLU$''',
+  # Secure-storage entry name for logouts waiting to be sent (AuthSessionStore).
+  '''^trip_pending_logouts_v1$''',
 ]

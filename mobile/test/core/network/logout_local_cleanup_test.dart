@@ -41,7 +41,7 @@ class _Repository implements AuthRepository {
   }
 
   @override
-  Future<void> logoutSession() async {
+  Future<void> logoutSession({String? pushToken}) async {
     if (fail) throw const ApiException('Offline', isNetworkError: true);
   }
 
@@ -50,6 +50,8 @@ class _Repository implements AuthRepository {
 }
 
 class _Push implements PushRegistrationService {
+  @override
+  Future<String?> currentDeviceToken() async => null;
   @override
   Future<void> unregisterCurrentDevice() async {}
   @override

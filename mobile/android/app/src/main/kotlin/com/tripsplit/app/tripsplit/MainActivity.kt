@@ -16,6 +16,7 @@ import io.flutter.plugin.common.MethodChannel
 class MainActivity : FlutterActivity() {
     companion object {
         private const val PUSH_CHANNEL = "app.splyto/push"
+        private const val WINDOW_CHANNEL = "app.splyto/window"
         private const val NOTIFICATIONS_PERMISSION_REQUEST_CODE = 13061
         const val PUSH_TAP_MARKER = "splyto_push_tap"
     }
@@ -76,6 +77,23 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Confirmations a link from another app can open (join a trip, add a
+        // friend) hide other apps' overlay windows while shown, so an overlay
+        // cannot trick the user into tapping Accept. Android 12+ only.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, WINDOW_CHANNEL)
+            .setMethodCallHandler { call, result ->
+                if (call.method != "setHideOverlayWindows") {
+                    result.notImplemented()
+                    return@setMethodCallHandler
+                }
+                val hide = call.argument<Boolean>("hide") == true
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    window.setHideOverlayWindows(hide)
+                    result.success(true)
+                } else {
+                    result.success(false)
+                }
+            }
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, PUSH_CHANNEL)
         channel.setMethodCallHandler { call, result ->
             when (call.method) {

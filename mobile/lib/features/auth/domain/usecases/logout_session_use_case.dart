@@ -5,7 +5,8 @@ class LogoutSessionUseCase {
 
   final AuthRepository _repository;
 
-  Future<void> call() {
-    return _repository.logoutSession();
+  /// [pushToken] is this device's push token, switched off by the server too.
+  Future<void> call({String? pushToken}) {
+    return _repository.logoutSession(pushToken: pushToken);
   }
 }

@@ -73,7 +73,7 @@ class RecordingApi extends Fake implements ApiClient {
   }
 
   @override
-  Future<void> revokeCurrentSession() async {
+  Future<void> revokeCurrentSession({String? pushToken}) async {
     revocations++;
   }
 }
@@ -81,6 +81,8 @@ class RecordingApi extends Fake implements ApiClient {
 class UnusedUploader extends Fake implements LegacyAvatarUploader {}
 
 class QuietPush extends Fake implements PushRegistrationService {
+  @override
+  Future<String?> currentDeviceToken() async => null;
   @override
   Future<void> unregisterCurrentDevice() async {}
   @override

@@ -47,7 +47,7 @@ class _Api implements ApiClient {
   }
 
   @override
-  Future<void> revokeCurrentSession() async {}
+  Future<void> revokeCurrentSession({String? pushToken}) async {}
 }
 
 class _Repository implements TripReportsRepository {
@@ -259,9 +259,8 @@ void main() {
         'mime_type': 'text/csv',
         'content_base64': base64Encode(utf8.encode('a;b')),
       });
-      final file = await ApiTripReportsRepository(
-        api,
-      ).exportTrip(tripId: 7, format: TripExportFormat.csv, locale: 'lv');
+      final file = await ApiTripReportsRepository(api)
+          .exportTrip(tripId: 7, format: TripExportFormat.csv, locale: 'lv');
       expect(api.path, contains('trip_export'));
       expect(api.query, {'format': 'csv', 'locale': 'lv'});
       expect(api.headers, {'X-Trip-Id': '7'});

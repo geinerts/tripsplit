@@ -9,7 +9,9 @@ abstract class ApiClient {
     Map<String, String>? headers,
   });
 
-  Future<void> revokeCurrentSession();
+  /// Ends the current session on the server. [pushToken], when given, is
+  /// switched off there too (docs/api/session-revocation.md).
+  Future<void> revokeCurrentSession({String? pushToken});
 }
 
 /// A request that is allowed to take long (AI receipt reading). Only the

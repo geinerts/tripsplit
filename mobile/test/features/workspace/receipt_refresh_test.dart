@@ -79,7 +79,7 @@ class _Api implements ApiClient {
   }
 
   @override
-  Future<void> revokeCurrentSession() async {}
+  Future<void> revokeCurrentSession({String? pushToken}) async {}
 }
 
 void main() {
@@ -165,9 +165,8 @@ void main() {
     ]) {
       repo.url = url;
       expect(
-        await WorkspaceController(
-          repo,
-        ).loadReceiptUri(tripId: 12, expenseId: 7),
+        await WorkspaceController(repo)
+            .loadReceiptUri(tripId: 12, expenseId: 7),
         isNull,
       );
     }
