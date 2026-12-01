@@ -6,6 +6,9 @@
 # Before running: in Cloudflare add DNS record A `staging` -> this server, proxied.
 # Run on the VPS after the production checkout has this file:
 #   sudo bash /var/www/splyto/scripts/setup_staging.sh
+# Start the staging database again from production's current structure (deletes all
+# staging accounts and data, nothing else):
+#   sudo bash /var/www/splyto/scripts/setup_staging.sh --rebuild-db
 #
 # Production is never read or changed, except that php8.3-fpm and nginx are
 # reloaded (graceful; running requests finish). Staging cannot read /etc/splyto,
@@ -13,6 +16,13 @@
 # Generated passwords are written only to root/staging-owned files, never printed.
 # Safe to run again: existing user, checkout, database, secrets and certificate are kept.
 set -euo pipefail
+
+REBUILD_DB=0
+case "${1:-}" in
+  '') ;;
+  --rebuild-db) REBUILD_DB=1 ;;
+  *) echo "Usage: setup_staging.sh [--rebuild-db]" >&2; exit 2 ;;
+esac
 
 HOST=staging.splyto.eu
 USER_NAME=splyto-staging
@@ -130,16 +140,42 @@ ENV
   unset db_pass migrator_pass
 fi
 
+# The structure comes from production, without any data: sql/schema.sql lags behind
+# the migrations (tables created by migrations or by code are missing there), so it
+# cannot reproduce production. Every migration in this checkout is then marked applied.
+prod_db=$(grep -m1 '^TRIP_DB_NAME=' /etc/splyto/splyto.env | cut -d= -f2- | tr -d "\"'")
+[[ $prod_db =~ ^[A-Za-z0-9_]+$ && $prod_db != "$DB_NAME" ]] || fail "Could not read the production database name."
+migrations_table=trip_schema_migrations
+structure() {
+  mysql_root -N -e "SELECT TABLE_NAME, COLUMN_NAME, COLUMN_TYPE, IS_NULLABLE, IFNULL(COLUMN_DEFAULT, 'NULL')
+    FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = '$1' AND TABLE_NAME <> '$migrations_table'
+    ORDER BY TABLE_NAME, ORDINAL_POSITION"
+}
+
+if [[ $REBUILD_DB == 1 ]]; then
+  say "Rebuilding $DB_NAME (staging data is deleted)"
+  mysql_root -e "DROP DATABASE IF EXISTS \`$DB_NAME\`; CREATE DATABASE \`$DB_NAME\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+fi
+
 tables=$(mysql_root -N -e "SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA='$DB_NAME'")
 if [[ $tables == 0 ]]; then
-  say "Schema from sql/schema.sql, then mark every migration as applied"
-  mysql_root "$DB_NAME" <"$APP_DIR/sql/schema.sql"
+  say "Structure of the production database (no data), then mark every migration as applied"
+  mysqldump --protocol=socket -uroot --no-data --skip-comments --skip-triggers --no-tablespaces \
+      --single-transaction --set-gtid-purged=OFF --ignore-table="$prod_db.$migrations_table" "$prod_db" \
+    | sed -E 's/ AUTO_INCREMENT=[0-9]+//' \
+    | mysql_root "$DB_NAME"
   as_staging TRIP_ENV_FILE="$ENV_FILE" TRIP_MIGRATION_CREDENTIALS_FILE="$MIGRATOR_CNF" \
-    php "$APP_DIR/scripts/run_migrations.php" --baseline
+    php "$APP_DIR/scripts/run_migrations.php" --baseline >/dev/null
 else
   say "Pending migrations"
   as_staging TRIP_ENV_FILE="$ENV_FILE" TRIP_MIGRATION_CREDENTIALS_FILE="$MIGRATOR_CNF" \
     php "$APP_DIR/scripts/run_migrations.php"
+fi
+
+if diff <(structure "$prod_db") <(structure "$DB_NAME") >/dev/null; then
+  echo "Staging tables and columns match production."
+else
+  echo "Note: staging tables or columns differ from production (expected after a branch with new migrations; use --rebuild-db to start again)."
 fi
 
 say "PHP pool"
