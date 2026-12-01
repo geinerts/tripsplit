@@ -71,6 +71,28 @@ class AppFlow {
     await tester.pump(_step);
     await tester.enterText(finder.first, text);
     await tester.pump(_step);
+    final field = tester.widgetList<EditableText>(
+      find.descendant(of: finder.first, matching: find.byType(EditableText)),
+    );
+    if (field.isNotEmpty && field.first.controller.text != text) {
+      _fail(step, 'the text did not stay in the field');
+    }
+  }
+
+  /// From a fresh install: past the guide and the intro to the sign-in form.
+  Future<void> reachSignIn(AppLocalizations t) async {
+    final skip = find.text(t.quickStartSkip);
+    final introSignIn = find.text(t.authIntroSignIn);
+    final emailField = find.byKey(const ValueKey(AppTestKeys.loginEmailField));
+    while (true) {
+      final seen = await waitForAny([
+        emailField,
+        introSignIn,
+        skip,
+      ], step: 'app start');
+      if (seen == 0) return;
+      await tap(seen == 1 ? introSignIn : skip, step: 'past the intro');
+    }
   }
 
   /// From a fresh install: past the guide and the intro to the signed-in shell.
@@ -95,6 +117,10 @@ class AppFlow {
       if (seen == 0) return;
       if (seen == 1) break;
       await tap(seen == 2 ? introSignIn : skip, step: 'past the intro');
+    }
+    // The sign-in sheet slides in; typing during the animation can be lost.
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(_step);
     }
     await enterText(emailField, email, step: 'email');
     await enterText(

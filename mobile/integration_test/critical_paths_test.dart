@@ -52,6 +52,7 @@ void main() {
       step: 'save trip',
     );
     await flow.waitFor(flow.shownText(tripName), step: 'trip is created');
+    await flow.tap(flow.shownText(tripName), step: 'open the trip');
 
     // Add an expense to it.
     await flow.openAddExpense(t);
