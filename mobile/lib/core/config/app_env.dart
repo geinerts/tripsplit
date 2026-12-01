@@ -8,7 +8,7 @@ class AppEnv {
     required this.monitoringDsn,
     required this.monitoringEnvironment,
     required this.releaseChannel,
-    required this.monitoringTraceSampleRate,
+    this.monitoringTraceSampleRateRaw = '0.0',
   });
 
   final String apiBaseUrl;
@@ -19,9 +19,18 @@ class AppEnv {
   final String monitoringDsn;
   final String monitoringEnvironment;
   final String releaseChannel;
-  final double monitoringTraceSampleRate;
+  final String monitoringTraceSampleRateRaw;
 
-  static final AppEnv current = AppEnv(
+  double get monitoringTraceSampleRate =>
+      double.tryParse(monitoringTraceSampleRateRaw.trim()) ?? 0.0;
+
+  /// Build settings from `--dart-define` / `--dart-define-from-file`.
+  ///
+  /// Must stay `const`: `String.fromEnvironment` is only read at compile time in
+  /// a const context. Outside one, every build (debug and release) got the
+  /// defaults: release builds had no Sentry DSN, and a debug build with the
+  /// staging define file still talked to production.
+  static const AppEnv current = AppEnv(
     apiBaseUrl: String.fromEnvironment(
       'TRIPSPLIT_API_BASE_URL',
       defaultValue: 'https://splyto.eu',
@@ -42,8 +51,7 @@ class AppEnv {
     ),
     googleServerClientId: String.fromEnvironment(
       'TRIPSPLIT_GOOGLE_SERVER_CLIENT_ID',
-      defaultValue:
-          '126032869696-qvttfvd5p8sq0js3mms0kqfnbpbig0mm.apps.googleusercontent.com',
+      defaultValue: '126032869696-qvttfvd5p8sq0js3mms0kqfnbpbig0mm.apps.googleusercontent.com',
     ),
     monitoringDsn: String.fromEnvironment(
       'TRIPSPLIT_SENTRY_DSN',
@@ -57,15 +65,9 @@ class AppEnv {
       'TRIPSPLIT_RELEASE_CHANNEL',
       defaultValue: 'dev',
     ),
-    monitoringTraceSampleRate: _monitoringTraceSampleRateFromEnvironment(),
-  );
-
-  static double _monitoringTraceSampleRateFromEnvironment() {
-    const raw = String.fromEnvironment(
+    monitoringTraceSampleRateRaw: String.fromEnvironment(
       'TRIPSPLIT_MONITORING_TRACE_SAMPLE_RATE',
       defaultValue: '0.0',
-    );
-    final parsed = double.tryParse(raw.trim());
-    return parsed ?? 0.0;
-  }
+    ),
+  );
 }
