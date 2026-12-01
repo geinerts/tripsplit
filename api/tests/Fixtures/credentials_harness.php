@@ -11,6 +11,7 @@ require __DIR__ . '/../../lib/actions/email_verification_actions.php';
 foreach (['AUTH_ACCESS_TOKEN_SECRET' => str_repeat('synthetic-credentials-only-', 3),
     'AUTH_ACCESS_TOKEN_TTL_SEC' => 900, 'AUTH_REFRESH_TOKEN_TTL_SEC' => 2592000,
     'RATE_LIMIT_LOGIN_IP_MAX' => 20, 'RATE_LIMIT_LOGIN_EMAIL_MAX' => 5,
+    'RATE_LIMIT_LOGIN_EMAIL_BACKSTOP_MAX' => 50,
     'RATE_LIMIT_LOGIN_WINDOW_SEC' => 300, 'RATE_LIMIT_TRIP_WRITE_USER_MAX' => 20,
     'RATE_LIMIT_TRIP_WRITE_WINDOW_SEC' => 300] as $name => $value) {
     define($name, $value);
@@ -87,6 +88,7 @@ function bearer_access_token_from_header(): string { return $GLOBALS['accessToke
 function client_ip_address(): string { return '192.0.2.1'; }
 function enforce_rate_limit(PDO $pdo, string $scope, ...$args): void {
     $GLOBALS['rates'][] = $scope;
+    $GLOBALS['rateKeys'][] = [$scope, (string) ($args[0] ?? ''), (int) ($args[1] ?? 0)];
     if (($GLOBALS['rejectRateScope'] ?? '') === $scope) {
         json_out(['ok' => false, 'error' => 'Too many requests. Try again later.'], 429);
     }

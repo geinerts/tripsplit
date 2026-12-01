@@ -18,6 +18,12 @@ are unchanged; existing clients can exchange a still-valid refresh token.
   this right after a password change.
 - Logout invalidates access bound to the submitted refresh row. Session-limit
   eviction also invalidates access belonging to the evicted row.
+- `logout_session` (added 2026-12-01) accepts an optional `push_token` next to
+  `refresh_token`. When it belongs to the account that owns the refresh row, it
+  is switched off, so the device stops receiving that account's pushes even if
+  the app's separate `unregister_push_token` call failed. The owner is found
+  whatever the row's state, so an app can repeat a logout whose answer it never
+  received. The answer is still always `{"ok": true}`; older apps omit the field.
 - Refresh rotates the row and invalidates the preceding access token. Mobile
   clients already serialize refresh and retry an unauthorized request.
 - Authenticated credential changes recheck the session after locking the user,

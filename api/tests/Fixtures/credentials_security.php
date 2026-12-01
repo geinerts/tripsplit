@@ -71,6 +71,7 @@ echo json_encode(['has_password' => user_password_capability($pdo, 1),
     'other_session_active' => $sessions === [] ? false : $sessions[2]['revoked_at'] === null,
     'new_password_matches' => password_verify('New-password-456', (string) $afterUser['password_hash']),
     'email' => $afterUser['email'], 'verified' => !empty($afterUser['email_verified_at']),
-    'mail_count' => count($mail), 'rates' => $rates, 'database_error' => $databaseError,
+    'mail_count' => count($mail), 'rates' => $rates, 'rate_keys' => $GLOBALS['rateKeys'] ?? [],
+    'database_error' => $databaseError,
     'transaction_open' => $pdo->inTransaction()
 ], JSON_THROW_ON_ERROR);

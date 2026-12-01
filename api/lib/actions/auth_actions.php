@@ -303,11 +303,20 @@ function login_action(): void
         RATE_LIMIT_LOGIN_IP_MAX,
         RATE_LIMIT_LOGIN_WINDOW_SEC
     );
+    // Per email and address, so someone else trying an email cannot lock its
+    // owner out of password sign-in; the per-email backstop is much higher.
+    enforce_rate_limit(
+        $pdo,
+        'login_email_ip',
+        $email . '|' . client_ip_address(),
+        RATE_LIMIT_LOGIN_EMAIL_MAX,
+        RATE_LIMIT_LOGIN_WINDOW_SEC
+    );
     enforce_rate_limit(
         $pdo,
         'login_email',
         $email,
-        RATE_LIMIT_LOGIN_EMAIL_MAX,
+        RATE_LIMIT_LOGIN_EMAIL_BACKSTOP_MAX,
         RATE_LIMIT_LOGIN_WINDOW_SEC
     );
     $usersTable = table_name('users');
@@ -512,10 +521,37 @@ function logout_session_action(): void
         RATE_LIMIT_REFRESH_TOKEN_MAX,
         RATE_LIMIT_REFRESH_WINDOW_SEC
     );
-    revoke_refresh_token($pdo, $refreshToken);
+    logout_refresh_session(
+        $pdo,
+        $refreshToken,
+        normalize_push_token_value((string) ($body['push_token'] ?? ''))
+    );
 
     // Always return the same response so this endpoint cannot reveal token validity.
     json_out(['ok' => true]);
+}
+
+/**
+ * Ends the session of $refreshToken and, when the app sends its push token,
+ * switches that token off if it belongs to the same account, so a signed-out
+ * device stops receiving that account's pushes even if the app's own
+ * unregister call failed (docs/api/session-revocation.md). The owner is found
+ * whatever the session's state, so the app can repeat a logout whose answer
+ * it never received.
+ */
+function logout_refresh_session(PDO $pdo, string $refreshToken, string $pushToken): void
+{
+    $ownerId = 0;
+    if ($pushToken !== '' && refresh_token_is_well_formed($refreshToken)) {
+        $owner = $pdo->prepare('SELECT user_id FROM ' . table_name('refresh_tokens')
+            . ' WHERE token_hash = :hash LIMIT 1');
+        $owner->execute(['hash' => hash('sha256', strtolower(trim($refreshToken)))]);
+        $ownerId = (int) ($owner->fetchColumn() ?: 0);
+    }
+    revoke_refresh_token($pdo, $refreshToken);
+    if ($ownerId > 0) {
+        unregister_user_push_token($pdo, $ownerId, $pushToken);
+    }
 }
 
 function set_credentials_action(): void

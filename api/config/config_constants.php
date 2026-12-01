@@ -67,6 +67,9 @@ define('RATE_LIMIT_REGISTER_PROOF_IP_MAX', env_int('TRIP_RATE_LIMIT_REGISTER_PRO
 define('RATE_LIMIT_REGISTER_PROOF_TOKEN_MAX', env_int('TRIP_RATE_LIMIT_REGISTER_PROOF_TOKEN_MAX', 80));
 define('RATE_LIMIT_LOGIN_IP_MAX', env_int('TRIP_RATE_LIMIT_LOGIN_IP_MAX', 60));
 define('RATE_LIMIT_LOGIN_EMAIL_MAX', env_int('TRIP_RATE_LIMIT_LOGIN_EMAIL_MAX', 20));
+// Password login per email from any address: a high backstop against guessing
+// spread over many addresses. The normal limit is per email and address.
+define('RATE_LIMIT_LOGIN_EMAIL_BACKSTOP_MAX', env_int('TRIP_RATE_LIMIT_LOGIN_EMAIL_BACKSTOP_MAX', 200));
 define('RATE_LIMIT_REFRESH_IP_MAX', env_int('TRIP_RATE_LIMIT_REFRESH_IP_MAX', 120));
 define('RATE_LIMIT_REFRESH_TOKEN_MAX', env_int('TRIP_RATE_LIMIT_REFRESH_TOKEN_MAX', 80));
 define('RATE_LIMIT_UPLOAD_IP_MAX', env_int('TRIP_RATE_LIMIT_UPLOAD_IP_MAX', 80));

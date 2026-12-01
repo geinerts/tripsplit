@@ -88,7 +88,7 @@ python3 scripts/backup_retention.py --root /var/backups/splyto --database splyto
 For an authorized one-off cleanup, use the existing backup job's lock and `--apply`:
 
 ```sh
-flock -n /tmp/splyto_backup.lock python3 scripts/backup_retention.py --root /var/backups/splyto --database splyto --days 14 --apply
+flock -n /run/lock/splyto/splyto_backup.lock python3 scripts/backup_retention.py --root /var/backups/splyto --database splyto --days 14 --apply
 ```
 
 Do not run this concurrently with a restore that is reading expired copies.
