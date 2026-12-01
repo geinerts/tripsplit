@@ -294,9 +294,8 @@ class InviteDeepLinkParser {
     if (_looksLikeInviteCode(raw)) {
       return raw;
     }
-    final tagged = RegExp(
-      r'^[a-z0-9][a-z0-9-]*-([a-z0-9]{10})$',
-    ).firstMatch(raw);
+    final tagged = RegExp(r'^[a-z0-9][a-z0-9-]*-([a-z0-9]{10})$')
+        .firstMatch(raw);
     final code = (tagged?.group(1) ?? '').trim();
     if (_looksLikeInviteCode(code)) {
       return code;
@@ -365,9 +364,8 @@ class FriendLinkCodec {
     if (mixed < 0) {
       return null;
     }
-    final expectedChecksum = _encodeBase32(
-      _checksum(mixed),
-    ).padLeft(2, _alphabet[0]);
+    final expectedChecksum = _encodeBase32(_checksum(mixed))
+        .padLeft(2, _alphabet[0]);
     if (checksum != expectedChecksum) {
       return null;
     }
@@ -465,6 +463,14 @@ class InviteDeepLinkController {
 
   Future<Uri?> _initialLink() =>
       _initialLinkRead ??= _appLinks.getInitialLink();
+
+  /// Forgets links waiting for sign-in, so a link opened by one account is
+  /// not replayed to the next account that signs in on this device.
+  void clearPending() {
+    _pendingInviteCode = null;
+    _pendingFriendTarget = null;
+    _pendingFriendLinkToken = null;
+  }
 
   String? consumePendingInviteCode() {
     final value = _pendingInviteCode;

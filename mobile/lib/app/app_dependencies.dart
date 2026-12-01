@@ -261,6 +261,7 @@ class AppDependencies {
       avatarUploader,
       pushRegistrationService,
       () async {
+        inviteDeepLinkController.clearPending();
         tripsController.clearTripsCache();
         friendsController.clearSnapshotCache();
         quickSplitsController.clear();
