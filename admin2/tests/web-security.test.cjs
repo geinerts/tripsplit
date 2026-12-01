@@ -9,7 +9,7 @@ const vm = require('node:vm');
 const { execFileSync } = require('node:child_process');
 const root = path.resolve(__dirname, '../..');
 
-function landing(file, query, android = false, renderedHtml) {
+function landing(file, query, platform = 'ios', renderedHtml) {
   const html = renderedHtml ?? fs.readFileSync(path.join(root, file), 'utf8');
   const elements = new Map();
   const listeners = {};
@@ -31,11 +31,12 @@ function landing(file, query, android = false, renderedHtml) {
     addEventListener(type, fn) { listeners[type] = fn; },
   };
   vm.runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1], {
-    window, document, navigator: { userAgent: android ? 'Android' : 'iPhone' },
+    window, document,
+    navigator: { userAgent: { ios: 'iPhone', android: 'Android', desktop: 'Macintosh' }[platform] },
     URLSearchParams, encodeURIComponent,
   });
   return {
-    html, document, listeners, timers, navigations, button: element('openAppBtn'),
+    html, document, listeners, timers, navigations, link: element('openAppLink'),
     tick() {
       const next = timers.entries().next().value;
       if (next) { timers.delete(next[0]); next[1](); }
@@ -52,23 +53,24 @@ function renderPhpScript(file, value, valid = true) {
     $appQuery = $fixture['value'];
     $inviteForApp = $fixture['value'];
     $hasInvite = $fixture['valid'];
+    $isValid = $fixture['valid'];
     eval('?>' . $fixture['script']);
   `], { input: JSON.stringify({ script, value, valid }), encoding: 'utf8' });
 }
 
-for (const file of ['friend.html', 'invite.html']) {
-  test(`${file}: deployed HTML copy stays synchronized`, () => {
-    assert.equal(fs.readFileSync(path.join(root, 'html', file), 'utf8'),
-      fs.readFileSync(path.join(root, file), 'utf8'));
-  });
-}
+const PLAY = 'https://play.google.com/store/apps/details?id=com.tripsplit.app.tripsplit';
+const sample = file => (file === 'friend.php' ? 'code=ABCDEFGHIJKLMNOPQRSTUVWX' : 'trip-abcdefghij');
+const appPath = (file, value) => (file === 'friend.php'
+  ? `/friend?${value}` : `/invite?invite=${encodeURIComponent(value)}`);
 
 for (const file of ['friend.php', 'invite.php']) {
-  test(`${file}: rendered empty script never launches`, () => {
-    const page = landing(file, '', false, renderPhpScript(file, ''));
-    page.button.click();
-    assert.equal(page.timers.size, 0);
-    assert.deepEqual(page.navigations, []);
+  test(`${file}: no link, no open button, nothing navigates`, () => {
+    for (const platform of ['ios', 'android']) {
+      const page = landing(file, '', platform, renderPhpScript(file, ''));
+      assert.equal(page.link.hidden, undefined);
+      assert.equal(page.link.href, undefined);
+      assert.deepEqual(page.navigations, []);
+    }
   });
 
   test(`${file}: PHP JSON cannot terminate the script element`, () => {
@@ -76,91 +78,41 @@ for (const file of ['friend.php', 'invite.php']) {
     const rendered = renderPhpScript(file, payload);
     assert.equal((rendered.match(/<\/script>/gi) || []).length, 1);
     assert.equal((rendered.match(/<script>/gi) || []).length, 1);
-    const page = landing(file, '', false, rendered);
-    page.button.click();
-    assert.ok(page.navigations[0].endsWith(file === 'friend.php' ? payload : encodeURIComponent(payload)));
+    const page = landing(file, '', 'ios', rendered);
+    assert.equal(page.link.href, `https://www.splyto.eu${appPath(file, payload)}`);
   });
 
-  for (const android of [false, true]) {
-    test(`${file}: actual rendered timers cancel on click, app handoff and page exit (${android ? 'Android' : 'iOS'})`, () => {
-      const page = landing(file, '', android, renderPhpScript(file,
-        file === 'friend.php' ? 'code=ABCDEFGHIJKLMNOPQRSTUVWX' : 'trip-abcdefghij'));
-      page.button.click();
-      page.button.click();
-      assert.equal(page.timers.size, 1);
-      assert.equal(page.navigations.length, 2);
-      assert.match(page.navigations[0], android ? /^intent:\/\// : /^splyto:\/\//);
-      page.document.hidden = true;
-      page.listeners.visibilitychange();
-      page.document.hidden = false;
-      page.tick();
-      assert.equal(page.navigations.length, 2);
-      page.button.click();
-      page.tick();
-      assert.match(page.navigations.at(-1), android ? /^splyto:\/\// : /^tripsplit:\/\//);
-      page.button.click();
-      page.listeners.pagehide();
-      assert.equal(page.timers.size, 0);
-      page.document.hidden = true;
-      page.button.click();
-      assert.equal(page.timers.size, 0);
-    });
-  }
-}
-
-for (const file of ['friend.php', 'invite.php']) {
-  test(`${file}: without the app the page waits for a tap`, () => {
-    const page = landing(file, '', false, renderPhpScript(file,
-      file === 'friend.php' ? 'code=ABCDEFGHIJKLMNOPQRSTUVWX' : 'trip-abcdefghij'));
-    assert.equal(page.timers.size, 0);
+  test(`${file}: iOS opens the app through a verified www link`, () => {
+    const page = landing(file, '', 'ios', renderPhpScript(file, sample(file)));
+    assert.equal(page.link.hidden, false);
+    assert.equal(page.link.href, `https://www.splyto.eu${appPath(file, sample(file))}`);
     assert.deepEqual(page.navigations, []);
   });
+
+  test(`${file}: Android names the app package and falls back to Play`, () => {
+    const page = landing(file, '', 'android', renderPhpScript(file, sample(file)));
+    assert.equal(page.link.hidden, false);
+    assert.equal(page.link.href, `intent://splyto.eu${appPath(file, sample(file))}`
+      + `#Intent;scheme=https;package=com.tripsplit.app.tripsplit;S.browser_fallback_url=${encodeURIComponent(PLAY)};end`);
+  });
+
+  test(`${file}: a computer gets no open button`, () => {
+    const page = landing(file, '', 'desktop', renderPhpScript(file, sample(file)));
+    assert.equal(page.link.hidden, undefined);
+    assert.equal(page.link.href, undefined);
+  });
+
+  test(`${file}: never hands a link to a custom URL scheme`, () => {
+    const source = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.doesNotMatch(source, /splyto:\/\/|tripsplit:\/\/|scheme=splyto|scheme=tripsplit/);
+  });
 }
 
-test('invite.php: nonempty invalid invite never auto-launches', () => {
-  const page = landing('invite.php', '', false, renderPhpScript('invite.php', 'invalid-invite', false));
-  page.button.click();
-  assert.equal(page.timers.size, 0);
-  assert.deepEqual(page.navigations, []);
+test('invite.php: an invalid invite shows no open button', () => {
+  const page = landing('invite.php', '', 'ios', renderPhpScript('invite.php', 'invalid-invite', false));
+  assert.equal(page.link.hidden, undefined);
+  assert.equal(page.link.href, undefined);
 });
-
-for (const file of ['friend.html', 'invite.html']) {
-  test(`${file}: missing link is disabled and never navigates`, () => {
-    const page = landing(file, '');
-    assert.equal(page.button.disabled, true);
-    page.button.click();
-    assert.equal(page.timers.size, 0);
-    assert.deepEqual(page.navigations, []);
-    assert.match(page.html, /name="referrer" content="no-referrer"/);
-  });
-
-  for (const android of [false, true]) {
-    test(`${file}: encoded parameters and cancellable fallback (${android ? 'Android' : 'iOS'})`, () => {
-      const payload = `abc'\"<&;#Intent;scheme=evil;end`;
-      const key = file === 'friend.html' ? 'friend_token' : 'invite';
-      const page = landing(file, `?${key}=${encodeURIComponent(payload)}`, android);
-      assert.equal(page.button.disabled, false);
-      // Manual clicks cancel the pending automatic open; repeated clicks leave one fallback.
-      page.button.click();
-      page.button.click();
-      assert.equal(page.timers.size, 1);
-      assert.equal(page.navigations.length, 2);
-      assert.ok(page.navigations[0].includes(encodeURIComponent(payload)));
-      assert.match(page.navigations[0], android ? /^intent:\/\// : /^splyto:\/\//);
-      page.document.hidden = true;
-      page.listeners.visibilitychange();
-      page.document.hidden = false;
-      page.tick();
-      assert.equal(page.navigations.length, 2);
-      page.button.click();
-      page.tick();
-      assert.match(page.navigations.at(-1), android ? /^splyto:\/\// : /^tripsplit:\/\//);
-      page.button.click();
-      page.listeners.pagehide();
-      assert.equal(page.timers.size, 0);
-    });
-  }
-}
 
 test('admin actions render and operate under CSP without executing untrusted data', async () => {
   const { chromium } = require('playwright');

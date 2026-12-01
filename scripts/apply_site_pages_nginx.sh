@@ -130,6 +130,11 @@ expect "https://splyto.eu/terms.html?$BUST" "301 https://splyto.eu/terms?$BUST"
 expect "https://splyto.eu/index.html?$BUST" "301 https://splyto.eu/?$BUST"
 expect "https://splyto.eu/no-such-page-$STAMP" "404 "
 expect "https://splyto.eu/api/api.php?action=me" "401 "
+expect "https://splyto.eu/invite.html?invite=x$STAMP" "301 https://splyto.eu/invite?invite=x$STAMP"
+expect "https://splyto.eu/friend.html?code=x$STAMP" "301 https://splyto.eu/friend?code=x$STAMP"
+# App-link verification must answer on www without a redirect.
+expect "https://www.splyto.eu/.well-known/apple-app-site-association" "200 "
+expect "https://www.splyto.eu/.well-known/assetlinks.json" "200 "
 
 # www may be served by another server block; then it is only reported.
 WWW=$(status "https://www.splyto.eu/privacy")

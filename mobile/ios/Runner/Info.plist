@@ -54,8 +54,6 @@
 			<string>com.tripsplit.app.tripsplit</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>tripsplit</string>
-				<string>splyto</string>
 				<string>com.googleusercontent.apps.126032869696-dj2bor37gpjsa899va14ab59hl0080rt</string>
 			</array>
 		</dict>
