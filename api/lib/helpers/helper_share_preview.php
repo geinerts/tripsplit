@@ -1133,8 +1133,10 @@ function share_draw_light_avatar($image, string $displayName, string $avatarPath
 function share_render_friend_qr_card(string $friendUrl, array $friendMeta = [])
 {
     // Same look as the quick split card. WhatsApp's small card keeps only the middle 630 px,
-    // so the name, photo and "Add me on SPLYTO" all sit there. The link itself adds the
-    // friend, so the preview needs no QR code ($friendUrl is kept for older callers).
+    // so the photo, name and logo all sit there. The call to action is in the page title
+    // under the image ("Add <name> on Splyto"), so the image carries no words of its own.
+    // The link itself adds the friend, so the preview needs no QR code ($friendUrl is kept
+    // for older callers).
     $image = share_create_canvas();
     $background = @imagecreatefrompng(__DIR__ . '/../../assets/share/quick-split-card-bg.png');
     if ($background) {
@@ -1154,18 +1156,17 @@ function share_render_friend_qr_card(string $friendUrl, array $friendMeta = [])
     $ink = share_hex_color($image, '#0B1220');
     $center = 600;
     $name = $displayName;
-    while (mb_strlen($name) > 1 && share_inter_width($name, 30, 600) > 540) {
+    $nameSize = 40;
+    while (mb_strlen($name) > 1 && share_inter_width($name . ($name !== $displayName ? '…' : ''), $nameSize, 600) > 540) {
         $name = rtrim(mb_substr($name, 0, -1));
     }
     if ($name !== $displayName) {
         $name .= '…';
     }
 
-    share_draw_light_avatar($image, $displayName, $avatarPath, $center, 150, 132);
-    imagettftext($image, 30, 0, $center - (int) (share_inter_width($name, 30, 600) / 2), 278, $ink, share_inter_font(600), $name);
-    $addMe = 'Add me on';
-    imagettftext($image, 56, 0, $center - (int) (share_inter_width($addMe, 56, 700) / 2), 384, $ink, share_inter_font(700), $addMe);
-    share_draw_logo($image, $center - 150, 418, 300, false);
+    share_draw_light_avatar($image, $displayName, $avatarPath, $center, 186, 190);
+    imagettftext($image, $nameSize, 0, $center - (int) (share_inter_width($name, $nameSize, 600) / 2), 364, $ink, share_inter_font(600), $name);
+    share_draw_logo($image, $center - 170, 400, 340, false);
     return $image;
 }
 

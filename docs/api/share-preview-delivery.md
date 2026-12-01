@@ -56,3 +56,10 @@ cards per client IP per minute (`share_image_render` in the request limiter). Ov
 limit, or when the limiter is unavailable, it answers with the ready-made
 `site/images/share/splyto-share-v2.jpg` (1200 x 630, cached 60 s) instead of drawing.
 Quick split cards keep their own view limit. Card URLs and query fields are unchanged.
+
+## Friend card without words (1 December 2026)
+
+Chat apps show the page title ("Add <name> on Splyto") under the image, so "Add me on" in
+the image repeated it. The friend card now shows only a larger photo or initials, the name
+and the logo, still inside the middle 630 pixels. Preview URLs use `myqr7`, so chat apps
+fetch the new image. The page title, card URL and query fields are unchanged.
