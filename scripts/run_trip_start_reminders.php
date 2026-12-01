@@ -36,5 +36,7 @@ foreach (['dry_run', 'dates_available', 'trips', 'sent', 'skipped', 'errors'] as
     echo '  ' . $key . ': ' . (is_bool($value) ? ($value ? 'yes' : 'no') : (string) $value) . "\n";
 }
 foreach ($result['rows'] as $row) {
-    echo '  - trip_id=' . $row['trip_id'] . ' user_id=' . $row['user_id'] . ' ' . $row['body'] . "\n";
+    // The body holds a trip name a user chose.
+    echo '  - trip_id=' . $row['trip_id'] . ' user_id=' . $row['user_id'] . ' '
+        . ops_terminal_text((string) $row['body']) . "\n";
 }

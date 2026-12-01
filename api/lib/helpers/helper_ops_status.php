@@ -141,3 +141,19 @@ function ops_deployed_commit(string $appRoot): ?string
     }
     return null;
 }
+
+/**
+ * Text from the database or from users, made safe to print on an operator's
+ * terminal: control characters (escape sequences, carriage returns, C1 codes)
+ * become '?', so a name cannot move the cursor, rewrite earlier lines or
+ * change the terminal.
+ */
+function ops_terminal_text(string $text): string
+{
+    $clean = preg_replace('/[\x{0000}-\x{001F}\x{007F}-\x{009F}]/u', '?', $text);
+    if ($clean !== null) {
+        return $clean;
+    }
+    // Not valid UTF-8: replace the raw control bytes instead.
+    return (string) preg_replace('/[\x00-\x1F\x7F]/', '?', $text);
+}

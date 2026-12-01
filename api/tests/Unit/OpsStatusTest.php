@@ -64,4 +64,12 @@ final class OpsStatusTest extends TestCase
         file_put_contents($this->dir . '/backup.json', '{not json');
         self::assertSame('unknown', $this->states(time())['backup']);
     }
+
+    public function test_terminal_text_drops_control_sequences(): void
+    {
+        self::assertSame('Rīga trip', ops_terminal_text('Rīga trip'));
+        self::assertSame('?[2J?]0;owned??Lisbon', ops_terminal_text("\e[2J\e]0;owned\x07\rLisbon"));
+        self::assertSame('a?b', ops_terminal_text("a\u{009B}b"));
+        self::assertSame("bad?\xFF", ops_terminal_text("bad\x1B\xFF"));
+    }
 }
