@@ -43,6 +43,20 @@ no longer be revoked; there is no re-encryption tool.
 Run `sql/migrations/2026-11-05-add-social-provider-token.sql` before relying on this.
 Until then the column is absent and the feature is off.
 
+## Google in app builds after 1.1.1 (202612011)
+
+The app uses google_sign_in 7, which separates signing in from authorizing
+access to Google data. The app only signs in, so it sends the Google ID token
+and no `authorization_code` for Google: requesting the server auth code now
+needs a separate authorization step that can show a second Google consent
+screen, and the server only used it to revoke access on account deletion.
+Apple still sends its code, and Apple revocation is unchanged.
+
+Effects: Google tokens already stored are still revoked on deletion; Google
+users who sign in with a newer app get no stored token, and can remove Splyto's
+access in their Google account. The request contract is unchanged, because the
+field was always optional.
+
 ## Limits
 
 - Accounts that signed in before this change have no stored token until their next

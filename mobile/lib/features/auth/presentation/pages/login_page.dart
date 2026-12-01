@@ -2,9 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import '../../../../app/locale/app_locale_picker.dart';
@@ -20,6 +18,7 @@ import '../../../../core/ui/app_components.dart';
 import '../../../../core/ui/responsive.dart';
 import '../../../../core/ui/splyto_illustration.dart';
 import '../../../../core/ui/test_keys.dart';
+import '../../data/datasources/google_identity_source.dart';
 import '../../domain/entities/auth_user.dart';
 import '../controllers/auth_controller.dart';
 
