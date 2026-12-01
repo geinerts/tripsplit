@@ -8169,6 +8169,36 @@ abstract class AppLocalizations {
   /// **'Pages added from the PDF: {added} of {total}.'**
   String receiptPdfPagesAdded(int added, int total);
 
+  /// No description provided for @appUpdateRequiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Splyto'**
+  String get appUpdateRequiredTitle;
+
+  /// No description provided for @appUpdateRequiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of Splyto is no longer supported. Update the app to keep using it. Your trips and expenses are safe.'**
+  String get appUpdateRequiredBody;
+
+  /// No description provided for @appUpdateRecommendedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of Splyto is available.'**
+  String get appUpdateRecommendedBody;
+
+  /// No description provided for @appUpdateAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get appUpdateAction;
+
+  /// No description provided for @appUpdateLaterAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get appUpdateLaterAction;
+
   /// No description provided for @receiptPhotoAccessDenied.
   ///
   /// In en, this message translates to:

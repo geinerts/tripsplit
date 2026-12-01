@@ -33,5 +33,6 @@ require_once __DIR__ . '/actions/feature_flags_actions.php';
 require_once __DIR__ . '/actions/receipt_scan_actions.php';
 require_once __DIR__ . '/actions/trip_reports_actions.php';
 require_once __DIR__ . '/actions/analytics_actions.php';
+require_once __DIR__ . '/actions/app_status_actions.php';
 
 require_once __DIR__ . '/http/action_router.php';

@@ -4450,6 +4450,21 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
+  String get appUpdateRequiredTitle => 'Atjaunini Splyto';
+
+  @override
+  String get appUpdateRequiredBody => 'Šī Splyto versija vairs netiek atbalstīta. Atjaunini lietotni, lai turpinātu to lietot. Tavi ceļojumi un izdevumi ir drošībā.';
+
+  @override
+  String get appUpdateRecommendedBody => 'Ir pieejama jauna Splyto versija.';
+
+  @override
+  String get appUpdateAction => 'Atjaunināt';
+
+  @override
+  String get appUpdateLaterAction => 'Vēlāk';
+
+  @override
   String get receiptPhotoAccessDenied => 'Iestatījumos atļauj Splyto piekļuvi kamerai vai fotoattēliem un mēģini vēlreiz.';
 
   @override

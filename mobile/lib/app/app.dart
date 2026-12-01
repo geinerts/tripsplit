@@ -1,4 +1,5 @@
 import '../core/ui/trip_cover_image.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -13,6 +14,7 @@ import 'locale/app_locale_controller.dart';
 import 'router/app_router.dart';
 import 'theme/theme_mode_scope.dart';
 import 'theme/app_theme.dart';
+import '../core/app_update/app_update_gate.dart';
 import '../core/ui/app_background.dart';
 import '../core/ui/app_keyboard_dismissal.dart';
 
@@ -59,6 +61,14 @@ class _TripSplitAppState extends State<TripSplitApp>
     unawaited(widget.dependencies.themeModeController.load());
     unawaited(widget.dependencies.localeController.load());
     widget.dependencies.inviteDeepLinkController.start();
+    unawaited(widget.dependencies.appUpdateChecker?.start());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(widget.dependencies.appUpdateChecker?.check());
+    }
   }
 
   @override
@@ -96,12 +106,16 @@ class _TripSplitAppState extends State<TripSplitApp>
                 if (child == null) {
                   return const SizedBox.shrink();
                 }
-                return TripImageCacheScope(
+                final app = TripImageCacheScope(
                   cache: widget.dependencies.tripImageCache,
                   child: AppKeyboardDismissal(
                     child: AppBackground(child: child),
                   ),
                 );
+                final updates = widget.dependencies.appUpdateChecker;
+                return updates == null
+                    ? app
+                    : AppUpdateGate(checker: updates, child: app);
               },
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: const [
