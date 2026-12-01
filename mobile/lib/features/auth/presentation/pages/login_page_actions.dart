@@ -166,42 +166,21 @@ extension _LoginPageActions on _LoginPageState {
   Future<_SocialAuthCredential> _signInWithGoogle() async {
     // Messages are read before the sign-in sheet, while the page is mounted.
     final t = context.l10n;
-    final env = AppEnv.current;
-    final serverClientId = env.googleServerClientId.trim();
-
-    final googleSignIn = GoogleSignIn(
-      scopes: const ['email', 'profile'],
-      serverClientId: serverClientId.isNotEmpty ? serverClientId : null,
-    );
-
     try {
-      final account = await googleSignIn.signIn();
-      if (account == null) {
-        throw _SocialAuthCancelled();
-      }
-
-      final auth = await account.authentication;
-      final idToken = (auth.idToken ?? '').trim();
-      if (idToken.isEmpty) {
+      final google = await GoogleIdentitySource.signIn(
+        serverClientId: AppEnv.current.googleServerClientId,
+      );
+      if (google.idToken.isEmpty) {
         throw StateError(t.authGoogleSignDidNotReturnIdToken);
       }
-
-      final fullName = (account.displayName ?? '').trim();
-      final email = account.email.trim();
+      final fullName = google.displayName ?? '';
       return _SocialAuthCredential(
-        idToken: idToken,
+        idToken: google.idToken,
         fullName: fullName.isEmpty ? null : fullName,
-        email: email.isEmpty ? null : email,
-        authorizationCode: account.serverAuthCode,
+        email: google.email.isEmpty ? null : google.email,
       );
-    } on PlatformException catch (error) {
-      final combined = '${error.code} ${error.message ?? ''}'.toLowerCase();
-      if (combined.contains('canceled') ||
-          combined.contains('cancelled') ||
-          combined.contains('sign_in_canceled')) {
-        throw _SocialAuthCancelled();
-      }
-      rethrow;
+    } on GoogleSignInCancelledException {
+      throw _SocialAuthCancelled();
     }
   }
 
