@@ -16,6 +16,17 @@ switch ($scenario) {
     case 'logout':
         revoke_refresh_token($pdo, str_repeat('1', 96));
         break;
+    case 'logout_push':
+        // Production loads this through helper_push.php; the harness stubs the table check.
+        require_once __DIR__ . '/../../lib/helpers/push/push_tokens.php';
+        // The app sends its push token; one of another account must stay on.
+        $pdo->exec('ALTER TABLE trip_push_tokens ADD COLUMN push_token TEXT NULL');
+        $pdo->exec("UPDATE trip_push_tokens SET push_token = 'device-token-of-user-' || user_id");
+        logout_refresh_session($pdo, str_repeat('1', 96), 'device-token-of-user-2');
+        $result['other_push_after_foreign'] = (int) $pdo->query('SELECT is_active FROM trip_push_tokens WHERE user_id = 2')->fetchColumn();
+        logout_refresh_session($pdo, str_repeat('1', 96), 'device-token-of-user-1');
+        $result['own_push'] = (int) $pdo->query('SELECT is_active FROM trip_push_tokens WHERE user_id = 1')->fetchColumn();
+        break;
     case 'rotate':
         $rotated = rotate_refresh_token($pdo, str_repeat('1', 96));
         $result['new_access'] = resolve_user_id_from_access_token($rotated['auth']['access_token']);
