@@ -82,6 +82,11 @@ if ($bill !== null) {
         static fn (array $transfer): bool => $selected === null
             || in_array($selected['id'], [$transfer['from'], $transfer['to']], true)
     ));
+    // One card per person who gets money (a quick split has one payer, so one card).
+    $receivers = [];
+    foreach ($transfers as $transfer) {
+        $receivers[$transfer['to']][] = $transfer;
+    }
     $items = $bill['items'];
     if ($selected !== null) {
         $items = array_values(array_filter(
@@ -111,7 +116,7 @@ if ($bill !== null) {
   <title><?= share_html($bill !== null ? $title . ' · SPLYTO' : 'SPLYTO') ?></title>
   <meta name="description" content="<?= share_html($ogDescription) ?>" />
   <?= share_open_graph_tags($ogTitle, $ogDescription, $pageUrl, $imageUrl, 'image/jpeg') ?>
-  <link rel="stylesheet" href="/site/css/split.css?v=5">
+  <link rel="stylesheet" href="/site/css/split.css?v=6">
   <script src="/site/js/split.js?v=2" defer></script>
 </head>
 <body>
@@ -156,16 +161,26 @@ if ($bill !== null) {
 <?php if ($transfers !== []): ?>
     <section class="block">
       <h2><?= share_html($t('who_pays_whom')) ?></h2>
-      <ul class="rows transfers">
-<?php foreach ($transfers as $transfer): ?>
-<?php $from = $peopleById[$transfer['from']]; $to = $peopleById[$transfer['to']]; ?>
-        <li>
-          <span class="avatar" aria-hidden="true"><?= share_html($from['initials']) ?></span>
-          <span class="name"><span class="who-name"><?= share_html($from['name']) ?> <span class="arrow" role="img" aria-label="<?= share_html($t('pays')) ?>">→</span></span> <span class="who-name"><?= share_html($to['name']) ?></span></span>
-          <span class="value"><?= share_html($money($transfer['amount_cents'])) ?></span>
-        </li>
+<?php foreach ($receivers as $toId => $group): ?>
+<?php $to = $peopleById[$toId]; ?>
+      <div class="owed">
+        <p class="owed-head">
+          <span class="avatar" aria-hidden="true"><?= share_html($to['initials']) ?></span>
+          <span class="name"><?= share_html($to['name']) ?><span class="gets"><?= share_html($t('gets')) ?></span></span>
+          <span class="value"><?= share_html($money(array_sum(array_column($group, 'amount_cents')))) ?></span>
+        </p>
+        <ul class="rows">
+<?php foreach ($group as $transfer): ?>
+<?php $from = $peopleById[$transfer['from']]; ?>
+          <li>
+            <span class="avatar" aria-hidden="true"><?= share_html($from['initials']) ?></span>
+            <span class="name"><?= share_html($from['name']) ?><span class="sr"> <?= share_html($t('pays')) ?></span></span>
+            <span class="value"><?= share_html($money($transfer['amount_cents'])) ?></span>
+          </li>
 <?php endforeach; ?>
-      </ul>
+        </ul>
+      </div>
+<?php endforeach; ?>
     </section>
 <?php endif; ?>
 
