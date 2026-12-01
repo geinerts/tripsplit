@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -232,6 +233,54 @@ void main() {
     await api.revokeCurrentSession();
     expect(attempts, 2);
   });
+
+  test(
+    'an unconfirmed logout is kept with the push token and sent again',
+    () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      FlutterSecureStorage.setMockInitialValues({});
+      final store = _Session()..access = 'access';
+      final bodies = <Map<String, dynamic>>[];
+      var online = false;
+      final api = _client(store, (request) async {
+        bodies.add(jsonDecode(request.body) as Map<String, dynamic>);
+        return online
+            ? http.Response('{"ok":true}', 200)
+            : http.Response('{"ok":false,"error":"Unavailable"}', 503);
+      });
+
+      await expectLater(
+        api.revokeCurrentSession(pushToken: 'device-push-token-1'),
+        throwsA(isA<ApiException>()),
+      );
+      expect(bodies.single, {
+        'refresh_token': 'old',
+        'push_token': 'device-push-token-1',
+      });
+      final pending = await store.readPendingLogouts();
+      expect(pending.single.refreshToken, 'old');
+      expect(pending.single.pushToken, 'device-push-token-1');
+
+      // Still offline: it stays for the next attempt.
+      await api.retryPendingLogouts();
+      expect(await store.readPendingLogouts(), hasLength(1));
+
+      online = true;
+      await api.retryPendingLogouts();
+      expect(bodies.last, {
+        'refresh_token': 'old',
+        'push_token': 'device-push-token-1',
+      });
+      expect(await store.readPendingLogouts(), isEmpty);
+      // Signing out does not drop a logout that still has to be sent.
+      final real = AuthSessionStore();
+      await real.savePendingLogout(refreshToken: 'next');
+      await real.clear();
+      expect(await real.readPendingLogouts(), hasLength(1));
+      await real.clearAll();
+      expect(await real.readPendingLogouts(), isEmpty);
+    },
+  );
 
   test('late account responses cannot restore auth after logout', () async {
     final store = _Session()..access = 'access';

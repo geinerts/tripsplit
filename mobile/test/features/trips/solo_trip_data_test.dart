@@ -36,7 +36,7 @@ class _Api implements ApiClient {
   }
 
   @override
-  Future<void> revokeCurrentSession() async {}
+  Future<void> revokeCurrentSession({String? pushToken}) async {}
 }
 
 void main() {
@@ -44,10 +44,8 @@ void main() {
   test('one-member legacy and explicit group trips are not solo', () {
     expect(TripModel.fromLegacyMap({'members_count': 1}).isSolo, isFalse);
     expect(
-      TripModel.fromLegacyMap({
-        'trip_mode': 'group',
-        'members_count': 1,
-      }).isSolo,
+      TripModel.fromLegacyMap({'trip_mode': 'group', 'members_count': 1})
+          .isSolo,
       isFalse,
     );
     expect(TripModel.fromLegacyMap({'trip_mode': 'solo'}).isSolo, isTrue);

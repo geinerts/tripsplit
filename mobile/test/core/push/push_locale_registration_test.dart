@@ -23,7 +23,7 @@ class _Api extends ApiClient {
   }
 
   @override
-  Future<void> revokeCurrentSession() async {}
+  Future<void> revokeCurrentSession({String? pushToken}) async {}
 }
 
 class _Push extends PushNativeBridge {

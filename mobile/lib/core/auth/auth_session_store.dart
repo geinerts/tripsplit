@@ -21,6 +21,8 @@ class AuthSessionStore {
   static const String _refreshTokenKey = 'trip_refresh_token_v1';
   static const String _refreshExpiryKey = 'trip_refresh_expiry_epoch_ms_v1';
   static const String _sessionKey = 'trip_auth_session_v2';
+  static const String _pendingLogoutsKey = 'trip_pending_logouts_v1';
+  static const int _maxPendingLogouts = 5;
 
   final FlutterSecureStorage _storage;
   String? _memoryAccessToken;
@@ -169,6 +171,75 @@ class AuthSessionStore {
     await _storage.delete(key: _sessionKey);
   }
 
+  /// A logout the server has not confirmed yet (offline, server error): kept
+  /// after [clear] so it can be sent again later and the server ends that
+  /// session and switches the device's push token off.
+  Future<void> savePendingLogout({
+    required String refreshToken,
+    String? pushToken,
+  }) async {
+    final token = refreshToken.trim();
+    if (token.isEmpty) return;
+    final pending = await readPendingLogouts();
+    pending.removeWhere((entry) => entry.refreshToken == token);
+    pending.add(PendingLogout(refreshToken: token, pushToken: pushToken));
+    await _writePendingLogouts(
+      pending.length > _maxPendingLogouts
+          ? pending.sublist(pending.length - _maxPendingLogouts)
+          : pending,
+    );
+  }
+
+  Future<List<PendingLogout>> readPendingLogouts() async {
+    final raw = await _storage.read(key: _pendingLogoutsKey);
+    if (raw == null || raw.isEmpty) return <PendingLogout>[];
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! List) return <PendingLogout>[];
+      return [
+        for (final item in decoded)
+          if (item is Map && item['refresh_token'] is String)
+            PendingLogout(
+              refreshToken: item['refresh_token'] as String,
+              pushToken: item['push_token'] as String?,
+            ),
+      ];
+    } catch (_) {
+      return <PendingLogout>[];
+    }
+  }
+
+  Future<void> removePendingLogout(String refreshToken) async {
+    final pending = await readPendingLogouts();
+    pending.removeWhere((entry) => entry.refreshToken == refreshToken);
+    await _writePendingLogouts(pending);
+  }
+
+  Future<void> _writePendingLogouts(List<PendingLogout> pending) async {
+    if (pending.isEmpty) {
+      await _storage.delete(key: _pendingLogoutsKey);
+      return;
+    }
+    await _storage.write(
+      key: _pendingLogoutsKey,
+      value: jsonEncode([
+        for (final entry in pending)
+          {
+            'refresh_token': entry.refreshToken,
+            if (entry.pushToken != null && entry.pushToken!.isNotEmpty)
+              'push_token': entry.pushToken,
+          },
+      ]),
+    );
+  }
+
+  /// Everything this store keeps, including logouts still waiting to be sent.
+  /// For a reinstalled app, whose Keychain outlived the uninstall.
+  Future<void> clearAll() async {
+    await clear();
+    await _storage.delete(key: _pendingLogoutsKey);
+  }
+
   Future<Map<String, dynamic>?> _readRecord() async {
     final raw = await _storage.read(key: _sessionKey);
     if (raw == null) return null;
@@ -232,4 +303,11 @@ class AuthSessionStore {
     }
     return 0;
   }
+}
+
+class PendingLogout {
+  const PendingLogout({required this.refreshToken, this.pushToken});
+
+  final String refreshToken;
+  final String? pushToken;
 }

@@ -58,7 +58,7 @@ class _Api implements ApiClient {
   }
 
   @override
-  Future<void> revokeCurrentSession() async {}
+  Future<void> revokeCurrentSession({String? pushToken}) async {}
 }
 
 class _Remote implements WorkspaceRemoteDataSource {

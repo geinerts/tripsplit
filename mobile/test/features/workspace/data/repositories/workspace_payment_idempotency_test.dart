@@ -119,7 +119,7 @@ class _RecordingApiClient implements ApiClient {
   final List<_RecordedRequest> requests = <_RecordedRequest>[];
 
   @override
-  Future<void> revokeCurrentSession() async {}
+  Future<void> revokeCurrentSession({String? pushToken}) async {}
 
   @override
   Future<Map<String, dynamic>> request({

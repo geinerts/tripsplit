@@ -9,8 +9,8 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _remote;
 
   @override
-  Future<void> logoutSession() {
-    return _remote.logoutSession();
+  Future<void> logoutSession({String? pushToken}) {
+    return _remote.logoutSession(pushToken: pushToken);
   }
 
   @override

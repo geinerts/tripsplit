@@ -6,7 +6,7 @@ import '../models/auth_user_model.dart';
 import '../models/notification_preferences_model.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<void> logoutSession();
+  Future<void> logoutSession({String? pushToken});
 
   Future<AuthUserModel> loginWithEmail({
     required String email,
@@ -95,8 +95,8 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
   final ApiClient _apiClient;
 
   @override
-  Future<void> logoutSession() {
-    return _apiClient.revokeCurrentSession();
+  Future<void> logoutSession({String? pushToken}) {
+    return _apiClient.revokeCurrentSession(pushToken: pushToken);
   }
 
   @override
@@ -191,9 +191,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     if (requiresVerification) {
       final backendMessage = (response['message'] as String? ?? '').trim();
       throw ApiException(
-        backendMessage.isNotEmpty
-            ? backendMessage
-            : 'Verification email sent. Please verify your email before logging in.',
+        backendMessage.isNotEmpty ? backendMessage : 'Verification email sent. Please verify your email before logging in.',
         code: 'EMAIL_VERIFICATION_REQUIRED',
       );
     }
