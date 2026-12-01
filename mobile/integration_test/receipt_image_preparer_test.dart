@@ -81,9 +81,9 @@ void main() {
       final image = (await codec.getNextFrame()).image;
       expect(image.width / image.height, closeTo(width / height, .002));
       expect(image.height, inInclusiveRange(1600, 4096));
-      final rgba = (await image.toByteData(
-        format: ui.ImageByteFormat.rawRgba,
-      ))!.buffer.asUint8List();
+      final rgba = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
+          .buffer
+          .asUint8List();
       final top = (10 * image.width + 10) * 4;
       final bottom = ((image.height - 11) * image.width + image.width - 11) * 4;
       expect(rgba[top], greaterThan(200));

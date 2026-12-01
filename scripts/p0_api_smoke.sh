@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="${BASE_URL:-https://splyto.eu/api/api.php}"
+# Runs against staging by default. It creates test accounts and trips, so production
+# needs ALLOW_PRODUCTION_SMOKE=1 on purpose.
+BASE_URL="${BASE_URL:-https://staging.splyto.eu/api/api.php}"
+if [[ "$BASE_URL" == https://splyto.eu/* || "$BASE_URL" == https://www.splyto.eu/* ]] && [[ "${ALLOW_PRODUCTION_SMOKE:-}" != "1" ]]; then
+  echo "Refusing to create test data on production. Set ALLOW_PRODUCTION_SMOKE=1 if you really mean it." >&2
+  exit 1
+fi
+SITE_URL="${BASE_URL%/api/api.php}"
 RUN_ID="${RUN_ID:-$(date -u +%Y%m%d%H%M%S)}"
 PASSWORD="${PASSWORD:-Smoke!123A}"
 
@@ -188,11 +195,24 @@ main() {
 
   log "Create shared trip for A+B (happy path)"
   local create_shared_body
-  create_shared_body="$(jq -nc --arg name "Smoke Shared ${RUN_ID}" --argjson member_id "$USER_B_ID" '{name:$name,member_ids:[$member_id]}')"
+  create_shared_body="$(jq -nc --arg name "Smoke Shared ${RUN_ID}" '{name:$name,member_ids:[]}')"
   api_request "POST" "create_trip" "$DEVICE_A" "$ACCESS_A" "" "$create_shared_body"
   assert_status "200"
   assert_request_id_echo
   TRIP_SHARED_ID="$(json_get '.trip.id')"
+
+  # Only friends can be invited by id (docs/api/trip-invitations.md); B joins by link.
+  log "Invite link: A shares the trip, B previews and joins"
+  api_request "POST" "create_trip_invite" "$DEVICE_A" "$ACCESS_A" "$TRIP_SHARED_ID" "{}"
+  assert_status "200"
+  local invite_token preview_nonce
+  invite_token="$(json_get '.invite_token')"
+  api_request "POST" "preview_trip_invite" "$DEVICE_B" "$ACCESS_B" "" "$(jq -nc --arg t "$invite_token" '{invite_token:$t}')"
+  assert_status "200"
+  preview_nonce="$(json_get '.invite.preview_nonce')"
+  api_request "POST" "join_trip_invite" "$DEVICE_B" "$ACCESS_B" "" \
+    "$(jq -nc --arg t "$invite_token" --arg n "$preview_nonce" '{invite_token:$t,preview_nonce:$n}')"
+  assert_status "200"
 
   log "Data isolation: B must NOT access A private trip"
   api_request "GET" "workspace_snapshot" "$DEVICE_B" "$ACCESS_B" "$TRIP_PRIVATE_ID" ""
@@ -255,6 +275,55 @@ main() {
   local expense_count
   expense_count="$(jq -r '.expenses | length' "$LAST_BODY")"
   [[ "$expense_count" -ge 1 ]] || fail "No expenses visible for user B in shared trip"
+
+  log "Personal expense: B sees only amount, date and payer of A's personal expense"
+  local personal_body personal_id
+  personal_body="$(jq -nc --arg note "Smoke personal ${RUN_ID}" --arg date "$(date +%F)" --argjson user_a "$USER_A_ID" \
+    '{amount:"7.00",category:"other",note:$note,date:$date,participants:[$user_a],split_mode:"equal",is_personal:true}')"
+  api_request "POST" "add_expense" "$DEVICE_A" "$ACCESS_A" "$TRIP_SHARED_ID" "$personal_body"
+  assert_status "200"
+  personal_id="$(json_get '.expense_id')"
+  api_request "GET" "list_expenses" "$DEVICE_B" "$ACCESS_B" "$TRIP_SHARED_ID" ""
+  assert_status "200"
+  [[ "$(jq -r --argjson id "$personal_id" '[.expenses[] | select(.id == $id)][0].locked' "$LAST_BODY")" == "true" ]] \
+    || fail "B's copy of A's personal expense is not locked"
+  ! grep -q "Smoke personal ${RUN_ID}" "$LAST_BODY" || fail "B can read the note of A's personal expense"
+  api_request "POST" "delete_expense" "$DEVICE_A" "$ACCESS_A" "$TRIP_SHARED_ID" "$(jq -nc --argjson id "$personal_id" '{id:$id}')"
+  assert_status "200"
+
+  # Quick splits take friends only; sharing a trip lets A invite B (docs/api/friend-invites.md).
+  log "Friends: A invites B, B accepts"
+  local friend_request_id
+  api_request "POST" "send_friend_invite" "$DEVICE_A" "$ACCESS_A" "" "$(jq -nc --argjson id "$USER_B_ID" '{user_id:$id}')"
+  assert_status "200"
+  friend_request_id="$(json_get '.request_id')"
+  api_request "POST" "respond_friend_invite" "$DEVICE_B" "$ACCESS_B" "" \
+    "$(jq -nc --argjson id "$friend_request_id" '{request_id:$id,accept:true}')"
+  assert_status "200"
+
+  log "Quick split: A splits a bill with B, B sees it, the share link works until stopped"
+  local quick_body quick_id share_url page_status
+  quick_body="$(jq -nc --arg note "Smoke quick ${RUN_ID}" --arg date "$(date +%F)" \
+    --argjson user_a "$USER_A_ID" --argjson user_b "$USER_B_ID" \
+    '{amount:30,currency_code:"EUR",note:$note,category:"food",date:$date,paid_by:"me",
+      people:[{key:"me",user_id:$user_a},{key:"b",user_id:$user_b}],split_mode:"equal",participants:["me","b"]}')"
+  api_request "POST" "add_quick_split" "$DEVICE_A" "$ACCESS_A" "" "$quick_body"
+  assert_status "200"
+  quick_id="$(json_get '.quick_split.id')"
+  api_request "POST" "get_quick_split" "$DEVICE_B" "$ACCESS_B" "" "$(jq -nc --argjson id "$quick_id" '{id:$id}')"
+  assert_status "200"
+  [[ "$(json_get '[.quick_split.people[].amount] | add')" == "30" ]] || fail "Quick split shares do not add up to the total"
+  api_request "POST" "share_quick_split" "$DEVICE_A" "$ACCESS_A" "" "$(jq -nc --argjson id "$quick_id" '{id:$id}')"
+  assert_status "200"
+  share_url="$(json_get '.share.url')"
+  share_url="${SITE_URL}/split?${share_url#*\?}"
+  page_status="$(curl -sS -o "${TMP_DIR}/split.html" -w '%{http_code}' "$share_url")"
+  [[ "$page_status" == "200" ]] && grep -q "Smoke quick ${RUN_ID}" "${TMP_DIR}/split.html" \
+    || fail "Shared quick split page did not show the bill (HTTP $page_status)"
+  api_request "POST" "revoke_quick_split_share" "$DEVICE_A" "$ACCESS_A" "" "$(jq -nc --argjson id "$quick_id" '{id:$id}')"
+  assert_status "200"
+  page_status="$(curl -sS -o /dev/null -w '%{http_code}' "$share_url")"
+  [[ "$page_status" == "404" ]] || fail "Stopped share link still answers HTTP $page_status"
 
   log "Payment request: A requests part of B's outstanding balance"
   local request_payment_body request_mutation_id payment_request_id replayed_payment_request_id
