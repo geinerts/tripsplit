@@ -34,6 +34,17 @@ final class AdminLoginSecurityTest extends TestCase
         self::assertSame($r['unknown'], $r['wrong']);
     }
 
+    public function test_password_only_logins_never_sign_out_a_verified_session(): void
+    {
+        $r = $this->scenario('password_only_logins_keep_verified_sessions');
+        self::assertSame(ADMIN_MAX_SESSIONS, $r['verified_after_logins']);
+        self::assertSame(ADMIN_MAX_PENDING_SESSIONS, $r['pending_after_logins']);
+        self::assertSame(200, $r['verify']);
+        self::assertSame(ADMIN_MAX_SESSIONS, $r['verified_after_2fa']);
+        self::assertTrue($r['oldest_verified_gone']);
+        self::assertTrue($r['newest_verified_kept']);
+    }
+
     public function test_unknown_username_is_not_written_to_the_audit_log(): void
     {
         $r = $this->scenario('unknown_name_not_logged');

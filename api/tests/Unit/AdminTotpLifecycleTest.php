@@ -16,7 +16,8 @@ final class AdminTotpTestDatabase extends PDO
         $this->exec('CREATE TABLE trip_admin_users (id INTEGER PRIMARY KEY, username TEXT, password_hash TEXT,
             is_active INTEGER, totp_enabled INTEGER DEFAULT 0, totp_secret TEXT, totp_pending_secret TEXT,
             totp_pending_created_at TEXT, totp_last_counter INTEGER)');
-        $this->exec('CREATE TABLE trip_admin_sessions (token TEXT PRIMARY KEY, admin_user_id INTEGER, is_2fa_verified INTEGER)');
+        $this->exec('CREATE TABLE trip_admin_sessions (token TEXT PRIMARY KEY, admin_user_id INTEGER, is_2fa_verified INTEGER,
+            last_active_at TEXT DEFAULT CURRENT_TIMESTAMP, created_at TEXT DEFAULT CURRENT_TIMESTAMP)');
         $this->exec('CREATE TABLE trip_admin_audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT, admin_user_id INTEGER,
             admin_username TEXT, action TEXT, target_type TEXT, target_id INTEGER, details TEXT, ip_address TEXT)');
     }
@@ -45,7 +46,7 @@ final class AdminTotpLifecycleTest extends TestCase
         $hash = password_hash(self::PASSWORD, PASSWORD_BCRYPT, ['cost' => 4]);
         $this->pdo->prepare('INSERT INTO trip_admin_users (id, username, password_hash, is_active) VALUES (1, ?, ?, 1)')
             ->execute(['owner', $hash]);
-        $this->pdo->exec("INSERT INTO trip_admin_sessions VALUES ('current', 1, 0), ('other', 1, 1)");
+        $this->pdo->exec("INSERT INTO trip_admin_sessions (token, admin_user_id, is_2fa_verified) VALUES ('current', 1, 0), ('other', 1, 1)");
     }
 
     private function session(int $verified = 0): array
@@ -158,7 +159,7 @@ final class AdminTotpLifecycleTest extends TestCase
     public function test_old_authenticator_works_until_replacement_is_confirmed(): void
     {
         $old = $this->enrol();
-        $this->pdo->exec("INSERT INTO trip_admin_sessions VALUES ('laptop', 1, 1)");
+        $this->pdo->exec("INSERT INTO trip_admin_sessions (token, admin_user_id, is_2fa_verified) VALUES ('laptop', 1, 1)");
         $at = $this->now + 90;
         $setup = admin_totp_begin_setup($this->pdo, $this->session(1),
             ['password' => self::PASSWORD, 'current_code' => $this->code($old, $at)], $at);

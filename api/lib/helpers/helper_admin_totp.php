@@ -83,6 +83,7 @@ function admin_totp_verify_login(PDO $pdo, array $sess, string $code, int $now):
         }
         $pdo->prepare('UPDATE ' . table_name('admin_sessions') . ' SET is_2fa_verified = 1 WHERE token = ?')
             ->execute([(string) $sess['token']]);
+        admin_trim_sessions($pdo, (int) $sess['admin_user_id'], true, (string) $sess['token']);
         $pdo->commit();
     } catch (Throwable $error) {
         if ($pdo->inTransaction()) {
