@@ -309,6 +309,9 @@ function admin_panel_user_suspend_action(): void
     $clearReactivation = users_email_reactivation_column_available($pdo)
         ? ', email_verification_can_reactivate = 0' : '';
     $pdo->prepare("UPDATE {$userTable} SET account_status = 'deactivated'{$clearReactivation} WHERE id = ?")->execute([$userId]);
+    // A suspended account must stop receiving pushes, and its old sessions
+    // must not come back when it is reactivated.
+    revoke_sessions_and_push_for_user($pdo, $userId);
     admin_audit($pdo, $sess, 'user.suspend', 'user', $userId, [
         'nickname' => $user['nickname'],
         'reason'   => $reason,

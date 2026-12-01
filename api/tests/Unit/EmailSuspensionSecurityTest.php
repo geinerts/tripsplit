@@ -46,7 +46,12 @@ final class EmailSuspensionSecurityTest extends TestCase
         self::assertSame($expected, $r['login_status']);
         self::assertTrue($r['other_unchanged']);
         self::assertFalse($r['open']);
-        if ($r['admin'] !== null) { self::assertSame(200, $r['admin']['status']); }
+        if ($r['admin'] !== null) {
+            self::assertSame(200, $r['admin']['status']);
+            // Suspension signs the account out everywhere and leaves others alone.
+            self::assertSame(0, $r['admin']['active_sessions']);
+            self::assertSame(1, $r['admin']['other_active_sessions']);
+        }
         if ($expected === 403) {
             self::assertNotSame('active', $r['account_status']);
             self::assertSame(0, $r['mail_count']);
