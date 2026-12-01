@@ -15,7 +15,7 @@ $pageUrl = share_absolute_url('/friend', $hasToken ? ['code' => $token] : []);
 $imageUrl = share_absolute_url('/share-image.php', [
     'type' => 'friend',
     'code' => $hasToken ? $token : '',
-    'v' => $hasToken ? 'myqr6-' . substr(hash('sha256', $token), 0, 12) : 'myqr6-missing',
+    'v' => $hasToken ? 'myqr7-' . substr(hash('sha256', $token), 0, 12) : 'myqr7-missing',
 ]);
 $friendDisplayName = trim((string) ($friendMeta['display_name'] ?? ''));
 $isValid = (bool) ($friendMeta['valid'] ?? false);
