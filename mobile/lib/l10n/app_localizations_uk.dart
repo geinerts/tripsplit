@@ -4447,6 +4447,17 @@ class AppLocalizationsUk extends AppLocalizations {
   String get receiptPickFailed => 'Не вдалося завантажити квитанцію. Спробуйте ще раз.';
 
   @override
+  String get receiptPdfUnreadable => 'Не вдалося відкрити цей PDF. Можливо, він пошкоджений або захищений паролем.';
+
+  @override
+  String get receiptPdfTooLarge => 'Цей PDF завеликий. Виберіть файл, менший за 20 МБ.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Додано сторінок із PDF: $added з $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Надайте Splyto доступ до камери або фотогалереї в налаштуваннях, а потім спробуйте ще раз.';
 
   @override

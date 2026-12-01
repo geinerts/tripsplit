@@ -4431,6 +4431,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get receiptPickFailed => 'Der Beleg konnte nicht geladen werden. Bitte versuche es erneut.';
 
   @override
+  String get receiptPdfUnreadable => 'Diese PDF konnte nicht geöffnet werden. Sie ist vielleicht beschädigt oder mit einem Passwort geschützt.';
+
+  @override
+  String get receiptPdfTooLarge => 'Diese PDF ist zu groß. Wähle eine Datei unter 20 MB.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Aus der PDF hinzugefügte Seiten: $added von $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Erlauben Sie Splyto in den Einstellungen den Zugriff auf die Kamera oder die Fotobibliothek und versuchen Sie es dann erneut.';
 
   @override

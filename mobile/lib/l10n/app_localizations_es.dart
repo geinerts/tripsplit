@@ -4431,6 +4431,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get receiptPickFailed => 'No se pudo cargar el recibo. Inténtalo de nuevo.';
 
   @override
+  String get receiptPdfUnreadable => 'No se pudo abrir este PDF. Puede estar dañado o protegido con contraseña.';
+
+  @override
+  String get receiptPdfTooLarge => 'Este PDF es demasiado grande. Elige un archivo de menos de 20 MB.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Páginas añadidas del PDF: $added de $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Permite el acceso de Splyto a la cámara o a las fotos en Ajustes y vuelve a intentarlo.';
 
   @override

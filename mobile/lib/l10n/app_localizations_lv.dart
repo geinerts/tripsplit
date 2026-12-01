@@ -4439,6 +4439,17 @@ class AppLocalizationsLv extends AppLocalizations {
   String get receiptPickFailed => 'Neizdevās ielādēt čeku. Mēģini vēlreiz.';
 
   @override
+  String get receiptPdfUnreadable => 'Neizdevās atvērt šo PDF. Tas var būt bojāts vai aizsargāts ar paroli.';
+
+  @override
+  String get receiptPdfTooLarge => 'Šis PDF ir par lielu. Izvēlies failu, kas mazāks par 20 MB.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'No PDF pievienotās lapas: $added no $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Iestatījumos atļauj Splyto piekļuvi kamerai vai fotoattēliem un mēģini vēlreiz.';
 
   @override

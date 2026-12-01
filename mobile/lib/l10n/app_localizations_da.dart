@@ -4431,6 +4431,17 @@ class AppLocalizationsDa extends AppLocalizations {
   String get receiptPickFailed => 'Det var ikke muligt at indlæse kvitteringen. Prøv igen.';
 
   @override
+  String get receiptPdfUnreadable => 'PDF-filen kunne ikke åbnes. Den kan være beskadiget eller beskyttet med en adgangskode.';
+
+  @override
+  String get receiptPdfTooLarge => 'PDF-filen er for stor. Vælg en fil under 20 MB.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Tilføjede sider fra PDF-filen: $added af $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Giv Splyto adgang til kameraet eller fotobiblioteket under Indstillinger, og prøv derefter igen.';
 
   @override

@@ -8151,6 +8151,24 @@ abstract class AppLocalizations {
   /// **'Could not load the receipt. Please try again.'**
   String get receiptPickFailed;
 
+  /// No description provided for @receiptPdfUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this PDF. It may be damaged or protected with a password.'**
+  String get receiptPdfUnreadable;
+
+  /// No description provided for @receiptPdfTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This PDF is too large. Choose a file under 20 MB.'**
+  String get receiptPdfTooLarge;
+
+  /// No description provided for @receiptPdfPagesAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages added from the PDF: {added} of {total}.'**
+  String receiptPdfPagesAdded(int added, int total);
+
   /// No description provided for @receiptPhotoAccessDenied.
   ///
   /// In en, this message translates to:

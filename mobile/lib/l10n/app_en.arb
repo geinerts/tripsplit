@@ -1932,6 +1932,15 @@
   "privacyLoadFailed": "Could not load the privacy policy. Please try again.",
   "addReceiptAction": "Add receipt",
   "receiptPickFailed": "Could not load the receipt. Please try again.",
+  "receiptPdfUnreadable": "Could not open this PDF. It may be damaged or protected with a password.",
+  "receiptPdfTooLarge": "This PDF is too large. Choose a file under 20 MB.",
+  "receiptPdfPagesAdded": "Pages added from the PDF: {added} of {total}.",
+  "@receiptPdfPagesAdded": {
+    "placeholders": {
+      "added": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
   "receiptPhotoAccessDenied": "Allow camera or photo library access for Splyto in Settings, then try again.",
   "receiptPhotoLabel": "Receipt photo",
   "replaceReceiptAction": "Replace receipt",

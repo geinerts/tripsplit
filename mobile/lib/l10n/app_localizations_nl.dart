@@ -4431,6 +4431,17 @@ class AppLocalizationsNl extends AppLocalizations {
   String get receiptPickFailed => 'Het ontvangstbewijs kon niet worden geladen. Probeer het opnieuw.';
 
   @override
+  String get receiptPdfUnreadable => 'Deze pdf kon niet worden geopend. Hij is mogelijk beschadigd of met een wachtwoord beveiligd.';
+
+  @override
+  String get receiptPdfTooLarge => 'Deze pdf is te groot. Kies een bestand kleiner dan 20 MB.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Toegevoegde pagina’s uit de pdf: $added van $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Geef Splyto in de Instellingen toegang tot de camera of fotobibliotheek en probeer het vervolgens opnieuw.';
 
   @override

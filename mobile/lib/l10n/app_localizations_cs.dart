@@ -4439,6 +4439,17 @@ class AppLocalizationsCs extends AppLocalizations {
   String get receiptPickFailed => 'Nepodařilo se načíst účtenku. Zkuste to prosím znovu.';
 
   @override
+  String get receiptPdfUnreadable => 'Tento PDF se nepodařilo otevřít. Může být poškozený nebo chráněný heslem.';
+
+  @override
+  String get receiptPdfTooLarge => 'Tento PDF je příliš velký. Vyberte soubor menší než 20 MB.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Přidané stránky z PDF: $added z $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'V nastaveních povolte aplikaci Splyto přístup k fotoaparátu nebo knihovně fotografií a zkuste to znovu.';
 
   @override

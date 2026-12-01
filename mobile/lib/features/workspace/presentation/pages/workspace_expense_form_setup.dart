@@ -290,15 +290,41 @@ Future<_PickedFile?> _pickReceiptPhoto(
           'heic',
           'heif',
           'hif',
+          'pdf',
         ],
       );
       if (!stillHere() || file == null) return null;
       final name = file.name.trim().isEmpty
           ? t.receiptFallbackName
           : file.name.trim();
+      if (name.toLowerCase().endsWith('.pdf') &&
+          (await file.length() ?? 0) > PdfReceiptRenderer.maxFileBytes) {
+        fail(t.receiptPdfTooLarge);
+        return null;
+      }
       final bytes = await file.readAsBytes();
       if (!stillHere() || bytes.isEmpty) return null;
-      return await prepare(name, bytes);
+      if (!PdfReceiptRenderer.isPdf(bytes)) return await prepare(name, bytes);
+      // The PDF becomes one image here; only that image is cropped and uploaded.
+      final PdfReceiptImage image;
+      try {
+        image = await PdfReceiptRenderer.render(bytes);
+      } on PdfReceiptException catch (error) {
+        fail(switch (error.failure) {
+          PdfReceiptFailure.tooLarge => t.receiptPdfTooLarge,
+          PdfReceiptFailure.locked ||
+          PdfReceiptFailure.unreadable => t.receiptPdfUnreadable,
+        });
+        return null;
+      }
+      if (!stillHere()) return null;
+      final dot = name.lastIndexOf('.');
+      final base = dot > 0 ? name.substring(0, dot) : name;
+      final picked = await prepare('$base.jpg', image.jpeg);
+      if (picked != null && image.pages < image.totalPages) {
+        fail(t.receiptPdfPagesAdded(image.pages, image.totalPages));
+      }
+      return picked;
     }
     final photo = await ImagePicker().pickImage(
       source: ImageSource.gallery,

@@ -4431,6 +4431,17 @@ class AppLocalizationsFi extends AppLocalizations {
   String get receiptPickFailed => 'Kuittia ei voitu ladata. Yritä uudelleen.';
 
   @override
+  String get receiptPdfUnreadable => 'Tätä PDF-tiedostoa ei voitu avata. Se voi olla vioittunut tai salasanasuojattu.';
+
+  @override
+  String get receiptPdfTooLarge => 'PDF-tiedosto on liian suuri. Valitse alle 20 Mt:n tiedosto.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'PDF-tiedostosta lisätyt sivut: $added/$total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Salli Splytolle pääsy kameraan tai valokuvakirjastoon Asetuksissa ja yritä sitten uudelleen.';
 
   @override
