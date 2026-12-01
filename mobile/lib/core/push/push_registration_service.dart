@@ -90,6 +90,20 @@ class PushRegistrationService {
     return true;
   }
 
+  /// This device's push token, if the app has one; sent with logout so the
+  /// server can switch it off even when [unregisterCurrentDevice] fails.
+  Future<String?> currentDeviceToken() async {
+    if (!_supportsPushRegistration) return null;
+    try {
+      final token =
+          await _nativeBridge.readCachedPushToken() ??
+          await _registrationStore.readRegisteredToken();
+      return token == null || token.isEmpty ? null : token;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> unregisterCurrentDevice() async {
     _verifiedAccountLocaleInSession = null;
     if (!_supportsPushRegistration) {

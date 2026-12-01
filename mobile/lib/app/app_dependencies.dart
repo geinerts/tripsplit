@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import '../features/quick_splits/data/quick_splits_repository.dart';
 import '../features/quick_splits/presentation/quick_splits_controller.dart';
+
 import 'package:flutter/foundation.dart';
+
 import '../core/network/network_connection.dart';
 import '../core/media/trip_image_cache.dart';
 import 'router/app_router.dart';
@@ -13,6 +17,7 @@ import '../features/trip_reports/data/trip_reports_repository.dart';
 import '../features/quick_start/data/quick_start_service.dart';
 import '../features/quick_start/data/quick_start_seen_store.dart';
 import '../core/auth/auth_session_store.dart';
+import '../core/auth/reinstall_session_guard.dart';
 import '../core/auth/account_data_session.dart';
 import '../core/auth/account_local_storage.dart';
 import '../core/auth/current_user_store.dart';
@@ -99,7 +104,12 @@ class AppDependencies {
     required this.quickStartSeenStore,
     required this.themeModeController,
     required this.localeController,
+    this.prepareSession,
   });
+
+  /// Runs once before the first screen: clears a session a reinstalled iOS app
+  /// found in the Keychain, then sends logouts the server has not confirmed.
+  final Future<void> Function()? prepareSession;
 
   final TripImageCache? tripImageCache;
   final AuthController authController;
@@ -251,6 +261,7 @@ class AppDependencies {
       avatarUploader,
       pushRegistrationService,
       () async {
+        inviteDeepLinkController.clearPending();
         tripsController.clearTripsCache();
         friendsController.clearSnapshotCache();
         quickSplitsController.clear();
@@ -305,6 +316,14 @@ class AppDependencies {
       quickStartSeenStore: quickStartSeenStore,
       themeModeController: themeModeController,
       localeController: localeController,
+      prepareSession: () async {
+        try {
+          await ReinstallSessionGuard(authSessionStore).run();
+        } catch (_) {
+          // Never blocks start-up.
+        }
+        unawaited(apiClient.retryPendingLogouts().catchError((_) {}));
+      },
     );
   }
 }

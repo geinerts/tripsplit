@@ -97,15 +97,16 @@ class LegacyApiClient implements SlowApiClient {
   }
 
   @override
-  Future<void> revokeCurrentSession() {
-    return _revocationInFlight ??= _revokeCurrentSession().whenComplete(() {
-      // Local logout remains a boundary even when remote revocation fails.
-      _sessionRevoked = true;
-      _revocationInFlight = null;
-    });
+  Future<void> revokeCurrentSession({String? pushToken}) {
+    return _revocationInFlight ??= _revokeCurrentSession(pushToken)
+        .whenComplete(() {
+          // Local logout remains a boundary even when remote revocation fails.
+          _sessionRevoked = true;
+          _revocationInFlight = null;
+        });
   }
 
-  Future<void> _revokeCurrentSession() async {
+  Future<void> _revokeCurrentSession(String? pushToken) async {
     // Let rotation finish before selecting the token to revoke.
     _sessionGeneration++;
     await _refreshInFlight;
@@ -118,6 +119,45 @@ class LegacyApiClient implements SlowApiClient {
       return;
     }
 
+    try {
+      await _sendLogout(refreshToken: refreshToken, pushToken: pushToken);
+    } catch (_) {
+      // Sent again later (retryPendingLogouts), so the server still ends the
+      // session and stops pushes to this device.
+      try {
+        await _authSessionStore.savePendingLogout(
+          refreshToken: refreshToken,
+          pushToken: pushToken,
+        );
+      } catch (_) {
+        // Best effort: the local sign-out goes ahead either way.
+      }
+      rethrow;
+    }
+    _sessionRevoked = true;
+  }
+
+  /// Sends logouts the server has not confirmed yet. Safe to call any time;
+  /// a logout that fails again stays for the next call.
+  Future<void> retryPendingLogouts() async {
+    final pending = await _authSessionStore.readPendingLogouts();
+    for (final entry in pending) {
+      try {
+        await _sendLogout(
+          refreshToken: entry.refreshToken,
+          pushToken: entry.pushToken,
+        );
+        await _authSessionStore.removePendingLogout(entry.refreshToken);
+      } catch (_) {
+        return;
+      }
+    }
+  }
+
+  Future<void> _sendLogout({
+    required String refreshToken,
+    String? pushToken,
+  }) async {
     final requestId = _nextRequestId();
     final uri = _buildUri(
       path: ApiEndpoints.legacyAction(ApiEndpoints.legacyLogoutSessionAction),
@@ -126,7 +166,11 @@ class LegacyApiClient implements SlowApiClient {
       uri: uri,
       method: HttpMethod.post,
       requestId: requestId,
-      body: <String, dynamic>{'refresh_token': refreshToken},
+      body: <String, dynamic>{
+        'refresh_token': refreshToken,
+        if (pushToken != null && pushToken.trim().isNotEmpty)
+          'push_token': pushToken.trim(),
+      },
     );
     final payload = _parsePayload(response, requestId: requestId);
     if (response.statusCode < 200 ||
@@ -139,7 +183,6 @@ class LegacyApiClient implements SlowApiClient {
         code: _errorCode(payload),
       );
     }
-    _sessionRevoked = true;
   }
 
   Future<Map<String, dynamic>> _requestWithOptionalRefresh({

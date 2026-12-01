@@ -76,5 +76,21 @@ void main() {
       expect(controller.consumePendingInviteCode(), isNotNull);
       await controller.dispose();
     });
+
+    test('signing out forgets links that were waiting for sign-in', () async {
+      final controller = InviteDeepLinkController(
+        openInBrowser: (uri) async => true,
+      );
+      controller.handleIncomingUri(
+        Uri.parse('https://splyto.eu/?invite=abcde12345'),
+      );
+      expect(controller.hasPendingLink, isTrue);
+
+      controller.clearPending();
+
+      expect(controller.hasPendingLink, isFalse);
+      expect(controller.consumePendingInviteCode(), isNull);
+      await controller.dispose();
+    });
   });
 }

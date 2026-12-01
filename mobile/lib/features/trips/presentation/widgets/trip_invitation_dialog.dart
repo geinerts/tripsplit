@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/ui/app_components.dart';
+import '../../../../core/ui/overlay_safe_confirmation.dart';
 
 /// Explicit responses remain distinct from closing the invitation (null).
 class TripInvitationDialog extends StatelessWidget {
@@ -13,7 +15,11 @@ class TripInvitationDialog extends StatelessWidget {
   final String message;
   final String? acceptLabel, declineLabel;
   @override
-  Widget build(BuildContext context) => Dialog(
+  Widget build(BuildContext context) => OverlaySafeConfirmation(
+    builder: (context, armed) => _buildDialog(context, armed),
+  );
+
+  Widget _buildDialog(BuildContext context, bool armed) => Dialog(
     insetPadding: const EdgeInsets.all(20),
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     child: AppActionSheet(
@@ -26,7 +32,7 @@ class TripInvitationDialog extends StatelessWidget {
         SizedBox(
           width: double.infinity,
           child: FilledButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: armed ? () => Navigator.pop(context, true) : null,
             child: Text(acceptLabel ?? context.l10n.friendsAccept),
           ),
         ),

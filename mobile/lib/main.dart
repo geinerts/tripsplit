@@ -11,6 +11,7 @@ Future<void> main() async {
   await AppMonitoring.bootstrapAndRun(
     dependencies: dependencies,
     beforeRunApp: () async {
+      await dependencies.prepareSession?.call();
       initialRoute = await _resolveInitialRoute(dependencies);
     },
     appBuilder: () =>

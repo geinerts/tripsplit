@@ -84,7 +84,7 @@ class _Api implements ApiClient {
   }
 
   @override
-  Future<void> revokeCurrentSession() async {}
+  Future<void> revokeCurrentSession({String? pushToken}) async {}
 }
 
 void main() {
@@ -290,9 +290,8 @@ void main() {
           'has_original': false,
           'revision': 'uploads/trips/a.webp',
         };
-      final source = await ImageCropService(
-        api,
-      ).load(ImageCropKind.trip, tripId: 9);
+      final source = await ImageCropService(api)
+          .load(ImageCropKind.trip, tripId: 9);
       expect(api.calls.single.path, contains('image_crop_source'));
       expect(api.calls.single.query, {'kind': 'trip'});
       expect(api.calls.single.headers, {'X-Trip-Id': '9'});

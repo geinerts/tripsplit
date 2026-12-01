@@ -37,7 +37,7 @@ class _Client implements ApiClient {
   }
 
   @override
-  Future<void> revokeCurrentSession() async {}
+  Future<void> revokeCurrentSession({String? pushToken}) async {}
 }
 
 Widget _app({

@@ -6,6 +6,7 @@ import '../../../trip_reports/presentation/trip_export_flow.dart';
 import '../../../trip_reports/presentation/year_summary_home_banner.dart';
 import '../../../trip_reports/presentation/year_summary_page.dart';
 import '../../../travel_map/presentation/travel_map_page.dart';
+
 import 'dart:async';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -293,18 +294,22 @@ class _MainShellPageState extends State<MainShellPage>
     }
     _inviteCodeSubscription = widget.inviteDeepLinkController.inviteCodeStream
         .listen((inviteCode) {
+          // Handled here, so it must not wait for the next sign-in too.
+          widget.inviteDeepLinkController.consumePendingInviteCode();
           unawaited(_handleInviteDeepLinkCode(inviteCode));
         });
     _friendTargetSubscription = widget
         .inviteDeepLinkController
         .friendTargetStream
         .listen((target) {
+          widget.inviteDeepLinkController.consumePendingFriendTarget();
           unawaited(_handleFriendDeepLinkTarget(target));
         });
     _friendLinkTokenSubscription = widget
         .inviteDeepLinkController
         .friendLinkTokenStream
         .listen((token) {
+          widget.inviteDeepLinkController.consumePendingFriendLinkToken();
           unawaited(_handleFriendDeepLinkToken(token));
         });
   }
@@ -669,6 +674,7 @@ class _MainShellPageState extends State<MainShellPage>
           : context.l10n.friendsInviteAction,
       cancelLabel: context.l10n.cancelAction,
       icon: Icons.person_add_alt_1_rounded,
+      overlaySafe: true,
     );
   }
 

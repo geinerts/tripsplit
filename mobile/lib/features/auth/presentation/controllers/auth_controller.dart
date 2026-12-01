@@ -28,6 +28,7 @@ import '../../domain/usecases/update_profile_use_case.dart';
 import '../../../../core/media/image_crop.dart';
 import '../../../../core/media/image_crop_service.dart';
 import '../../../../core/network/media_url_resolver.dart';
+
 import 'package:flutter/widgets.dart' show BuildContext;
 
 class AuthController {
@@ -443,14 +444,16 @@ class AuthController {
     } catch (_) {}
     _accountSession.invalidate();
     final userId = currentUser?.id ?? 0;
+    // Read before unregistering, which forgets the registered token.
+    final pushToken = await _pushRegistrationService.currentDeviceToken();
     try {
       await _pushRegistrationService.unregisterCurrentDevice();
     } catch (_) {
-      // Ignore push unregister errors during logout.
+      // The logout below also switches the token off, and is retried.
     }
     var revocationConfirmed = false;
     try {
-      await _logoutSessionUseCase.call();
+      await _logoutSessionUseCase.call(pushToken: pushToken);
       revocationConfirmed = true;
     } catch (_) {
       // Offline logout must still remove access on this device.
