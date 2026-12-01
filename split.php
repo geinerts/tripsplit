@@ -72,6 +72,21 @@ if ($bill !== null) {
         '&',
         PHP_QUERY_RFC3986
     );
+    $firstName = static function (string $name): string {
+        $parts = preg_split('/\s+/u', trim($name)) ?: [];
+        return $parts[0] ?? $name;
+    };
+    // Under "Everyone" every transfer; for one person only the ones they pay or get.
+    $transfers = array_values(array_filter(
+        quick_split_share_transfers($bill['people']),
+        static fn (array $transfer): bool => $selected === null
+            || in_array($selected['id'], [$transfer['from'], $transfer['to']], true)
+    ));
+    // One card per person who gets money (a quick split has one payer, so one card).
+    $receivers = [];
+    foreach ($transfers as $transfer) {
+        $receivers[$transfer['to']][] = $transfer;
+    }
     $items = $bill['items'];
     if ($selected !== null) {
         $items = array_values(array_filter(
@@ -101,8 +116,8 @@ if ($bill !== null) {
   <title><?= share_html($bill !== null ? $title . ' · SPLYTO' : 'SPLYTO') ?></title>
   <meta name="description" content="<?= share_html($ogDescription) ?>" />
   <?= share_open_graph_tags($ogTitle, $ogDescription, $pageUrl, $imageUrl, 'image/jpeg') ?>
-  <link rel="stylesheet" href="/site/css/split.css?v=4">
-  <script src="/site/js/split.js?v=1" defer></script>
+  <link rel="stylesheet" href="/site/css/split.css?v=6">
+  <script src="/site/js/split.js?v=2" defer></script>
 </head>
 <body>
   <header class="top"><img src="/site/images/logo.svg" alt="Splyto" width="112" height="44"></header>
@@ -110,24 +125,10 @@ if ($bill !== null) {
 <?php if ($bill === null): ?>
     <h1 class="gone"><?= share_html($t('not_shared')) ?></h1>
 <?php else: ?>
-<?php $avatars = array_slice($bill['people'], 0, 3); $moreAvatars = count($bill['people']) - count($avatars); ?>
     <section class="hero" aria-labelledby="billTitle">
-      <h1 id="billTitle"><?= share_html($title) ?></h1>
-      <div class="status-row">
-        <p class="status">
-<?php if ($bill['payer_name'] !== ''): ?>
-          <span class="dot" aria-hidden="true"></span><span class="lead"><?= share_html($t('paid_by', ['name' => $bill['payer_name']])) ?></span>
-<?php endif; ?>
-          <span class="date"><?= $bill['payer_name'] !== '' ? '·&nbsp; ' : '' ?><?= share_html(splyto_split_date($bill['date'], $language)) ?></span>
-        </p>
-        <div class="avatars" aria-hidden="true">
-<?php foreach ($avatars as $person): ?>
-          <span class="avatar"><?= share_html(mb_substr($person['initials'], 0, 1)) ?></span>
-<?php endforeach; ?>
-<?php if ($moreAvatars > 0): ?>
-          <span class="avatar more">+<?= $moreAvatars ?></span>
-<?php endif; ?>
-        </div>
+      <div class="title-row">
+        <h1 id="billTitle"><?= share_html($title) ?></h1>
+        <time class="date" datetime="<?= share_html($bill['date']) ?>"><?= share_html(splyto_split_date($bill['date'], $language)) ?></time>
       </div>
       <div class="figures">
         <div>
@@ -143,26 +144,43 @@ if ($bill !== null) {
       </div>
     </section>
 
-    <nav class="segments" aria-label="<?= share_html($t('who_pays')) ?>">
-      <a class="segment<?= $selected === null ? ' on' : '' ?>" href="<?= share_html($personLink(null)) ?>"<?= $selected === null ? ' aria-current="page"' : '' ?>><?= share_html($t('everyone')) ?></a>
+    <nav class="people" aria-label="<?= share_html($t('people')) ?>">
+      <a class="chip<?= $selected === null ? ' on' : '' ?>" href="<?= share_html($personLink(null)) ?>" aria-label="<?= share_html($t('everyone')) ?>"<?= $selected === null ? ' aria-current="page"' : '' ?>>
+        <span class="avatar group" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19.2c0-3.4 2.8-5.6 6.2-5.6s6.2 2.2 6.2 5.6"/><path d="M15.4 4.9a3.2 3.2 0 0 1 0 6.2"/><path d="M17.6 13.9c2.1.6 3.6 2.5 3.6 5.3"/></svg></span>
+        <span class="chip-name" aria-hidden="true"><?= share_html($t('everyone')) ?></span>
+      </a>
 <?php foreach ($bill['people'] as $person): ?>
 <?php $on = $selected !== null && $selected['id'] === $person['id']; ?>
-      <a class="segment<?= $on ? ' on' : '' ?>" href="<?= share_html($personLink($person['id'])) ?>"<?= $on ? ' aria-current="page"' : '' ?>><?= share_html($person['name']) ?></a>
+      <a class="chip<?= $on ? ' on' : '' ?>" href="<?= share_html($personLink($person['id'])) ?>" aria-label="<?= share_html($person['name']) ?>" title="<?= share_html($person['name']) ?>"<?= $on ? ' aria-current="page"' : '' ?>>
+        <span class="avatar" aria-hidden="true"><?= share_html($person['initials']) ?></span>
+        <span class="chip-name" aria-hidden="true"><?= share_html($firstName($person['name'])) ?></span>
+      </a>
 <?php endforeach; ?>
     </nav>
 
-<?php if ($selected === null): ?>
+<?php if ($transfers !== []): ?>
     <section class="block">
-      <h2><?= share_html($t('who_pays')) ?></h2>
-      <ul class="rows">
-<?php foreach ($bill['people'] as $person): ?>
-        <li>
-          <span class="avatar" aria-hidden="true"><?= share_html(mb_substr($person['initials'], 0, 1)) ?></span>
-          <span class="name"><?= share_html($person['name']) ?><?php if ($person['is_payer']): ?><em class="paid"><?= share_html($t('paid')) ?></em><?php endif; ?></span>
-          <span class="value"><?= share_html($money($person['amount_cents'])) ?></span>
-        </li>
+      <h2><?= share_html($t('who_pays_whom')) ?></h2>
+<?php foreach ($receivers as $toId => $group): ?>
+<?php $to = $peopleById[$toId]; ?>
+      <div class="owed">
+        <p class="owed-head">
+          <span class="avatar" aria-hidden="true"><?= share_html($to['initials']) ?></span>
+          <span class="name"><?= share_html($to['name']) ?><span class="gets"><?= share_html($t('gets')) ?></span></span>
+          <span class="value"><?= share_html($money(array_sum(array_column($group, 'amount_cents')))) ?></span>
+        </p>
+        <ul class="rows">
+<?php foreach ($group as $transfer): ?>
+<?php $from = $peopleById[$transfer['from']]; ?>
+          <li>
+            <span class="avatar" aria-hidden="true"><?= share_html($from['initials']) ?></span>
+            <span class="name"><?= share_html($from['name']) ?><span class="sr"> <?= share_html($t('pays')) ?></span></span>
+            <span class="value"><?= share_html($money($transfer['amount_cents'])) ?></span>
+          </li>
 <?php endforeach; ?>
-      </ul>
+        </ul>
+      </div>
+<?php endforeach; ?>
     </section>
 <?php endif; ?>
 
