@@ -116,7 +116,7 @@ if ($bill !== null) {
   <title><?= share_html($bill !== null ? $title . ' · SPLYTO' : 'SPLYTO') ?></title>
   <meta name="description" content="<?= share_html($ogDescription) ?>" />
   <?= share_open_graph_tags($ogTitle, $ogDescription, $pageUrl, $imageUrl, 'image/jpeg') ?>
-  <link rel="stylesheet" href="/site/css/split.css?v=6">
+  <link rel="stylesheet" href="/site/css/split.css?v=8">
   <script src="/site/js/split.js?v=2" defer></script>
 </head>
 <body>
@@ -162,19 +162,21 @@ if ($bill !== null) {
     <section class="block">
       <h2><?= share_html($t('who_pays_whom')) ?></h2>
 <?php foreach ($receivers as $toId => $group): ?>
-<?php $to = $peopleById[$toId]; ?>
+<?php $to = $peopleById[$toId]; $toFirst = $firstName($to['name']); ?>
       <div class="owed">
         <p class="owed-head">
           <span class="avatar" aria-hidden="true"><?= share_html($to['initials']) ?></span>
-          <span class="name"><?= share_html($to['name']) ?><span class="gets"><?= share_html($t('gets')) ?></span></span>
-          <span class="value"><?= share_html($money(array_sum(array_column($group, 'amount_cents')))) ?></span>
+          <span class="name"><?= share_html($to['name']) ?><span class="sub"><?= share_html($t('paid_total', ['total' => $total])) ?></span></span>
+<?php if ($selected === null || $selected['id'] === $toId): ?>
+          <span class="own"><?= share_html($money($to['amount_cents'])) ?><span class="sub"><?= share_html($t('own_share')) ?></span></span>
+<?php endif; ?>
         </p>
         <ul class="rows">
 <?php foreach ($group as $transfer): ?>
 <?php $from = $peopleById[$transfer['from']]; ?>
           <li>
             <span class="avatar" aria-hidden="true"><?= share_html($from['initials']) ?></span>
-            <span class="name"><?= share_html($from['name']) ?><span class="sr"> <?= share_html($t('pays')) ?></span></span>
+            <span class="name"><?= share_html($from['name']) ?><span class="who"><span class="arrow" role="img" aria-label="<?= share_html($t('pays')) ?>">→</span> <?= share_html($toFirst) ?></span></span>
             <span class="value"><?= share_html($money($transfer['amount_cents'])) ?></span>
           </li>
 <?php endforeach; ?>
