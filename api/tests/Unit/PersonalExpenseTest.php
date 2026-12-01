@@ -98,6 +98,8 @@ final class PersonalExpenseTest extends TestCase
         self::assertSame([403, 'Personal expense is locked.'], $r['comments']['other_add']);
         self::assertSame([403, 'Personal expense is locked.'], $r['comments']['other_list']);
         self::assertSame([403, 'Personal expense is locked.'], $r['comments']['other_reactions']);
+        self::assertSame([403, 'Personal expense is locked.'], $r['comments']['other_edit_earlier']);
+        self::assertSame('Earlier note', $r['comments']['earlier_body']);
         self::assertSame(1, $r['comments']['payer_open']);
         self::assertSame(2, $r['comments']['other_group']);
     }

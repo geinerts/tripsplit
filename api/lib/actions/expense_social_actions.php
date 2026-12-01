@@ -1041,6 +1041,9 @@ function update_expense_comment_action(): void
     if ((int) $comment['user_id'] !== $userId) {
         json_out(['ok' => false, 'error' => 'You can only edit your own comments.'], 403);
     }
+    // A comment left before the expense became personal stays locked like the
+    // expense: editing it would also return the parent comment's text.
+    get_expense_for_trip($pdo, (int) $comment['expense_id'], $tripId, $userId);
 
     $pdo->prepare(
         'UPDATE ' . $commentsTable . '
