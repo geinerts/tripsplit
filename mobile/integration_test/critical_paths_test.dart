@@ -39,26 +39,28 @@ void main() {
     await flow.signIn(t, email: _email, password: _password);
 
     // Create a trip from Home.
-    await flow.tapFirst(find.text(t.createTripAction), step: 'Create trip');
+    await flow.openCreateTrip(t);
     await flow.chooseGroupTripIfAsked(t);
     await flow.enterText(
       find.byKey(const ValueKey('trip-form-name')),
       tripName,
       step: 'trip name',
     );
+    await flow.pickTripDates();
     await flow.tap(
       find.byKey(const ValueKey('trip-form-submit')),
       step: 'save trip',
     );
-    await flow.waitFor(find.text(tripName), step: 'trip is created');
+    await flow.waitFor(flow.shownText(tripName), step: 'trip is created');
 
     // Add an expense to it.
     await flow.openAddExpense(t);
     await flow.enterText(
       find.byKey(const ValueKey('expense-form-amount')),
-      '12.50',
+      '12',
       step: 'amount',
     );
+    await flow.pickExpenseCategory(t.expenseCategoryFood);
     await flow.enterText(
       find.byKey(const ValueKey('expense-form-note')),
       note,
@@ -68,7 +70,7 @@ void main() {
       find.byKey(const ValueKey('expense-form-submit')),
       step: 'save expense',
     );
-    await flow.waitFor(find.text(note), step: 'expense is in the trip');
+    await flow.waitFor(flow.shownText(note), step: 'expense is in the trip');
     expect(tester.takeException(), isNull);
   });
 }

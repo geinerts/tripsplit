@@ -113,6 +113,49 @@ class AppFlow {
     );
   }
 
+  /// Text shown on screen, not text typed into a field (find.text matches both).
+  Finder shownText(String text) => find.byWidgetPredicate(
+    (widget) =>
+        (widget is Text && widget.data == text) ||
+        (widget is RichText && widget.text.toPlainText() == text),
+  );
+
+  /// Start and end date: each opens the date picker, OK keeps today.
+  Future<void> pickTripDates() async {
+    for (final key in ['trip-date-from', 'trip-date-to']) {
+      final field = find.byKey(ValueKey(key));
+      await waitFor(field, step: key);
+      await tester.ensureVisible(field.first);
+      await tester.pump(_step);
+      await tap(field, step: key);
+      await tap(find.text('OK'), step: '$key OK');
+    }
+  }
+
+  /// Home: the empty state's "Create trip" button, else the + with that tooltip.
+  Future<void> openCreateTrip(AppLocalizations t) async {
+    final button = find.text(t.createTripAction).hitTestable();
+    final plus = find.byTooltip(t.createTripAction).hitTestable();
+    final seen = await waitForAny([button, plus], step: 'Create trip');
+    await tap(seen == 0 ? button : plus, step: 'Create trip');
+  }
+
+  /// The category is required; [label] is its name in the picker.
+  Future<void> pickExpenseCategory(String label) async {
+    final button = find.byKey(const ValueKey('expense-category'));
+    await waitFor(button, step: 'category button');
+    await tester.ensureVisible(button.first);
+    await tester.pump(_step);
+    await tap(button, step: 'category button');
+    await tap(
+      find.descendant(
+        of: find.byKey(const ValueKey('expense-category-picker')),
+        matching: find.text(label),
+      ),
+      step: 'category $label',
+    );
+  }
+
   /// Some versions ask whether the trip is solo or with friends first.
   Future<void> chooseGroupTripIfAsked(AppLocalizations t) async {
     final name = find.byKey(const ValueKey('trip-form-name'));
