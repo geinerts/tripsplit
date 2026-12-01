@@ -353,9 +353,9 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                         trailing: option.value == current
                             ? Icon(
                                 Icons.check,
-                                color: Theme.of(
-                                  pickerContext,
-                                ).colorScheme.primary,
+                                color: Theme.of(pickerContext)
+                                    .colorScheme
+                                    .primary,
                               )
                             : null,
                         onTap: () => Navigator.pop(pickerContext, option.value),
@@ -634,9 +634,8 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                       selectedType == null &&
                       !typeWasChosen &&
                       type != null &&
-                      ExpenseTypeCatalog.forCategory(
-                        category,
-                      ).any((option) => option.key == type)) {
+                      ExpenseTypeCatalog.forCategory(category)
+                          .any((option) => option.key == type)) {
                     selectedType = type;
                   }
                   final merchant = scanned.merchant;
@@ -816,9 +815,9 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                         IconButton(
                                           onPressed: isSaving
                                               ? null
-                                              : () => Navigator.of(
-                                                  sheetContext,
-                                                ).pop(),
+                                              : () =>
+                                                    Navigator.of(sheetContext)
+                                                        .pop(),
                                           tooltip: MaterialLocalizations.of(
                                             context,
                                           ).closeButtonTooltip,
@@ -835,12 +834,12 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                                     ? t.addExpenseTitle
                                                     : t.editExpenseTitle,
                                                 style: keyboardOpen
-                                                    ? Theme.of(
-                                                        context,
-                                                      ).textTheme.titleMedium
-                                                    : Theme.of(
-                                                        context,
-                                                      ).textTheme.headlineSmall,
+                                                    ? Theme.of(context)
+                                                          .textTheme
+                                                          .titleMedium
+                                                    : Theme.of(context)
+                                                          .textTheme
+                                                          .headlineSmall,
                                               ),
                                               if (!keyboardOpen) ...[
                                                 const SizedBox(height: 4),
@@ -935,6 +934,7 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                     ),
                                   ),
                                   TextField(
+                                    key: const ValueKey('expense-form-note'),
                                     controller: noteController,
                                     textAlign: TextAlign.center,
                                     minLines: 1,
@@ -1087,9 +1087,8 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                         },
                                       );
                                       if (constraints.maxWidth < 300 ||
-                                          MediaQuery.textScalerOf(
-                                                context,
-                                              ).scale(16) >
+                                          MediaQuery.textScalerOf(context)
+                                                  .scale(16) >
                                               24) {
                                         return Column(
                                           crossAxisAlignment:
@@ -1147,9 +1146,9 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                             Expanded(
                                               child: Text(
                                                 t.paidByLabel,
-                                                style: Theme.of(
-                                                  context,
-                                                ).textTheme.bodyMedium,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .bodyMedium,
                                               ),
                                             ),
                                             const SizedBox(width: 12),
@@ -1157,9 +1156,9 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                               child: Text(
                                                 payerName,
                                                 textAlign: TextAlign.end,
-                                                style: Theme.of(
-                                                  context,
-                                                ).textTheme.titleSmall,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .titleSmall,
                                               ),
                                             ),
                                             if (canChoosePayer) ...[
@@ -1185,9 +1184,9 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                         children: [
                                           Text(
                                             t.expenseSplitBetween,
-                                            style: Theme.of(
-                                              context,
-                                            ).textTheme.bodyMedium,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodyMedium,
                                           ),
                                           const SizedBox(height: 10),
                                           // Everyone is in by default; a tap
@@ -1252,9 +1251,8 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                               if (setup.addPerson != null)
                                                 _ExpenseAddPersonButton(
                                                   onTap: () async {
-                                                    FocusScope.of(
-                                                      context,
-                                                    ).unfocus();
+                                                    FocusScope.of(context)
+                                                        .unfocus();
                                                     final person =
                                                         await setup.addPerson!(
                                                           context,
@@ -1281,9 +1279,9 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                     const SizedBox(height: 8),
                                     Text(
                                       t.splitModeLabel,
-                                      style: Theme.of(
-                                        context,
-                                      ).textTheme.bodySmall,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall,
                                     ),
                                     const SizedBox(height: 6),
                                     // One row: the method, then a list of
@@ -1406,9 +1404,9 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                                   child: Text(
                                     errorText!,
                                     style: TextStyle(
-                                      color: Theme.of(
-                                        context,
-                                      ).colorScheme.error,
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .error,
                                     ),
                                   ),
                                 ),
@@ -1423,6 +1421,7 @@ Future<_ExpenseFormResult?> _showExpenseFormPage(
                             children: [
                               Expanded(
                                 child: ElevatedButton(
+                                  key: const ValueKey('expense-form-submit'),
                                   onPressed:
                                       isSaving ||
                                           isReceiptPicking ||
@@ -2055,10 +2054,8 @@ class _ExpenseTypeButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
           child: Text(
             '+ ${context.l10n.expenseTypeButton}',
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: colors.primary,
-              fontWeight: FontWeight.w700,
-            ),
+            style: Theme.of(context).textTheme.labelMedium
+                ?.copyWith(color: colors.primary, fontWeight: FontWeight.w700),
           ),
         ),
       ),
