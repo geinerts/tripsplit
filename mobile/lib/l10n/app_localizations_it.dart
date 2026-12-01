@@ -4431,6 +4431,17 @@ class AppLocalizationsIt extends AppLocalizations {
   String get receiptPickFailed => 'Impossibile caricare la ricevuta. Riprovare.';
 
   @override
+  String get receiptPdfUnreadable => 'Impossibile aprire questo PDF. Potrebbe essere danneggiato o protetto da password.';
+
+  @override
+  String get receiptPdfTooLarge => 'Questo PDF è troppo grande. Scegli un file inferiore a 20 MB.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Pagine aggiunte dal PDF: $added di $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Consenti a Splyto l’accesso alla fotocamera o alla libreria delle foto nelle Impostazioni, quindi riprova.';
 
   @override

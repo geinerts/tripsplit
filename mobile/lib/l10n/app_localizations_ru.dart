@@ -4447,6 +4447,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptPickFailed => 'Не удалось загрузить чек. Повторите попытку.';
 
   @override
+  String get receiptPdfUnreadable => 'Не удалось открыть этот PDF. Возможно, он повреждён или защищён паролем.';
+
+  @override
+  String get receiptPdfTooLarge => 'Этот PDF слишком большой. Выберите файл меньше 20 МБ.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Добавлено страниц из PDF: $added из $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Разрешите Splyto доступ к камере или галерее в Настройках и повторите попытку.';
 
   @override

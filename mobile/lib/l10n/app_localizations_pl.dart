@@ -4447,6 +4447,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String get receiptPickFailed => 'Nie udało się załadować potwierdzenia. Spróbuj ponownie.';
 
   @override
+  String get receiptPdfUnreadable => 'Nie udało się otworzyć tego pliku PDF. Może być uszkodzony lub chroniony hasłem.';
+
+  @override
+  String get receiptPdfTooLarge => 'Ten plik PDF jest za duży. Wybierz plik mniejszy niż 20 MB.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Dodane strony z pliku PDF: $added z $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'W Ustawieniach zezwól aplikacji Splyto na dostęp do aparatu lub biblioteki zdjęć, a następnie spróbuj ponownie.';
 
   @override

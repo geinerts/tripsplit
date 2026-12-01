@@ -1,4 +1,5 @@
 import Flutter
+import ImageIO
 import UIKit
 import UserNotifications
 
@@ -66,6 +67,35 @@ import UserNotifications
       }
     }
     let messenger = engineBridge.applicationRegistrar.messenger()
+    // A PDF receipt becomes one JPEG on the phone; no PDF is ever uploaded.
+    let pdfChannel = FlutterMethodChannel(
+      name: "app.splyto/pdf_receipt", binaryMessenger: messenger)
+    pdfChannel.setMethodCallHandler { call, result in
+      guard call.method == "render",
+            let args = call.arguments as? [String: Any],
+            let typed = args["bytes"] as? FlutterStandardTypedData else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      let maxPages = (args["maxPages"] as? Int) ?? 3
+      let width = (args["width"] as? Int) ?? 1240
+      let maxHeight = (args["maxHeight"] as? Int) ?? 8000
+      DispatchQueue.global(qos: .userInitiated).async {
+        let outcome = PdfReceiptRenderer.render(
+          typed.data, maxPages: maxPages, width: width, maxHeight: maxHeight)
+        DispatchQueue.main.async {
+          switch outcome {
+          case .success(let image):
+            result([
+              "jpeg": FlutterStandardTypedData(bytes: image.jpeg),
+              "pages": image.pages, "totalPages": image.totalPages,
+            ])
+          case .failure(let error):
+            result(FlutterError(code: error.rawValue, message: nil, details: nil))
+          }
+        }
+      }
+    }
     let pushChannel = FlutterMethodChannel(name: pushChannelName, binaryMessenger: messenger)
     pushChannel.setMethodCallHandler { [weak self] call, result in
       self?.handlePushMethodCall(call: call, result: result)
@@ -228,5 +258,102 @@ import UserNotifications
     }
     add(userInfo)
     return out["type"] == nil ? [:] : out
+  }
+}
+
+/// Draws the first pages of a PDF onto one white JPEG, stacked top to bottom with a thin
+/// grey gap. Uses CoreGraphics only, so nothing in the PDF (scripts, links, forms) runs.
+enum PdfReceiptRenderer {
+  enum Failure: String, Error {
+    case unreadable = "unreadable"
+    case locked = "locked"
+  }
+
+  struct Image {
+    let jpeg: Data
+    let pages: Int
+    let totalPages: Int
+  }
+
+  static func render(
+    _ data: Data, maxPages: Int, width: Int, maxHeight: Int
+  ) -> Result<Image, Failure> {
+    guard let provider = CGDataProvider(data: data as CFData),
+          let document = CGPDFDocument(provider) else {
+      return .failure(.unreadable)
+    }
+    if document.isEncrypted && !document.isUnlocked && !document.unlockWithPassword("") {
+      return .failure(.locked)
+    }
+    let total = document.numberOfPages
+    guard total > 0 else { return .failure(.unreadable) }
+    let count = min(total, max(1, maxPages))
+
+    // Page sizes in points, with the page's own rotation applied.
+    var pages: [(page: CGPDFPage, size: CGSize)] = []
+    for index in 1...count {
+      guard let page = document.page(at: index) else { continue }
+      let box = page.getBoxRect(.mediaBox)
+      guard box.width > 0, box.height > 0 else { continue }
+      let turned = (page.rotationAngle % 180) != 0
+      pages.append((page, turned ? CGSize(width: box.height, height: box.width) : box.size))
+    }
+    guard !pages.isEmpty else { return .failure(.unreadable) }
+
+    let gap = 16
+    let widest = pages.map { $0.size.width }.max() ?? 1
+    var scale = CGFloat(width) / widest
+    let naturalHeight = pages.reduce(CGFloat(0)) { $0 + $1.size.height * scale }
+      + CGFloat(gap * (pages.count - 1))
+    if naturalHeight > CGFloat(maxHeight) {
+      scale *= CGFloat(maxHeight) / naturalHeight
+    }
+    let canvasWidth = max(1, Int((widest * scale).rounded()))
+    let heights = pages.map { max(1, Int(($0.size.height * scale).rounded())) }
+    let canvasHeight = heights.reduce(0, +) + gap * (pages.count - 1)
+
+    guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+          let context = CGContext(
+            data: nil, width: canvasWidth, height: canvasHeight, bitsPerComponent: 8,
+            bytesPerRow: 0, space: space,
+            bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else {
+      return .failure(.unreadable)
+    }
+    context.interpolationQuality = .high
+    context.setFillColor(CGColor(srgbRed: 0.88, green: 0.89, blue: 0.9, alpha: 1))
+    context.fill(CGRect(x: 0, y: 0, width: canvasWidth, height: canvasHeight))
+
+    // CoreGraphics counts y from the bottom; the first page goes on top.
+    var top = canvasHeight
+    for (index, entry) in pages.enumerated() {
+      let height = heights[index]
+      let pageWidth = Int((entry.size.width * scale).rounded())
+      let rect = CGRect(
+        x: (canvasWidth - pageWidth) / 2, y: top - height, width: pageWidth, height: height)
+      context.setFillColor(CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1))
+      context.fill(rect)
+      context.saveGState()
+      context.clip(to: rect)
+      context.translateBy(x: rect.minX, y: rect.minY)
+      context.scaleBy(x: rect.width / entry.size.width, y: rect.height / entry.size.height)
+      // Maps the page (and its rotation) onto the rectangle at 1:1; the scale above enlarges.
+      context.concatenate(entry.page.getDrawingTransform(
+        .mediaBox, rect: CGRect(origin: .zero, size: entry.size), rotate: 0,
+        preserveAspectRatio: true))
+      context.drawPDFPage(entry.page)
+      context.restoreGState()
+      top -= height + gap
+    }
+
+    guard let image = context.makeImage() else { return .failure(.unreadable) }
+    let output = NSMutableData()
+    guard let destination = CGImageDestinationCreateWithData(
+            output, "public.jpeg" as CFString, 1, nil) else {
+      return .failure(.unreadable)
+    }
+    CGImageDestinationAddImage(
+      destination, image, [kCGImageDestinationLossyCompressionQuality: 0.9] as CFDictionary)
+    guard CGImageDestinationFinalize(destination) else { return .failure(.unreadable) }
+    return .success(Image(jpeg: output as Data, pages: pages.count, totalPages: total))
   }
 }

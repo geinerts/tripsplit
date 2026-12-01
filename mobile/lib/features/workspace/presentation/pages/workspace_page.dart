@@ -34,6 +34,7 @@ import '../../../../core/currency/app_currency.dart';
 import '../../../../core/media/app_image_cropper.dart';
 import '../../../../core/media/image_crop.dart';
 import '../../../../core/media/image_crop_flow.dart';
+import '../../../../core/media/pdf_receipt_renderer.dart';
 import '../../../../core/media/receipt_crop_flow.dart';
 import '../../../../core/media/receipt_camera_page.dart';
 import '../../../../core/monitoring/app_monitoring.dart';

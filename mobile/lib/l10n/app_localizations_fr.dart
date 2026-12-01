@@ -4431,6 +4431,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get receiptPickFailed => 'Impossible de charger le reçu. Veuillez réessayer.';
 
   @override
+  String get receiptPdfUnreadable => 'Impossible d’ouvrir ce PDF. Il est peut-être endommagé ou protégé par un mot de passe.';
+
+  @override
+  String get receiptPdfTooLarge => 'Ce PDF est trop volumineux. Choisissez un fichier de moins de 20 Mo.';
+
+  @override
+  String receiptPdfPagesAdded(int added, int total) {
+    return 'Pages ajoutées depuis le PDF : $added sur $total.';
+  }
+
+  @override
   String get receiptPhotoAccessDenied => 'Autorisez l’accès à l’appareil photo ou à la photothèque pour Splyto dans les Paramètres, puis réessayez.';
 
   @override
