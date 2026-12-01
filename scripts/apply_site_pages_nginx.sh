@@ -5,14 +5,18 @@
 # Run on the VPS after the repo is pulled:
 #   sudo bash /var/www/splyto/scripts/apply_site_pages_nginx.sh
 #
-# Only the splyto.eu site file gets the include, right after its existing
-# private-upload-locations.conf include. Backups go to
+# The snippet is copied to /etc/nginx/snippets (root-owned), so a commit to the
+# repository cannot change nginx configuration on the next reload; run this
+# script again after site-pages.conf changes. Only the splyto.eu site file gets
+# the include, right after its existing private-upload-locations.conf include;
+# an older include of the file in the git checkout is switched over. Backups go to
 # /etc/nginx/site-pages-backups (never into sites-enabled, where nginx would
 # load them). If `nginx -t` or a check fails, the old file is put back.
 # Safe to run again.
 set -euo pipefail
 
-SNIPPET=/var/www/splyto/ops/nginx/site-pages.conf
+SOURCE=/var/www/splyto/ops/nginx/site-pages.conf
+SNIPPET=/etc/nginx/snippets/splyto-site-pages.conf
 ANCHOR=private-upload-locations.conf
 BACKUPS=/etc/nginx/site-pages-backups
 
@@ -20,8 +24,8 @@ if [[ $EUID -ne 0 ]]; then
   echo "Run with sudo." >&2
   exit 1
 fi
-if [[ ! -f "$SNIPPET" ]]; then
-  echo "Missing $SNIPPET. Pull the repo first." >&2
+if [[ ! -f "$SOURCE" ]]; then
+  echo "Missing $SOURCE. Pull the repo first." >&2
   exit 1
 fi
 mkdir -p "$BACKUPS"
@@ -51,9 +55,24 @@ fi
 
 STAMP=$(date +%Y%m%d%H%M%S)
 BACKUP="$BACKUPS/$(basename "$CONF").$STAMP"
+SNIPPET_BACKUP="$BACKUPS/$(basename "$SNIPPET").$STAMP"
 CHANGED=0
-if grep -q "site-pages.conf" "$CONF"; then
+SNIPPET_EXISTED=0
+if [[ -f "$SNIPPET" ]]; then
+  cp -p "$SNIPPET" "$SNIPPET_BACKUP"
+  SNIPPET_EXISTED=1
+fi
+mkdir -p "$(dirname "$SNIPPET")"
+install -o root -g root -m 0644 "$SOURCE" "$SNIPPET"
+echo "Copied $SOURCE to $SNIPPET"
+
+if grep -q "include ${SNIPPET};" "$CONF"; then
   echo "Already included in $CONF"
+elif grep -q "include ${SOURCE};" "$CONF"; then
+  cp -p "$CONF" "$BACKUP"
+  sed -i "s#include ${SOURCE};#include ${SNIPPET};#" "$CONF"
+  CHANGED=1
+  echo "Switched the include in $CONF from the git checkout to $SNIPPET (backup: $BACKUP)"
 else
   cp -p "$CONF" "$BACKUP"
   # Same indentation as the anchor line, right after it (every server block of
@@ -71,6 +90,11 @@ fi
 restore() {
   if [[ $CHANGED -eq 1 ]]; then
     cp -p "$BACKUP" "$CONF"
+  fi
+  if [[ $SNIPPET_EXISTED -eq 1 ]]; then
+    cp -p "$SNIPPET_BACKUP" "$SNIPPET"
+  elif [[ $CHANGED -eq 1 ]]; then
+    rm -f "$SNIPPET"
   fi
 }
 
