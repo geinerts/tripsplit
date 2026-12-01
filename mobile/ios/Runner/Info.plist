@@ -73,7 +73,7 @@
 	<key>NSAppleMusicUsageDescription</key>
 	<string>Splyto uses iOS file/media picker to let you select files to upload.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Splyto needs camera access so you can take profile photos and attach receipt pictures.</string>
+	<string>Splyto uses the camera when you take a profile photo, photograph a receipt or scan a friend’s QR code.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Splyto needs photo library access so you can attach receipts, trip images, and profile photos.</string>
 	<key>UIApplicationSceneManifest</key>
