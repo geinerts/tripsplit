@@ -157,6 +157,34 @@ function quick_split_share_initials(string $name): string
  * What the public page shows: names and amounts only. No user ids, avatars or emails.
  * Person `id` is the quick split's own person row id (used by `?p=`).
  */
+/**
+ * Who pays whom: a quick split has exactly one payer, so everyone else with a share pays
+ * that share to the payer. Order follows the people list. Empty when there is no payer.
+ *
+ * @param list<array{id: int, amount_cents: int, is_payer: bool}> $people
+ * @return list<array{from: int, to: int, amount_cents: int}>
+ */
+function quick_split_share_transfers(array $people): array
+{
+    $payerId = null;
+    foreach ($people as $person) {
+        if ($person['is_payer']) {
+            $payerId = $person['id'];
+            break;
+        }
+    }
+    if ($payerId === null) {
+        return [];
+    }
+    $transfers = [];
+    foreach ($people as $person) {
+        if ($person['id'] !== $payerId && $person['amount_cents'] > 0) {
+            $transfers[] = ['from' => $person['id'], 'to' => $payerId, 'amount_cents' => $person['amount_cents']];
+        }
+    }
+    return $transfers;
+}
+
 function quick_split_share_page_data(PDO $pdo, array $resolved): array
 {
     $row = $resolved['quick_split'];

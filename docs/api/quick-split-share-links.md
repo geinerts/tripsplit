@@ -72,10 +72,15 @@ Served like `/invite` (`split.php` at the site root), so no Nginx change is need
   screen for a link like this yet, and `/split` is not an app link, so it always opens in the
   browser. The page works without JavaScript (the person switcher is plain links, the
   receipt opens with `#receipt`); `site/js/split.js` only scrolls the chosen person into view.
-- Look: like the app's Home card for one active trip (white canvas, the app's green, status
-  line with initials avatars, Total and the chosen person's part, a segmented switcher, flat
-  rows). Amounts use the server's `intl` when present, otherwise the currency symbol with
-  each language's separators.
+- Look: like the app's Home card for one active trip (white canvas, the app's green, flat
+  rows). The title has the date with the year beside it, then Total and the chosen person's
+  part. The person switcher is a row of round icons: a group icon for "Everyone", each
+  person's initials; the chosen one opens into a green pill with the first name, and every
+  icon has the full name as its accessible name. "Who pays whom" lists each person who
+  owes the payer, `Name → Payer  amount` (a quick split has exactly one payer); for one
+  person only the rows they pay or get. Amounts use the server's `intl` when present,
+  otherwise the currency symbol with each language's separators. (Layout changed 2026-12-01;
+  the data shown is the same.)
 - Language from `Accept-Language`, all 16 app languages, like the invite page.
 - Not found, revoked, expired, deleted, or added to a trip: one neutral page "This bill is no
   longer shared" with no details and the same status (404), so a token can't be probed.
