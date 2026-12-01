@@ -78,7 +78,8 @@ class InviteDeepLinkParser {
       }
     }
 
-    // Fallback for custom scheme like tripsplit://invite/<slug-code>
+    // A bare path such as invite/<slug-code>, also from old splyto:// QR codes
+    // scanned in the app (the app no longer registers that scheme).
     final path = uri.path.trim();
     if (path.isNotEmpty) {
       final candidate = path.startsWith('/') ? path.substring(1) : path;
