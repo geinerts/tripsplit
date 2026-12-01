@@ -34,6 +34,9 @@ NGINX_BACKUPS=/etc/nginx/staging-backups
 
 say() { printf '\n== %s\n' "$*"; }
 fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+# HTTP status through Cloudflare; retried, because the first request right after an
+# nginx reload can fail. Prints 000 instead of stopping the script on a network error.
+status() { curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-all-errors --retry-delay 2 "$1" || true; }
 as_staging() { sudo -u "$USER_NAME" env -i HOME="$STATE_DIR" PATH=/usr/bin:/bin "$@"; }
 
 [[ $EUID -eq 0 ]] || fail "Run with sudo."
@@ -176,9 +179,9 @@ systemctl reload nginx
 say "Checks"
 as_staging TRIP_ENV_FILE="$ENV_FILE" php "$APP_DIR/scripts/check_security_limits.php" >/dev/null \
   || fail "Security limits check failed on staging."
-me=$(curl -s -o /dev/null -w '%{http_code}' "https://$HOST/api/api.php?action=me")
-unknown=$(curl -s -o /dev/null -w '%{http_code}' "https://$HOST/api/api.php?action=unknown")
-prod=$(curl -s -o /dev/null -w '%{http_code}' "https://splyto.eu/api/api.php?action=me")
+me=$(status "https://$HOST/api/api.php?action=me")
+unknown=$(status "https://$HOST/api/api.php?action=unknown")
+prod=$(status "https://splyto.eu/api/api.php?action=me")
 echo "staging me=$me (expect 401), unknown=$unknown (expect 404); production me=$prod (expect 401)"
 [[ $me == 401 && $unknown == 404 && $prod == 401 ]] || fail "A check did not answer as expected."
 echo "Staging is ready at https://$HOST"
