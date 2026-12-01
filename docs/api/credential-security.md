@@ -28,6 +28,12 @@ verification-token storage and refresh-token storage are required.
   commit together; write failures roll all of these back.
 - Enrollment and password-change attempts use existing IP/account rate-limit infrastructure
   under separate `credential_change_ip` / `credential_change_user` scopes, with login limits.
+- Password login (2026-12-01): 60 attempts per hour per address (`login_ip`), 20 per
+  hour per email from one address (`login_email_ip`), and a backstop of 200 per hour per
+  email from any address (`login_email`, `TRIP_RATE_LIMIT_LOGIN_EMAIL_BACKSTOP_MAX`).
+  Before, the per-email limit was 20 from any address, so anyone could lock a user out of
+  password sign-in by trying their email. The 429 answer is unchanged; Apple and Google
+  sign-in and password reset are not affected.
 - Owner subsequently removed email changes entirely (2026-11-05: routes, web pages, email
   templates and handlers deleted; unknown actions are now rejected by the router). Profile
   email is read-only. See `account-lifecycle-link-security.md` for lifecycle confirmation.

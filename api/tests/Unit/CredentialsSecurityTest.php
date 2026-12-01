@@ -47,6 +47,10 @@ final class CredentialsSecurityTest extends TestCase
         self::assertSame(200, $success['response']['status']);
         self::assertTrue($success['has_password']);
         self::assertTrue($success['response']['payload']['me']['has_password']);
+        // The normal per-email limit counts per address, so nobody else can use
+        // it to lock the owner out; the per-email-only limit is a high backstop.
+        self::assertContains(['login_email_ip', 'owner@example.invalid|192.0.2.1', 5], $success['rate_keys']);
+        self::assertContains(['login_email', 'owner@example.invalid', 50], $success['rate_keys']);
         foreach (['login_wrong', 'login_rollback'] as $scenario) {
             $result = $this->scenario($scenario);
             self::assertGreaterThanOrEqual(400, $result['response']['status']);

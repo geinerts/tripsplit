@@ -303,11 +303,20 @@ function login_action(): void
         RATE_LIMIT_LOGIN_IP_MAX,
         RATE_LIMIT_LOGIN_WINDOW_SEC
     );
+    // Per email and address, so someone else trying an email cannot lock its
+    // owner out of password sign-in; the per-email backstop is much higher.
+    enforce_rate_limit(
+        $pdo,
+        'login_email_ip',
+        $email . '|' . client_ip_address(),
+        RATE_LIMIT_LOGIN_EMAIL_MAX,
+        RATE_LIMIT_LOGIN_WINDOW_SEC
+    );
     enforce_rate_limit(
         $pdo,
         'login_email',
         $email,
-        RATE_LIMIT_LOGIN_EMAIL_MAX,
+        RATE_LIMIT_LOGIN_EMAIL_BACKSTOP_MAX,
         RATE_LIMIT_LOGIN_WINDOW_SEC
     );
     $usersTable = table_name('users');
