@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 use PHPUnit\Framework\TestCase;
 
-require_once __DIR__ . '/../../lib/helpers/helper_app_events.php';
+require_once __DIR__ . '/../../lib/helpers/helper_app_event_names.php';
 
 /** Erasing an account replaces its name in member events of the activity feed. */
 final class AppEventNameScrubTest extends TestCase

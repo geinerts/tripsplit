@@ -8,7 +8,7 @@ require_once __DIR__ . '/../helpers/helper_account_action_proofs.php';
 require_once __DIR__ . '/../helpers/helper_social_tokens.php';
 require_once __DIR__ . '/../helpers/helper_feature_flags.php';
 require_once __DIR__ . '/../helpers/helper_receipt_ai.php';
-require_once __DIR__ . '/../helpers/helper_app_events.php';
+require_once __DIR__ . '/../helpers/helper_app_event_names.php';
 
 function account_action_token_is_well_formed(string $token): bool
 {
