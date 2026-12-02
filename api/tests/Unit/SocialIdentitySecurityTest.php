@@ -42,7 +42,8 @@ final class SocialIdentitySecurityTest extends TestCase
             foreach (['collision_verified', 'collision_false', 'collision_string_false', 'collision_missing',
                 'new_false', 'new_missing', 'new_no_email', 'provider_mismatch', 'linked_different_subject',
                 'subject_case', 'wrong_issuer', 'wrong_audience', 'expired', 'future', 'missing_subject',
-                'bad_signature', 'wrong_algorithm'] as $scenario) { yield "$provider/$scenario" => [$provider, $scenario]; }
+                'bad_signature', 'wrong_algorithm', 'collision_unverified_linked',
+                'collision_unverified_false'] as $scenario) { yield "$provider/$scenario" => [$provider, $scenario]; }
         }
     }
     #[DataProvider('denied')]
@@ -100,6 +101,28 @@ final class SocialIdentitySecurityTest extends TestCase
                 self::assertSame(3, $r['user_count']);
                 self::assertSame(1, $r['identity_count']);
             }
+        }
+    }
+    public function test_unverified_email_claim_does_not_block_the_provider_verified_owner(): void
+    {
+        foreach (['apple', 'google'] as $provider) {
+            $r = $this->scenario($provider, 'collision_unverified');
+            self::assertSame(200, $r['response']['status']);
+            // A new account for the owner; never the claiming account.
+            self::assertSame(3, $r['response']['payload']['me']['id']);
+            self::assertSame('owner@example.invalid', $r['authenticated_email']);
+            self::assertTrue($r['authenticated_verified']);
+            self::assertSame(3, $r['user_count']);
+            self::assertSame(1, $r['identity_count']);
+            // The claiming account is a guest again, keeps its device and loses the address.
+            self::assertNull($r['original_after']['email']);
+            self::assertNull($r['original_after']['password_hash']);
+            self::assertNull($r['original_after']['email_verified_at']);
+            self::assertSame(1, (int) $r['original_after']['credentials_required']);
+            self::assertSame(0, (int) $r['original_after']['has_password']);
+            self::assertSame(str_repeat('a', 64), $r['original_after']['device_token']);
+            self::assertSame(0, $r['original_live_sessions']);
+            self::assertSame(0, $r['original_open_verify_links']);
         }
     }
     public function test_authorization_code_is_exchanged_once_and_stored_only_encrypted(): void

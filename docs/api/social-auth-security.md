@@ -23,6 +23,16 @@ Local implementation: 2026-10-04. SEC-04 is IN_PROGRESS; no production rollout.
 - Matching an existing email NEVER implicitly links or merges accounts, even when the
   provider verifies that email. Sign in using the existing method instead. Explicit linking
   after fresh ownership proof is still to be implemented.
+- Unverified email claims (2026-12-02): when email verification is on and the account
+  holding the address never verified it and has no Apple/Google link, that account does
+  not own the address. A first sign-in whose provider verified the email creates a new
+  account as usual, and in the same transaction the old account loses the address: email
+  and password are cleared, it returns to a guest without credentials (its trips stay with
+  it), its open verification links are marked used, and its sessions and push tokens are
+  revoked. The accounts are never linked or merged. Response codes and fields do not
+  change; `SOCIAL_LINK_REQUIRED` is now returned only for a verified or provider-linked
+  owner. Before this, anyone could type someone else's address at sign-up and block that
+  person's Google/Apple sign-up, permanently when done through `set_credentials`.
 - Inactive linked users cannot sign in. Conflicting writes roll back; integrity conflicts
   and serialization/deadlock errors receive a conflict response rather than partial linkage.
 
@@ -30,7 +40,7 @@ Errors (HTTP 409, without a new auth payload):
 
 | Code | Meaning |
 | --- | --- |
-| `SOCIAL_LINK_REQUIRED` | Existing email owner; use the existing sign-in method. |
+| `SOCIAL_LINK_REQUIRED` | Existing verified (or provider-linked) email owner; use the existing sign-in method. |
 | `SOCIAL_VERIFIED_EMAIL_REQUIRED` | New social identity lacks a verified provider email. |
 | `SOCIAL_IDENTITY_CONFLICT` | Legacy collation matched a different exact subject. |
 | `SOCIAL_AUTH_RETRY` | Concurrent/integrity conflict; transaction rolled back. |
