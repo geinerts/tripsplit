@@ -48,7 +48,16 @@ fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 # HTTP status through Cloudflare; retried, because the first request right after an
 # nginx reload can fail. Prints 000 instead of stopping the script on a network error.
 status() { curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-all-errors --retry-delay 2 "$1" || true; }
-as_staging() { sudo -u "$USER_NAME" env -i HOME="$STATE_DIR" PATH=/usr/bin:/bin "$@"; }
+# Commands as the staging user run in a throwaway systemd unit: they cannot see other
+# users' processes (and so not the command lines of root's jobs), and anything they
+# leave running in the background is killed when the command ends. A branch's
+# migration script is staging code too, and must not be able to stay behind.
+as_staging() {
+  systemd-run --quiet --wait --pipe --collect \
+    -p User="$USER_NAME" -p ProtectProc=invisible -p NoNewPrivileges=yes \
+    -p WorkingDirectory="$STATE_DIR" \
+    /usr/bin/env -i HOME="$STATE_DIR" PATH=/usr/bin:/bin "$@"
+}
 # Root never creates, chowns or chmods a path the staging user could replace with a
 # symlink: that would hand it whatever the link points to (the production checkout,
 # /etc). Root only touches $STATE_DIR, $APP_DIR and $ETC_DIR, whose parents are

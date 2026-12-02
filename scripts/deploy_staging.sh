@@ -21,7 +21,16 @@ fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 # HTTP status through Cloudflare; retried, because the first request right after an
 # nginx reload can fail. Prints 000 instead of stopping the script on a network error.
 status() { curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-all-errors --retry-delay 2 "$1" || true; }
-as_staging() { sudo -u "$USER_NAME" env -i HOME=/var/lib/splyto-staging PATH=/usr/bin:/bin "$@"; }
+# Commands as the staging user run in a throwaway systemd unit: they cannot see other
+# users' processes (and so not the command lines of root's jobs), and anything they
+# leave running in the background is killed when the command ends. A branch's
+# migration script is staging code too, and must not be able to stay behind.
+as_staging() {
+  systemd-run --quiet --wait --pipe --collect \
+    -p User="$USER_NAME" -p ProtectProc=invisible -p NoNewPrivileges=yes \
+    -p WorkingDirectory=/var/lib/splyto-staging \
+    /usr/bin/env -i HOME=/var/lib/splyto-staging PATH=/usr/bin:/bin "$@"
+}
 
 [[ $EUID -eq 0 ]] || fail "Run with sudo."
 [[ $BRANCH =~ ^[A-Za-z0-9._/-]+$ && $BRANCH != -* && $BRANCH != *..* ]] || fail "Invalid branch name."
