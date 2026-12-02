@@ -2142,7 +2142,7 @@
   "accountDeleteInboxTitle": "Et sidste trin i din indbakke",
   "accountDeleteSentBody": "Bekræftelseslink sendt til {email}.",
   "accountDeleteSentHint": "Din konto forbliver aktiv, indtil du bekræfter sletningen.",
-  "accountDeleteSending": "Afsendelse af bekræftelses-e-mail",
+  "accountDeleteSending": "Sender bekræftelses-e-mail",
   "@accountDeleteSentBody": {
     "placeholders": {
       "email": {
@@ -2243,7 +2243,7 @@
   "expenseSplitPercentHint": "Hver person betaler en procentdel",
   "expenseSplitSharesHint": "Del i andele, fx 2 : 1 : 1",
   "expenseSplitAdjustmentHint": "Ligeligt, med plus eller minus pr. person",
-  "expenseSplitItemsHint": "Hver person betaler for sine egne poster",
+  "expenseSplitItemsHint": "Hver person betaler for sine egne varer",
   "tripsSearchFriends": "Søg efter venner",
   "expenseSplitEvenly": "Del ligeligt",
   "expensePaidByName": "{name} betalte",
@@ -2263,10 +2263,10 @@
   "receiptAiNoticeBody": "Billedet af kvitteringen sendes til OpenAI for at læse varerne. Kun billedet sendes, ikke dit navn, din e-mail eller din rejse. Du tjekker alt, før du gemmer. Mere i privatlivspolitikken.",
   "receiptAiNoticeContinue": "Fortsæt",
   "expenseItemsAddFirst": "Tilføj først varer, og vælg så, hvem der havde hvad.",
-  "quickSplitFromAction": "Fra et Quick split",
-  "quickSplitFromTitle": "Tilføj et Quick split",
-  "quickSplitNoneLoaded": "Dine hurtige deleinger kunne ikke indlæses. Prøv igen.",
-  "quickSplitUnfitOnlyYou": "Kun dig er med",
+  "quickSplitFromAction": "Fra en hurtig deling",
+  "quickSplitFromTitle": "Tilføj en hurtig deling",
+  "quickSplitNoneLoaded": "Dine hurtige delinger kunne ikke indlæses. Prøv igen.",
+  "quickSplitUnfitOnlyYou": "Kun du er med",
   "quickSplitUnfitNoAccount": "{name} har ingen SPLYTO-konto",
   "quickSplitUnfitNotInTrip": "{name} er ikke med på turen",
   "quickSplitUnfitNotInTripMore": "{count, plural, =1{{name} og 1 mere er ikke med på turen} other{{name} og {count} mere er ikke med på turen}}",
@@ -2295,10 +2295,10 @@
       }
     }
   },
-  "expenseSplitAmountFirst": "Indtast først beløbet, eller vælg Efter vare.",
+  "expenseSplitAmountFirst": "Indtast først beløbet, eller vælg »Varer«.",
   "tripExportPdfAfterFinish": "PDF-eksport er tilgængelig, når du har afsluttet rejsen.",
   "yearSummarySeasonNotice": "Din oversigt over det foregående år er tilgængelig fra 1. januar til 31. marts.",
-  "expenseItemsClearAll": "Slet alle poster",
+  "expenseItemsClearAll": "Slet alle varer",
   "receiptRetakePhoto": "Tag om",
   "receiptUsePhoto": "Brug foto",
   "expenseSplitPersonal": "Personlig",

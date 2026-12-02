@@ -5309,7 +5309,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get accountDeleteSentHint => 'Din konto forbliver aktiv, indtil du bekræfter sletningen.';
 
   @override
-  String get accountDeleteSending => 'Afsendelse af bekræftelses-e-mail';
+  String get accountDeleteSending => 'Sender bekræftelses-e-mail';
 
   @override
   String get friendsShowMore => 'Vis flere';
@@ -5645,7 +5645,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get expenseSplitAdjustmentHint => 'Ligeligt, med plus eller minus pr. person';
 
   @override
-  String get expenseSplitItemsHint => 'Hver person betaler for sine egne poster';
+  String get expenseSplitItemsHint => 'Hver person betaler for sine egne varer';
 
   @override
   String get tripsSearchFriends => 'Søg efter venner';
@@ -5707,16 +5707,16 @@ class AppLocalizationsDa extends AppLocalizations {
   String get expenseItemsAddFirst => 'Tilføj først varer, og vælg så, hvem der havde hvad.';
 
   @override
-  String get quickSplitFromAction => 'Fra et Quick split';
+  String get quickSplitFromAction => 'Fra en hurtig deling';
 
   @override
-  String get quickSplitFromTitle => 'Tilføj et Quick split';
+  String get quickSplitFromTitle => 'Tilføj en hurtig deling';
 
   @override
-  String get quickSplitNoneLoaded => 'Dine hurtige deleinger kunne ikke indlæses. Prøv igen.';
+  String get quickSplitNoneLoaded => 'Dine hurtige delinger kunne ikke indlæses. Prøv igen.';
 
   @override
-  String get quickSplitUnfitOnlyYou => 'Kun dig er med';
+  String get quickSplitUnfitOnlyYou => 'Kun du er med';
 
   @override
   String quickSplitUnfitNoAccount(String name) {
@@ -5743,7 +5743,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get quickSplitUnfitOther => 'Kan ikke tilføjes til turen';
 
   @override
-  String get expenseSplitAmountFirst => 'Indtast først beløbet, eller vælg Efter vare.';
+  String get expenseSplitAmountFirst => 'Indtast først beløbet, eller vælg »Varer«.';
 
   @override
   String get tripExportPdfAfterFinish => 'PDF-eksport er tilgængelig, når du har afsluttet rejsen.';
@@ -5752,7 +5752,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get yearSummarySeasonNotice => 'Din oversigt over det foregående år er tilgængelig fra 1. januar til 31. marts.';
 
   @override
-  String get expenseItemsClearAll => 'Slet alle poster';
+  String get expenseItemsClearAll => 'Slet alle varer';
 
   @override
   String get receiptRetakePhoto => 'Tag om';

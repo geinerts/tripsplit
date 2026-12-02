@@ -53,8 +53,15 @@ message catalogs. Native OS permission descriptions have separate iOS/Android
 resource localization and are not generated from ARB files.
 
 Russian was added on 7 November 2026 and translated by AI in one pass, with currency
-names written by hand rather than generated from CLDR. It has not gone through the review
-ledger above, and neither has any other message added since the 2 November comparison.
+names written by hand rather than generated from CLDR.
+
+On 2 December 2026 the rows that had never been reviewed were reviewed: all of
+Russian and the 397 messages added since 2 November, in every language (7,317
+rows, 256 changed). The DeepL account was blocked (HTTP 456), so no
+back-translation ran; every row received a contextual AI review and structural
+checks instead. The ledger again has no pending or stale rows. See
+[the December review](localization-review/new-strings-review-2026-12-02.md) for
+the risks, the native-speaker questions and the follow-ups.
 
 ## Traceable AI review
 

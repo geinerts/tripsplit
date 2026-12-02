@@ -909,7 +909,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String notificationHeadlineInvited(String trip) {
-    return 'Запрошення до $trip';
+    return 'Запрошення до подорожі $trip';
   }
 
   @override
@@ -994,12 +994,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String notificationCommentMentionBody(Object name, Object note) {
-    return '$name згадав вас у коментарі до «$note».';
+    return '$name згадує вас у коментарі до «$note».';
   }
 
   @override
   String notificationCommentMentionBodyGeneric(Object name) {
-    return '$name згадав вас у коментарі.';
+    return '$name згадує вас у коментарі.';
   }
 
   @override
@@ -4509,7 +4509,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get expenseAdjustmentsHint => 'Додайте або відніміть для кожної людини. Решта ділиться порівну.';
 
   @override
-  String get expenseAdjustmentsMustFit => 'Коригування не можуть перевищувати загальну суму, і ніхто не може винити менше за нуль.';
+  String get expenseAdjustmentsMustFit => 'Коригування не можуть перевищувати загальну суму, і ніхто не може бути винен менше за нуль.';
 
   @override
   String get expenseItemsLabel => 'Позиції';
@@ -5309,10 +5309,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get accountDeleteReasonComplicated => 'Щоб щось зробити, потрібно докласти занадто багато зусиль';
 
   @override
-  String get accountDeleteReasonTechnical => 'Я зіткнувся з помилками або технічними проблемами';
+  String get accountDeleteReasonTechnical => 'Виникають помилки або технічні проблеми';
 
   @override
-  String get accountDeleteReasonPrivacy => 'Я волів би видалити дані свого облікового запису';
+  String get accountDeleteReasonPrivacy => 'Хочу видалити дані свого облікового запису';
 
   @override
   String get accountDeleteReasonOther => 'Хочу видалити обліковий запис з іншої причини';
@@ -5741,25 +5741,25 @@ class AppLocalizationsUk extends AppLocalizations {
   String get expenseItemsAddFirst => 'Спершу додайте позиції, потім виберіть, хто що брав.';
 
   @override
-  String get quickSplitFromAction => 'З Quick split';
+  String get quickSplitFromAction => 'Зі швидкого поділу';
 
   @override
-  String get quickSplitFromTitle => 'Додати Quick split';
+  String get quickSplitFromTitle => 'Додати швидкий поділ';
 
   @override
-  String get quickSplitNoneLoaded => 'Не вдалося завантажити ваші швидкі розподіли. Спробуйте ще раз.';
+  String get quickSplitNoneLoaded => 'Не вдалося завантажити ваші швидкі поділи. Спробуйте ще раз.';
 
   @override
   String get quickSplitUnfitOnlyYou => 'У ньому лише ви';
 
   @override
   String quickSplitUnfitNoAccount(String name) {
-    return 'У $name немає облікового запису SPLYTO';
+    return 'У користувача $name немає облікового запису SPLYTO';
   }
 
   @override
   String quickSplitUnfitNotInTrip(String name) {
-    return '$name немає в цій поїздці';
+    return '$name не бере участі в цій поїздці';
   }
 
   @override
@@ -5767,10 +5767,10 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$name і ще $count немає в цій поїздці',
-      many: '$name і ще $count немає в цій поїздці',
-      few: '$name і ще $count немає в цій поїздці',
-      one: '$name і ще $count немає в цій поїздці',
+      other: '$name і ще $count не беруть участі в цій поїздці',
+      many: '$name і ще $count не беруть участі в цій поїздці',
+      few: '$name і ще $count не беруть участі в цій поїздці',
+      one: '$name і ще $count не беруть участі в цій поїздці',
     );
     return '$_temp0';
   }
@@ -5779,7 +5779,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quickSplitUnfitOther => 'Не можна додати до цієї поїздки';
 
   @override
-  String get expenseSplitAmountFirst => 'Спершу введіть суму або виберіть «За позиціями».';
+  String get expenseSplitAmountFirst => 'Спершу введіть суму або виберіть «Позиції».';
 
   @override
   String get tripExportPdfAfterFinish => 'Експорт у PDF доступний після завершення подорожі.';
@@ -5854,19 +5854,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String activityEventTripGuestAdded(String name) {
-    return 'додав(ла) $name (без застосунку)';
+    return 'додав(-ла) $name (без застосунку)';
   }
 
   @override
-  String get activityEventTripGuestAddedNoName => 'додав(ла) людину без застосунку';
+  String get activityEventTripGuestAddedNoName => 'додав(-ла) людину без застосунку';
 
   @override
   String activityEventTripGuestRenamed(String previous, String name) {
-    return 'перейменував(ла) $previous на $name';
+    return 'перейменував(-ла) $previous на $name';
   }
 
   @override
-  String get activityEventTripGuestRenamedNoName => 'перейменував(ла) людину без застосунку';
+  String get activityEventTripGuestRenamedNoName => 'перейменував(-ла) людину без застосунку';
 
   @override
   String activityChangedParts(String parts) {

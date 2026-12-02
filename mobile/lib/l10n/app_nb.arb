@@ -1849,7 +1849,7 @@
   "expenseItemPriceEach": "Pris per stk.",
   "expenseItemQty": "Antall",
   "expenseNextItem": "Neste vare",
-  "expenseItemsCheck": "Varer {items} + avgift eller tips {extra} = {total}",
+  "expenseItemsCheck": "Varer {items} + skatt eller tips {extra} = {total}",
   "expenseItemsMissing": "Det mangler {amount} til kvitteringens total",
   "expenseItemsOver": "{amount} mer enn kvitteringens total",
   "expenseItemsLeft": "{count, plural, one{{count} igjen} other{{count} igjen}}",
@@ -2142,7 +2142,7 @@
   "accountDeleteInboxTitle": "Ett siste trinn i innboksen din",
   "accountDeleteSentBody": "Bekreftelseslenke sendt til {email}.",
   "accountDeleteSentHint": "Kontoen din forblir aktiv til du bekrefter slettingen.",
-  "accountDeleteSending": "Sende bekreftelses-e-post",
+  "accountDeleteSending": "Sender bekreftelses-e-post",
   "@accountDeleteSentBody": {
     "placeholders": {
       "email": {
@@ -2243,7 +2243,7 @@
   "expenseSplitPercentHint": "Hver person betaler en prosentandel",
   "expenseSplitSharesHint": "Del i andeler, f.eks. 2 : 1 : 1",
   "expenseSplitAdjustmentHint": "Likt, med pluss eller minus per person",
-  "expenseSplitItemsHint": "Hver person betaler for sine egne poster",
+  "expenseSplitItemsHint": "Hver person betaler for sine egne varer",
   "tripsSearchFriends": "Søk etter venner",
   "expenseSplitEvenly": "Del likt",
   "expensePaidByName": "{name} betalte",
@@ -2263,8 +2263,8 @@
   "receiptAiNoticeBody": "Bildet av kvitteringen sendes til OpenAI for å lese varene. Bare bildet sendes, ikke navnet ditt, e-posten din eller reisen. Du sjekker alt før du lagrer. Mer i personvernerklæringen.",
   "receiptAiNoticeContinue": "Fortsett",
   "expenseItemsAddFirst": "Legg til varer først, og velg så hvem som hadde hva.",
-  "quickSplitFromAction": "Fra et Quick split",
-  "quickSplitFromTitle": "Legg til et Quick split",
+  "quickSplitFromAction": "Fra en hurtigdeling",
+  "quickSplitFromTitle": "Legg til en hurtigdeling",
   "quickSplitNoneLoaded": "Kunne ikke laste inn hurtigdelingene dine. Prøv igjen.",
   "quickSplitUnfitOnlyYou": "Bare du er med",
   "quickSplitUnfitNoAccount": "{name} har ingen SPLYTO-konto",
@@ -2295,10 +2295,10 @@
       }
     }
   },
-  "expenseSplitAmountFirst": "Skriv inn beløpet først, eller velg Per vare.",
+  "expenseSplitAmountFirst": "Skriv inn beløpet først, eller velg «Varer».",
   "tripExportPdfAfterFinish": "PDF-eksport er tilgjengelig når du har avsluttet reisen.",
   "yearSummarySeasonNotice": "Oppsummeringen av fjoråret er tilgjengelig fra 1. januar til 31. mars.",
-  "expenseItemsClearAll": "Slett alle poster",
+  "expenseItemsClearAll": "Slett alle varer",
   "receiptRetakePhoto": "Ta på nytt",
   "receiptUsePhoto": "Bruk bilde",
   "expenseSplitPersonal": "Personlig",

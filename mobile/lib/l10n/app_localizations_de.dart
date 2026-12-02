@@ -5645,7 +5645,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expenseSplitAdjustmentHint => 'Gleich aufteilen, mit Plus oder Minus pro Person';
 
   @override
-  String get expenseSplitItemsHint => 'Jede Person zahlt ihre eigenen Posten';
+  String get expenseSplitItemsHint => 'Jede Person zahlt ihre eigenen Positionen';
 
   @override
   String get tripsSearchFriends => 'Freunde suchen';
@@ -5680,16 +5680,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get receiptAiReading => 'Beleg wird gelesen…';
 
   @override
-  String get receiptAiFailed => 'Der Beleg konnte nicht gelesen werden. Du kannst die Posten selbst eingeben.';
+  String get receiptAiFailed => 'Der Beleg konnte nicht gelesen werden. Du kannst die Positionen selbst eingeben.';
 
   @override
   String get receiptAiNotReceipt => 'Dieses Foto sieht nicht wie ein Beleg aus.';
 
   @override
-  String get receiptAiNoItems => 'Keine Posten auf dem Beleg gefunden.';
+  String get receiptAiNoItems => 'Keine Positionen auf dem Beleg gefunden.';
 
   @override
-  String get receiptAiTotalsMismatch => 'Die Summen stimmen nicht, prüfe die Posten.';
+  String get receiptAiTotalsMismatch => 'Die Summen stimmen nicht, prüfe die Positionen.';
 
   @override
   String get receiptAiCheckItems => 'Einige Zeilen waren schwer lesbar, prüfe sie.';
@@ -5698,22 +5698,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Beleg mit KI lesen?';
 
   @override
-  String get receiptAiNoticeBody => 'Das Belegfoto wird an OpenAI gesendet, um die Posten zu lesen. Gesendet wird nur das Foto, nicht dein Name, deine E-Mail oder deine Reise. Du prüfst alles vor dem Speichern. Mehr in der Datenschutzerklärung.';
+  String get receiptAiNoticeBody => 'Das Belegfoto wird an OpenAI gesendet, um die Positionen zu lesen. Gesendet wird nur das Foto, nicht dein Name, deine E-Mail oder deine Reise. Du prüfst alles vor dem Speichern. Mehr in der Datenschutzerklärung.';
 
   @override
   String get receiptAiNoticeContinue => 'Weiter';
 
   @override
-  String get expenseItemsAddFirst => 'Füge zuerst Posten hinzu und wähle dann, wer was hatte.';
+  String get expenseItemsAddFirst => 'Füge zuerst Positionen hinzu und wähle dann, wer was hatte.';
 
   @override
-  String get quickSplitFromAction => 'Aus Quick Split';
+  String get quickSplitFromAction => 'Aus einer schnellen Aufteilung';
 
   @override
-  String get quickSplitFromTitle => 'Quick Split hinzufügen';
+  String get quickSplitFromTitle => 'Schnelle Aufteilung hinzufügen';
 
   @override
-  String get quickSplitNoneLoaded => 'Deine Schnellaufteilungen konnten nicht geladen werden. Versuch es erneut.';
+  String get quickSplitNoneLoaded => 'Deine schnellen Aufteilungen konnten nicht geladen werden. Versuch es erneut.';
 
   @override
   String get quickSplitUnfitOnlyYou => 'Nur du bist dabei';
@@ -5725,7 +5725,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String quickSplitUnfitNotInTrip(String name) {
-    return '$name ist nicht in dieser Reise';
+    return '$name ist nicht Teil dieser Reise';
   }
 
   @override
@@ -5733,8 +5733,8 @@ class AppLocalizationsDe extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$name und $count weitere sind nicht in dieser Reise',
-      one: '$name und 1 weitere Person sind nicht in dieser Reise',
+      other: '$name und $count weitere sind nicht Teil dieser Reise',
+      one: '$name und 1 weitere Person sind nicht Teil dieser Reise',
     );
     return '$_temp0';
   }
@@ -5743,7 +5743,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickSplitUnfitOther => 'Kann nicht zu dieser Reise hinzugefügt werden';
 
   @override
-  String get expenseSplitAmountFirst => 'Gib zuerst den Betrag ein oder wähle Nach Posten.';
+  String get expenseSplitAmountFirst => 'Gib zuerst den Betrag ein oder wähle „Positionen“.';
 
   @override
   String get tripExportPdfAfterFinish => 'Der PDF-Export ist verfügbar, sobald du die Reise beendet hast.';

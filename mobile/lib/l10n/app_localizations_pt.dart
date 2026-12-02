@@ -4517,7 +4517,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get expenseItemsPeople => 'Pessoas';
 
   @override
-  String get expenseItemsEntered => 'Introduzido do talão';
+  String get expenseItemsEntered => 'Introduzido a partir do recibo';
 
   @override
   String expenseItemsEnteredOf(String entered, String total) {
@@ -4548,12 +4548,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String expenseItemsMissing(String amount) {
-    return 'Faltam $amount para o total do talão';
+    return 'Faltam $amount para o total do recibo';
   }
 
   @override
   String expenseItemsOver(String amount) {
-    return '$amount acima do total do talão';
+    return '$amount acima do total do recibo';
   }
 
   @override
@@ -4745,7 +4745,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get memberPaymentsReceived => 'Recebido';
 
   @override
-  String get expenseReceiptChip => 'Talão';
+  String get expenseReceiptChip => 'Recibo';
 
   @override
   String get expenseTypeRestaurant => 'Restaurante';
@@ -5072,7 +5072,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String liveSharingUntil(String time) {
-    return 'A partilhar até às $time; depois para sozinho.';
+    return 'A partilhar até às $time; depois para automaticamente.';
   }
 
   @override
@@ -5309,7 +5309,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get accountDeleteSentHint => 'A tua conta mantém-se ativa até confirmares a eliminação.';
 
   @override
-  String get accountDeleteSending => 'Envio de e-mail de confirmação';
+  String get accountDeleteSending => 'A enviar o e-mail de confirmação';
 
   @override
   String get friendsShowMore => 'Mostrar mais';
@@ -5583,7 +5583,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get profilePushCommentsTitle => 'Comentários e menções';
 
   @override
-  String get profilePushCommentsSubtitle => 'Novos comentários nas suas despesas e menções a você';
+  String get profilePushCommentsSubtitle => 'Novos comentários nas suas despesas e menções ao seu nome';
 
   @override
   String get profilePushTripInvitesTitle => 'Convites e membros da viagem';
@@ -5645,7 +5645,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get expenseSplitAdjustmentHint => 'Partes iguais, com mais ou menos por pessoa';
 
   @override
-  String get expenseSplitItemsHint => 'Cada pessoa paga os seus próprios itens';
+  String get expenseSplitItemsHint => 'Cada pessoa paga os seus próprios artigos';
 
   @override
   String get tripsSearchFriends => 'Pesquisar amigos';
@@ -5680,16 +5680,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get receiptAiReading => 'A ler o recibo…';
 
   @override
-  String get receiptAiFailed => 'Não foi possível ler o recibo. Podes adicionar os itens à mão.';
+  String get receiptAiFailed => 'Não foi possível ler o recibo. Podes adicionar os artigos à mão.';
 
   @override
   String get receiptAiNotReceipt => 'Esta foto não parece um recibo.';
 
   @override
-  String get receiptAiNoItems => 'Nenhum item encontrado no recibo.';
+  String get receiptAiNoItems => 'Nenhum artigo encontrado no recibo.';
 
   @override
-  String get receiptAiTotalsMismatch => 'Os totais não coincidem, verifica os itens.';
+  String get receiptAiTotalsMismatch => 'Os totais não coincidem, verifica os artigos.';
 
   @override
   String get receiptAiCheckItems => 'Algumas linhas eram difíceis de ler, verifica-as.';
@@ -5698,19 +5698,19 @@ class AppLocalizationsPt extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Ler o recibo com IA?';
 
   @override
-  String get receiptAiNoticeBody => 'A foto do recibo é enviada à OpenAI para ler os itens. Só é enviada a foto, não o teu nome, email ou viagem. Verificas tudo antes de guardar. Mais na Política de Privacidade.';
+  String get receiptAiNoticeBody => 'A foto do recibo é enviada à OpenAI para ler os artigos. Só é enviada a foto, não o teu nome, email ou viagem. Verificas tudo antes de guardar. Mais na Política de Privacidade.';
 
   @override
   String get receiptAiNoticeContinue => 'Continuar';
 
   @override
-  String get expenseItemsAddFirst => 'Adiciona primeiro os itens e depois escolhe quem ficou com o quê.';
+  String get expenseItemsAddFirst => 'Adiciona primeiro os artigos e depois escolhe quem ficou com o quê.';
 
   @override
-  String get quickSplitFromAction => 'De um Quick split';
+  String get quickSplitFromAction => 'De uma divisão rápida';
 
   @override
-  String get quickSplitFromTitle => 'Adicionar um Quick split';
+  String get quickSplitFromTitle => 'Adicionar uma divisão rápida';
 
   @override
   String get quickSplitNoneLoaded => 'Não foi possível carregar as tuas divisões rápidas. Tenta novamente.';
@@ -5743,7 +5743,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get quickSplitUnfitOther => 'Não pode ser adicionada a esta viagem';
 
   @override
-  String get expenseSplitAmountFirst => 'Introduz primeiro o valor ou escolhe Por item.';
+  String get expenseSplitAmountFirst => 'Introduz primeiro o valor ou escolhe «Artigos».';
 
   @override
   String get tripExportPdfAfterFinish => 'A exportação em PDF fica disponível depois de terminares a viagem.';

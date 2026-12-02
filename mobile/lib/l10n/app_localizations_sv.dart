@@ -5208,7 +5208,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get activityEventTripFinished => 'avslutade resan';
 
   @override
-  String get activityEventTripSettled => 'Alla överföringar är bekräftade, resan är reglerad';
+  String get activityEventTripSettled => 'Alla överföringar är bekräftade, resan är uppgjord';
 
   @override
   String get activityEventSettlementMarkedSent => 'markerade en överföring som skickad';
@@ -5309,7 +5309,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get accountDeleteSentHint => 'Ditt konto förblir aktivt tills du bekräftar raderingen.';
 
   @override
-  String get accountDeleteSending => 'Skicka bekräftelsemejl';
+  String get accountDeleteSending => 'Skickar bekräftelsemejl';
 
   @override
   String get friendsShowMore => 'Visa fler';
@@ -5645,7 +5645,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get expenseSplitAdjustmentHint => 'Lika delar, med plus eller minus per person';
 
   @override
-  String get expenseSplitItemsHint => 'Var och en betalar sina egna poster';
+  String get expenseSplitItemsHint => 'Var och en betalar sina egna artiklar';
 
   @override
   String get tripsSearchFriends => 'Sök vänner';
@@ -5680,16 +5680,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get receiptAiReading => 'Läser kvittot…';
 
   @override
-  String get receiptAiFailed => 'Kvittot kunde inte läsas. Du kan lägga till raderna själv.';
+  String get receiptAiFailed => 'Kvittot kunde inte läsas. Du kan lägga till artiklarna själv.';
 
   @override
   String get receiptAiNotReceipt => 'Det här fotot ser inte ut som ett kvitto.';
 
   @override
-  String get receiptAiNoItems => 'Inga rader hittades på kvittot.';
+  String get receiptAiNoItems => 'Inga artiklar hittades på kvittot.';
 
   @override
-  String get receiptAiTotalsMismatch => 'Summorna stämmer inte, kontrollera raderna.';
+  String get receiptAiTotalsMismatch => 'Summorna stämmer inte, kontrollera artiklarna.';
 
   @override
   String get receiptAiCheckItems => 'Vissa rader var svåra att läsa, kontrollera dem.';
@@ -5698,19 +5698,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Läsa kvittot med AI?';
 
   @override
-  String get receiptAiNoticeBody => 'Fotot av kvittot skickas till OpenAI för att läsa raderna. Bara fotot skickas, inte ditt namn, din e-post eller din resa. Du kontrollerar allt innan du sparar. Mer i integritetspolicyn.';
+  String get receiptAiNoticeBody => 'Fotot av kvittot skickas till OpenAI för att läsa artiklarna. Bara fotot skickas, inte ditt namn, din e-post eller din resa. Du kontrollerar allt innan du sparar. Mer i integritetspolicyn.';
 
   @override
   String get receiptAiNoticeContinue => 'Fortsätt';
 
   @override
-  String get expenseItemsAddFirst => 'Lägg först till rader och välj sedan vem som hade vad.';
+  String get expenseItemsAddFirst => 'Lägg först till artiklar och välj sedan vem som hade vad.';
 
   @override
-  String get quickSplitFromAction => 'Från en Quick split';
+  String get quickSplitFromAction => 'Från en snabbdelning';
 
   @override
-  String get quickSplitFromTitle => 'Lägg till en Quick split';
+  String get quickSplitFromTitle => 'Lägg till en snabbdelning';
 
   @override
   String get quickSplitNoneLoaded => 'Det gick inte att läsa in dina snabbdelningar. Försök igen.';
@@ -5743,7 +5743,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get quickSplitUnfitOther => 'Kan inte läggas till på resan';
 
   @override
-  String get expenseSplitAmountFirst => 'Ange beloppet först eller välj Per rad.';
+  String get expenseSplitAmountFirst => 'Ange beloppet först eller välj ”Artiklar”.';
 
   @override
   String get tripExportPdfAfterFinish => 'PDF-export är tillgänglig när du har avslutat resan.';
@@ -5752,7 +5752,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get yearSummarySeasonNotice => 'Din sammanfattning av föregående år är tillgänglig från 1 januari till 31 mars.';
 
   @override
-  String get expenseItemsClearAll => 'Ta bort alla poster';
+  String get expenseItemsClearAll => 'Ta bort alla artiklar';
 
   @override
   String get receiptRetakePhoto => 'Ta om';

@@ -885,12 +885,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationHeadlineFriendRequest(String name) {
-    return '$name chce být tvůj přítel';
+    return '$name si tě chce přidat mezi přátele';
   }
 
   @override
   String notificationHeadlineFriendAccepted(String name) {
-    return '$name je teď tvůj přítel';
+    return '$name je teď mezi tvými přáteli';
   }
 
   @override
@@ -905,7 +905,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationHeadlineInvited(String trip) {
-    return 'Pozvánka do $trip';
+    return 'Pozvánka do výletu $trip';
   }
 
   @override
@@ -990,12 +990,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationCommentMentionBody(Object name, Object note) {
-    return '$name vás zmínil v komentáři k „$note“.';
+    return '$name vás zmínil(a) v komentáři k „$note“.';
   }
 
   @override
   String notificationCommentMentionBodyGeneric(Object name) {
-    return '$name vás zmínil v komentáři.';
+    return '$name vás zmínil(a) v komentáři.';
   }
 
   @override
@@ -1817,7 +1817,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get yourShare => 'Tvůj podíl.';
+  String get yourShare => 'Tvůj podíl';
 
   @override
   String get yourTrips => 'Vaše výlety';
@@ -5298,10 +5298,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get accountDeleteReasonComplicated => 'Vyřízení věcí vyžaduje příliš mnoho úsilí';
 
   @override
-  String get accountDeleteReasonTechnical => 'Narazil jsem na chyby nebo technické problémy';
+  String get accountDeleteReasonTechnical => 'Narážím na chyby nebo technické problémy';
 
   @override
-  String get accountDeleteReasonPrivacy => 'Raději bych odstranil údaje o svém účtu';
+  String get accountDeleteReasonPrivacy => 'Chci raději odstranit údaje o svém účtu';
 
   @override
   String get accountDeleteReasonOther => 'Odcházím z jiného důvodu';
@@ -5324,7 +5324,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get accountDeleteSentHint => 'Tvůj účet zůstává aktivní, dokud nepotvrdíš smazání.';
 
   @override
-  String get accountDeleteSending => 'Odeslání potvrzovacího e-mailu';
+  String get accountDeleteSending => 'Odesílání potvrzovacího e-mailu';
 
   @override
   String get friendsShowMore => 'Zobrazit více';
@@ -5639,7 +5639,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationLiveLocationBody(Object name, Object trip) {
-    return '$name začal(a) sdílet polohu v reálném čase ve výletu „$trip“.';
+    return '$name začal(a) sdílet polohu v reálném čase na výletě „$trip“.';
   }
 
   @override
@@ -5726,10 +5726,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get expenseItemsAddFirst => 'Nejdřív přidej položky, pak vyber, kdo co měl.';
 
   @override
-  String get quickSplitFromAction => 'Z Quick split';
+  String get quickSplitFromAction => 'Z rychlého rozdělení';
 
   @override
-  String get quickSplitFromTitle => 'Přidat Quick split';
+  String get quickSplitFromTitle => 'Přidat rychlé rozdělení';
 
   @override
   String get quickSplitNoneLoaded => 'Rychlá rozdělení se nepodařilo načíst. Zkus to znovu.';
@@ -5744,7 +5744,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String quickSplitUnfitNotInTrip(String name) {
-    return '$name není v tomto výletu';
+    return '$name není na tomto výletě';
   }
 
   @override
@@ -5752,9 +5752,9 @@ class AppLocalizationsCs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$name a $count dalších nejsou v tomto výletu',
-      few: '$name a $count další nejsou v tomto výletu',
-      one: '$name a $count další nejsou v tomto výletu',
+      other: '$name a $count dalších nejsou na tomto výletě',
+      few: '$name a $count další nejsou na tomto výletě',
+      one: '$name a $count další nejsou na tomto výletě',
     );
     return '$_temp0';
   }
@@ -5763,7 +5763,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get quickSplitUnfitOther => 'Nelze přidat do tohoto výletu';
 
   @override
-  String get expenseSplitAmountFirst => 'Nejdřív zadej částku, nebo zvol Podle položek.';
+  String get expenseSplitAmountFirst => 'Nejdřív zadej částku, nebo zvol „Položky“.';
 
   @override
   String get tripExportPdfAfterFinish => 'Export do PDF je dostupný po ukončení cesty.';

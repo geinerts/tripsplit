@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Back-translate the pre-audit catalogs for semantic comparison, without edits."""
+"""Back-translate catalogs into English for semantic comparison, without edits.
+
+Default input is the immutable pre-audit copy in full-audit/before/. With
+--current it reads the shipped catalogs in mobile/lib/l10n instead, optionally
+limited by --keys-file and --locales; results go to full-audit/<name>.json.
+"""
 import argparse
 import hashlib
 import json
 from difflib import SequenceMatcher
 
+from pathlib import Path
+
 from deepl_localization_review import (
-    Client, ROOT, TARGETS, xml_source, candidate_or_rejection, save_json,
+    CATALOGS, Client, ROOT, TARGETS, xml_source, candidate_or_rejection, save_json,
 )
 
 OUTPUT = ROOT / 'output/localization-review/full-audit'
@@ -24,14 +31,22 @@ CONTEXT = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--translate', action='store_true')
+    parser.add_argument('--current', action='store_true',
+                        help='Read mobile/lib/l10n instead of full-audit/before/.')
+    parser.add_argument('--keys-file', type=Path)
+    parser.add_argument('--locales', nargs='+', choices=list(TARGETS), default=list(TARGETS))
+    parser.add_argument('--name', default='backtranslation')
     args = parser.parse_args()
-    source = json.loads((OUTPUT / 'before/app_en.arb').read_text())
-    keys = [k for k in source if not k.startswith('@') and ', plural,' not in source[k]]
+    folder = CATALOGS if args.current else OUTPUT / 'before'
+    source = json.loads((folder / 'app_en.arb').read_text())
+    wanted = set(json.loads(args.keys_file.read_text())) if args.keys_file else None
+    keys = [k for k in source if not k.startswith('@') and ', plural,' not in source[k]
+            and ', select,' not in source[k] and (wanted is None or k in wanted)]
     cache = OUTPUT / 'back-cache'
     cache.mkdir(exist_ok=True)
     rows, jobs = [], []
-    for locale in TARGETS:
-        catalog = json.loads((OUTPUT / f'before/app_{locale}.arb').read_text())
+    for locale in args.locales:
+        catalog = json.loads((folder / f'app_{locale}.arb').read_text())
         pending = {}
         for key in keys:
             original = catalog[key]
@@ -76,7 +91,7 @@ def main():
     for row in rows:
         row['similarity'] = round(SequenceMatcher(
             None, row['source'].lower(), row['backtranslation'].lower()).ratio(), 3)
-    save_json(OUTPUT / 'backtranslation.json', rows)
+    save_json(OUTPUT / f'{args.name}.json', rows)
     print(json.dumps({'completed': len(rows), 'usage': client.request('/v2/usage')['character_count']}), flush=True)
 
 

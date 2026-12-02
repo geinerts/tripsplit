@@ -4832,7 +4832,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get expenseTypeNoneAccommodation => 'Gewoon verblijf';
 
   @override
-  String get expenseTypeNoneActivities => 'Gewoon activiteit';
+  String get expenseTypeNoneActivities => 'Gewoon een activiteit';
 
   @override
   String get expenseTypeNoneShopping => 'Gewoon winkelen';
@@ -5289,7 +5289,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get accountDeleteReasonPrivacy => 'Ik wil mijn accountgegevens liever verwijderen';
 
   @override
-  String get accountDeleteReasonOther => 'Ik vertrek om een andere reden';
+  String get accountDeleteReasonOther => 'Ik stop om een andere reden';
 
   @override
   String get accountDeleteEmailStep => 'De volgende stap is bevestiging per e-mail.';
@@ -5589,7 +5589,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get profilePushTripInvitesTitle => 'Reisuitnodigingen en leden';
 
   @override
-  String get profilePushTripInvitesSubtitle => 'Uitnodigingen en mensen die een reis joinen of verlaten';
+  String get profilePushTripInvitesSubtitle => 'Uitnodigingen en mensen die zich bij een reis aansluiten of die verlaten';
 
   @override
   String get profilePushTripStatusTitle => 'Reisstatus';
@@ -5707,10 +5707,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get expenseItemsAddFirst => 'Voeg eerst items toe en kies dan wie wat had.';
 
   @override
-  String get quickSplitFromAction => 'Uit een Quick split';
+  String get quickSplitFromAction => 'Uit een snelle verdeling';
 
   @override
-  String get quickSplitFromTitle => 'Quick split toevoegen';
+  String get quickSplitFromTitle => 'Snelle verdeling toevoegen';
 
   @override
   String get quickSplitNoneLoaded => 'Je snelle verdelingen konden niet worden geladen. Probeer het opnieuw.';
@@ -5743,7 +5743,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get quickSplitUnfitOther => 'Kan niet aan deze reis worden toegevoegd';
 
   @override
-  String get expenseSplitAmountFirst => 'Vul eerst het bedrag in of kies Per item.';
+  String get expenseSplitAmountFirst => 'Vul eerst het bedrag in of kies ‘Items’.';
 
   @override
   String get tripExportPdfAfterFinish => 'Exporteren naar PDF is beschikbaar nadat je de reis hebt afgerond.';

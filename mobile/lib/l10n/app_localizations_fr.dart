@@ -18,7 +18,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homeAllTime => 'Toute la période';
 
   @override
-  String get homeShareByCurrencyTitle => 'Ta part par devise';
+  String get homeShareByCurrencyTitle => 'Votre part par devise';
 
   @override
   String homeShareByCurrencySubtitle(String currency) {
@@ -876,22 +876,22 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String notificationHeadlineSentYou(String name, String amount) {
-    return '$name t\'a envoyé $amount';
+    return '$name vous a envoyé $amount';
   }
 
   @override
   String notificationHeadlineFriendRequest(String name) {
-    return '$name veut être ton ami';
+    return '$name veut être votre ami';
   }
 
   @override
   String notificationHeadlineFriendAccepted(String name) {
-    return '$name est maintenant ton ami';
+    return '$name est maintenant votre ami';
   }
 
   @override
   String notificationHeadlineMentioned(String name) {
-    return '$name t\'a mentionné';
+    return '$name vous a mentionné';
   }
 
   @override
@@ -1096,16 +1096,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String notificationQuickSplitAddedBodyWithNote(String name, String note) {
-    return '$name t\'a ajouté à un partage rapide : $note';
+    return '$name vous a ajouté à un partage rapide : $note';
   }
 
   @override
   String notificationQuickSplitAddedBodyWithAmount(String name, String amount) {
-    return '$name t\'a ajouté à un partage rapide de $amount';
+    return '$name vous a ajouté à un partage rapide de $amount';
   }
 
   @override
-  String get notificationQuickSplitAddedBodyGeneric => 'Tu as été ajouté à un partage rapide.';
+  String get notificationQuickSplitAddedBodyGeneric => 'Vous avez été ajouté à un partage rapide.';
 
   @override
   String get notificationSettlementSentTitle => 'Virement marqué comme envoyé';
@@ -1822,7 +1822,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickSplitsTitle => 'Partages rapides';
 
   @override
-  String get homeYourQuickSplits => 'Tes partages rapides';
+  String get homeYourQuickSplits => 'Vos partages rapides';
 
   @override
   String get quickSplitLabel => 'Partage rapide';
@@ -1849,10 +1849,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickSplitNameHint => 'Nom (sans l\'app)';
 
   @override
-  String get quickSplitFriendsFailed => 'Impossible de charger les amis. Tu peux quand même ajouter un nom.';
+  String get quickSplitFriendsFailed => 'Impossible de charger les amis. Vous pouvez quand même ajouter un nom.';
 
   @override
-  String get quickSplitNeedTwoPeople => 'Ajoute au moins une autre personne.';
+  String get quickSplitNeedTwoPeople => 'Ajoutez au moins une autre personne.';
 
   @override
   String get quickSplitShareResult => 'Partager le résultat';
@@ -1872,7 +1872,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickSplitShareLinkBody => 'Toute personne ayant le lien verra cette addition : qui a payé et la part de chacun. L\'application n\'est pas nécessaire. Le lien est valable 90 jours.';
 
   @override
-  String get quickSplitShareIncludeReceipt => 'Inclure la photo du ticket';
+  String get quickSplitShareIncludeReceipt => 'Inclure la photo du reçu';
 
   @override
   String get quickSplitShareLinkAction => 'Partager le lien';
@@ -1903,7 +1903,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String quickSplitYourPart(String amount) {
-    return 'ta part $amount';
+    return 'votre part $amount';
   }
 
   @override
@@ -1916,7 +1916,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickSplitAddToTripOnlyPayer => 'Seule la personne qui a payé peut l\'ajouter à un voyage.';
 
   @override
-  String get quickSplitNoActiveTrip => 'Tu n\'as aucun voyage actif.';
+  String get quickSplitNoActiveTrip => 'Vous n\'avez aucun voyage actif.';
 
   @override
   String get quickSplitStillListed => 'Ajouté au voyage, mais encore dans les partages rapides.';
@@ -1931,7 +1931,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickSplitDeleted => 'Partage rapide supprimé';
 
   @override
-  String get quickSplitsEmpty => 'Les partages rapides dont tu fais partie s\'affichent ici.';
+  String get quickSplitsEmpty => 'Les partages rapides dont vous faites partie s\'affichent ici.';
 
   @override
   String get quickSplitsLoadFailed => 'Impossible de charger les partages rapides.';
@@ -1943,10 +1943,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickSplitsShowMore => 'Afficher plus';
 
   @override
-  String get receiptButtonTooltip => 'Scanner ou choisir un ticket';
+  String get receiptButtonTooltip => 'Scanner ou choisir un reçu';
 
   @override
-  String get scanReceiptAction => 'Scanner le ticket';
+  String get scanReceiptAction => 'Scanner le reçu';
 
   @override
   String get homeYourArchivedTrips => 'Vos voyages archivés';
@@ -4517,7 +4517,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseItemsPeople => 'Personnes';
 
   @override
-  String get expenseItemsEntered => 'Saisi depuis le ticket';
+  String get expenseItemsEntered => 'Saisi depuis le reçu';
 
   @override
   String expenseItemsEnteredOf(String entered, String total) {
@@ -4548,12 +4548,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String expenseItemsMissing(String amount) {
-    return 'Il manque $amount par rapport au total du ticket';
+    return 'Il manque $amount par rapport au total du reçu';
   }
 
   @override
   String expenseItemsOver(String amount) {
-    return '$amount de plus que le total du ticket';
+    return '$amount de plus que le total du reçu';
   }
 
   @override
@@ -4745,7 +4745,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get memberPaymentsReceived => 'Reçu';
 
   @override
-  String get expenseReceiptChip => 'Ticket';
+  String get expenseReceiptChip => 'Reçu';
 
   @override
   String get expenseTypeRestaurant => 'Restaurant';
@@ -5262,7 +5262,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get accountDeleteTitle => 'Supprimer le compte';
 
   @override
-  String get accountDeleteIntro => 'Confirme la suppression par e-mail. Une fois confirmée, elle est irréversible.';
+  String get accountDeleteIntro => 'Confirmez la suppression par e-mail. Une fois confirmée, elle est irréversible.';
 
   @override
   String get accountDeleteConsequences => 'La suppression est définitive. Votre profil est anonymisé et l’accès à votre compte est supprimé. Les relevés de voyage et de dépenses partagés sont conservés pour les autres membres.';
@@ -5306,7 +5306,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get accountDeleteSentHint => 'Ton compte reste actif jusqu’à confirmation de la suppression.';
+  String get accountDeleteSentHint => 'Votre compte reste actif jusqu’à confirmation de la suppression.';
 
   @override
   String get accountDeleteSending => 'Envoi d’un e-mail de confirmation';
@@ -5502,11 +5502,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String yearSummaryBannerTitle(String year) {
-    return 'Ton année $year en voyage';
+    return 'Votre année $year en voyage';
   }
 
   @override
-  String get yearSummaryBannerBody => 'Découvre ton année et partage-la';
+  String get yearSummaryBannerBody => 'Découvrez votre année et partagez-la';
 
   @override
   String get yearSummaryBannerNew => 'NOUVEAU';
@@ -5567,7 +5567,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get yearSummaryShareAction => 'Partager mon année';
 
   @override
-  String get notificationCommentAddedTitle => 'Nouveau commentaire sur ta dépense';
+  String get notificationCommentAddedTitle => 'Nouveau commentaire sur votre dépense';
 
   @override
   String notificationCommentAddedBody(Object name, Object note) {
@@ -5576,14 +5576,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String notificationCommentAddedBodyGeneric(Object name) {
-    return '$name a commenté ta dépense.';
+    return '$name a commenté votre dépense.';
   }
 
   @override
   String get profilePushCommentsTitle => 'Commentaires et mentions';
 
   @override
-  String get profilePushCommentsSubtitle => 'Nouveaux commentaires sur tes dépenses et mentions de toi';
+  String get profilePushCommentsSubtitle => 'Nouveaux commentaires sur vos dépenses et mentions de votre nom';
 
   @override
   String get profilePushTripInvitesTitle => 'Invitations et membres du voyage';
@@ -5627,13 +5627,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profilePushLocationTitle => 'Position en direct';
 
   @override
-  String get profilePushLocationSubtitle => 'Quand quelqu’un de ton voyage partage sa position';
+  String get profilePushLocationSubtitle => 'Quand quelqu’un de votre voyage partage sa position';
 
   @override
   String get expenseSplitMethodTitle => 'Méthode de partage';
 
   @override
-  String get expenseSplitExactHint => 'Indique ce que paie chaque personne';
+  String get expenseSplitExactHint => 'Indiquez ce que paie chaque personne';
 
   @override
   String get expenseSplitPercentHint => 'Chaque personne paie un pourcentage';
@@ -5668,10 +5668,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get workspaceClearFilters => 'Effacer les filtres';
 
   @override
-  String get workspaceFiltersLoadedHint => 'Les filtres concernent les dépenses chargées. Charge davantage de dépenses pour inclure les plus anciennes.';
+  String get workspaceFiltersLoadedHint => 'Les filtres concernent les dépenses chargées. Chargez davantage de dépenses pour inclure les plus anciennes.';
 
   @override
-  String get workspaceFiltersNoMatchesHint => 'Modifie ou efface les filtres pour voir toutes les dépenses chargées.';
+  String get workspaceFiltersNoMatchesHint => 'Modifiez ou effacez les filtres pour voir toutes les dépenses chargées.';
 
   @override
   String get receiptAiFillAction => 'Remplir depuis le reçu';
@@ -5680,7 +5680,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get receiptAiReading => 'Lecture du reçu…';
 
   @override
-  String get receiptAiFailed => 'Impossible de lire le reçu. Tu peux ajouter les articles à la main.';
+  String get receiptAiFailed => 'Impossible de lire le reçu. Vous pouvez ajouter les articles à la main.';
 
   @override
   String get receiptAiNotReceipt => 'Cette photo ne ressemble pas à un reçu.';
@@ -5689,34 +5689,34 @@ class AppLocalizationsFr extends AppLocalizations {
   String get receiptAiNoItems => 'Aucun article trouvé sur le reçu.';
 
   @override
-  String get receiptAiTotalsMismatch => 'Les totaux ne correspondent pas, vérifie les articles.';
+  String get receiptAiTotalsMismatch => 'Les totaux ne correspondent pas, vérifiez les articles.';
 
   @override
-  String get receiptAiCheckItems => 'Certaines lignes étaient difficiles à lire, vérifie-les.';
+  String get receiptAiCheckItems => 'Certaines lignes étaient difficiles à lire, vérifiez-les.';
 
   @override
   String get receiptAiNoticeTitle => 'Lire le reçu avec l’IA ?';
 
   @override
-  String get receiptAiNoticeBody => 'La photo du reçu est envoyée à OpenAI pour lire les articles. Seule la photo est envoyée, pas ton nom, ton e-mail ni ton voyage. Tu vérifies tout avant d’enregistrer. Plus de détails dans la Politique de confidentialité.';
+  String get receiptAiNoticeBody => 'La photo du reçu est envoyée à OpenAI pour lire les articles. Seule la photo est envoyée, pas votre nom, votre e-mail ni votre voyage. Vous vérifiez tout avant d’enregistrer. Plus de détails dans la Politique de confidentialité.';
 
   @override
   String get receiptAiNoticeContinue => 'Continuer';
 
   @override
-  String get expenseItemsAddFirst => 'Ajoute d’abord des articles, puis choisis qui a pris quoi.';
+  String get expenseItemsAddFirst => 'Ajoutez d’abord des articles, puis choisissez qui a pris quoi.';
 
   @override
-  String get quickSplitFromAction => 'Depuis un Quick split';
+  String get quickSplitFromAction => 'Depuis un partage rapide';
 
   @override
-  String get quickSplitFromTitle => 'Ajouter un Quick split';
+  String get quickSplitFromTitle => 'Ajouter un partage rapide';
 
   @override
-  String get quickSplitNoneLoaded => 'Impossible de charger tes partages rapides. Réessaie.';
+  String get quickSplitNoneLoaded => 'Impossible de charger vos partages rapides. Réessayez.';
 
   @override
-  String get quickSplitUnfitOnlyYou => 'Il n’y a que toi';
+  String get quickSplitUnfitOnlyYou => 'Il n’y a que vous';
 
   @override
   String quickSplitUnfitNoAccount(String name) {
@@ -5743,7 +5743,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get quickSplitUnfitOther => 'Impossible de l’ajouter à ce voyage';
 
   @override
-  String get expenseSplitAmountFirst => 'Saisis d’abord le montant ou choisis Par article.';
+  String get expenseSplitAmountFirst => 'Saisissez d’abord le montant ou choisissez « Articles ».';
 
   @override
   String get tripExportPdfAfterFinish => 'L’exportation en PDF est disponible une fois le voyage terminé.';

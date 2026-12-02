@@ -38,7 +38,7 @@
   "footer": "Izveidots ar Splyto",
   "email_subject": "Tava ceļojuma atskaite: {arg1}",
   "email_title": "Tava ceļojuma atskaite ir gatava",
-  "email_greeting": "Sveiks, {arg1}!",
+  "email_greeting": "Sveiki, {arg1}!",
   "email_body": "Ceļojums {arg1} ir pabeigts. Tava atskaite ir pielikumā PDF formātā.",
   "email_opt_out": "Šos e-pastus vari izslēgt sadaļā Profils, pie Paziņojumiem.",
   "category_food": "Ēdiens",

@@ -42,7 +42,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeShareByCurrencyTotal => 'Итого';
 
   @override
-  String get homeSolo => 'Один';
+  String get homeSolo => 'Соло';
 
   @override
   String homePeople(int count) {
@@ -91,7 +91,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paymentShareDetailsConsent(Object arg1) {
-    return 'Поделиться моими платёжными реквизитами с $arg1';
+    return 'Поделиться моими платёжными реквизитами с участником $arg1';
   }
 
   @override
@@ -754,7 +754,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String noExpensesByUserYet(Object name) {
-    return 'У $name пока нет расходов.';
+    return '$name: расходов пока нет.';
   }
 
   @override
@@ -884,7 +884,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notificationHeadlineSentYou(String name, String amount) {
-    return '$name отправляет тебе $amount';
+    return '$name отправляет вам $amount';
   }
 
   @override
@@ -894,12 +894,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notificationHeadlineFriendAccepted(String name) {
-    return '$name теперь твой друг';
+    return '$name теперь ваш друг';
   }
 
   @override
   String notificationHeadlineMentioned(String name) {
-    return '$name упоминает тебя';
+    return '$name упоминает вас';
   }
 
   @override
@@ -1071,7 +1071,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notificationPaymentReminderBody(Object amount, Object target, Object trip) {
-    return 'Напоминание: отметьте $amount как отправленное для $target в «$trip».';
+    return 'Напоминание: отметьте $amount как отправленное участнику $target в «$trip».';
   }
 
   @override
@@ -1082,7 +1082,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notificationConfirmationReminderBody(Object amount, Object payer, Object trip) {
-    return 'Напоминание: подтвердите получение $amount от $payer в «$trip».';
+    return 'Напоминание: подтвердите получение $amount от участника $payer в «$trip».';
   }
 
   @override
@@ -1100,20 +1100,20 @@ class AppLocalizationsRu extends AppLocalizations {
   String get notificationTripStartsTomorrowBodyGeneric => 'Ваша поездка начинается завтра.';
 
   @override
-  String get notificationQuickSplitAddedTitle => 'Быстрый раздел';
+  String get notificationQuickSplitAddedTitle => 'Быстрое разделение';
 
   @override
   String notificationQuickSplitAddedBodyWithNote(String name, String note) {
-    return '$name добавляет тебя в быстрый раздел: $note';
+    return '$name добавляет вас в быстрое разделение: $note';
   }
 
   @override
   String notificationQuickSplitAddedBodyWithAmount(String name, String amount) {
-    return '$name добавляет тебя в быстрый раздел на $amount';
+    return '$name добавляет вас в быстрое разделение на $amount';
   }
 
   @override
-  String get notificationQuickSplitAddedBodyGeneric => 'Тебя добавили в быстрый раздел.';
+  String get notificationQuickSplitAddedBodyGeneric => 'Вас добавили в быстрое разделение.';
 
   @override
   String get notificationSettlementSentTitle => 'Перевод отмечен как отправленный';
@@ -1532,7 +1532,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get splitBreakdownSubtitle => 'Как делится расход';
 
   @override
-  String get splitBreakdownTitle => 'Разбивка доли';
+  String get splitBreakdownTitle => 'Разбивка расхода';
 
   @override
   String get splitHintEqual => 'Поровну между выбранными участниками.';
@@ -1833,13 +1833,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homeYourActiveTrips => 'Ваши активные поездки';
 
   @override
-  String get quickSplitsTitle => 'Быстрые разделы';
+  String get quickSplitsTitle => 'Быстрые разделения';
 
   @override
-  String get homeYourQuickSplits => 'Твои быстрые разделы';
+  String get homeYourQuickSplits => 'Ваши быстрые разделения';
 
   @override
-  String get quickSplitLabel => 'Быстрый раздел';
+  String get quickSplitLabel => 'Быстрое разделение';
 
   @override
   String get quickSplitTargetHint => 'Без поездки';
@@ -1866,7 +1866,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickSplitFriendsFailed => 'Не удалось загрузить друзей. Имя можно добавить.';
 
   @override
-  String get quickSplitNeedTwoPeople => 'Добавь ещё хотя бы одного человека.';
+  String get quickSplitNeedTwoPeople => 'Добавьте ещё хотя бы одного человека.';
 
   @override
   String get quickSplitShareResult => 'Поделиться результатом';
@@ -1917,7 +1917,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String quickSplitYourPart(String amount) {
-    return 'твоя доля $amount';
+    return 'ваша доля $amount';
   }
 
   @override
@@ -1930,28 +1930,28 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickSplitAddToTripOnlyPayer => 'Добавить в поездку может только тот, кто платил.';
 
   @override
-  String get quickSplitNoActiveTrip => 'У тебя нет активной поездки.';
+  String get quickSplitNoActiveTrip => 'У вас нет активной поездки.';
 
   @override
-  String get quickSplitStillListed => 'Добавлено в поездку, но всё ещё в быстрых разделах.';
+  String get quickSplitStillListed => 'Добавлено в поездку, но всё ещё в быстрых разделениях.';
 
   @override
-  String get quickSplitDeleteTitle => 'Удалить быстрый раздел?';
+  String get quickSplitDeleteTitle => 'Удалить быстрое разделение?';
 
   @override
-  String get quickSplitDeleteMessage => 'Он исчезнет у всех участников.';
+  String get quickSplitDeleteMessage => 'Оно исчезнет у всех участников.';
 
   @override
-  String get quickSplitDeleted => 'Быстрый раздел удалён';
+  String get quickSplitDeleted => 'Быстрое разделение удалено';
 
   @override
-  String get quickSplitsEmpty => 'Здесь появятся быстрые разделы, в которых ты есть.';
+  String get quickSplitsEmpty => 'Здесь появятся быстрые разделения, в которых вы участвуете.';
 
   @override
-  String get quickSplitsLoadFailed => 'Не удалось загрузить быстрые разделы.';
+  String get quickSplitsLoadFailed => 'Не удалось загрузить быстрые разделения.';
 
   @override
-  String get quickSplitsOffline => 'Для быстрых разделов нужен интернет.';
+  String get quickSplitsOffline => 'Для быстрых разделений нужен интернет.';
 
   @override
   String get quickSplitsShowMore => 'Показать ещё';
@@ -3345,7 +3345,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String workspaceWaitingForToConfirm(Object arg1) {
-    return 'Ждём подтверждения от $arg1.';
+    return 'Ждём подтверждения от участника $arg1.';
   }
 
   @override
@@ -3598,7 +3598,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String friendsConfirmAcceptFriendRequestText(Object arg1) {
-    return 'Принять запрос в друзья от $arg1?';
+    return 'Принять запрос в друзья от пользователя $arg1?';
   }
 
   @override
@@ -3657,7 +3657,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String friendsCancelInviteTo(Object arg1) {
-    return 'Отменить приглашение для $arg1?';
+    return 'Отменить приглашение для пользователя $arg1?';
   }
 
   @override
@@ -3665,7 +3665,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String friendsInviteToCancelled(Object arg1) {
-    return 'Приглашение для $arg1 отменено.';
+    return 'Приглашение для пользователя $arg1 отменено.';
   }
 
   @override
@@ -3795,7 +3795,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paymentRecordSheetBody(Object arg1) {
-    return 'Используйте это после оплаты $arg1 вне Splyto. Получатель подтвердит поступление.';
+    return 'Используйте это, если вы уже заплатили участнику $arg1 вне Splyto. Получатель подтвердит поступление.';
   }
 
   @override
@@ -3823,7 +3823,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paymentConfirmText(Object arg1, Object arg2) {
-    return 'Подтвердите, что получили $arg1 от $arg2.';
+    return 'Подтвердите, что получили $arg1 от участника $arg2.';
   }
 
   @override
@@ -3834,7 +3834,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paymentCancelRecordText(Object arg1, Object arg2) {
-    return 'Отменить отметку о платеже $arg1 для $arg2?';
+    return 'Отменить отметку о платеже $arg1 участнику $arg2?';
   }
 
   @override
@@ -3845,7 +3845,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paymentNotReceivedText(Object arg1, Object arg2) {
-    return 'Отметить платёж $arg1 от $arg2 как не полученный?';
+    return 'Отметить платёж $arg1 от участника $arg2 как не полученный?';
   }
 
   @override
@@ -3869,7 +3869,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paymentRequestedFrom(Object arg1, Object arg2) {
-    return '$arg1 запрашивает платёж у $arg2';
+    return '$arg1 запрашивает платёж у участника $arg2';
   }
 
   @override
@@ -3908,7 +3908,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paymentRequestMarkPaidConfirmText(Object arg1, Object arg2) {
-    return 'Подтверждайте только после оплаты $arg1 для $arg2 вне Splyto.';
+    return 'Подтверждайте только после того, как заплатили $arg1 участнику $arg2 вне Splyto.';
   }
 
   @override
@@ -3919,7 +3919,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paymentRequestCancelText(Object arg1, Object arg2) {
-    return 'Отменить ваш запрос на $arg1 к $arg2?';
+    return 'Отменить ваш запрос на $arg1 к участнику $arg2?';
   }
 
   @override
@@ -3930,7 +3930,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paymentRequestDeclineText(Object arg1, Object arg2) {
-    return 'Отклонить запрос на $arg1 от $arg2? Отправитель получит уведомление.';
+    return 'Отклонить запрос на $arg1 от участника $arg2? Отправитель получит уведомление.';
   }
 
   @override
@@ -3991,11 +3991,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notificationPaymentSentBody(Object arg1, Object arg2) {
-    return '$arg1 отмечает $arg2 как оплаченное вам.';
+    return '$arg1 отмечает, что заплатил(а) вам $arg2.';
   }
 
   @override
-  String get notificationPaymentSentBodyGeneric => 'Платёж вам отмечен как отправленный.';
+  String get notificationPaymentSentBodyGeneric => 'Платёж для вас отмечен как отправленный.';
 
   @override
   String get notificationPaymentConfirmedTitle => 'Платёж подтверждён';
@@ -4203,7 +4203,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String expenseReplyTo(String name) {
-    return 'Ответ для $name';
+    return 'Ответ участнику $name';
   }
 
   @override
@@ -4220,12 +4220,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String balancePaymentTo(String name) {
-    return 'Платёж для $name';
+    return 'Платёж участнику $name';
   }
 
   @override
   String balancePaymentFrom(String name) {
-    return 'Платёж от $name';
+    return 'Платёж от участника $name';
   }
 
   @override
@@ -5605,12 +5605,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String notificationCommentAddedBody(Object name, Object note) {
-    return '$name прокомментировал(а) «$note».';
+    return '$name комментирует «$note».';
   }
 
   @override
   String notificationCommentAddedBodyGeneric(Object name) {
-    return '$name прокомментировал(а) ваш расход.';
+    return '$name комментирует ваш расход.';
   }
 
   @override
@@ -5632,7 +5632,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profilePushTripStatusSubtitle => 'Поездка завершена, можно рассчитываться';
 
   @override
-  String get profilePushPaymentRequestsTitle => 'Запросы на оплату';
+  String get profilePushPaymentRequestsTitle => 'Запросы на платёж';
 
   @override
   String get profilePushPaymentRequestsSubtitle => 'Запросы вам, отклонённые или отменённые';
@@ -5650,18 +5650,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profilePushRemindersSubtitle => 'Напоминания о неоплаченных суммах';
 
   @override
-  String get notificationLiveLocationTitle => 'Местоположение в реальном времени';
+  String get notificationLiveLocationTitle => 'Геопозиция в реальном времени';
 
   @override
   String notificationLiveLocationBody(Object name, Object trip) {
-    return '$name начал(а) делиться местоположением в реальном времени в «$trip».';
+    return '$name делится геопозицией в «$trip».';
   }
 
   @override
-  String get profilePushLocationTitle => 'Местоположение в реальном времени';
+  String get profilePushLocationTitle => 'Геопозиция в реальном времени';
 
   @override
-  String get profilePushLocationSubtitle => 'Когда кто-то в поездке начинает делиться местоположением';
+  String get profilePushLocationSubtitle => 'Когда кто-то в поездке начинает делиться геопозицией';
 
   @override
   String get expenseSplitMethodTitle => 'Способ разделения';
@@ -5741,10 +5741,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get expenseItemsAddFirst => 'Сначала добавьте позиции, потом выберите, кто что брал.';
 
   @override
-  String get quickSplitFromAction => 'Из Quick split';
+  String get quickSplitFromAction => 'Из быстрого разделения';
 
   @override
-  String get quickSplitFromTitle => 'Добавить Quick split';
+  String get quickSplitFromTitle => 'Добавить быстрое разделение';
 
   @override
   String get quickSplitNoneLoaded => 'Не удалось загрузить ваши быстрые разделения. Попробуйте ещё раз.';
@@ -5754,12 +5754,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String quickSplitUnfitNoAccount(String name) {
-    return 'У $name нет аккаунта SPLYTO';
+    return '$name: нет аккаунта SPLYTO';
   }
 
   @override
   String quickSplitUnfitNotInTrip(String name) {
-    return '$name нет в этой поездке';
+    return '$name не участвует в этой поездке';
   }
 
   @override
@@ -5767,10 +5767,10 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$name и ещё $count нет в этой поездке',
-      many: '$name и ещё $count нет в этой поездке',
-      few: '$name и ещё $count нет в этой поездке',
-      one: '$name и ещё $count нет в этой поездке',
+      other: '$name и ещё $count не участвуют в этой поездке',
+      many: '$name и ещё $count не участвуют в этой поездке',
+      few: '$name и ещё $count не участвуют в этой поездке',
+      one: '$name и ещё $count не участвуют в этой поездке',
     );
     return '$_temp0';
   }
@@ -5779,7 +5779,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickSplitUnfitOther => 'Нельзя добавить в эту поездку';
 
   @override
-  String get expenseSplitAmountFirst => 'Сначала введите сумму или выберите «По позициям».';
+  String get expenseSplitAmountFirst => 'Сначала введите сумму или выберите «Позиции».';
 
   @override
   String get tripExportPdfAfterFinish => 'Экспорт в PDF доступен после завершения поездки.';
@@ -5854,19 +5854,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String activityEventTripGuestAdded(String name) {
-    return 'добавил(а) $name (без приложения)';
+    return 'добавляет $name (без приложения)';
   }
 
   @override
-  String get activityEventTripGuestAddedNoName => 'добавил(а) человека без приложения';
+  String get activityEventTripGuestAddedNoName => 'добавляет человека без приложения';
 
   @override
   String activityEventTripGuestRenamed(String previous, String name) {
-    return 'переименовал(а) $previous в $name';
+    return 'переименовывает $previous в $name';
   }
 
   @override
-  String get activityEventTripGuestRenamedNoName => 'переименовал(а) человека без приложения';
+  String get activityEventTripGuestRenamedNoName => 'переименовывает человека без приложения';
 
   @override
   String activityChangedParts(String parts) {

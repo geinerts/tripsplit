@@ -1,0 +1,165 @@
+# Review of unreviewed translations, 2 December 2026
+
+This pass covers only translations that had never been reviewed:
+
+- the 397 messages added to `app_en.arb` since the 2 November 2026 audit, in all
+  14 earlier target languages (5,558 rows);
+- all of Russian (1,759 rows), which was added on 7 November 2026 without review.
+
+Total: 7,317 ledger records. Earlier reviewed rows were not redone.
+Every changed row, with its reason, is listed in
+[new-strings-review-2026-12-02-changes.md](new-strings-review-2026-12-02-changes.md).
+
+## Risks and limits (read first)
+
+- **DeepL was blocked.** From the start of the pass the DeepL account returned
+  HTTP 456 ("quota exceeded") on every request, although the usage endpoint
+  reported 10,317 of 1,000,000 characters. A recheck seven minutes later gave
+  the same result. As a result:
+  - DeepL forward candidates exist only for German (388 simple messages) and
+    Spanish (205), from requests that succeeded before the block;
+  - **no back-translation ran**;
+  - every row in scope was read by a contextual AI review instead.
+  The ledger records only the checks that actually ran (`extra_checks` lists the
+  593 de/es rows with a DeepL comparison). Rerun forward and back-translation
+  once the account works again.
+- **This is not native-speaker proofreading.** `ai_reviewed` means a contextual
+  AI read-through against the English source and the screen usage.
+- **Address form is mixed** in the already reviewed catalogs for German,
+  Portuguese, Czech and Ukrainian (both formal and informal "you"). New strings
+  follow the majority form of their screen; the catalogs were not flipped.
+  French was aligned to *vous* (134 vous vs 2 tu before) and Russian to *вы*.
+- **Names after prepositions.** Slavic languages and Latvian cannot decline a
+  name inserted at run time. Where a name or trip name follows a preposition,
+  an appositive noun now carries the case (for example lv "Maksā dalībniekam
+  {name}", ru "с участником {arg1}", pl "do podróży {trip}"). Strings outside
+  this pass still have the problem.
+- `export_push_locales.py` would delete `your_personal` from the trip report
+  catalogs, because no ARB key feeds it, yet `helper_trip_report_render.php`
+  uses it. The key was kept by hand in this pass; the exporter needs a fix (see
+  follow-ups).
+
+## Method
+
+1. **Structural checks.** `mobile/tool/check_localization_structure.py` (new)
+   checks for missing keys, placeholders, ICU syntax and the plural categories
+   each language needs (lv zero/one/other; pl, uk and ru one/few/many/other; cs
+   one/few/other). It also warns on values identical to English, labels longer
+   than 1.6× English, and glossary breaks. Result after the pass:
+   **0 errors**, 2,265 warnings across the whole catalog. The warnings are
+   prompts to inspect, not defects.
+2. **Glossary.** `docs/mobile/localization-review/glossary.json` (new) holds the
+   Splyto terms (trip, expense, settle, balance, owe, receipt, quick split, item,
+   share) with the preferred and accepted form per language. The DeepL tool sends
+   it as one multilingual v3 glossary, because the DeepL Free plan allows only
+   one glossary per account.
+3. **DeepL forward translation** for the rows it could reach (de, part of es),
+   compared with the current wording.
+4. **Contextual AI review** of every row in scope, reading the English source,
+   the `@key` description and the code where the string is used. Strings where
+   the current wording was already correct were kept: no rewrites for style alone.
+5. **Applying.** `mobile/tool/apply_localization_review.py` (new) applies one
+   decision file. It rewrites only the changed value lines in the ARB files,
+   writes one ledger record per row in scope, keeps the earlier record under
+   `previous_reviews`, and adds `@key` descriptions to `app_en.arb`.
+
+Seven ambiguous English strings got an `@key` description: `quickSplitFromAction`,
+`quickSplitFromTitle`, `expenseSplitAmountFirst`, `expenseReceiptChip`,
+`accountDeleteSending`, `expenseTypeNoneFood`, `yourShare`.
+
+## Results
+
+256 translations changed; 7,061 were read and kept. After the pass, the generated
+report shows 0 pending and 0 stale rows in every language.
+
+| Language | Changed | Main reasons |
+| --- | ---: | --- |
+| Russian | 60 | "Быстрый раздел" meant "quick section" → "быстрое разделение"; *ты* → *вы*; appositive nouns after prepositions; present tense in notifications; "геопозиция"; "Соло" badge |
+| French | 42 | 33 *tu* → *vous* alignments; receipt "ticket" → "reçu" (7) |
+| Latvian | 21 | brauciens → ceļojums; "tripā"/"Tripa" removed; tēriņi → izdevumi; quick split term; "lietotne"; case after prepositions ("Maksā dalībniekam {name}"); "Sveiki" |
+| Finnish | 17 | "meno" → "kulu" (3); "rivi" → "tuote" (6); settled trip wording; "Eniten yhteisiä matkoja" |
+| Ukrainian | 17 | quick split term "поділ"; "винити" (= blame) fixed; appositive nouns; "не бере участі"; present tense "згадує"; gender-neutral reasons; "(-ла)" consistency |
+| Portuguese | 16 | receipt "talão" → "recibo" (4); "itens" → "artigos" (6); progress form for "Sending…"; gender agreement |
+| Czech | 15 | trailing period removed from "Tvůj podíl"; "na tomto výletě"; "přítel" (can mean boyfriend) → "mezi přátele"; "zmínil(a)"; gender-neutral reasons |
+| German | 12 | "Posten" → "Positionen" to match the item editor; quick split was left in English; "nicht Teil dieser Reise" |
+| Swedish | 12 | "rad/post" → "artikel" (7); "Skickar"; "uppgjord" for a settled trip |
+| Danish | 8 | typo "deleinger"; "post" → "vare"; "Sender" |
+| Spanish | 8 | receipt "ticket" → "recibo" (4); quick split term; "Tu parte" |
+| Italian | 8 | "articolo" → "voce" (4); "menzioni che ti riguardano"; quick split term |
+| Norwegian | 7 | "post" → "vare"; "Sender"; "skatt eller tips" |
+| Polish | 7 | "do podróży {trip}" and similar appositives; gender-neutral reasons; quick split term |
+| Dutch | 6 | "joinen" anglicism; "Gewoon een activiteit"; "Ik stop om een andere reden" |
+
+In every language, `quickSplitFromAction` and `quickSplitFromTitle` had been
+left in English ("Quick split") and now use the glossary term, and
+`expenseSplitAmountFirst` names the real option label (`expenseItemsLabel`).
+
+## Needs a native speaker's decision
+
+Marked `native_check: true` in the ledger and ⚑ in the change list.
+
+| Locale | Key | Current | Question |
+| --- | --- | --- | --- |
+| lv | `memberSettlePaysName` | Maksā dalībniekam {name} | New wording; the old "Maksā {name}" read as "{name} pays". Is the appositive natural? |
+| lv | `memberSettleReceivesFromName` | Saņem no dalībnieka {name} | Same pattern. |
+| lv | `memberStillToSettle` | Vēl jānokārto | Kept; would "Vēl jānorēķinās" be clearer? |
+| fr | `expenseTypeNoneFood` | Repas simple | Kept; may read as "a simple meal" instead of "no specific type". |
+| it | `tripReportYourSettlements` | I tuoi saldi | Kept; "saldi" also means balances. |
+| it | `expenseReceiptChip` | Scontrino | Kept; the catalog uses both "scontrino" and "ricevuta". |
+| pl | `tripReportYouPaid` | Zapłacono przez Ciebie | Kept; passive voice reads stiff in a report column. |
+| fi | `tripReportYourSettlements` | Sinun tilityksesi | Kept; "maksujen selvitys" may read better. |
+| ru | `homeSolo` | Соло | Changed from "Один" (reads as "alone, masculine"). |
+| ru | `quickSplitLabel`, `quickSplitsTitle`, `notificationQuickSplitAddedTitle` | Быстрое разделение | Is this the term native users expect? |
+| ru | `paymentShareDetailsConsent` | … с участником {arg1} | Consent text; the meaning is unchanged, only the grammar. |
+
+## Values identical to English
+
+Most identical values are correct: URLs, examples, brand and payment-service
+names (PayPal.me, Revolut, Wise, IBAN, BIC/SWIFT), "EUR", and real cognates
+(de/da/sv "Budget", "Transport", "Status", "Admin", "System"; nl "Items",
+"Later"; es "Personal"; fr "Date", "Description", "Participants", "Notifications").
+
+Real ones still in English (all outside this pass's scope, so left unchanged):
+
+- `friendsMyFriendQrTitle` "My Friend QR": cs da de fi fr it nb nl pl pt sv uk
+- `splitLabelValue` "Split: {value}": cs da de fi it nb nl sv uk
+- `splitLabel` "Split": da nb sv
+- sv `statusSent` "Sent", sv `tripBudgetSpent` "Spent"
+- fi `tripsTo` "To", fi `workspaceHolder` "Holder", fi `fromToLine` "{from} to {to}"
+- `profileEditSortCode` "Sort code": lv ru (a UK bank term; may be intentional)
+
+The report generator also flags `yearSummary*Label` for ARGUMENTS in every
+language. This is a false positive: the plural label intentionally does not show
+`{count}`, the same as in English.
+
+## Follow-ups (not done in this pass)
+
+1. Restore DeepL access, then rerun forward and back-translation for the scope
+   (`--keys-file`, `--name scope-2026-12`) and triage with
+   `triage_localization_review.py`.
+2. Unify the address form in de, pt, cs and uk (owner decision first).
+3. Pick one word per concept where the catalog mixes two: pl wycieczka/podróż,
+   da/nb tur/rejse, cs výlet/cesta, uk поїздка/подорож, it scontrino/ricevuta,
+   fi ystävä/kaveri, fr "l'app"/"l'appli"; pl capitalisation of Ty/ty.
+4. Translate the real same-as-English strings listed above.
+5. Fix names after prepositions in the rest of the catalog (Slavic languages,
+   Latvian).
+6. English `expenseSplitAmountFirst` says "By item" but the option is labelled
+   "Items"; align the English source.
+7. `export_push_locales.py`: add `your_personal` to `REPORT_KEYS` (with an ARB
+   key) or stop the exporter from deleting keys it does not own.
+8. `workspaceExpense` and fi `analyticsTrips` use a singular where a plural
+   reads better in several languages.
+
+## Verification
+
+- `check_localization_structure.py`: 0 errors.
+- `build_localization_review.py`: 0 pending, 0 stale in all 15 tables.
+- `flutter gen-l10n` (Flutter 3.50.1): regenerated.
+- `export_push_locales.py`: regenerated; push catalogs changed for cs, fi, fr, ru
+  and uk, trip report catalog for lv. **Not deployed.**
+- `flutter analyze --no-pub` (3.50.1): 0 errors, 0 warnings; 153 info notices,
+  all existing deprecations (for example `GlobalMaterialLocalizations` →
+  `material_ui`, postponed).
+- `flutter test --no-pub` (3.50.1): all 1,164 tests passed.
+- No integration tests were run. No deployment, release or server change was made.
