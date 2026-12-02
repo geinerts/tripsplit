@@ -12,17 +12,20 @@ Every changed row, with its reason, is listed in
 
 ## Risks and limits (read first)
 
-- **DeepL was blocked.** From the start of the pass the DeepL account returned
-  HTTP 456 ("quota exceeded") on every request, although the usage endpoint
-  reported 10,317 of 1,000,000 characters. A recheck seven minutes later gave
-  the same result. As a result:
+- **DeepL quota is used up.** The DeepL Free account has a *lifetime* limit of
+  1,000,000 characters, not a monthly one; the account page shows 989,683 used.
+  The `/v2/usage` endpoint reported `character_count` 10,317, which is the
+  remaining amount, not the amount used. After the first de/es requests, every
+  request returned HTTP 456 ("quota exceeded"). The quota will not reset. As a
+  result:
   - DeepL forward candidates exist only for German (388 simple messages) and
     Spanish (205), from requests that succeeded before the block;
   - **no back-translation ran**;
   - every row in scope was read by a contextual AI review instead.
   The ledger records only the checks that actually ran (`extra_checks` lists the
-  593 de/es rows with a DeepL comparison). Rerun forward and back-translation
-  once the account works again.
+  593 de/es rows with a DeepL comparison). Finishing the DeepL forward and
+  back-translation for this scope needs about 340,000 source characters (about
+  375,000 with placeholder markup), so it needs a paid plan or another engine.
 - **This is not native-speaker proofreading.** `ai_reviewed` means a contextual
   AI read-through against the English source and the screen usage.
 - **Address form is mixed** in the already reviewed catalogs for German,
@@ -134,7 +137,8 @@ language. This is a false positive: the plural label intentionally does not show
 
 ## Follow-ups (not done in this pass)
 
-1. Restore DeepL access, then rerun forward and back-translation for the scope
+1. Decide on a translation engine with quota (DeepL API Pro or another
+   service), then run forward and back-translation for the scope
    (`--keys-file`, `--name scope-2026-12`) and triage with
    `triage_localization_review.py`.
 2. Unify the address form in de, pt, cs and uk (owner decision first).
