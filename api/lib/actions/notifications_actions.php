@@ -525,7 +525,8 @@ function register_push_token_action(): void
         $provider,
         $deviceUid,
         $appBundle,
-        $localeCode
+        $localeCode,
+        access_token_session_id(bearer_access_token_from_header())
     );
 
     json_out([

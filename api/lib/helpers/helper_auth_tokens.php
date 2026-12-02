@@ -101,6 +101,26 @@ function create_access_token_for_user(int $userId, int $sessionId): string
     return $encoded . '.' . $sig;
 }
 
+/**
+ * The refresh-session id (`sid`) of a correctly signed access token, without checking
+ * the session itself; callers have already authenticated the request. 0 when absent.
+ */
+function access_token_session_id(string $token): int
+{
+    $parts = explode('.', trim($token), 2);
+    if (count($parts) !== 2 || !preg_match('/^[a-f0-9]{64}$/', trim($parts[1]))) {
+        return 0;
+    }
+    $expected = hash_hmac('sha256', trim($parts[0]), auth_access_token_secret());
+    if (!hash_equals($expected, trim($parts[1]))) {
+        return 0;
+    }
+    $decoded = base64url_decode(trim($parts[0]));
+    $payload = $decoded !== null ? json_decode($decoded, true) : null;
+    $sessionId = is_array($payload) ? ($payload['sid'] ?? null) : null;
+    return is_int($sessionId) && $sessionId > 0 ? $sessionId : 0;
+}
+
 function resolve_user_id_from_access_token(string $token, ?PDO $pdo = null): int
 {
     $parts = explode('.', trim($token), 2);
@@ -373,6 +393,10 @@ function rotate_refresh_token(PDO $pdo, string $refreshToken): ?array
             'ip_address' => $ipAddress,
         ]);
         $nextSessionId = (int) $pdo->lastInsertId();
+        // Push tokens follow their session to the new row (docs/api/session-revocation.md).
+        if (function_exists('push_tokens_move_session')) {
+            push_tokens_move_session($pdo, (int) ($row['id'] ?? 0), $nextSessionId);
+        }
         trim_active_refresh_tokens_for_user($pdo, $userId);
 
         // Cleanup stays within the locked account; never lock other users' sessions.

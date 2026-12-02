@@ -404,6 +404,7 @@ CREATE TABLE IF NOT EXISTS trip_user_push_tokens (
   push_token VARCHAR(512) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL,
   device_uid VARCHAR(128) CHARACTER SET ascii COLLATE ascii_general_ci NULL,
   app_bundle VARCHAR(191) CHARACTER SET ascii COLLATE ascii_general_ci NULL,
+  session_id BIGINT UNSIGNED NULL DEFAULT NULL,
   is_active TINYINT(1) NOT NULL DEFAULT 1,
   last_seen_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -412,6 +413,7 @@ CREATE TABLE IF NOT EXISTS trip_user_push_tokens (
   UNIQUE KEY uq_trip_user_push_tokens_token (push_token),
   KEY idx_trip_user_push_tokens_user_active (user_id, is_active, last_seen_at, id),
   KEY idx_trip_user_push_tokens_device (device_uid, user_id),
+  KEY idx_trip_user_push_tokens_session (session_id),
   CONSTRAINT fk_trip_user_push_tokens_user_id FOREIGN KEY (user_id) REFERENCES trip_users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

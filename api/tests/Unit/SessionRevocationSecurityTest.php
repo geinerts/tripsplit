@@ -8,7 +8,7 @@ final class SessionRevocationSecurityTest extends TestCase
     public static function scenarios(): iterable
     {
         foreach (['reset','delete','logout','logout_push','rotate','expired','wrong_owner',
-            'legacy','password_change','stale_sensitive_request','session_limit'] as $scenario) yield [$scenario];
+            'legacy','password_change','stale_sensitive_request','session_limit','push_session'] as $scenario) yield [$scenario];
     }
     #[DataProvider('scenarios')]
     public function test_access_is_bound_to_a_live_owned_session(string $scenario): void
@@ -26,6 +26,15 @@ final class SessionRevocationSecurityTest extends TestCase
         if (array_key_exists('refresh',$r)) self::assertNull($r['refresh']);
         if (array_key_exists('replay',$r)) self::assertNull($r['replay']);
         if (isset($r['new_access'])) self::assertSame(1,$r['new_access']);
+        if ($scenario === 'push_session') {
+            self::assertSame(1, $r['push_bound_sid']);
+            // The expired session's token gets nothing; tokens from before sessions were recorded keep working.
+            self::assertSame(['device-1', 'legacy-unbound'], $r['push_before']);
+            self::assertTrue($r['push_moved']);
+            self::assertSame(['device-1', 'legacy-unbound'], $r['push_after_rotate']);
+            self::assertSame(['legacy-unbound'], $r['push_after_logout']);
+            self::assertFalse($r['push_has_live_token']);
+        }
         if ($scenario === 'logout_push') {
             // A repeated logout (session already revoked) still switches the own token off.
             self::assertSame(1, $r['other_push_after_foreign']);

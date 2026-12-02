@@ -4,6 +4,9 @@ declare(strict_types=1);
 // (push_queue.php). SQLite stands in for MySQL; both support window functions.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require __DIR__ . '/../../lib/helpers/push/push_queue.php';
+require __DIR__ . '/../../lib/helpers/push/push_tokens.php';
+// Before the session column migration: tokens are account-wide.
+function push_table_column_available(PDO $pdo, string $table, string $column): bool { return false; }
 function table_name(string $key): string { return 'trip_' . $key; }
 function push_notifications_enabled(): bool { return true; }
 function push_queue_table_available(PDO $pdo): bool { return true; }

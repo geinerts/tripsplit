@@ -13,9 +13,19 @@ are unchanged; existing clients can exchange a still-valid refresh token.
 - Password change issues a replacement session inside the same transaction.
 - The same events, plus admin "sign out everywhere", also deactivate every push
   token of the account (`revoke_sessions_and_push_for_user`). Push tokens belong
-  to the user, not to a session, so otherwise a signed-out device kept receiving
-  notifications. A device that stays signed in registers again; the app forces
+  to the user, so otherwise a signed-out device kept receiving notifications. A device that stays signed in registers again; the app forces
   this right after a password change.
+- Push tokens are also tied to the session that registered them (approved
+  2 December 2026). `register_push_token` stores the access token's `sid` with the
+  push token; refresh rotation moves it to the new row. Delivery uses only tokens
+  whose session is live (not revoked, not expired), so a device stops getting pushes
+  when its session ends by logout, expiry or the session limit, even if nothing
+  switched the token off. Tokens registered before this change have no session and
+  stay account-wide until the app registers again, which it does on every start.
+  Request and response fields are unchanged. Consequence: a device that has not
+  opened the app for longer than the refresh lifetime (30 days by default), and so
+  must sign in again, no longer receives pushes. Migration:
+  `sql/migrations/2026-12-02-push-token-session.sql`; without it nothing changes.
 - Logout invalidates access bound to the submitted refresh row. Session-limit
   eviction also invalidates access belonging to the evicted row.
 - `logout_session` (added 2026-12-01) accepts an optional `push_token` next to

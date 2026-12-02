@@ -329,8 +329,9 @@ function push_user_has_active_token(PDO $pdo, int $userId): bool
         return false;
     }
     $stmt = $pdo->prepare(
-        'SELECT 1 FROM ' . table_name('push_tokens') . '
-         WHERE user_id = :user_id AND is_active = 1
+        'SELECT 1 FROM ' . table_name('push_tokens') . ' t
+         WHERE t.user_id = :user_id AND t.is_active = 1
+           AND ' . push_token_live_session_sql($pdo, 't') . '
          LIMIT 1'
     );
     $stmt->execute(['user_id' => $userId]);
@@ -346,14 +347,17 @@ function load_active_push_tokens(PDO $pdo, int $userId): array
     $limit = push_max_tokens_per_user();
     $pushTokensTable = table_name('push_tokens');
     $localeSelect = push_tokens_locale_column_available($pdo)
-        ? 'locale'
+        ? 't.locale'
         : '\'en\' AS locale';
+    // Only tokens whose registering session is still live (docs/api/session-revocation.md).
     $stmt = $pdo->prepare(
-        'SELECT id, user_id, provider, platform, push_token, device_uid, app_bundle, ' . $localeSelect . ', last_seen_at
-         FROM ' . $pushTokensTable . '
-         WHERE user_id = :user_id
-           AND is_active = 1
-         ORDER BY last_seen_at DESC, id DESC
+        'SELECT t.id, t.user_id, t.provider, t.platform, t.push_token, t.device_uid, t.app_bundle, '
+            . $localeSelect . ', t.last_seen_at
+         FROM ' . $pushTokensTable . ' t
+         WHERE t.user_id = :user_id
+           AND t.is_active = 1
+           AND ' . push_token_live_session_sql($pdo, 't') . '
+         ORDER BY t.last_seen_at DESC, t.id DESC
          LIMIT ' . $limit
     );
     $stmt->execute(['user_id' => $userId]);
