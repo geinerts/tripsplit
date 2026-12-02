@@ -20,12 +20,14 @@ Every changed row, with its reason, is listed in
   result:
   - DeepL forward candidates exist only for German (388 simple messages) and
     Spanish (205), from requests that succeeded before the block;
-  - **no back-translation ran**;
-  - every row in scope was read by a contextual AI review instead.
+  - every row in scope was read by a contextual AI review;
+  - on 3 December the **back-translation was run with Google Cloud Translation**
+    instead (7,174 simple rows, about 188,000 characters, within the free
+    allowance). It found 4 more meaning errors (see Results).
   The ledger records only the checks that actually ran (`extra_checks` lists the
-  593 de/es rows with a DeepL comparison). Finishing the DeepL forward and
-  back-translation for this scope needs about 340,000 source characters (about
-  375,000 with placeholder markup), so it needs a paid plan or another engine.
+  593 de/es rows with a DeepL comparison; the Google check is on every
+  back-translated row). ICU plural and select messages (143 rows) were not
+  back-translated by either engine.
 - **This is not native-speaker proofreading.** `ai_reviewed` means a contextual
   AI read-through against the English source and the screen usage.
 - **Address form is mixed** in the already reviewed catalogs for German,
@@ -49,7 +51,7 @@ Every changed row, with its reason, is listed in
    each language needs (lv zero/one/other; pl, uk and ru one/few/many/other; cs
    one/few/other). It also warns on values identical to English, labels longer
    than 1.6× English, and glossary breaks. Result after the pass:
-   **0 errors**, 2,265 warnings across the whole catalog. The warnings are
+   **0 errors**, 2,267 warnings across the whole catalog. The warnings are
    prompts to inspect, not defects.
 2. **Glossary.** `docs/mobile/localization-review/glossary.json` (new) holds the
    Splyto terms (trip, expense, settle, balance, owe, receipt, quick split, item,
@@ -61,7 +63,13 @@ Every changed row, with its reason, is listed in
 4. **Contextual AI review** of every row in scope, reading the English source,
    the `@key` description and the code where the string is used. Strings where
    the current wording was already correct were kept: no rewrites for style alone.
-5. **Applying.** `mobile/tool/apply_localization_review.py` (new) applies one
+5. **Google back-translation (3 December).** `backtranslate_localization_review.py
+   --engine google` back-translated the current wording into English. A screen
+   flagged 597 rows where negation, pay/receive/owe, delete, numbers or overall
+   similarity differed from the English source; each was read in context.
+   Most differences were engine wording (for example "Receipt" → "Check"), not
+   errors.
+6. **Applying.** `mobile/tool/apply_localization_review.py` (new) applies one
    decision file. It rewrites only the changed value lines in the ARB files,
    writes one ledger record per row in scope, keeps the earlier record under
    `previous_reviews`, and adds `@key` descriptions to `app_en.arb`.
@@ -72,22 +80,22 @@ Seven ambiguous English strings got an `@key` description: `quickSplitFromAction
 
 ## Results
 
-256 translations changed; 7,061 were read and kept. After the pass, the generated
+260 translations changed (256 on 2 December, 4 after the Google back-translation); 7,057 were read and kept. After the pass, the generated
 report shows 0 pending and 0 stale rows in every language.
 
 | Language | Changed | Main reasons |
 | --- | ---: | --- |
-| Russian | 60 | "Быстрый раздел" meant "quick section" → "быстрое разделение"; *ты* → *вы*; appositive nouns after prepositions; present tense in notifications; "геопозиция"; "Соло" badge |
-| French | 42 | 33 *tu* → *vous* alignments; receipt "ticket" → "reçu" (7) |
+| Russian | 61 | "Последние выборы" (= recent elections) → "Последние жеребьёвки"; "Быстрый раздел" meant "quick section" → "быстрое разделение"; *ты* → *вы*; appositive nouns after prepositions; present tense in notifications; "геопозиция"; "Соло" badge |
+| French | 43 | 33 *tu* → *vous* alignments; receipt "ticket" → "reçu" (7); step "Prêts" (= loans) → "Tous prêts" |
 | Latvian | 21 | brauciens → ceļojums; "tripā"/"Tripa" removed; tēriņi → izdevumi; quick split term; "lietotne"; case after prepositions ("Maksā dalībniekam {name}"); "Sveiki" |
 | Finnish | 17 | "meno" → "kulu" (3); "rivi" → "tuote" (6); settled trip wording; "Eniten yhteisiä matkoja" |
-| Ukrainian | 17 | quick split term "поділ"; "винити" (= blame) fixed; appositive nouns; "не бере участі"; present tense "згадує"; gender-neutral reasons; "(-ла)" consistency |
+| Ukrainian | 18 | chip "Запросити" (= invite) → "Запит"; quick split term "поділ"; "винити" (= blame) fixed; appositive nouns; "не бере участі"; present tense "згадує"; gender-neutral reasons; "(-ла)" consistency |
 | Portuguese | 16 | receipt "talão" → "recibo" (4); "itens" → "artigos" (6); progress form for "Sending…"; gender agreement |
 | Czech | 15 | trailing period removed from "Tvůj podíl"; "na tomto výletě"; "přítel" (can mean boyfriend) → "mezi přátele"; "zmínil(a)"; gender-neutral reasons |
 | German | 12 | "Posten" → "Positionen" to match the item editor; quick split was left in English; "nicht Teil dieser Reise" |
 | Swedish | 12 | "rad/post" → "artikel" (7); "Skickar"; "uppgjord" for a settled trip |
 | Danish | 8 | typo "deleinger"; "post" → "vare"; "Sender" |
-| Spanish | 8 | receipt "ticket" → "recibo" (4); quick split term; "Tu parte" |
+| Spanish | 9 | "Entre otros" (= among others) → "Entre los demás"; receipt "ticket" → "recibo" (4); quick split term; "Tu parte" |
 | Italian | 8 | "articolo" → "voce" (4); "menzioni che ti riguardano"; quick split term |
 | Norwegian | 7 | "post" → "vare"; "Sender"; "skatt eller tips" |
 | Polish | 7 | "do podróży {trip}" and similar appositives; gender-neutral reasons; quick split term |
@@ -106,6 +114,7 @@ Marked `native_check: true` in the ledger and ⚑ in the change list.
 | lv | `memberSettlePaysName` | Maksā dalībniekam {name} | New wording; the old "Maksā {name}" read as "{name} pays". Is the appositive natural? |
 | lv | `memberSettleReceivesFromName` | Saņem no dalībnieka {name} | Same pattern. |
 | lv | `memberStillToSettle` | Vēl jānokārto | Kept; would "Vēl jānorēķinās" be clearer? |
+| fr | `settleStepReady` | Tous prêts | Changed from "Prêts", which reads as "loans" next to "Payer". Is "Tous prêts" natural in the step bar? |
 | fr | `expenseTypeNoneFood` | Repas simple | Kept; may read as "a simple meal" instead of "no specific type". |
 | it | `tripReportYourSettlements` | I tuoi saldi | Kept; "saldi" also means balances. |
 | it | `expenseReceiptChip` | Scontrino | Kept; the catalog uses both "scontrino" and "ricevuta". |
@@ -137,10 +146,10 @@ language. This is a false positive: the plural label intentionally does not show
 
 ## Follow-ups (not done in this pass)
 
-1. Decide on a translation engine with quota (DeepL API Pro or another
-   service), then run forward and back-translation for the scope
-   (`--keys-file`, `--name scope-2026-12`) and triage with
-   `triage_localization_review.py`.
+1. Back-translate the 143 ICU plural/select rows (neither engine handles them)
+   and, if wanted, add Google forward candidates for the 12 languages DeepL did
+   not reach. The Google key is in the ignored `.env.google-translate.local`;
+   the Google Cloud project is on a free trial (no upgrade).
 2. Unify the address form in de, pt, cs and uk (owner decision first).
 3. Pick one word per concept where the catalog mixes two: pl wycieczka/podróż,
    da/nb tur/rejse, cs výlet/cesta, uk поїздка/подорож, it scontrino/ricevuta,

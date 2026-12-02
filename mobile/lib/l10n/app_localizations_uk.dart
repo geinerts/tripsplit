@@ -4739,7 +4739,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settleYouPayRow => 'ти платиш';
 
   @override
-  String get settleRequestShort => 'Запросити';
+  String get settleRequestShort => 'Запит';
 
   @override
   String get settleRecordShort => 'Оплачено';

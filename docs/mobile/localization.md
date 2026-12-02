@@ -57,9 +57,10 @@ names written by hand rather than generated from CLDR.
 
 On 2 December 2026 the rows that had never been reviewed were reviewed: all of
 Russian and the 397 messages added since 2 November, in every language (7,317
-rows, 256 changed). The DeepL Free account's lifetime quota of 1,000,000
-characters is used up (HTTP 456), so no back-translation ran; every row received a contextual AI review and structural
-checks instead. The ledger again has no pending or stale rows. See
+rows, 260 changed). Every row received a contextual AI review and structural
+checks. The DeepL Free account's lifetime quota of 1,000,000 characters is used
+up (HTTP 456), so on 3 December the simple rows were back-translated with Google
+Cloud Translation instead, which found 4 more errors. The ledger again has no pending or stale rows. See
 [the December review](localization-review/new-strings-review-2026-12-02.md) for
 the risks, the native-speaker questions and the follow-ups.
 

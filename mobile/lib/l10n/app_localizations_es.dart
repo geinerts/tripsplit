@@ -4712,7 +4712,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settleYouPaySection => 'Tú pagas';
 
   @override
-  String get settleBetweenOthers => 'Entre otros';
+  String get settleBetweenOthers => 'Entre los demás';
 
   @override
   String get settlePaysYou => 'te paga';

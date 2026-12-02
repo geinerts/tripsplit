@@ -4691,7 +4691,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settleOpenPaymentCaption => 'Ouvrez un paiement pour consulter les détails et les actions disponibles.';
 
   @override
-  String get settleStepReady => 'Prêts';
+  String get settleStepReady => 'Tous prêts';
 
   @override
   String get settleStepTripEnds => 'Fin du voyage';

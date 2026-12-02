@@ -2133,6 +2133,9 @@
   "settlePreviewCaption": "Preview · finalised when the trip ends",
   "settleOpenPaymentCaption": "Open a payment to view details and available actions.",
   "settleStepReady": "Ready",
+  "@settleStepReady": {
+    "description": "Step 1 of 3 in the settle-up progress bar: every member has marked themselves ready. Shown as \"1 · Ready\". Not a loan or a status of money."
+  },
   "settleStepTripEnds": "Trip ends",
   "settleStepPay": "Pay",
   "settleEstimateBadge": "estimate",
@@ -2143,6 +2146,9 @@
   "settlePaysYou": "pays you",
   "settleYouPayRow": "you pay",
   "settleRequestShort": "Request",
+  "@settleRequestShort": {
+    "description": "Short chip button on a settle-up row: ask the other member to pay you (sends a payment request). A noun or verb is fine; not \"invite\"."
+  },
   "settleRecordShort": "I paid",
   "memberHistoryPayment": "Payment",
   "memberHistoryShare": "share",

@@ -8595,7 +8595,7 @@ abstract class AppLocalizations {
   /// **'Open a payment to view details and available actions.'**
   String get settleOpenPaymentCaption;
 
-  /// No description provided for @settleStepReady.
+  /// Step 1 of 3 in the settle-up progress bar: every member has marked themselves ready. Shown as "1 · Ready". Not a loan or a status of money.
   ///
   /// In en, this message translates to:
   /// **'Ready'**
@@ -8655,7 +8655,7 @@ abstract class AppLocalizations {
   /// **'you pay'**
   String get settleYouPayRow;
 
-  /// No description provided for @settleRequestShort.
+  /// Short chip button on a settle-up row: ask the other member to pay you (sends a payment request). A noun or verb is fine; not "invite".
   ///
   /// In en, this message translates to:
   /// **'Request'**

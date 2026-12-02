@@ -27,8 +27,13 @@ Run from the repository root. None of them call a service unless asked.
 - `mobile/tool/deepl_localization_review.py --keys-file <file> --glossary
   --name <run>`: forward candidates for a chosen set of keys.
 - `mobile/tool/backtranslate_localization_review.py --current --keys-file <file>
-  --name <run>`: back-translation of the current wording (plural and select
-  messages are skipped).
+  --name <run> [--engine google]`: back-translation of the current wording
+  (plural and select messages are skipped). `--engine google` uses Google Cloud
+  Translation (Basic v2) through `google_translate_client.py`; the API key is read
+  from the ignored `.env.google-translate.local` (`GOOGLE_TRANSLATE_API_KEY=...`)
+  in this checkout or the main checkout, sent only in a request header and never
+  printed. The key should be restricted to the Cloud Translation API.
+  `--max-characters` caps one run (250,000 by default).
 - `mobile/tool/triage_localization_review.py`: combines forward, back-translation
   and structural warnings into rows that need a contextual look.
 - `mobile/tool/apply_localization_review.py <plan.json> [--write]`: applies one

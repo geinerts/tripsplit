@@ -1355,7 +1355,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptOptionalLabel => 'Чек (необязательно)';
 
   @override
-  String get recentPicksTitle => 'Последние выборы';
+  String get recentPicksTitle => 'Последние жеребьёвки';
 
   @override
   String get reloadProfile => 'Перезагрузить профиль';
