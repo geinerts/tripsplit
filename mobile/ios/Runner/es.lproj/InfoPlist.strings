@@ -1,0 +1,6 @@
+/* iOS permission texts. English source: Runner/Info.plist. Latvian has no file on purpose (owner decision 2026-12-02). */
+"NSCameraUsageDescription" = "Splyto usa la cámara cuando haces una foto de perfil, fotografías un recibo o escaneas el código QR de un amigo.";
+"NSPhotoLibraryUsageDescription" = "Splyto necesita acceso a tus fotos para que puedas adjuntar recibos, imágenes de viajes y fotos de perfil.";
+"NSLocationWhenInUseUsageDescription" = "Splyto usa tu ubicación para sugerirte una ciudad visitada o, solo cuando tú lo elijas, para compartir tu ubicación en tiempo real con tu grupo de viaje durante un tiempo limitado.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Splyto usa tu ubicación mientras usas la app y, en segundo plano, solo mientras esté activa la ubicación en tiempo real que tú hayas empezado a compartir.";
+"NSAppleMusicUsageDescription" = "Splyto usa el selector de archivos multimedia para que puedas elegir archivos para subir.";
