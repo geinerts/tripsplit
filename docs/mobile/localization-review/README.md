@@ -34,6 +34,10 @@ Run from the repository root. None of them call a service unless asked.
   in this checkout or the main checkout, sent only in a request header and never
   printed. The key should be restricted to the Cloud Translation API.
   `--max-characters` caps one run (250,000 by default).
+- `mobile/tool/backtranslate_plural_forms.py [--keys-file <file>] [--locales ...]
+  [--translate]`: renders each ICU plural form with a sample number for its
+  category and back-translates it with Google, for a read of meaning and number
+  agreement.
 - `mobile/tool/triage_localization_review.py`: combines forward, back-translation
   and structural warnings into rows that need a contextual look.
 - `mobile/tool/apply_localization_review.py <plan.json> [--write]`: applies one

@@ -26,8 +26,9 @@ Every changed row, with its reason, is listed in
     allowance). It found 4 more meaning errors (see Results).
   The ledger records only the checks that actually ran (`extra_checks` lists the
   593 de/es rows with a DeepL comparison; the Google check is on every
-  back-translated row). ICU plural and select messages (143 rows) were not
-  back-translated by either engine.
+  back-translated row). The 143 ICU plural rows were checked separately: each
+  plural form was rendered with a sample number and back-translated (380 forms,
+  no errors found).
 - **This is not native-speaker proofreading.** `ai_reviewed` means a contextual
   AI read-through against the English source and the screen usage.
 - **Address form is mixed** in the already reviewed catalogs for German,
@@ -69,7 +70,13 @@ Every changed row, with its reason, is listed in
    similarity differed from the English source; each was read in context.
    Most differences were engine wording (for example "Receipt" → "Check"), not
    errors.
-6. **Applying.** `mobile/tool/apply_localization_review.py` (new) applies one
+6. **Plural forms (3 December).** `backtranslate_plural_forms.py` (new) renders
+   every plural form of the 17 ICU keys with a sample number for its CLDR
+   category (lv zero=10, one=1, few=3, many=5, other=2 or 1.5) and back-translates
+   it with Google. All 380 forms were read for meaning and number agreement; none
+   needed a change (it "rimasti" counts units of an item; cs "Uvidí" is shown
+   before sharing starts).
+7. **Applying.** `mobile/tool/apply_localization_review.py` (new) applies one
    decision file. It rewrites only the changed value lines in the ARB files,
    writes one ledger record per row in scope, keeps the earlier record under
    `previous_reviews`, and adds `@key` descriptions to `app_en.arb`.
@@ -146,9 +153,8 @@ language. This is a false positive: the plural label intentionally does not show
 
 ## Follow-ups (not done in this pass)
 
-1. Back-translate the 143 ICU plural/select rows (neither engine handles them)
-   and, if wanted, add Google forward candidates for the 12 languages DeepL did
-   not reach. The Google key is in the ignored `.env.google-translate.local`;
+1. If wanted, add Google forward candidates for the 12 languages DeepL did not
+   reach. The Google key is in the ignored `.env.google-translate.local`;
    the Google Cloud project is on a free trial (no upgrade).
 2. Unify the address form in de, pt, cs and uk (owner decision first).
 3. Pick one word per concept where the catalog mixes two: pl wycieczka/podróż,

@@ -19913,11 +19913,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "cs",
@@ -42699,11 +42700,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "da",
@@ -65548,11 +65550,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "de",
@@ -88303,11 +88306,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "es",
@@ -111124,11 +111128,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "fi",
@@ -133946,11 +133951,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "fr",
@@ -156771,11 +156777,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "it",
@@ -179535,11 +179542,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "lv",
@@ -202318,11 +202326,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "nb",
@@ -225127,11 +225136,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "nl",
@@ -247929,11 +247939,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "pl",
@@ -270722,11 +270733,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "pt",
@@ -293535,11 +293547,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "sv",
@@ -316396,11 +316409,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading.",
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct.",
     "previous_reviews": [
       {
         "locale": "uk",
@@ -367295,11 +367309,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "de:homeShareByCurrencyTotal": {
     "locale": "de",
@@ -369165,11 +369180,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "de:expenseItemsOfQty": {
     "locale": "de",
@@ -370225,11 +370241,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "de:liveForHowLong": {
     "locale": "de",
@@ -371537,11 +371554,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "de:yearSummaryDaysLabel": {
     "locale": "de",
@@ -371553,11 +371571,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "de:yearSummaryCountriesLabel": {
     "locale": "de",
@@ -371569,11 +371588,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "de:yearSummaryCitiesLabel": {
     "locale": "de",
@@ -371585,11 +371605,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "de:yearSummaryHappyNewYear": {
     "locale": "de",
@@ -372537,11 +372558,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "Same wording as quickSplitUnfitNotInTrip."
+    "note": "Same wording as quickSplitUnfitNotInTrip. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "de:quickSplitUnfitOther": {
     "locale": "de",
@@ -373201,11 +373223,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "es:homeShareByCurrencyTotal": {
     "locale": "es",
@@ -375071,11 +375094,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "es:expenseItemsOfQty": {
     "locale": "es",
@@ -376138,11 +376162,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "es:liveForHowLong": {
     "locale": "es",
@@ -377381,11 +377406,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "es:yearSummaryDaysLabel": {
     "locale": "es",
@@ -377397,11 +377423,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "es:yearSummaryCountriesLabel": {
     "locale": "es",
@@ -377413,11 +377440,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "es:yearSummaryCitiesLabel": {
     "locale": "es",
@@ -377429,11 +377457,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "es:yearSummaryHappyNewYear": {
     "locale": "es",
@@ -378329,11 +378358,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "es:quickSplitUnfitOther": {
     "locale": "es",
@@ -378957,11 +378987,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fr:homeShareByCurrencyTotal": {
     "locale": "fr",
@@ -380724,11 +380755,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fr:expenseItemsOfQty": {
     "locale": "fr",
@@ -381746,11 +381778,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fr:liveForHowLong": {
     "locale": "fr",
@@ -382986,11 +383019,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fr:yearSummaryDaysLabel": {
     "locale": "fr",
@@ -383002,11 +383036,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fr:yearSummaryCountriesLabel": {
     "locale": "fr",
@@ -383018,11 +383053,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fr:yearSummaryCitiesLabel": {
     "locale": "fr",
@@ -383034,11 +383070,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fr:yearSummaryHappyNewYear": {
     "locale": "fr",
@@ -383934,11 +383971,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fr:quickSplitUnfitOther": {
     "locale": "fr",
@@ -384562,11 +384600,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "it:homeShareByCurrencyTotal": {
     "locale": "it",
@@ -386329,11 +386368,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "it:expenseItemsOfQty": {
     "locale": "it",
@@ -387332,11 +387372,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "it:liveForHowLong": {
     "locale": "it",
@@ -388573,11 +388614,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "it:yearSummaryDaysLabel": {
     "locale": "it",
@@ -388589,11 +388631,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "it:yearSummaryCountriesLabel": {
     "locale": "it",
@@ -388605,11 +388648,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "it:yearSummaryCitiesLabel": {
     "locale": "it",
@@ -388621,11 +388665,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "it:yearSummaryHappyNewYear": {
     "locale": "it",
@@ -389521,11 +389566,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "it:quickSplitUnfitOther": {
     "locale": "it",
@@ -390149,11 +390195,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pt:homeShareByCurrencyTotal": {
     "locale": "pt",
@@ -391916,11 +391963,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pt:expenseItemsOfQty": {
     "locale": "pt",
@@ -392918,11 +392966,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pt:liveForHowLong": {
     "locale": "pt",
@@ -394158,11 +394207,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pt:yearSummaryDaysLabel": {
     "locale": "pt",
@@ -394174,11 +394224,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pt:yearSummaryCountriesLabel": {
     "locale": "pt",
@@ -394190,11 +394241,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pt:yearSummaryCitiesLabel": {
     "locale": "pt",
@@ -394206,11 +394258,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pt:yearSummaryHappyNewYear": {
     "locale": "pt",
@@ -395106,11 +395159,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pt:quickSplitUnfitOther": {
     "locale": "pt",
@@ -395734,11 +395788,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pl:homeShareByCurrencyTotal": {
     "locale": "pl",
@@ -397501,11 +397556,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pl:expenseItemsOfQty": {
     "locale": "pl",
@@ -398503,11 +398559,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "a trip name cannot be declined; an appositive noun (\"podróży\") carries the case"
+    "note": "a trip name cannot be declined; an appositive noun (\"podróży\") carries the case Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pl:liveForHowLong": {
     "locale": "pl",
@@ -399642,11 +399699,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pl:yearSummaryDaysLabel": {
     "locale": "pl",
@@ -399658,11 +399716,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pl:yearSummaryCountriesLabel": {
     "locale": "pl",
@@ -399674,11 +399733,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pl:yearSummaryCitiesLabel": {
     "locale": "pl",
@@ -399690,11 +399750,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pl:yearSummaryHappyNewYear": {
     "locale": "pl",
@@ -400590,11 +400651,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "pl:quickSplitUnfitOther": {
     "locale": "pl",
@@ -401218,11 +401280,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nl:homeShareByCurrencyTotal": {
     "locale": "nl",
@@ -402985,11 +403048,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nl:expenseItemsOfQty": {
     "locale": "nl",
@@ -403987,11 +404051,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nl:liveForHowLong": {
     "locale": "nl",
@@ -405227,11 +405292,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nl:yearSummaryDaysLabel": {
     "locale": "nl",
@@ -405243,11 +405309,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nl:yearSummaryCountriesLabel": {
     "locale": "nl",
@@ -405259,11 +405326,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nl:yearSummaryCitiesLabel": {
     "locale": "nl",
@@ -405275,11 +405343,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nl:yearSummaryHappyNewYear": {
     "locale": "nl",
@@ -406175,11 +406244,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nl:quickSplitUnfitOther": {
     "locale": "nl",
@@ -406803,11 +406873,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "sv:homeShareByCurrencyTotal": {
     "locale": "sv",
@@ -408570,11 +408641,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "sv:expenseItemsOfQty": {
     "locale": "sv",
@@ -409572,11 +409644,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "sv:liveForHowLong": {
     "locale": "sv",
@@ -410812,11 +410885,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "sv:yearSummaryDaysLabel": {
     "locale": "sv",
@@ -410828,11 +410902,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "sv:yearSummaryCountriesLabel": {
     "locale": "sv",
@@ -410844,11 +410919,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "sv:yearSummaryCitiesLabel": {
     "locale": "sv",
@@ -410860,11 +410936,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "sv:yearSummaryHappyNewYear": {
     "locale": "sv",
@@ -411760,11 +411837,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "sv:quickSplitUnfitOther": {
     "locale": "sv",
@@ -412388,11 +412466,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "da:homeShareByCurrencyTotal": {
     "locale": "da",
@@ -414155,11 +414234,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "da:expenseItemsOfQty": {
     "locale": "da",
@@ -415157,11 +415237,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "da:liveForHowLong": {
     "locale": "da",
@@ -416397,11 +416478,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "da:yearSummaryDaysLabel": {
     "locale": "da",
@@ -416413,11 +416495,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "da:yearSummaryCountriesLabel": {
     "locale": "da",
@@ -416429,11 +416512,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "da:yearSummaryCitiesLabel": {
     "locale": "da",
@@ -416445,11 +416529,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "da:yearSummaryHappyNewYear": {
     "locale": "da",
@@ -417345,11 +417430,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "da:quickSplitUnfitOther": {
     "locale": "da",
@@ -417973,11 +418059,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nb:homeShareByCurrencyTotal": {
     "locale": "nb",
@@ -419740,11 +419827,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nb:expenseItemsOfQty": {
     "locale": "nb",
@@ -420742,11 +420830,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nb:liveForHowLong": {
     "locale": "nb",
@@ -421982,11 +422071,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nb:yearSummaryDaysLabel": {
     "locale": "nb",
@@ -421998,11 +422088,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nb:yearSummaryCountriesLabel": {
     "locale": "nb",
@@ -422014,11 +422105,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nb:yearSummaryCitiesLabel": {
     "locale": "nb",
@@ -422030,11 +422122,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nb:yearSummaryHappyNewYear": {
     "locale": "nb",
@@ -422930,11 +423023,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "nb:quickSplitUnfitOther": {
     "locale": "nb",
@@ -423558,11 +423652,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fi:homeShareByCurrencyTotal": {
     "locale": "fi",
@@ -425325,11 +425420,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fi:expenseItemsOfQty": {
     "locale": "fi",
@@ -426327,11 +426423,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fi:liveForHowLong": {
     "locale": "fi",
@@ -427568,11 +427665,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fi:yearSummaryDaysLabel": {
     "locale": "fi",
@@ -427584,11 +427682,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fi:yearSummaryCountriesLabel": {
     "locale": "fi",
@@ -427600,11 +427699,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fi:yearSummaryCitiesLabel": {
     "locale": "fi",
@@ -427616,11 +427716,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fi:yearSummaryHappyNewYear": {
     "locale": "fi",
@@ -428516,11 +428617,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "fi:quickSplitUnfitOther": {
     "locale": "fi",
@@ -429144,11 +429246,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "cs:homeShareByCurrencyTotal": {
     "locale": "cs",
@@ -430911,11 +431014,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "cs:expenseItemsOfQty": {
     "locale": "cs",
@@ -431913,11 +432017,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "cs:liveForHowLong": {
     "locale": "cs",
@@ -433051,11 +433156,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "cs:yearSummaryDaysLabel": {
     "locale": "cs",
@@ -433067,11 +433173,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "cs:yearSummaryCountriesLabel": {
     "locale": "cs",
@@ -433083,11 +433190,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "cs:yearSummaryCitiesLabel": {
     "locale": "cs",
@@ -433099,11 +433207,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "cs:yearSummaryHappyNewYear": {
     "locale": "cs",
@@ -433999,11 +434108,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "preposition: one is \"na výletě\", not \"v výletu\""
+    "note": "preposition: one is \"na výletě\", not \"v výletu\" Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "cs:quickSplitUnfitOther": {
     "locale": "cs",
@@ -434627,11 +434737,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "uk:homeShareByCurrencyTotal": {
     "locale": "uk",
@@ -436394,11 +436505,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "uk:expenseItemsOfQty": {
     "locale": "uk",
@@ -437414,11 +437526,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "uk:liveForHowLong": {
     "locale": "uk",
@@ -438552,11 +438665,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "uk:yearSummaryDaysLabel": {
     "locale": "uk",
@@ -438568,11 +438682,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "uk:yearSummaryCountriesLabel": {
     "locale": "uk",
@@ -438584,11 +438699,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "uk:yearSummaryCitiesLabel": {
     "locale": "uk",
@@ -438600,11 +438716,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "uk:yearSummaryHappyNewYear": {
     "locale": "uk",
@@ -439500,11 +439617,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "a name cannot be declined; \"немає\" needed the genitive, so the sentence uses the nominative instead"
+    "note": "a name cannot be declined; \"немає\" needed the genitive, so the sentence uses the nominative instead Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "uk:quickSplitUnfitOther": {
     "locale": "uk",
@@ -440128,11 +440246,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "glossary: trip is \"ceļojums\" in the rest of the catalog, not \"brauciens\"/\"trips\""
+    "note": "glossary: trip is \"ceļojums\" in the rest of the catalog, not \"brauciens\"/\"trips\" Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "lv:homeShareByCurrencyTotal": {
     "locale": "lv",
@@ -441895,11 +442014,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "lv:expenseItemsOfQty": {
     "locale": "lv",
@@ -442897,11 +443017,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "glossary: trip is \"ceļojums\" in the rest of the catalog, not \"brauciens\"/\"trips\"; the zero form needs the genitive \"dalībnieku\""
+    "note": "glossary: trip is \"ceļojums\" in the rest of the catalog, not \"brauciens\"/\"trips\"; the zero form needs the genitive \"dalībnieku\" Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "lv:liveForHowLong": {
     "locale": "lv",
@@ -444137,11 +444258,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "glossary: trip is \"ceļojums\" in the rest of the catalog, not \"brauciens\"/\"trips\""
+    "note": "glossary: trip is \"ceļojums\" in the rest of the catalog, not \"brauciens\"/\"trips\" Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "lv:yearSummaryDaysLabel": {
     "locale": "lv",
@@ -444153,11 +444275,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "lv:yearSummaryCountriesLabel": {
     "locale": "lv",
@@ -444169,11 +444292,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "lv:yearSummaryCitiesLabel": {
     "locale": "lv",
@@ -444185,11 +444309,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "lv:yearSummaryHappyNewYear": {
     "locale": "lv",
@@ -445085,11 +445210,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "lv:quickSplitUnfitOther": {
     "locale": "lv",
@@ -445767,11 +445893,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "ICU forms checked (one/few/many/other); kept."
+    "note": "ICU forms checked (one/few/many/other); kept. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:homeShareByCurrencyTotal": {
     "locale": "ru",
@@ -445818,11 +445945,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:homeTripActions": {
     "locale": "ru",
@@ -446379,11 +446507,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:tripInvitationDeclined": {
     "locale": "ru",
@@ -447772,11 +447901,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:expensesLabel": {
     "locale": "ru",
@@ -451206,11 +451336,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:syncAllSynced": {
     "locale": "ru",
@@ -453518,11 +453649,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:suggestedTransfersSubtitle": {
     "locale": "ru",
@@ -454265,11 +454397,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:missingTripRouteArgument": {
     "locale": "ru",
@@ -468087,11 +468220,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:tripOptionsTitle": {
     "locale": "ru",
@@ -469089,11 +469223,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:expenseItemsOfQty": {
     "locale": "ru",
@@ -471247,11 +471382,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:travelMapVisits": {
     "locale": "ru",
@@ -471263,11 +471399,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:travelTripDestinations": {
     "locale": "ru",
@@ -471636,11 +471773,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:liveForHowLong": {
     "locale": "ru",
@@ -474049,11 +474187,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:yearSummaryDaysLabel": {
     "locale": "ru",
@@ -474065,11 +474204,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:yearSummaryCountriesLabel": {
     "locale": "ru",
@@ -474081,11 +474221,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:yearSummaryCitiesLabel": {
     "locale": "ru",
@@ -474097,11 +474238,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:yearSummaryHappyNewYear": {
     "locale": "ru",
@@ -474997,11 +475139,12 @@
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage"
+      "contextual AI read-through of the current wording against the English source and screen usage",
+      "Google Cloud Translation back-translation of every plural form, each rendered with a sample number for its CLDR category, plus a read of number agreement (2026-12-03)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "Same fix as quickSplitUnfitNotInTrip."
+    "note": "Same fix as quickSplitUnfitNotInTrip. Plural forms back-translated with Google (2026-12-03); meaning and agreement correct."
   },
   "ru:quickSplitUnfitOther": {
     "locale": "ru",
