@@ -4459,6 +4459,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get appUpdateRecommendedBody => 'Je k dispozici nová verze Splyto.';
 
   @override
+  String get appUpdateRecommendedTitle => 'K dispozici je aktualizace';
+
+  @override
   String get appUpdateAction => 'Aktualizovat';
 
   @override

@@ -4451,6 +4451,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get appUpdateRecommendedBody => 'Der er en ny version af Splyto.';
 
   @override
+  String get appUpdateRecommendedTitle => 'Opdatering tilgængelig';
+
+  @override
   String get appUpdateAction => 'Opdater';
 
   @override

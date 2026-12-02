@@ -1820,6 +1820,7 @@
   "appUpdateRequiredTitle": "Päivitä Splyto",
   "appUpdateRequiredBody": "Tätä Splyton versiota ei enää tueta. Päivitä sovellus, jotta voit jatkaa sen käyttöä. Matkasi ja kulusi ovat tallessa.",
   "appUpdateRecommendedBody": "Splytosta on saatavilla uusi versio.",
+  "appUpdateRecommendedTitle": "Päivitys saatavilla",
   "appUpdateAction": "Päivitä",
   "appUpdateLaterAction": "Myöhemmin",
   "receiptPhotoAccessDenied": "Salli Splytolle pääsy kameraan tai valokuvakirjastoon Asetuksissa ja yritä sitten uudelleen.",

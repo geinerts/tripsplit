@@ -91,7 +91,7 @@ class AppUpdateStore {
       await prefs.setInt(_dismissedBuildKey, build);
       await prefs.setInt(_dismissedAtKey, at.millisecondsSinceEpoch);
     } catch (_) {
-      // At worst the card shows again.
+      // At worst the pop-up shows again.
     }
   }
 }
@@ -130,7 +130,7 @@ class AppUpdateChecker extends ChangeNotifier {
 
   AppUpdateState get state => _state;
 
-  /// True when the bottom card should show.
+  /// True when the update pop-up should show.
   bool get showRecommendation =>
       _state.level == AppUpdateLevel.recommended && !_recommendationHidden;
 
@@ -225,7 +225,7 @@ class AppUpdateChecker extends ChangeNotifier {
     );
   }
 
-  /// "Later" on the recommendation card.
+  /// "Later" on the update pop-up.
   Future<void> dismissRecommendation() async {
     if (_state.level != AppUpdateLevel.recommended) return;
     _recommendationHidden = true;

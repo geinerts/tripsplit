@@ -60,7 +60,8 @@ that store, or nobody can update.
   opens `store_url`. It cannot be dismissed. The app underneath keeps its data. The answer
   is remembered on the device, so the page also shows offline after a restart until a newer
   build is installed or the server lowers `min_build`.
-- `recommended`: a card at the bottom with Update and Later; Later hides it for 3 days for
+- `recommended`: a pop-up over the dimmed app ("Update available") with Update and Later;
+  tapping outside does not close it. Later hides it for 3 days for
   that recommended build.
 - `none`: nothing; a remembered `required` is cleared.
 - Texts in all 16 languages.

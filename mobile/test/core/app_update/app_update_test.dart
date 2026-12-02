@@ -196,7 +196,9 @@ void main() {
     expect(builds, buildsBefore, reason: 'the app below is not rebuilt');
   });
 
-  testWidgets('recommendation card closes with Later', (tester) async {
+  testWidgets('recommendation pop-up stays on outside tap, closes with Later', (
+    tester,
+  ) async {
     api.answer = (_) => {
       'ok': true,
       'update': 'recommended',
@@ -218,6 +220,18 @@ void main() {
     expect(
       find.byKey(const ValueKey('app-update-recommended')),
       findsOneWidget,
+    );
+    expect(find.text('Update available'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('app-update-recommended-action')),
+      findsOneWidget,
+    );
+    await tester.tapAt(const Offset(4, 4));
+    await tester.pump();
+    expect(
+      find.byKey(const ValueKey('app-update-recommended')),
+      findsOneWidget,
+      reason: 'tapping outside does not close it',
     );
     await tester.tap(find.byKey(const ValueKey('app-update-later')));
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));

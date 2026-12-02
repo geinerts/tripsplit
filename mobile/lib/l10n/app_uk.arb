@@ -1820,6 +1820,7 @@
   "appUpdateRequiredTitle": "Оновіть Splyto",
   "appUpdateRequiredBody": "Ця версія Splyto більше не підтримується. Оновіть застосунок, щоб і далі ним користуватися. Ваші подорожі та витрати в безпеці.",
   "appUpdateRecommendedBody": "Доступна нова версія Splyto.",
+  "appUpdateRecommendedTitle": "Доступне оновлення",
   "appUpdateAction": "Оновити",
   "appUpdateLaterAction": "Пізніше",
   "receiptPhotoAccessDenied": "Надайте Splyto доступ до камери або фотогалереї в налаштуваннях, а потім спробуйте ще раз.",
