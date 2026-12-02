@@ -85,6 +85,50 @@ function social_auth_select_user_by_id_for_update(PDO $pdo, int $userId, bool $n
     return is_array($row) ? $row : null;
 }
 
+/**
+ * True when the account holding this email never proved it owns it: email
+ * verification is on, the address is not verified and no Apple/Google identity
+ * is linked. Such a claim must not block the owner's provider-verified sign-up.
+ */
+function social_auth_email_claim_is_unverified(PDO $pdo, array $owner): bool
+{
+    if (!email_verification_required() || !users_email_verified_at_column_available($pdo)) {
+        return false;
+    }
+    if (trim((string) ($owner['email_verified_at'] ?? '')) !== '') {
+        return false;
+    }
+    return !user_has_social_identity($pdo, (int) ($owner['id'] ?? 0));
+}
+
+/**
+ * Takes an unverified email off an account (inside the caller's transaction) and
+ * returns the account to a guest without credentials, so whoever holds its device
+ * keeps their data and can enrol another email. Its verification links and
+ * sessions stop working; the account is never linked to the new identity.
+ */
+function social_auth_release_unverified_email(PDO $pdo, int $userId): void
+{
+    $released = $pdo->prepare(
+        'UPDATE ' . table_name('users') . '
+         SET email = NULL, password_hash = NULL, credentials_required = 1, email_verified_at = NULL
+         WHERE id = :id AND email_verified_at IS NULL'
+    );
+    $released->execute(['id' => $userId]);
+    if ($released->rowCount() !== 1) {
+        throw new RuntimeException('Unverified email claim changed during social sign-up.');
+    }
+    record_user_password_capability($pdo, $userId, false);
+    if (email_verification_tokens_table_available($pdo)) {
+        $pdo->prepare(
+            'UPDATE ' . table_name('email_verification_tokens') . '
+             SET used_at = COALESCE(used_at, UTC_TIMESTAMP())
+             WHERE user_id = :user_id AND used_at IS NULL'
+        )->execute(['user_id' => $userId]);
+    }
+    revoke_sessions_and_push_for_user($pdo, $userId);
+}
+
 function social_auth_select_user_by_email_for_update(PDO $pdo, string $email, bool $nameColumnsAvailable): ?array
 {
     $normalizedEmail = strtolower(trim($email));
@@ -96,8 +140,12 @@ function social_auth_select_user_by_email_for_update(PDO $pdo, string $email, bo
         ? 'first_name, last_name, '
         : 'NULL AS first_name, NULL AS last_name, ';
     $accountSelect = users_account_status_select_sql($pdo);
+    // Without the column every stored email counts as verified (see below).
+    $verifiedSelect = users_email_verified_at_column_available($pdo)
+        ? 'email_verified_at, '
+        : 'UTC_TIMESTAMP() AS email_verified_at, ';
     $stmt = $pdo->prepare(
-        'SELECT id, ' . $nameSelect . $accountSelect . 'nickname, email, password_hash, credentials_required, avatar_path
+        'SELECT id, ' . $nameSelect . $accountSelect . $verifiedSelect . 'nickname, email, password_hash, credentials_required, avatar_path
          FROM ' . $usersTable . '
          WHERE email = :email
          LIMIT 1
@@ -208,6 +256,12 @@ function social_auth_action(): void
                     'error' => 'A verified provider email is required to create a new account.'], 409);
             }
             $emailOwner = social_auth_select_user_by_email_for_update($pdo, $providerEmail, $nameColumnsAvailable);
+            if ($emailOwner && social_auth_email_claim_is_unverified($pdo, $emailOwner)) {
+                // Typing an email proves nothing; the provider proved this one. The
+                // unverified claim loses the address and is never linked or merged.
+                social_auth_release_unverified_email($pdo, (int) $emailOwner['id']);
+                $emailOwner = null;
+            }
             if ($emailOwner) {
                 $pdo->rollBack();
                 json_out(['ok' => false, 'code' => 'SOCIAL_LINK_REQUIRED',

@@ -38,7 +38,23 @@ if ($codeScenario) {
     $pdo->exec('ALTER TABLE trip_user_identities ADD COLUMN provider_token_enc TEXT NULL');
     configure_social_token_test($scenario);
 }
-seed_credential_user($pdo, $scenario === 'inactive' ? 'inactive' : 'established');
+$unverifiedClaim = str_starts_with($scenario, 'collision_unverified');
+seed_credential_user($pdo, match (true) {
+    $scenario === 'inactive' => 'inactive',
+    $unverifiedClaim => 'unverified',
+    default => 'established',
+});
+if ($unverifiedClaim) {
+    // Someone typed the owner's address at sign-up and never verified it.
+    $pdo->prepare('INSERT INTO trip_email_verification_tokens (user_id, email, token_hash, expires_at)
+        VALUES (1, ?, ?, ?)')->execute(['owner@example.invalid', str_repeat('e', 64),
+            gmdate('Y-m-d H:i:s', time() + 3600)]);
+}
+if ($scenario === 'collision_unverified_linked') {
+    $pdo->prepare('INSERT INTO trip_user_identities (user_id, provider, provider_subject, email,
+        email_verified, payload_json) VALUES (1, ?, ?, ?, 1, ?)')->execute([
+            $provider === 'google' ? 'apple' : 'google', 'Other-Subject', 'owner@example.invalid', '{}']);
+}
 if ($scenario === 'linked_password_set') { record_user_password_capability($pdo, 1, true); }
 if ($scenario === 'linked_placeholder') { record_user_password_capability($pdo, 1, false); }
 if ($scenario === 'linked_unverified') {
@@ -81,7 +97,7 @@ $claims = ['iss' => $provider === 'google' ? 'https://accounts.google.com' : 'ht
     'aud' => 'synthetic-' . $provider . '-client', 'sub' => 'Opaque-Subject-A',
     'iat' => time(), 'exp' => time() + 3600, 'email' => 'owner@example.invalid', 'email_verified' => true];
 if (str_starts_with($scenario, 'new_')) { $claims['email'] = 'new@example.invalid'; }
-if (in_array($scenario, ['collision_false', 'new_false', 'linked_false'], true)) { $claims['email_verified'] = false; }
+if (in_array($scenario, ['collision_false', 'new_false', 'linked_false', 'collision_unverified_false'], true)) { $claims['email_verified'] = false; }
 if ($scenario === 'collision_string_false') { $claims['email_verified'] = 'false'; }
 if ($scenario === 'new_string_true') { $claims['email_verified'] = 'true'; }
 if (in_array($scenario, ['collision_missing', 'new_missing', 'linked_missing'], true)) { unset($claims['email_verified']); }
@@ -120,6 +136,12 @@ echo json_encode(['response' => $response, 'users_unchanged' => $beforeUsers ===
     'original_email' => $afterUsers[0]['email'],
     'original_verified' => $afterUsers[0]['email_verified_at'] !== null,
     'original_hash_unchanged' => $beforeUsers[0]['password_hash'] === $afterUsers[0]['password_hash'],
+    'original_after' => array_intersect_key($afterUsers[0], array_flip(['email', 'password_hash',
+        'credentials_required', 'email_verified_at', 'has_password', 'device_token'])),
+    'original_live_sessions' => (int) $pdo->query('SELECT COUNT(*) FROM trip_refresh_tokens
+        WHERE user_id = 1 AND revoked_at IS NULL')->fetchColumn(),
+    'original_open_verify_links' => (int) $pdo->query('SELECT COUNT(*) FROM trip_email_verification_tokens
+        WHERE user_id = 1 AND used_at IS NULL')->fetchColumn(),
     'other_unchanged' => $beforeUsers[1] === $afterUsers[1],
     'token_http' => social_token_http_report(),
     'stored_token' => $codeScenario ? array_map(static fn (array $row) => [

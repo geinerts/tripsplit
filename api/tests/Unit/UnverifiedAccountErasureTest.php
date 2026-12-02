@@ -17,16 +17,18 @@ final class UnverifiedAccountErasureTest extends TestCase
         $r = json_decode($out, true, 512, JSON_THROW_ON_ERROR);
 
         self::assertSame(30, $r['dry']['erase_days']);
-        self::assertSame([1], $r['dry']['user_ids']);
+        self::assertSame([1, 10, 11], $r['dry']['user_ids']);
         self::assertSame(0, $r['dry']['erased']);
         self::assertSame('erase@example.invalid', $r['before'], 'a dry run changes nothing');
 
-        self::assertSame(1, $r['run']['erased']);
+        self::assertSame(3, $r['run']['erased']);
         $users = array_column($r['users'], null, 'id');
-        self::assertSame('deleted', $users[1]['account_status']);
-        self::assertNull($users[1]['email']);
-        self::assertNull($users[1]['password_hash']);
-        self::assertSame('Deleted User', $users[1]['nickname']);
+        foreach ([1, 10, 11] as $erased) {
+            self::assertSame('deleted', $users[$erased]['account_status']);
+            self::assertNull($users[$erased]['email']);
+            self::assertNull($users[$erased]['password_hash']);
+            self::assertSame('Deleted User', $users[$erased]['nickname']);
+        }
         foreach ([2, 3, 4, 5, 6, 7, 8] as $kept) {
             self::assertNotNull($users[$kept]['email'], "user {$kept} must be kept");
             self::assertNotSame('deleted', $users[$kept]['account_status']);

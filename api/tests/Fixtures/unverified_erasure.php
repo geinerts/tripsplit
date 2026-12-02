@@ -34,9 +34,15 @@ $add(5, 'member@example.invalid', 'deactivated', null, $old);         // has a t
 $add(6, 'friend@example.invalid', 'deactivated', null, $old);         // has a friend
 $add(7, 'session@example.invalid', 'deactivated', null, $old);        // once signed in
 $add(8, 'apple@example.invalid', 'deactivated', null, $old);          // Apple link
+$add(10, 'revoked@example.invalid', 'deactivated', null, $old);       // only revoked sessions: erased
+$add(11, 'expired@example.invalid', 'deactivated', null, $old);       // only expired sessions: erased
 $pdo->exec('INSERT INTO trip_trip_members VALUES (9, 5)');
 $pdo->exec('INSERT INTO trip_friends VALUES (1, 6, 4)');
 $pdo->exec("INSERT INTO trip_refresh_tokens (user_id, token_hash, expires_at) VALUES (7, 'h', '2026-12-01')");
+// set_credentials revokes the guest's sessions; dead sessions must not keep the email claimed.
+$pdo->exec("INSERT INTO trip_refresh_tokens (user_id, token_hash, expires_at, revoked_at)
+    VALUES (10, 'h10', '2026-12-01', '2026-10-01')");
+$pdo->exec("INSERT INTO trip_refresh_tokens (user_id, token_hash, expires_at) VALUES (11, 'h11', '2026-11-01')");
 $pdo->exec("INSERT INTO trip_user_identities VALUES (1, 8, 'apple', 'subject')");
 
 $dry = process_unverified_account_erasure($pdo, ['now' => $now, 'dry_run' => true]);

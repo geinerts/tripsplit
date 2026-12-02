@@ -78,7 +78,9 @@ requested from the sign-in screen. `scripts/run_email_verification_cleanup.php` 
 every 10 minutes) deactivates accounts still unverified after
 `TRIP_EMAIL_VERIFICATION_GRACE_DAYS` (7) and erases them after
 `TRIP_EMAIL_VERIFICATION_ERASE_DAYS` (30, always later than the grace period) when they
-were never used: no refresh session, trip membership, friend or Apple/Google link.
+were never used: no live refresh session, trip membership, friend or Apple/Google link.
+Since 2026-12-02 revoked or expired sessions do not count, so an email set through
+`set_credentials` (which revokes the guest's sessions) no longer stays claimed forever.
 Erasure is the same as a self-service deletion (`erase_account_for_deletion`): personal
 data is removed and the email address becomes free for a new sign-up. Each account is
 rechecked under a row lock, so a verification or sign-in in the meantime keeps it.
