@@ -42,6 +42,8 @@ queue_push_notification($pdo, 3, 1, 'expense_added', 'T', 'B');
 // A push waiting for its retry time is not due yet.
 $pdo->exec("UPDATE trip_push_queue SET next_attempt_at = '2999-01-01 00:00:00' WHERE id = 2");
 
+// User 1 stopped at the per-person cap; users 2 and 3 were still queued.
+$out['user1_rows'] = (int) $pdo->query('SELECT COUNT(*) FROM trip_push_queue WHERE user_id = 1')->fetchColumn();
 $batch = process_push_queue($pdo, ['dry_run' => true, 'limit' => 5]);
 $out['first_batch_users'] = array_column($batch['rows'], 'user_id');
 $out['first_batch_ids'] = array_column($batch['rows'], 'queue_id');
