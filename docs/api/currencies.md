@@ -78,3 +78,17 @@ trips list totals in the profile currency) may call the rate provider at most 20
 per request; beyond that the amount is returned as `null`, as when a rate is missing.
 A rate that failed once is not asked for again in the same request. Adding or editing
 an expense is not limited. Responses are unchanged.
+
+## Today's rates and failed lookups (2 December 2026)
+
+Only past-day rates were stored, so expenses dated today or later (which use today's
+rate), and rates the provider failed to give, were asked for again on every trips list.
+They are now kept in `trip_fx_rate_recent` for a short time and shared by every request:
+today's rate for 1 hour, a failure for 15 minutes. Read paths (trips list totals) use a
+remembered failure and return the amount as `null`, as before. Adding or editing an
+expense ignores a remembered failure and asks the provider again, so a short provider
+outage does not block expense writes for 15 minutes. Rows older than two days are
+deleted by the API. Responses are unchanged.
+
+Migration: `sql/migrations/2026-12-02-fx-rate-recent.sql`. Without it the code behaves
+as before (per-request memo only).

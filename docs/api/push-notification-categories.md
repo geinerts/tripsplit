@@ -81,3 +81,22 @@ body `"<trip>" starts tomorrow.`; both are translated from the app catalogs
 trip: the script skips anyone who already has this notification for it. No new
 preference column and no migration. App versions that don't know the type show
 the server's English text, so 1.0.20 keeps working.
+
+## Queue delivery (2 December 2026)
+
+Two internal changes; requests, responses and push contents are unchanged:
+
+- No push is queued for a person without an active push token. The in-app
+  notification is still stored. Before this, such rows waited in the queue and were
+  marked failed by the worker.
+- The worker serves recipients fairly: each person's oldest due push first, then each
+  person's second, and so on (`ROW_NUMBER() OVER (PARTITION BY user_id)`, MySQL 8).
+  Before this it took the oldest rows of the whole queue, so one account that queued
+  thousands of pushes for a few recipients delayed everyone else's pushes.
+
+One visible change, approved by the owner on 2 December 2026:
+
+- At most 50 pushes wait in the queue for one person (`PUSH_QUEUE_MAX_PENDING_PER_USER`).
+  While 50 are waiting, a new notification for that person is stored in-app only and
+  gets no push. This only happens during a backlog or a flood; normally the queue is
+  drained every minute.

@@ -333,6 +333,21 @@ function fetch_historical_fx_rate(string $fromCurrency, string $toCurrency, stri
             return $stored;
         }
     }
+    // Today's rate and recent failures are shared between requests for a short time,
+    // so a trip full of today's or future-dated expenses does not ask the provider on
+    // every trips list. Writes skip remembered failures: a provider blip must not stop
+    // people adding expenses for long.
+    $recent = fx_rate_recent_get($date, $from, $to);
+    if ($recent !== null) {
+        if ($recent['rate'] !== null) {
+            $memoryCache[$cacheKey] = $recent['rate'];
+            return $recent['rate'];
+        }
+        if ($readOnlyBudget) {
+            $failed[$cacheKey] = true;
+            throw new RuntimeException('FX rate is unavailable.');
+        }
+    }
     if ($readOnlyBudget) {
         if ($readProviderCalls >= FX_READ_PROVIDER_CALLS_PER_REQUEST) {
             throw new RuntimeException('FX lookups for this request are used up.');
@@ -351,16 +366,78 @@ function fetch_historical_fx_rate(string $fromCurrency, string $toCurrency, stri
             throw new RuntimeException('FX rate must be positive.');
         }
     } catch (Throwable $error) {
-        // Do not ask the provider again for the same rate within this request.
+        // Do not ask the provider again for the same rate within this request, and
+        // for a while in other read requests.
         $failed[$cacheKey] = true;
+        fx_rate_recent_put($date, $from, $to, null);
         throw $error;
     }
 
     $memoryCache[$cacheKey] = $rate;
     if ($isPastDay) {
         fx_rate_cache_put($date, $from, $to, $rate);
+    } else {
+        fx_rate_recent_put($date, $from, $to, $rate);
     }
     return $rate;
+}
+
+/** How long today's rate is reused before asking the provider again. */
+const FX_RECENT_RATE_TTL_SEC = 3600;
+/** How long read paths skip a rate the provider failed to give. */
+const FX_RECENT_FAILURE_TTL_SEC = 900;
+
+/**
+ * A rate (or a failure, as rate null) stored in trip_fx_rate_recent and still fresh.
+ * Null when there is none, it is too old, or the table is not reachable.
+ *
+ * @return array{rate: ?float}|null
+ */
+function fx_rate_recent_get(string $date, string $from, string $to): ?array
+{
+    if (!function_exists('db') || !function_exists('table_name')) {
+        return null;
+    }
+    try {
+        $stmt = db()->prepare('SELECT rate, fetched_at FROM ' . table_name('fx_rate_recent')
+            . ' WHERE rate_date = :d AND from_currency = :f AND to_currency = :t');
+        $stmt->execute(['d' => $date, 'f' => $from, 't' => $to]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    } catch (Throwable $error) {
+        return null;
+    }
+    if (!is_array($row)) {
+        return null;
+    }
+    $fetchedAt = strtotime((string) ($row['fetched_at'] ?? '') . ' UTC');
+    if ($fetchedAt === false) {
+        return null;
+    }
+    $rate = $row['rate'] !== null && (float) $row['rate'] > 0 ? (float) $row['rate'] : null;
+    $ttl = $rate !== null ? FX_RECENT_RATE_TTL_SEC : FX_RECENT_FAILURE_TTL_SEC;
+    $age = time() - $fetchedAt;
+    return $age >= 0 && $age < $ttl ? ['rate' => $rate] : null;
+}
+
+function fx_rate_recent_put(string $date, string $from, string $to, ?float $rate): void
+{
+    if (!function_exists('db') || !function_exists('table_name')) {
+        return;
+    }
+    try {
+        $table = table_name('fx_rate_recent');
+        db()->prepare('REPLACE INTO ' . $table
+            . ' (rate_date, from_currency, to_currency, rate, fetched_at) VALUES (:d, :f, :t, :r, :at)')
+            ->execute(['d' => $date, 'f' => $from, 't' => $to,
+                'r' => $rate !== null ? number_format($rate, 10, '.', '') : null,
+                'at' => gmdate('Y-m-d H:i:s')]);
+        if (random_int(1, 100) === 1) {
+            db()->prepare('DELETE FROM ' . $table . ' WHERE fetched_at < :before')
+                ->execute(['before' => gmdate('Y-m-d H:i:s', time() - 172800)]);
+        }
+    } catch (Throwable $error) {
+        // The table is absent before its migration; the request-local memo still applies.
+    }
 }
 
 /** Stored rate, or null when none is stored or the table is not reachable. */

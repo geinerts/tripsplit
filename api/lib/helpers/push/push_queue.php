@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+/** Pushes that may wait in the queue for one person; later ones stay in-app only. */
+const PUSH_QUEUE_MAX_PENDING_PER_USER = 50;
+
 function queue_push_notification(
     PDO $pdo,
     int $userId,
@@ -15,6 +18,16 @@ function queue_push_notification(
         return;
     }
     if (!push_queue_table_available($pdo)) {
+        return;
+    }
+    // Nothing can be delivered without a device, and such rows would only take batch
+    // slots from people who can receive pushes. The in-app notification is kept.
+    if (!push_user_has_active_token($pdo, $userId)) {
+        return;
+    }
+    // A flood aimed at one person stops at a fixed number of waiting pushes; later
+    // notifications stay in-app only (docs/api/push-notification-categories.md).
+    if (push_pending_count_for_user($pdo, $userId) >= PUSH_QUEUE_MAX_PENDING_PER_USER) {
         return;
     }
 
@@ -73,14 +86,22 @@ function process_push_queue(PDO $pdo, array $options = []): array
     }
 
     $pushQueueTable = table_name('push_queue');
-    $rowsStmt = $pdo->query(
+    // Fair across recipients: each person's oldest due push comes first, then each
+    // person's second, and so on. One account flooding the queue for a few recipients
+    // then cannot hold back everyone else's pushes (strict id order could).
+    $rowsStmt = $pdo->prepare(
         'SELECT id, user_id, trip_id, type, title, body, payload_json, attempts
-         FROM ' . $pushQueueTable . '
-         WHERE status = "pending"
-           AND (next_attempt_at IS NULL OR next_attempt_at <= UTC_TIMESTAMP())
-         ORDER BY id ASC
+         FROM (
+            SELECT id, user_id, trip_id, type, title, body, payload_json, attempts,
+                   ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY id) AS user_rank
+            FROM ' . $pushQueueTable . '
+            WHERE status = \'pending\'
+              AND (next_attempt_at IS NULL OR next_attempt_at <= :now)
+         ) due
+         ORDER BY user_rank ASC, id ASC
          LIMIT ' . $limit
     );
+    $rowsStmt->execute(['now' => gmdate('Y-m-d H:i:s')]);
     $rows = $rowsStmt->fetchAll();
     $result['picked'] = count($rows);
 
@@ -286,6 +307,34 @@ function push_send_to_user_tokens(PDO $pdo, int $userId, array $notification): a
         'permanent_failure' => !$temporaryErrors,
         'error' => implode('; ', array_slice($allErrors, 0, 3)),
     ];
+}
+
+/** Waiting pushes for $userId, counted up to the cap only. */
+function push_pending_count_for_user(PDO $pdo, int $userId): int
+{
+    $stmt = $pdo->prepare(
+        'SELECT COUNT(*) FROM (
+            SELECT 1 FROM ' . table_name('push_queue') . '
+            WHERE user_id = :user_id AND status = \'pending\'
+            LIMIT ' . PUSH_QUEUE_MAX_PENDING_PER_USER . '
+         ) waiting'
+    );
+    $stmt->execute(['user_id' => $userId]);
+    return (int) $stmt->fetchColumn();
+}
+
+function push_user_has_active_token(PDO $pdo, int $userId): bool
+{
+    if ($userId <= 0 || !push_tokens_table_available($pdo)) {
+        return false;
+    }
+    $stmt = $pdo->prepare(
+        'SELECT 1 FROM ' . table_name('push_tokens') . '
+         WHERE user_id = :user_id AND is_active = 1
+         LIMIT 1'
+    );
+    $stmt->execute(['user_id' => $userId]);
+    return $stmt->fetchColumn() !== false;
 }
 
 function load_active_push_tokens(PDO $pdo, int $userId): array
