@@ -160,38 +160,43 @@ function request_email_verification_link_action(): void
         json_out(['ok' => true]);
     }
 
-    if (!email_verification_resend_allowed($pdo, (int) $user['id'])) {
-        json_out(['ok' => true]);
-    }
-    // Create and send after answering, so the response time does not show which
-    // addresses have an unverified account.
+    // Check the limits, create and send after answering, so the response time
+    // does not show which addresses have an unverified account.
     after_response(static function () use ($pdo, $user): void {
-        send_email_verification_link_for_user($pdo, (array) $user, true);
+        if (email_verification_resend_allowed($pdo, (int) $user['id'])) {
+            send_email_verification_link_for_user($pdo, (array) $user, true);
+        }
     });
     json_out(['ok' => true]);
 }
 
 // Public resends: at most 3 per account per rolling hour, 60 s apart, and a global
-// hourly cap that bounds mail cost (docs/api/registration-security.md).
+// hourly cap that bounds mail cost (docs/api/registration-security.md). The cap
+// counts only repeat resends: an account's first resend in 24 hours (no link
+// other than the sign-up one) is never refused by it, so a flood of sign-ups or
+// other accounts' resends cannot stop a real user from getting a new link.
 const EMAIL_VERIFICATION_RESEND_PER_ACCOUNT_HOUR = 3;
 const EMAIL_VERIFICATION_GLOBAL_LINKS_PER_HOUR = 500;
 
 function email_verification_resend_allowed(PDO $pdo, int $userId): bool
 {
     $table = table_name('email_verification_tokens');
-    $cutoff = gmdate('Y-m-d H:i:s', time() - 3600);
     $recent = $pdo->prepare('SELECT created_at FROM ' . $table . '
         WHERE user_id = :user_id AND created_at > :cutoff ORDER BY created_at DESC');
-    $recent->execute(['user_id' => $userId, 'cutoff' => $cutoff]);
-    $times = $recent->fetchAll(PDO::FETCH_COLUMN);
-    if (count($times) >= EMAIL_VERIFICATION_RESEND_PER_ACCOUNT_HOUR
-        || ($times !== [] && (string) $times[0] > gmdate('Y-m-d H:i:s', time() - 60))) {
+    $recent->execute(['user_id' => $userId, 'cutoff' => gmdate('Y-m-d H:i:s', time() - 86400)]);
+    $dayTimes = array_map('strval', $recent->fetchAll(PDO::FETCH_COLUMN));
+    $hourCutoff = gmdate('Y-m-d H:i:s', time() - 3600);
+    $hourTimes = array_filter($dayTimes, static fn (string $t): bool => $t > $hourCutoff);
+    if (count($hourTimes) >= EMAIL_VERIFICATION_RESEND_PER_ACCOUNT_HOUR
+        || ($dayTimes !== [] && $dayTimes[0] > gmdate('Y-m-d H:i:s', time() - 60))) {
         return false;
     }
-    $global = $pdo->prepare('SELECT COUNT(*) FROM ' . $table . ' WHERE created_at > :cutoff');
-    $global->execute(['cutoff' => $cutoff]);
-    if ((int) $global->fetchColumn() >= EMAIL_VERIFICATION_GLOBAL_LINKS_PER_HOUR) {
-        error_log('Email verification global hourly link budget reached.');
+    if (count($dayTimes) <= 1) {
+        return true;
+    }
+    if (!rate_limit_try($pdo, 'email_verify_resend_global', 'all',
+        EMAIL_VERIFICATION_GLOBAL_LINKS_PER_HOUR, 3600)) {
+        error_log('Email verification global hourly resend budget reached.');
         return false;
     }
     return true;

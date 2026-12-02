@@ -71,8 +71,11 @@ final class PasswordResetSecurityTest extends TestCase
         yield ['request_unverified', 0, 0, 0]; yield ['request_guest', 0, 0, 0];
         yield ['request_failed_mail', 1, 1, 0]; yield ['request_cooldown', 1, 1, 1];
         yield ['request_preserves_link', 1, 2, 2]; yield ['request_rolling_limit', 0, 3, 3];
-        // Over the global link budget the answer is unchanged and no mail is sent.
-        yield ['request_global_budget', 0, 1000, 0];
+        // Over the global link budget an account's first link in 24 hours still
+        // goes out, so others filling the budget cannot block recovery.
+        yield ['request_global_budget', 1, 1001, 1];
+        // A repeat link over budget: the answer is unchanged and no mail is sent.
+        yield ['request_global_budget_repeat', 0, 1001, 0];
         yield ['request_above_alert_level', 1, 101, 1];
     }
     #[DataProvider('requests')]
@@ -85,7 +88,8 @@ final class PasswordResetSecurityTest extends TestCase
         self::assertSame($tokens, $r['token_count']);
         self::assertSame($active, $r['active_resets']);
         self::assertSame(2, $r['active_sessions']);
-        self::assertSame(['password_reset_request_ip', 'password_reset_request_email'], array_slice($r['rates'], 0, 2));
+        self::assertSame(['password_reset_request_ip', 'password_reset_request_email_ip', 'password_reset_request_email'],
+            array_slice($r['rates'], 0, 3));
         self::assertNotContains('password_reset_request_global', $r['rates']);
         if ($name === 'request_cooldown') { self::assertSame($r['response'], $r['second']); }
     }

@@ -260,6 +260,43 @@ function security_limit_unavailable(string $reason): void
 }
 
 /**
+ * The address a rate limit counts: IPv6 masked to its /64 (one home line or
+ * server usually owns a whole /64, so per-address buckets were unlimited),
+ * IPv4-mapped IPv6 as plain IPv4. Anything else is returned unchanged. Audit
+ * logs keep the full address from client_ip_address().
+ */
+function rate_limit_ip_key(string $value): string
+{
+    if (!filter_var($value, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
+        return $value;
+    }
+    $packed = @inet_pton($value);
+    if ($packed === false || strlen($packed) !== 16) {
+        return $value;
+    }
+    if (substr($packed, 0, 12) === str_repeat("\0", 10) . "\xff\xff") {
+        $v4 = inet_ntop(substr($packed, 12));
+        return $v4 === false ? $value : $v4;
+    }
+    $masked = inet_ntop(substr($packed, 0, 8) . str_repeat("\0", 8));
+    return $masked === false ? $value : $masked . '/64';
+}
+
+/**
+ * Normalises a limit subject: every "|"-separated part that is an IPv6
+ * address is masked by rate_limit_ip_key(), so composite keys such as
+ * "email|ip" are covered too.
+ */
+function rate_limit_subject(string $subject): string
+{
+    $subject = trim(strtolower($subject));
+    if (strpos($subject, ':') === false) {
+        return $subject;
+    }
+    return implode('|', array_map('rate_limit_ip_key', explode('|', $subject)));
+}
+
+/**
  * Counts one hit for $scope/$subject and answers 429 over $maxHits per window.
  * Always fails closed; $failClosed is kept only so existing callers stay valid.
  */
@@ -272,7 +309,7 @@ function enforce_rate_limit(
     bool $failClosed = true
 ): void {
     $scope = trim($scope);
-    $subject = trim(strtolower($subject));
+    $subject = rate_limit_subject($subject);
     if ($scope === '' || $maxHits <= 0 || $windowSeconds <= 0) {
         security_limit_unavailable('invalid limit setting for scope "' . $scope . '"');
     }
@@ -341,7 +378,7 @@ function enforce_rate_limit(
 function rate_limit_try(PDO $pdo, string $scope, string $subject, int $maxHits, int $windowSeconds): bool
 {
     $scope = trim($scope);
-    $subject = trim(strtolower($subject));
+    $subject = rate_limit_subject($subject);
     if ($scope === '' || $subject === '' || $maxHits <= 0 || $windowSeconds <= 0) {
         return false;
     }

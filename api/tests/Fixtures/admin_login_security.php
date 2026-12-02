@@ -39,7 +39,7 @@ $pdo = new AdminLoginSQLite('sqlite::memory:', null, null, [
 // NOCASE stands in for the MySQL utf8mb4_unicode_ci column (case-insensitive).
 $pdo->exec('CREATE TABLE trip_admin_users (id INTEGER PRIMARY KEY, username TEXT COLLATE NOCASE UNIQUE,
     email TEXT, password_hash TEXT, role TEXT, is_active INTEGER DEFAULT 1, totp_enabled INTEGER DEFAULT 0,
-    totp_secret TEXT, totp_pending_secret TEXT, totp_pending_created_at TEXT, totp_last_counter INTEGER,
+    totp_secret TEXT, totp_pending_secret TEXT, totp_pending_created_at TEXT, totp_last_counter INTEGER, totp_enroll_until TEXT,
     last_login_at TEXT, failed_login_count INTEGER NOT NULL DEFAULT 0, locked_until TEXT)');
 $pdo->exec('CREATE TABLE trip_admin_sessions (token TEXT PRIMARY KEY, admin_user_id INTEGER, ip_address TEXT,
     user_agent TEXT, is_2fa_verified INTEGER DEFAULT 0, expires_at TEXT,
@@ -165,18 +165,33 @@ switch ($scenario) {
         break;
 
     case 'twofa_limit_spans_sessions':
+        // Wrong codes from one network across several sessions.
         $statuses = [];
         for ($session = 0; $session < 4; $session++) {
             $_COOKIE[ADMIN_SESSION_COOKIE] = newest_session_token($pdo);
             for ($i = 0; $i < 3; $i++) {
                 $statuses[] = call_admin('admin_panel_verify_2fa_action', ['code' => '000000'],
-                    '203.0.113.' . (10 + $session))['status'];
+                    '203.0.113.10')['status'];
             }
         }
         $out['statuses'] = $statuses;
+        // The real admin on another network is not locked out by them.
         $_COOKIE[ADMIN_SESSION_COOKIE] = newest_session_token($pdo);
-        $out['correct_after_limit'] = call_admin('admin_panel_verify_2fa_action',
-            ['code' => admin_totp_code($secret, intdiv(time(), 30))], '203.0.113.99')['status'];
+        $out['correct_elsewhere'] = call_admin('admin_panel_verify_2fa_action',
+            ['code' => admin_totp_code($secret, intdiv(time(), 30))], '198.51.100.7')['status'];
+        break;
+
+    case 'twofa_account_ceiling':
+        // Wrong codes spread over many networks still meet one daily ceiling.
+        $statuses = [];
+        for ($i = 0; $i < ADMIN_2FA_ACCOUNT_MAX_PER_DAY_ALL + 1; $i++) {
+            if ($i % 5 === 0) {
+                $_COOKIE[ADMIN_SESSION_COOKIE] = newest_session_token($pdo);
+            }
+            $statuses[] = call_admin('admin_panel_verify_2fa_action', ['code' => '000000'],
+                '10.0.' . intdiv($i, 5) . '.1')['status'];
+        }
+        $out['statuses'] = $statuses;
         break;
 
     case 'twofa_correct_code_works':

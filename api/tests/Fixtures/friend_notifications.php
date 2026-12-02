@@ -23,6 +23,11 @@ function require_post(): void {}
 function read_json(): array { return $GLOBALS['body']; }
 function client_ip_address(): string { return '192.0.2.1'; }
 function enforce_rate_limit(...$args): void {}
+function rate_limit_try(PDO $pdo, string $scope, string $subject, int $max, int $window): bool {
+    $key = $scope . '|' . $subject;
+    $GLOBALS['limits'][$key] = ($GLOBALS['limits'][$key] ?? 0) + 1;
+    return $GLOBALS['limits'][$key] <= $max;
+}
 function avatar_public_url(?string $path): ?string { return $path ? 'https://example.test/' . $path : null; }
 function avatar_thumb_public_url(?string $path): ?string { return $path ? 'https://example.test/thumb/' . $path : null; }
 function users_name_columns_available(PDO $pdo): bool { return false; }
@@ -172,6 +177,12 @@ $pdo->exec("UPDATE trip_friends SET responded_at='".gmdate('Y-m-d H:i:s', time()
 check(callAction('send_friend_invite_action',3,['user_id'=>2])[0]===200);
 check(callAction('cancel_friend_invite_action',3,['request_id'=>$refusedId])[0]===200);
 check(callAction('send_friend_invite_action',3,['user_id'=>2])[0]===200);
+// Cancel and send again: the invite is stored each time, but one sender notifies one
+// person at most three times a day. Sender 3 already notified user 2 three times above.
+$pushCount=count($pushes);
+check(callAction('cancel_friend_invite_action',3,['request_id'=>$refusedId])[0]===200);
+$resent=callAction('send_friend_invite_action',3,['user_id'=>2]);
+check($resent[0]===200 && $resent[1]['status']==='pending' && count($pushes)===$pushCount);
 // An expired link no longer opens the path.
 $pdo->exec("DELETE FROM trip_friend_link_resolutions");
 $pdo->exec("INSERT INTO trip_friend_link_resolutions VALUES (2,1,'".gmdate('Y-m-d H:i:s', time()-7200)."')");

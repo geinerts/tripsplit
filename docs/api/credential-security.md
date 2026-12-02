@@ -34,6 +34,8 @@ verification-token storage and refresh-token storage are required.
   Before, the per-email limit was 20 from any address, so anyone could lock a user out of
   password sign-in by trying their email. The 429 answer is unchanged; Apple and Google
   sign-in and password reset are not affected.
+- Every per-address limit counts an IPv6 client by its /64 and an IPv4-mapped address
+  as IPv4 (2026-12-02, `rate_limit_subject()`); audit logs keep the full address.
 - Owner subsequently removed email changes entirely (2026-11-05: routes, web pages, email
   templates and handlers deleted; unknown actions are now rejected by the router). Profile
   email is read-only. See `account-lifecycle-link-security.md` for lifecycle confirmation.

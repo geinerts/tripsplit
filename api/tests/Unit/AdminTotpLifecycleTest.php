@@ -15,7 +15,7 @@ final class AdminTotpTestDatabase extends PDO
         parent::__construct('sqlite::memory:', null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
         $this->exec('CREATE TABLE trip_admin_users (id INTEGER PRIMARY KEY, username TEXT, password_hash TEXT,
             is_active INTEGER, totp_enabled INTEGER DEFAULT 0, totp_secret TEXT, totp_pending_secret TEXT,
-            totp_pending_created_at TEXT, totp_last_counter INTEGER)');
+            totp_pending_created_at TEXT, totp_last_counter INTEGER, totp_enroll_until TEXT)');
         $this->exec('CREATE TABLE trip_admin_sessions (token TEXT PRIMARY KEY, admin_user_id INTEGER, is_2fa_verified INTEGER,
             last_active_at TEXT DEFAULT CURRENT_TIMESTAMP, created_at TEXT DEFAULT CURRENT_TIMESTAMP)');
         $this->exec('CREATE TABLE trip_admin_audit_log (id INTEGER PRIMARY KEY AUTOINCREMENT, admin_user_id INTEGER,
@@ -44,8 +44,8 @@ final class AdminTotpLifecycleTest extends TestCase
         $this->pdo = new AdminTotpTestDatabase();
         $this->now = 1_800_000_000;
         $hash = password_hash(self::PASSWORD, PASSWORD_BCRYPT, ['cost' => 4]);
-        $this->pdo->prepare('INSERT INTO trip_admin_users (id, username, password_hash, is_active) VALUES (1, ?, ?, 1)')
-            ->execute(['owner', $hash]);
+        $this->pdo->prepare('INSERT INTO trip_admin_users (id, username, password_hash, is_active, totp_enroll_until)
+            VALUES (1, ?, ?, 1, ?)')->execute(['owner', $hash, admin_totp_enroll_until($this->now)]);
         $this->pdo->exec("INSERT INTO trip_admin_sessions (token, admin_user_id, is_2fa_verified) VALUES ('current', 1, 0), ('other', 1, 1)");
     }
 
@@ -198,6 +198,42 @@ final class AdminTotpLifecycleTest extends TestCase
         self::assertSame(0, (int) $this->pdo->query("SELECT is_2fa_verified FROM trip_admin_sessions WHERE token = 'current'")->fetchColumn());
     }
 
+    public function test_enrolment_is_refused_outside_the_window(): void
+    {
+        foreach ([null, gmdate('Y-m-d H:i:s', $this->now - 1)] as $until) {
+            $this->pdo->prepare('UPDATE trip_admin_users SET totp_enroll_until = ? WHERE id = 1')->execute([$until]);
+            $before = $this->user();
+            // Refused before the password is checked, so it tells nothing about it.
+            $this->expectResponse(403, '2fa_enrollment_closed', fn () => admin_totp_begin_setup(
+                $this->pdo, $this->session(), ['password' => 'wrong password'], $this->now));
+            self::assertSame($before, $this->user());
+        }
+    }
+
+    public function test_pending_enrolment_cannot_be_confirmed_after_the_window(): void
+    {
+        $setup = admin_totp_begin_setup($this->pdo, $this->session(), ['password' => self::PASSWORD], $this->now);
+        $later = $this->now + ADMIN_TOTP_ENROLL_WINDOW_SEC + 1;
+        $this->pdo->prepare('UPDATE trip_admin_users SET totp_pending_created_at = ? WHERE id = 1')
+            ->execute([gmdate('Y-m-d H:i:s', $later)]);
+        $this->expectResponse(403, '2fa_enrollment_closed', fn () => admin_totp_confirm_setup(
+            $this->pdo, $this->session(), ['code' => $this->code($setup['secret'], $later)], $later));
+        self::assertSame(0, (int) $this->user()['totp_enabled']);
+    }
+
+    public function test_enrolment_closes_the_window_and_replacement_needs_none(): void
+    {
+        $this->enrol();
+        self::assertNull($this->user()['totp_enroll_until']);
+        $this->pdo->exec("UPDATE trip_admin_sessions SET is_2fa_verified = 1 WHERE token = 'current'");
+        $user = $this->user();
+        $secret = admin_totp_decrypt_secret((string) $user['totp_secret']);
+        $at = $this->now + 90;
+        $setup = admin_totp_begin_setup($this->pdo, $this->session(1),
+            ['password' => self::PASSWORD, 'current_code' => $this->code($secret, $at)], $at);
+        self::assertTrue($setup['replacing']);
+    }
+
     public function test_reset_removes_2fa_and_signs_out_everywhere(): void
     {
         $this->enrol();
@@ -206,6 +242,9 @@ final class AdminTotpLifecycleTest extends TestCase
         self::assertSame(0, (int) $user['totp_enabled']);
         self::assertNull($user['totp_secret']);
         self::assertNull($user['totp_last_counter']);
+        // A reset opens a new enrolment window.
+        self::assertGreaterThan(gmdate('Y-m-d H:i:s', time() + ADMIN_TOTP_ENROLL_WINDOW_SEC - 60),
+            (string) $user['totp_enroll_until']);
         self::assertSame([], $this->sessionTokens());
     }
 

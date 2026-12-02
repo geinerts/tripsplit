@@ -183,9 +183,12 @@ function request_account_deletion_link_action(): void
         }
         // The global mail budget counts only eligible, reauthenticated
         // requests, so guest accounts cannot use it up for everyone. It only
-        // bounds mail cost and sits far above normal use, so a few dozen
-        // attacker accounts cannot block deletion for everyone (2026-11-30).
-        enforce_rate_limit($pdo, 'delete_link_global', 'all', 1000, 3600, true);
+        // bounds mail cost, and it applies only to repeat requests: an
+        // account's first deletion link of the UTC day never counts or waits
+        // on it, so attacker accounts that fill it cannot block anyone else.
+        if (!rate_limit_try($pdo, 'delete_link_user_day', (string) $userId, 1, 86400)) {
+            enforce_rate_limit($pdo, 'delete_link_global', 'all', 1000, 3600, true);
+        }
         $proof = create_account_action_link_token($pdo, $user);
         $pdo->commit();
     } catch (Throwable $error) {

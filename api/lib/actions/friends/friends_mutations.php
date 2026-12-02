@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+/** Invite notifications one sender can cause one person per UTC day (docs/api/friend-invites.md). */
+const FRIEND_INVITE_NOTIFICATIONS_PER_PAIR_PER_DAY = 3;
+
 /** After someone refuses or removes a sender, that sender cannot invite them again for this long. */
 function friend_invite_refusal_cooldown_seconds(): int
 {
@@ -136,7 +139,10 @@ function send_friend_invite_action(): void
 
         if ($autoAccepted) {
             mark_friend_invitation_notification_read($pdo, $meId, $requestId);
-        } else {
+        } elseif (rate_limit_try($pdo, 'friend_invite_notify_pair', $meId . ':' . $targetUserId,
+            FRIEND_INVITE_NOTIFICATIONS_PER_PAIR_PER_DAY, 86400)) {
+            // Cancelling and sending again must not turn into a stream of pushes: the
+            // invite is still stored, but only the first few per day notify the person.
             create_user_notification($pdo, 0, $targetUserId, 'friend_invite_received',
                 'Friend invite', actor_display_name($me) . ' sent you a friend invite.',
                 ['request_id' => $requestId, 'from_user_id' => $meId, 'status' => 'pending']);
