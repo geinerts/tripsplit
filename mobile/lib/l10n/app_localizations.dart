@@ -8187,6 +8187,12 @@ abstract class AppLocalizations {
   /// **'A new version of Splyto is available.'**
   String get appUpdateRecommendedBody;
 
+  /// No description provided for @appUpdateRecommendedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get appUpdateRecommendedTitle;
+
   /// No description provided for @appUpdateAction.
   ///
   /// In en, this message translates to:

@@ -4451,6 +4451,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get appUpdateRecommendedBody => 'Splytosta on saatavilla uusi versio.';
 
   @override
+  String get appUpdateRecommendedTitle => 'Päivitys saatavilla';
+
+  @override
   String get appUpdateAction => 'Päivitä';
 
   @override

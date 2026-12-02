@@ -4459,6 +4459,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get appUpdateRecommendedBody => 'Ir pieejama jauna Splyto versija.';
 
   @override
+  String get appUpdateRecommendedTitle => 'Pieejams atjauninājums';
+
+  @override
   String get appUpdateAction => 'Atjaunināt';
 
   @override

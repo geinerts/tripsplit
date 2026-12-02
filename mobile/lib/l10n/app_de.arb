@@ -1820,6 +1820,7 @@
   "appUpdateRequiredTitle": "Splyto aktualisieren",
   "appUpdateRequiredBody": "Diese Version von Splyto wird nicht mehr unterstützt. Aktualisiere die App, um sie weiter zu nutzen. Deine Reisen und Ausgaben sind sicher.",
   "appUpdateRecommendedBody": "Eine neue Version von Splyto ist verfügbar.",
+  "appUpdateRecommendedTitle": "Update verfügbar",
   "appUpdateAction": "Aktualisieren",
   "appUpdateLaterAction": "Später",
   "receiptPhotoAccessDenied": "Erlauben Sie Splyto in den Einstellungen den Zugriff auf die Kamera oder die Fotobibliothek und versuchen Sie es dann erneut.",

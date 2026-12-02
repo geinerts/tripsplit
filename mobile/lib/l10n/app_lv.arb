@@ -1792,6 +1792,7 @@
   "appUpdateRequiredTitle": "Atjaunini Splyto",
   "appUpdateRequiredBody": "Šī Splyto versija vairs netiek atbalstīta. Atjaunini lietotni, lai turpinātu to lietot. Tavi ceļojumi un izdevumi ir drošībā.",
   "appUpdateRecommendedBody": "Ir pieejama jauna Splyto versija.",
+  "appUpdateRecommendedTitle": "Pieejams atjauninājums",
   "appUpdateAction": "Atjaunināt",
   "appUpdateLaterAction": "Vēlāk",
   "receiptPhotoAccessDenied": "Iestatījumos atļauj Splyto piekļuvi kamerai vai fotoattēliem un mēģini vēlreiz.",

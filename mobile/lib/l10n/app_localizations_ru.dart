@@ -4467,6 +4467,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appUpdateRecommendedBody => 'Доступна новая версия Splyto.';
 
   @override
+  String get appUpdateRecommendedTitle => 'Доступно обновление';
+
+  @override
   String get appUpdateAction => 'Обновить';
 
   @override

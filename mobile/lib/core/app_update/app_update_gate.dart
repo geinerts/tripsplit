@@ -4,9 +4,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../l10n/l10n.dart';
 import 'app_update_checker.dart';
 
-/// Shows the "update required" page over the whole app, or a small card when an
-/// update is recommended. The app below always stays in the same place in the
-/// tree, so its screens and state survive while the page or card is shown.
+/// Shows the "update required" page over the whole app, or a pop-up with Update and
+/// Later when an update is recommended. The app below always stays in the same place
+/// in the tree, so its screens and state survive while the page or pop-up is shown.
 class AppUpdateGate extends StatelessWidget {
   const AppUpdateGate({super.key, required this.checker, required this.child});
 
@@ -31,11 +31,8 @@ class AppUpdateGate extends StatelessWidget {
             if (blocked)
               Positioned.fill(child: AppUpdateRequiredView(state: state))
             else if (checker.showRecommendation)
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                child: AppUpdateRecommendationCard(
+              Positioned.fill(
+                child: AppUpdateRecommendationDialog(
                   state: state,
                   onLater: checker.dismissRecommendation,
                 ),
@@ -128,9 +125,10 @@ class AppUpdateRequiredView extends StatelessWidget {
   }
 }
 
-/// Small card at the bottom: a newer version is available.
-class AppUpdateRecommendationCard extends StatelessWidget {
-  const AppUpdateRecommendationCard({
+/// Pop-up over a dimmed app: a newer version is available. Only Later closes it
+/// (for three days); tapping outside does not.
+class AppUpdateRecommendationDialog extends StatelessWidget {
+  const AppUpdateRecommendationDialog({
     super.key,
     required this.state,
     required this.onLater,
@@ -142,59 +140,36 @@ class AppUpdateRecommendationCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return SafeArea(
-      top: false,
-      minimum: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 520),
-          child: Material(
-            key: const ValueKey('app-update-recommended'),
-            elevation: 6,
-            color: colors.surfaceContainerHigh,
-            borderRadius: BorderRadius.circular(18),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      Icon(Icons.system_update_rounded, color: colors.primary),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          t.appUpdateRecommendedBody,
-                          style: theme.textTheme.bodyMedium,
-                        ),
-                      ),
-                    ],
+    return Stack(
+      children: [
+        const Positioned.fill(
+          child: ModalBarrier(dismissible: false, color: Colors.black54),
+        ),
+        BlockSemantics(
+          child: Center(
+            child: AlertDialog(
+              key: const ValueKey('app-update-recommended'),
+              icon: const Icon(Icons.system_update_rounded),
+              title: Text(t.appUpdateRecommendedTitle),
+              content: Text(t.appUpdateRecommendedBody),
+              scrollable: true,
+              actions: [
+                TextButton(
+                  key: const ValueKey('app-update-later'),
+                  onPressed: onLater,
+                  child: Text(t.appUpdateLaterAction),
+                ),
+                if (state.storeUrl.isNotEmpty)
+                  FilledButton(
+                    key: const ValueKey('app-update-recommended-action'),
+                    onPressed: () => _openStore(state.storeUrl),
+                    child: Text(t.appUpdateAction),
                   ),
-                  Wrap(
-                    alignment: WrapAlignment.end,
-                    spacing: 4,
-                    children: [
-                      TextButton(
-                        key: const ValueKey('app-update-later'),
-                        onPressed: onLater,
-                        child: Text(t.appUpdateLaterAction),
-                      ),
-                      if (state.storeUrl.isNotEmpty)
-                        FilledButton.tonal(
-                          onPressed: () => _openStore(state.storeUrl),
-                          child: Text(t.appUpdateAction),
-                        ),
-                    ],
-                  ),
-                ],
-              ),
+              ],
             ),
           ),
         ),
-      ),
+      ],
     );
   }
 }

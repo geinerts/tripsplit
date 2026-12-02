@@ -1820,6 +1820,7 @@
   "appUpdateRequiredTitle": "Aktualizujte Splyto",
   "appUpdateRequiredBody": "Tato verze Splyto již není podporována. Aktualizujte aplikaci, abyste ji mohli dál používat. Vaše cesty a výdaje jsou v bezpečí.",
   "appUpdateRecommendedBody": "Je k dispozici nová verze Splyto.",
+  "appUpdateRecommendedTitle": "K dispozici je aktualizace",
   "appUpdateAction": "Aktualizovat",
   "appUpdateLaterAction": "Později",
   "receiptPhotoAccessDenied": "V nastaveních povolte aplikaci Splyto přístup k fotoaparátu nebo knihovně fotografií a zkuste to znovu.",
