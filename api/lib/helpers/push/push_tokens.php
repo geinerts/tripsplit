@@ -9,7 +9,8 @@ function register_user_push_token(
     string $provider,
     string $deviceUid = '',
     string $appBundle = '',
-    string $localeCode = 'en'
+    string $localeCode = 'en',
+    int $sessionId = 0
 ): void {
     if ($userId <= 0) {
         throw new RuntimeException('Invalid push token user.');
@@ -65,8 +66,55 @@ function register_user_push_token(
         $stmt->execute($params);
     }
 
+    push_bind_token_to_session($pdo, $userId, $token, $sessionId);
     push_deactivate_superseded_device_tokens($pdo, $userId, $token, $platform, $deviceUid);
     push_trim_user_tokens($pdo, $userId, $token);
+}
+
+function push_tokens_session_column_available(PDO $pdo): bool
+{
+    return push_table_column_available($pdo, 'push_tokens', 'session_id');
+}
+
+/**
+ * Ties a push token to the session that registered it, so it stops receiving pushes
+ * when that session ends (logout, expiry, session limit). 0 leaves the token unbound.
+ */
+function push_bind_token_to_session(PDO $pdo, int $userId, string $token, int $sessionId): void
+{
+    if ($sessionId <= 0 || !push_tokens_session_column_available($pdo)) {
+        return;
+    }
+    $pdo->prepare('UPDATE ' . table_name('push_tokens') . '
+        SET session_id = :session_id
+        WHERE push_token = :push_token AND user_id = :user_id')
+        ->execute(['session_id' => $sessionId, 'push_token' => $token, 'user_id' => $userId]);
+}
+
+/** On refresh rotation the session continues in a new row; its push tokens move along. */
+function push_tokens_move_session(PDO $pdo, int $fromSessionId, int $toSessionId): void
+{
+    if ($fromSessionId <= 0 || $toSessionId <= 0
+        || !push_tokens_table_available($pdo) || !push_tokens_session_column_available($pdo)) {
+        return;
+    }
+    $pdo->prepare('UPDATE ' . table_name('push_tokens') . '
+        SET session_id = :to_id
+        WHERE session_id = :from_id')
+        ->execute(['to_id' => $toSessionId, 'from_id' => $fromSessionId]);
+}
+
+/**
+ * SQL condition (on alias $alias) for a token whose session is still live. Tokens
+ * registered before sessions were recorded (session_id NULL) stay account-wide.
+ */
+function push_token_live_session_sql(PDO $pdo, string $alias): string
+{
+    if (!push_tokens_session_column_available($pdo)) {
+        return '1 = 1';
+    }
+    return '(' . $alias . '.session_id IS NULL OR EXISTS (SELECT 1 FROM ' . table_name('refresh_tokens') . ' rs
+        WHERE rs.id = ' . $alias . '.session_id AND rs.revoked_at IS NULL AND rs.expires_at > CURRENT_TIMESTAMP))';
 }
 
 function push_deactivate_superseded_device_tokens(
