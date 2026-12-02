@@ -94,6 +94,11 @@ links per account per rolling hour, at least 60 seconds apart, with a global cap
 links per rolling hour; beyond that the answer is still `{"ok":true}` and no mail is
 sent. The link is created and mailed after the response has been returned, so the
 response time no longer shows which addresses have an unverified account.
+Since 2026-12-02 the global cap counts only public resends (a separate counter), not
+sign-up links, and an account's first resend in 24 hours (no link other than the
+sign-up one) is never refused by it, so a flood of sign-ups or other accounts' resends
+cannot stop a real user from getting a new link. The per-account and global checks also
+run after the response.
 
 ### 2026-11-18 rollout
 

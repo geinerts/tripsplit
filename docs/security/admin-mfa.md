@@ -50,9 +50,14 @@ Recovery without the panel: `sudo php scripts/admin_totp.php reset --username=NA
 
 ## Login and 2FA limits (2026-11-19)
 
-- Wrong 2FA codes are limited per admin account across all sessions and IPs:
-  10 per 15-minute window and 30 per UTC day (`ADMIN_2FA_ACCOUNT_MAX_*`), on top
-  of the per-IP and per-session limits. A new password login no longer resets it.
+- 2FA attempts are limited per admin account across all sessions: 10 per
+  15-minute window and 30 per UTC day per account and network (IPv6 /64), and 100
+  per UTC day per account from all networks (`ADMIN_2FA_ACCOUNT_MAX_*`), on top of
+  the per-IP and per-session limits. A new password login no longer resets them.
+  Before 2026-12-02 the 30-per-day limit was per account only, so anyone holding the
+  password could lock the real admin out of 2FA until UTC midnight.
+- A failed password login updates `failed_login_count` and writes the audit entry
+  after the response (2026-12-02), so response time does not show real usernames.
 - There is no account-wide password lock any more: it let anyone lock a real
   admin out. Password attempts are limited per IP and per account-and-IP, where
   the account is the resolved admin row, so case variants share one counter.

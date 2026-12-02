@@ -16,7 +16,8 @@ Request limits run before user lookup, also for unknown addresses:
 | Scope | Limit |
 | --- | --- |
 | Request IP | 10 per 15-minute fixed window |
-| Request email | 3 per hourly fixed window |
+| Request email from one network | 3 per hourly fixed window (since 2026-12-02) |
+| Request email from any network | 20 per hourly fixed window (since 2026-12-02; before, 3) |
 | Account delivery attempts | 60-second rolling cooldown, 3 per rolling hour |
 | Confirmation IP | 20 per 15-minute fixed window |
 | Confirmation token | 5 per 15-minute fixed window |
@@ -28,17 +29,24 @@ It only bounds mail cost; reaching 100 in an hour is logged as an alert. Request
 unknown or ineligible addresses do not count. Over budget the response is unchanged
 (`ok: true`), no mail is sent and the server logs the event.
 
+Since 2026-12-02 the budget refuses only repeat links: an account's first link in 24
+hours always goes out, so attacker accounts that fill the budget cannot block a real
+user's recovery. The per-email request limit is per email and network (3 per hour),
+with a backstop of 20 per hour from any network, so one sender cannot make the owner's
+own requests fail with 429. An IPv6 client counts as its /64 in every per-address limit.
+
 Since 2026-11-30 the reset email is sent after the response has been returned
-(`after_response()`, `fastcgi_finish_request()` under PHP-FPM), so the response time
-no longer shows whether the address belongs to an eligible account.
+(`after_response()`, `fastcgi_finish_request()` under PHP-FPM). Since 2026-12-02 the
+account lookup, the per-account and global limits and the link creation also run after
+the response (`password_reset_issue_link()`), so the response time no longer shows
+whether the address belongs to an eligible account.
 Use the existing rate-limiter store. Recovery opts into fail-closed behavior if that table
 is missing; other callers retain their previous default. Missing reset-state migration or
 refresh-session storage also fails closed. Database/infrastructure errors do not grant access.
 
 For valid input within limits, unknown/ineligible accounts, cooldown, success and delivery
 failure return the same `{ok:true}` body. Rate limits return 429 independently of account
-lookup. This is uniform status/body handling, not a claim of timing indistinguishability.
-Mail still sends synchronously, so timing protection remains open.
+lookup. The lookup, limits and mail run after the response (see above).
 
 Under the user-row lock, a current locking read checks recent attempts. A consistent-snapshot
 read is insufficient under MySQL repeatable read: the concurrency tests caught duplicate

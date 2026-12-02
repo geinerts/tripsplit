@@ -35,7 +35,9 @@ This completes the scoped link-hardening work, not the whole account-erasure or 
 - Additional fail-closed limits: request IP 10/15 minutes, email or user 3/hour, global
   100/hour per action (for deletion links 1000/hour since 2026-11-30, counted only after
   the account is eligible and reauthenticated, so neither guest accounts nor a few dozen
-  verified accounts can use it up for everyone); confirmation IP 20/15 minutes and proof 5/15 minutes. Shared storage
+  verified accounts can use it up for everyone; since 2026-12-02 an account's first deletion
+  link of the UTC day skips the global budget, so attacker accounts that fill it cannot
+  block anyone else); confirmation IP 20/15 minutes and proof 5/15 minutes. Shared storage
   failures cannot bypass the limits. Mail failure invalidates only the newly issued proof.
 
 ## Atomic confirmation

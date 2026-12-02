@@ -4,6 +4,8 @@ declare(strict_types=1);
 // Admin login, mandatory TOTP 2FA, and the admin's own sessions.
 // Loaded by ../admin_panel_actions.php; routes are registered in the router.
 
+require_once __DIR__ . '/../../helpers/helper_after_response.php';
+
 // ── Auth ──────────────────────────────────────────────────────────────────────
 
 function admin_panel_login_action(): void
@@ -58,40 +60,12 @@ function admin_panel_login_action(): void
     $passwordValid = password_verify($password, $hashToCheck);
 
     if (!$validUser || !$passwordValid) {
-        if ($validUser) {
-            // Counted atomically for the audit trail and the admin list. The
-            // column is TINYINT UNSIGNED, so the count stops at 255.
-            $pdo->prepare("UPDATE {$userTable} SET failed_login_count = CASE WHEN failed_login_count < 255 THEN failed_login_count + 1 ELSE 255 END, locked_until = NULL WHERE id = ?")
-                ->execute([$user['id']]);
-            $countStmt = $pdo->prepare("SELECT failed_login_count FROM {$userTable} WHERE id = ?");
-            $countStmt->execute([$user['id']]);
-            $fails = (int) $countStmt->fetchColumn();
-
-            admin_audit_event(
-                $pdo,
-                (int) $user['id'],
-                (string) $user['username'],
-                'admin.auth.login_failed',
-                'admin_user',
-                (int) $user['id'],
-                [
-                    'ip' => $clientIp,
-                    'failed_login_count' => $fails,
-                ]
-            );
-        } else {
-            // Never the typed name: a mistyped password often ends up in the
-            // username field, and ops admins can read the audit log.
-            admin_audit_event(
-                $pdo,
-                null,
-                'unknown',
-                'admin.auth.login_failed_unknown_user',
-                null,
-                null,
-                ['ip' => $clientIp]
-            );
-        }
+        // The audit writes run after answering, so the extra work for a real
+        // admin does not show in the response time either.
+        $failedUser = $validUser ? $user : null;
+        after_response(static function () use ($pdo, $userTable, $failedUser, $clientIp): void {
+            admin_record_failed_login($pdo, $userTable, $failedUser, $clientIp);
+        });
         json_out(['ok' => false, 'error' => 'Invalid username or password.'], 401);
     }
 
@@ -136,6 +110,27 @@ function admin_panel_login_action(): void
     ]);
 }
 
+/** Counts and audits a failed password login; $user is null for unknown names. */
+function admin_record_failed_login(PDO $pdo, string $userTable, ?array $user, string $clientIp): void
+{
+    if ($user === null) {
+        // Never the typed name: a mistyped password often ends up in the
+        // username field, and ops admins can read the audit log.
+        admin_audit_event($pdo, null, 'unknown', 'admin.auth.login_failed_unknown_user', null, null,
+            ['ip' => $clientIp]);
+        return;
+    }
+    // Counted atomically for the audit trail and the admin list. The column is
+    // TINYINT UNSIGNED, so the count stops at 255.
+    $pdo->prepare("UPDATE {$userTable} SET failed_login_count = CASE WHEN failed_login_count < 255 THEN failed_login_count + 1 ELSE 255 END, locked_until = NULL WHERE id = ?")
+        ->execute([$user['id']]);
+    $countStmt = $pdo->prepare("SELECT failed_login_count FROM {$userTable} WHERE id = ?");
+    $countStmt->execute([$user['id']]);
+    $fails = (int) $countStmt->fetchColumn();
+    admin_audit_event($pdo, (int) $user['id'], (string) $user['username'], 'admin.auth.login_failed',
+        'admin_user', (int) $user['id'], ['ip' => $clientIp, 'failed_login_count' => $fails]);
+}
+
 function admin_panel_verify_2fa_action(): void
 {
     require_post();
@@ -170,18 +165,23 @@ function admin_panel_verify_2fa_action(): void
     if (!is_array($sess)) {
         json_out(['ok' => false, 'error' => 'Session not found or expired.'], 401);
     }
-    // Per account, across sessions and IPs: a new password login gives a new
-    // session token, so the per-token limit alone allowed endless guessing.
+    // Per account across sessions: a new password login gives a new session
+    // token, so the per-token limit alone allowed endless guessing. The tight
+    // limits are per account and network (IPv6 /64), so someone holding the
+    // password cannot use them up for the real admin on another network; a
+    // higher daily ceiling per account still bounds guessing from many networks.
     $adminKey = (string) (int) $sess['admin_user_id'];
     enforce_rate_limit(
         $pdo,
-        'admin_panel_2fa_account',
-        $adminKey,
+        'admin_panel_2fa_account_ip',
+        $adminKey . '|' . $clientIp,
         ADMIN_2FA_ACCOUNT_MAX_PER_WINDOW,
         max(60, RATE_LIMIT_ADMIN_PANEL_WINDOW_SEC),
         true
     );
-    enforce_rate_limit($pdo, 'admin_panel_2fa_account_day', $adminKey, ADMIN_2FA_ACCOUNT_MAX_PER_DAY, 86400, true);
+    enforce_rate_limit($pdo, 'admin_panel_2fa_account_ip_day', $adminKey . '|' . $clientIp,
+        ADMIN_2FA_ACCOUNT_MAX_PER_DAY, 86400, true);
+    enforce_rate_limit($pdo, 'admin_panel_2fa_account_day', $adminKey, ADMIN_2FA_ACCOUNT_MAX_PER_DAY_ALL, 86400, true);
     $result = admin_totp_verify_login($pdo, $sess, $code, time());
     if ($result === 'enrollment_required') {
         json_out(['ok' => false, 'code' => '2fa_enrollment_required',
