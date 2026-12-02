@@ -11,8 +11,9 @@
 #   sudo bash /var/www/splyto/scripts/setup_staging.sh --rebuild-db
 #
 # Production is never read or changed, except that php8.3-fpm and nginx are
-# reloaded (graceful; running requests finish). Staging cannot read /etc/splyto,
-# sends no email or push, has receipt AI and Apple/Google sign-in off.
+# reloaded (graceful; running requests finish). Setup stops if the staging user can
+# read production secrets, uploads or logs. Staging sends no email or push, and has
+# receipt AI and Apple/Google sign-in off.
 # Generated passwords are written only to root/staging-owned files, never printed.
 # Safe to run again: existing user, checkout, database, secrets and certificate are kept.
 set -euo pipefail
@@ -48,6 +49,47 @@ fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 # nginx reload can fail. Prints 000 instead of stopping the script on a network error.
 status() { curl -s -o /dev/null -w '%{http_code}' --retry 5 --retry-all-errors --retry-delay 2 "$1" || true; }
 as_staging() { sudo -u "$USER_NAME" env -i HOME="$STATE_DIR" PATH=/usr/bin:/bin "$@"; }
+# Root never creates, chowns or chmods a path the staging user could replace with a
+# symlink: that would hand it whatever the link points to (the production checkout,
+# /etc). Root only touches $STATE_DIR, $APP_DIR and $ETC_DIR, whose parents are
+# root-owned and checked below; everything inside them is done as the staging user.
+no_symlink() {
+  local path
+  for path in "$@"; do
+    if [[ -L $path ]]; then
+      fail "$path is a symlink. Nothing was changed there; check it for tampering before running again."
+    fi
+  done
+  return 0
+}
+# Production files the staging user must not read or list: secrets, user uploads,
+# receipt originals and logs. A directory counts as reachable if staging can list it
+# (r) or open files in it by name (x).
+staging_reaches() {
+  local path="$1"
+  [[ -e $path || -L $path ]] || return 1
+  if [[ -d $path ]]; then
+    as_staging test -r "$path" || as_staging test -x "$path"
+  else
+    as_staging test -r "$path"
+  fi
+}
+check_production_isolation() {
+  local path reachable=()
+  shopt -s nullglob
+  for path in /etc/splyto/splyto.env /etc/splyto/keys \
+      "$PROD_DIR/uploads" "$PROD_DIR/logs" /var/lib/splyto/image-originals \
+      /var/log/splyto*.log /var/log/splyto*.log.*; do
+    if staging_reaches "$path"; then
+      reachable+=("$path")
+    fi
+  done
+  shopt -u nullglob
+  if (( ${#reachable[@]} > 0 )); then
+    fail "$USER_NAME can read or list production files: ${reachable[*]}. Remove access for others (chmod o-rwx) and check ACLs (getfacl) before running again."
+  fi
+  echo "$USER_NAME cannot read production secrets, uploads or logs."
+}
 
 [[ $EUID -eq 0 ]] || fail "Run with sudo."
 [[ -f $POOL_SRC && -f $SITE_SRC ]] || fail "Pull the production checkout first (missing $POOL_SRC or $SITE_SRC)."
@@ -62,19 +104,29 @@ fi
 if id -nG "$USER_NAME" | tr ' ' '\n' | grep -qx www-data; then
   fail "$USER_NAME must not be in the www-data group."
 fi
-install -d -o "$USER_NAME" -g "$USER_NAME" -m 0750 "$STATE_DIR" "$STATE_DIR/image-originals"
+# The staging user must not be able to write to these parents, or it could swap the
+# directories root works on below for symlinks.
+for parent in /var/lib /var/www /etc; do
+  no_symlink "$parent"
+  if as_staging test -w "$parent"; then
+    fail "$USER_NAME can write to $parent. Stop and check permissions/ACLs."
+  fi
+done
+no_symlink "$STATE_DIR" "$ETC_DIR" "$APP_DIR"
+install -d -o "$USER_NAME" -g "$USER_NAME" -m 0750 "$STATE_DIR"
 install -d -o root -g "$USER_NAME" -m 0750 "$ETC_DIR"
-if sudo -u "$USER_NAME" test -r /etc/splyto/splyto.env; then
-  fail "$USER_NAME can read /etc/splyto/splyto.env. Stop and check permissions/ACLs."
-fi
+# Inside staging-owned directories: as the staging user, never as root.
+as_staging mkdir -p "$STATE_DIR/image-originals"
+as_staging chmod 0750 "$STATE_DIR/image-originals"
+check_production_isolation
 
 say "Checkout $APP_DIR"
 if [[ ! -d $APP_DIR/.git ]]; then
   install -d -o "$USER_NAME" -g "$USER_NAME" -m 0755 "$APP_DIR"
   as_staging git clone --quiet --branch main "$REPO_URL" "$APP_DIR"
 fi
-install -d -o "$USER_NAME" -g "$USER_NAME" -m 0755 "$APP_DIR/uploads"
-chmod 0755 "$APP_DIR"
+as_staging mkdir -p "$APP_DIR/uploads"
+as_staging chmod 0755 "$APP_DIR" "$APP_DIR/uploads"
 
 mysql_root() { mysql --protocol=socket -uroot "$@"; }
 secret() { openssl rand -hex 32; }

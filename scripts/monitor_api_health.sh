@@ -114,14 +114,10 @@ if (( ${#failures[@]} > 0 )); then
   ops_alert "health_api" "API neatbild pareizi" "$details" \
     "sudo systemctl status nginx php8.3-fpm mysql; logi: /var/log/nginx/error.log un /var/www/splyto/logs/api-error.log" \
     "$ENV_FILE" "$ALERT_COOLDOWN_SEC"
-  if [[ -n "$HC_PING_FAIL_URL" ]]; then
-    curl -fsS --max-time 10 "$HC_PING_FAIL_URL" >/dev/null || true
-  fi
+  curl_secret_url "$HC_PING_FAIL_URL" -fsS --max-time 10 -o /dev/null
   exit 2
 fi
 
-if [[ -n "$HC_PING_URL" ]]; then
-  curl -fsS --max-time 10 "$HC_PING_URL" >/dev/null || true
-fi
+curl_secret_url "$HC_PING_URL" -fsS --max-time 10 -o /dev/null
 ops_resolved "health_api" "API" "$ENV_FILE"
 log_line "[SPLYTO][HEALTH][OK] ${BASE_URL}"
