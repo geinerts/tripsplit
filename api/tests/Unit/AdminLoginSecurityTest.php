@@ -85,12 +85,21 @@ final class AdminLoginSecurityTest extends TestCase
         self::assertTrue($r['still_valid']);
     }
 
-    public function test_wrong_2fa_codes_are_limited_per_account_across_sessions_and_ips(): void
+    public function test_wrong_2fa_codes_are_limited_per_account_and_network_across_sessions(): void
     {
         $r = $this->scenario('twofa_limit_spans_sessions');
         self::assertSame(array_fill(0, 10, 401), array_slice($r['statuses'], 0, 10));
         self::assertSame([429, 429], array_slice($r['statuses'], 10));
-        self::assertSame(429, $r['correct_after_limit']);
+        // Someone holding the password cannot lock the real admin out of 2FA.
+        self::assertSame(200, $r['correct_elsewhere']);
+    }
+
+    public function test_wrong_2fa_codes_from_many_networks_meet_a_daily_account_ceiling(): void
+    {
+        $r = $this->scenario('twofa_account_ceiling');
+        self::assertSame(array_fill(0, ADMIN_2FA_ACCOUNT_MAX_PER_DAY_ALL, 401),
+            array_slice($r['statuses'], 0, ADMIN_2FA_ACCOUNT_MAX_PER_DAY_ALL));
+        self::assertSame([429], array_slice($r['statuses'], ADMIN_2FA_ACCOUNT_MAX_PER_DAY_ALL));
     }
 
     public function test_correct_2fa_code_still_works(): void

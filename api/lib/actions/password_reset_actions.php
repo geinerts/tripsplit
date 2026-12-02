@@ -25,11 +25,16 @@ function password_reset_credential_state(array $user): string
     ], JSON_THROW_ON_ERROR));
 }
 
-// Hard cap on reset links per rolling hour, only to bound mail cost. It is far above
-// normal use, so a few dozen attacker accounts cannot use it up and block recovery
-// for everyone; the alert level below only logs.
+// Hard cap on reset links per rolling hour, only to bound mail cost; the alert
+// level below only logs. An account's first link in 24 hours is never refused
+// by the cap, so attacker accounts that fill it cannot block a real user's
+// recovery; the cap limits only repeat links.
 const PASSWORD_RESET_GLOBAL_LINKS_PER_HOUR = 1000;
 const PASSWORD_RESET_GLOBAL_ALERT_PER_HOUR = 100;
+// Requests per email: 3 per hour from one network, and a much higher backstop
+// from anywhere, so one sender cannot make the owner's own requests fail.
+const PASSWORD_RESET_REQUEST_EMAIL_IP_PER_HOUR = 3;
+const PASSWORD_RESET_REQUEST_EMAIL_PER_HOUR = 20;
 
 function password_reset_user_is_eligible(array $user): bool
 {
@@ -47,12 +52,27 @@ function forgot_password_action(): void
     }
     $pdo = db();
     // Apply identical limits before account lookup, including unknown email addresses.
-    enforce_rate_limit($pdo, 'password_reset_request_ip', client_ip_address(), 10, 900, true);
-    enforce_rate_limit($pdo, 'password_reset_request_email', $email, 3, 3600, true);
+    $clientIp = client_ip_address();
+    enforce_rate_limit($pdo, 'password_reset_request_ip', $clientIp, 10, 900, true);
+    enforce_rate_limit($pdo, 'password_reset_request_email_ip', $email . '|' . $clientIp,
+        PASSWORD_RESET_REQUEST_EMAIL_IP_PER_HOUR, 3600, true);
+    enforce_rate_limit($pdo, 'password_reset_request_email', $email,
+        PASSWORD_RESET_REQUEST_EMAIL_PER_HOUR, 3600, true);
     // No global request counter here: one shared counter that fails closed let
     // anyone block recovery for everybody with random addresses. The global
     // cap below counts only links actually created for eligible accounts.
     ensure_password_reset_security_schema($pdo);
+    // The account lookup, limits and link creation run after answering, so the
+    // response time does not show which addresses have a verified account.
+    after_response(static function () use ($pdo, $email): void {
+        password_reset_issue_link($pdo, $email);
+    });
+    json_out(['ok' => true]);
+}
+
+/** Creates and mails a reset link for an eligible account within its limits. */
+function password_reset_issue_link(PDO $pdo, string $email): void
+{
     $users = table_name('users');
     $resets = table_name('password_resets');
     $token = null;
@@ -71,22 +91,27 @@ function forgot_password_action(): void
             // Rolling per-account limits remain effective across fixed-window boundaries.
             $recent = $pdo->prepare('SELECT created_at FROM ' . $resets . '
                 WHERE user_id = :user_id AND created_at > :cutoff ORDER BY created_at DESC FOR UPDATE');
-            $recent->execute(['user_id' => $user['id'], 'cutoff' => gmdate('Y-m-d H:i:s', time() - 3600)]);
-            $attempts = $recent->fetchAll(PDO::FETCH_COLUMN);
+            $recent->execute(['user_id' => $user['id'], 'cutoff' => gmdate('Y-m-d H:i:s', time() - 86400)]);
+            $dayAttempts = array_map('strval', $recent->fetchAll(PDO::FETCH_COLUMN));
+            $hourCutoff = gmdate('Y-m-d H:i:s', time() - 3600);
+            $attempts = array_values(array_filter($dayAttempts, static fn (string $t): bool => $t > $hourCutoff));
+            $withinAccountLimits = count($attempts) < 3 && ($attempts === []
+                || $attempts[0] <= gmdate('Y-m-d H:i:s', time() - 60));
             // Global mail budget per rolling hour, counted from links actually
-            // created. Over budget the answer stays the same, so it reveals
-            // nothing about the account; the event is only logged.
+            // created. It applies only to repeat links: an account's first link
+            // in 24 hours always goes out. Over budget the answer was already
+            // the same, so it reveals nothing; the event is only logged.
             $global = $pdo->prepare('SELECT COUNT(*) FROM ' . $resets . ' WHERE created_at > :cutoff');
-            $global->execute(['cutoff' => gmdate('Y-m-d H:i:s', time() - 3600)]);
+            $global->execute(['cutoff' => $hourCutoff]);
             $linksThisHour = (int) $global->fetchColumn();
-            $withinGlobalBudget = $linksThisHour < PASSWORD_RESET_GLOBAL_LINKS_PER_HOUR;
-            if (!$withinGlobalBudget) {
+            $overGlobalBudget = $linksThisHour >= PASSWORD_RESET_GLOBAL_LINKS_PER_HOUR;
+            if ($overGlobalBudget) {
                 error_log('Password reset global hourly link budget reached.');
             } elseif ($linksThisHour === PASSWORD_RESET_GLOBAL_ALERT_PER_HOUR) {
                 error_log('Password reset links above the hourly alert level.');
             }
-            if ($withinGlobalBudget && count($attempts) < 3 && ($attempts === []
-                || $attempts[0] <= gmdate('Y-m-d H:i:s', time() - 60))) {
+            $withinGlobalBudget = !$overGlobalBudget || $dayAttempts === [];
+            if ($withinAccountLimits && $withinGlobalBudget) {
                 $token = bin2hex(random_bytes(32));
                 $pdo->prepare('INSERT INTO ' . $resets . '
                     (user_id, token_hash, credential_state_hash, expires_at)
@@ -106,25 +131,21 @@ function forgot_password_action(): void
         if ($pdo->inTransaction()) { $pdo->rollBack(); }
         throw $error;
     }
-    if ($token !== null) {
-        // Send after answering: the mail provider's round trip would otherwise show
-        // which addresses belong to an account.
-        after_response(static function () use ($pdo, $resets, $token, $tokenId, $deliveryEmail, $firstName): void {
-            $url = rtrim((string) APP_BASE_URL, '/') . '/reset-password.php?token=' . urlencode($token);
-            try {
-                $sent = send_email_via_resend($deliveryEmail, 'Reset your Splyto password',
-                    build_password_reset_email($url, $firstName));
-            } catch (Throwable $error) {
-                // Do not expose delivery/account existence or provider error details to callers.
-                $sent = false;
-            }
-            if (!$sent) {
-                $pdo->prepare('UPDATE ' . $resets . ' SET used_at = UTC_TIMESTAMP() WHERE id = :id')
-                    ->execute(['id' => $tokenId]);
-            }
-        });
+    if ($token === null) {
+        return;
     }
-    json_out(['ok' => true]);
+    $url = rtrim((string) APP_BASE_URL, '/') . '/reset-password.php?token=' . urlencode($token);
+    try {
+        $sent = send_email_via_resend($deliveryEmail, 'Reset your Splyto password',
+            build_password_reset_email($url, $firstName));
+    } catch (Throwable $error) {
+        // Do not expose delivery/account existence or provider error details to callers.
+        $sent = false;
+    }
+    if (!$sent) {
+        $pdo->prepare('UPDATE ' . $resets . ' SET used_at = UTC_TIMESTAMP() WHERE id = :id')
+            ->execute(['id' => $tokenId]);
+    }
 }
 
 function reset_password_action(): void

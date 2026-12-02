@@ -115,6 +115,16 @@ final class AccountLifecycleSecurityTest extends TestCase
         if($scenario==='request_mail_failure'){self::assertNotNull($new['used_at']);self::assertNull($r['proofs'][0]['used_at']);}
         else foreach($r['proofs'] as $p)self::assertNull($p['used_at']);
     }
+    public function test_first_deletion_link_of_the_day_skips_the_shared_budget(): void
+    {
+        // Others filling the shared hourly budget cannot block a first request.
+        $first=$this->scenario('delete','request');
+        self::assertContains('delete_link_user_day',$first['rates']);
+        self::assertNotContains('delete_link_global',$first['rates']);
+        $repeat=$this->scenario('delete','request_repeat_today');
+        self::assertSame(200,$repeat['response']['status']);
+        self::assertContains('delete_link_global',$repeat['rates']);
+    }
     public static function failures(): iterable
     {
         foreach(['delete'] as $a)foreach(['session_failure','proof_failure','push_failure','user_failure'] as $s)yield[$a,$s];

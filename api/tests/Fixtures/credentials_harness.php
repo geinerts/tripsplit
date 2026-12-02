@@ -109,7 +109,10 @@ function build_me_payload(array $user, ?PDO $pdo = null): array {
         'has_password' => user_password_capability($pdo, (int) $user['id'])];
 }
 function build_email_verification_email(string $url, ...$args): string { return $url; }
-function rate_limit_try(PDO $pdo, string $scope, ...$args): bool { return true; }
+function rate_limit_try(PDO $pdo, string $scope, ...$args): bool {
+    $GLOBALS['rates'][] = $scope;
+    return !in_array($scope, $GLOBALS['rateTryDenied'] ?? [], true);
+}
 if (!function_exists('build_existing_account_notice_email')) {
     function build_existing_account_notice_email(string $url, string $firstName): string { return $url; }
 }

@@ -5,6 +5,25 @@ declare(strict_types=1);
 // password-only mode. See docs/security/admin-mfa.md.
 
 const ADMIN_TOTP_PENDING_TTL_SEC = 600;
+// First enrolment is allowed only this long after the account is created or its
+// 2FA is reset, so a guessed password alone cannot enrol an attacker's app later.
+const ADMIN_TOTP_ENROLL_WINDOW_SEC = 86400;
+
+/** The enrol-until time to store when an account is created or its 2FA is reset. */
+function admin_totp_enroll_until(int $now): string
+{
+    return gmdate('Y-m-d H:i:s', $now + ADMIN_TOTP_ENROLL_WINDOW_SEC);
+}
+
+/** Refuses first enrolment outside the window; replacement has no window. */
+function admin_totp_require_enrollment_window(PDO $pdo, array $user, int $now): void
+{
+    $until = strtotime((string) ($user['totp_enroll_until'] ?? '') . ' UTC');
+    if ($until === false || (string) ($user['totp_enroll_until'] ?? '') === '' || $now > $until) {
+        admin_totp_fail($pdo, 403, '2fa_enrollment_closed',
+            'The time to set up two-factor authentication has passed. Ask a superadmin to reset 2FA for your account.');
+    }
+}
 
 /** Returns the matching time step for a 6-digit code, or null. Checks every step in the window. */
 function admin_totp_matched_counter(string $secret, string $code, int $now, int $window = 1): ?int
@@ -40,7 +59,7 @@ function admin_totp_fail(PDO $pdo, int $status, string $code, string $error): vo
 function admin_totp_lock_user(PDO $pdo, int $adminUserId): array
 {
     $stmt = $pdo->prepare('SELECT id, username, password_hash, is_active, totp_enabled, totp_secret,
-            totp_pending_secret, totp_pending_created_at, totp_last_counter
+            totp_pending_secret, totp_pending_created_at, totp_last_counter, totp_enroll_until
         FROM ' . table_name('admin_users') . ' WHERE id = ? FOR UPDATE');
     $stmt->execute([$adminUserId]);
     $user = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -115,6 +134,9 @@ function admin_totp_begin_setup(PDO $pdo, array $sess, array $body, int $now): a
         if ($replacing && (int) ($sess['is_2fa_verified'] ?? 0) !== 1) {
             admin_totp_fail($pdo, 401, '2fa_required', 'Two-factor authentication required.');
         }
+        if (!$replacing) {
+            admin_totp_require_enrollment_window($pdo, $user, $now);
+        }
         if (!password_verify($password, (string) $user['password_hash'])) {
             admin_totp_fail($pdo, 403, 'reauthentication_required', 'Incorrect password.');
         }
@@ -157,6 +179,9 @@ function admin_totp_confirm_setup(PDO $pdo, array $sess, array $body, int $now):
         if ($replacing && (int) ($sess['is_2fa_verified'] ?? 0) !== 1) {
             admin_totp_fail($pdo, 401, '2fa_required', 'Two-factor authentication required.');
         }
+        if (!$replacing) {
+            admin_totp_require_enrollment_window($pdo, $user, $now);
+        }
         $pending = admin_totp_decrypt_secret((string) ($user['totp_pending_secret'] ?? ''));
         $createdAt = strtotime((string) ($user['totp_pending_created_at'] ?? '') . ' UTC');
         if ($pending === '' || $createdAt === false
@@ -171,7 +196,7 @@ function admin_totp_confirm_setup(PDO $pdo, array $sess, array $body, int $now):
         $adminId = (int) $user['id'];
         $pdo->prepare('UPDATE ' . table_name('admin_users') . '
             SET totp_secret = ?, totp_enabled = 1, totp_pending_secret = NULL,
-                totp_pending_created_at = NULL, totp_last_counter = ?
+                totp_pending_created_at = NULL, totp_last_counter = ?, totp_enroll_until = NULL
             WHERE id = ?')
             ->execute([admin_totp_encrypt_secret($pending), $counter, $adminId]);
         $sessions = table_name('admin_sessions');
@@ -195,15 +220,15 @@ function admin_totp_confirm_setup(PDO $pdo, array $sess, array $body, int $now):
 
 /**
  * Recovery: removes 2FA from an account and signs out all its sessions. The next
- * login must enrol a new authenticator. Used by a superadmin for another admin,
+ * login must enrol a new authenticator, within ADMIN_TOTP_ENROLL_WINDOW_SEC. Used by a superadmin for another admin,
  * and by the operator CLI (scripts/admin_totp.php).
  */
 function admin_totp_reset_user(PDO $pdo, int $adminUserId): int
 {
     $pdo->prepare('UPDATE ' . table_name('admin_users') . '
         SET totp_enabled = 0, totp_secret = NULL, totp_pending_secret = NULL,
-            totp_pending_created_at = NULL, totp_last_counter = NULL
-        WHERE id = ?')->execute([$adminUserId]);
+            totp_pending_created_at = NULL, totp_last_counter = NULL, totp_enroll_until = ?
+        WHERE id = ?')->execute([admin_totp_enroll_until(time()), $adminUserId]);
     $revoke = $pdo->prepare('DELETE FROM ' . table_name('admin_sessions') . ' WHERE admin_user_id = ?');
     $revoke->execute([$adminUserId]);
     return $revoke->rowCount();

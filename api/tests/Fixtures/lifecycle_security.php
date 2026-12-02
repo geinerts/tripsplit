@@ -48,6 +48,7 @@ if ($scenario==='missing_schema') $pdo->exec('ALTER TABLE trip_account_action_to
 if ($scenario==='missing_sessions') $pdo->exec('DROP TABLE trip_refresh_tokens');
 if ($scenario==='request_anonymous') $accessToken='';
 if ($scenario==='request_mail_failure') $mailSucceeds=false;
+if ($scenario==='request_repeat_today') $rateTryDenied=['delete_link_user_day'];
 if (str_ends_with($scenario,'_failure') && !$request) {
     $table=match($scenario) {'session_failure'=>'trip_refresh_tokens','proof_failure'=>'trip_account_action_tokens',
         'push_failure'=>'trip_push_tokens','user_failure'=>'trip_users','friend_failure'=>'trip_friends','identity_failure'=>'trip_user_identities'};

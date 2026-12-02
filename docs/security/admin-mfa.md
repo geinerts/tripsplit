@@ -18,16 +18,19 @@ and makes 2FA mandatory for every admin account. Not deployed by this change.
 
 | Step | Requirement | Effect |
 | --- | --- | --- |
-| Enrol (no 2FA yet) | Login session + password | New secret stored as **pending** only |
+| Enrol (no 2FA yet) | Login session + password, within 24 h of account creation or 2FA reset (`totp_enroll_until`, since 2026-12-02) | New secret stored as **pending** only; outside the window `403 2fa_enrollment_closed` |
 | Replace (2FA on) | Verified session + password + current code | New secret stored as pending; old one keeps working |
 | Confirm | Code from the pending secret, within 10 minutes | Pending becomes active, every other session of this admin is deleted, this session is verified, audit `admin.totp.enable` / `admin.totp.replace` |
-| Lost authenticator | Superadmin edits another admin ("Reset 2FA"), or operator CLI | 2FA removed, all sessions of that admin deleted; next login must enrol |
+| Lost authenticator | Superadmin edits another admin ("Reset 2FA"), or operator CLI | 2FA removed, all sessions of that admin deleted, 24-hour enrolment window opened; next login must enrol |
 
 A superadmin changing another admin's password or deactivating them also signs
 that admin out everywhere. Setup and confirm are rate limited per IP and per admin.
 
 Known limits: enrolment for an account that has no 2FA yet is protected by the
-password only, so enrol right after deploy. No email is sent when 2FA changes
+password only, so it is allowed only within 24 hours of account creation or a 2FA
+reset (2026-12-02). Before, a guessed password for any admin who had not enrolled
+was enough to enrol the attacker's authenticator and get a full session. An admin
+who misses the window asks a superadmin, or the operator CLI, to reset 2FA. No email is sent when 2FA changes
 (the audit log records it). Sessions are not rotated to a new cookie on verification.
 
 ## Encryption key rotation
@@ -50,9 +53,14 @@ Recovery without the panel: `sudo php scripts/admin_totp.php reset --username=NA
 
 ## Login and 2FA limits (2026-11-19)
 
-- Wrong 2FA codes are limited per admin account across all sessions and IPs:
-  10 per 15-minute window and 30 per UTC day (`ADMIN_2FA_ACCOUNT_MAX_*`), on top
-  of the per-IP and per-session limits. A new password login no longer resets it.
+- 2FA attempts are limited per admin account across all sessions: 10 per
+  15-minute window and 30 per UTC day per account and network (IPv6 /64), and 100
+  per UTC day per account from all networks (`ADMIN_2FA_ACCOUNT_MAX_*`), on top of
+  the per-IP and per-session limits. A new password login no longer resets them.
+  Before 2026-12-02 the 30-per-day limit was per account only, so anyone holding the
+  password could lock the real admin out of 2FA until UTC midnight.
+- A failed password login updates `failed_login_count` and writes the audit entry
+  after the response (2026-12-02), so response time does not show real usernames.
 - There is no account-wide password lock any more: it let anyone lock a real
   admin out. Password attempts are limited per IP and per account-and-IP, where
   the account is the resolved admin row, so case variants share one counter.

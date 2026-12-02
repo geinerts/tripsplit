@@ -54,9 +54,9 @@ function admin_panel_create_admin_user_action(): void
 
     try {
         $pdo->prepare("
-            INSERT INTO {$userTable} (username, email, password_hash, role)
-            VALUES (?, ?, ?, ?)
-        ")->execute([$username, $email, $hash, $role]);
+            INSERT INTO {$userTable} (username, email, password_hash, role, totp_enroll_until)
+            VALUES (?, ?, ?, ?, ?)
+        ")->execute([$username, $email, $hash, $role, admin_totp_enroll_until(time())]);
     } catch (PDOException $e) {
         if (str_contains($e->getMessage(), 'Duplicate entry')) {
             json_out(['ok' => false, 'error' => 'Username or email already exists.'], 409);

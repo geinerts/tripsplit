@@ -14,9 +14,11 @@ define('ADMIN_PASSWORD_BCRYPT_COST', 12);
 // A bcrypt hash of a random, discarded secret, checked when the username is
 // unknown or inactive so that path costs the same as a real admin login.
 define('ADMIN_DUMMY_PASSWORD_HASH', '$2y$12$VrQoINHXathb9ALOCmxyLeTbtl4W2hEwhjp8s2wdgQ9P11GzOvrfa');
-// Wrong 2FA codes per admin account, across all sessions and IPs.
+// 2FA attempts per admin account across all sessions: the first two per
+// account and network (IPv6 /64), the last per account from all networks.
 define('ADMIN_2FA_ACCOUNT_MAX_PER_WINDOW', 10);   // per RATE_LIMIT_ADMIN_PANEL_WINDOW_SEC
 define('ADMIN_2FA_ACCOUNT_MAX_PER_DAY',    30);
+define('ADMIN_2FA_ACCOUNT_MAX_PER_DAY_ALL', 100); // per account from all networks
 
 // ── Role helpers ───────────────────────────────────────────────────────────────
 
