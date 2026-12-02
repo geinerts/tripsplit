@@ -41,7 +41,8 @@ switch ($scenario) {
             'last_seen_at DATETIME NULL', 'session_id INT NULL'] as $column) {
             $pdo->exec('ALTER TABLE trip_push_tokens ADD COLUMN ' . $column);
         }
-        $pdo->exec("UPDATE trip_push_tokens SET push_token = 'device-' || id");
+        $concat = $pdo->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? "CONCAT('device-', id)" : "'device-' || id";
+        $pdo->exec('UPDATE trip_push_tokens SET push_token = ' . $concat);
         $pdo->exec("INSERT INTO trip_push_tokens (user_id, push_token) VALUES (1, 'legacy-unbound'), (1, 'stolen-session')");
         // A session that has since expired registered 'stolen-session'.
         $pdo->exec("INSERT INTO trip_refresh_tokens (id, user_id, token_hash, expires_at)
