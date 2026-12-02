@@ -13,6 +13,8 @@
 #   updates   install pending security updates of rsyslog
 #   ssh       no SSH TCP/agent forwarding; root's unused authorized_keys moved aside
 #   firewall  ports 80/443 only from Cloudflare (ranges from cloudflare-origin-only.conf)
+#   proc      PHP-FPM workers (production and staging pools) cannot see other users'
+#             processes in /proc; needs a PHP-FPM restart (a few seconds of 502s)
 #
 # Every step backs up what it changes to /etc/splyto-hardening-backups/<time>/, checks
 # the result (nginx -t, php-fpm -t, sshd -t, a request through splyto.eu) and puts the
@@ -26,13 +28,13 @@ STEPS=()
 for arg in "$@"; do
   case "$arg" in
     --apply) APPLY=1 ;;
-    tls|php|locks|updates|ssh|firewall) STEPS+=("$arg") ;;
-    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+    tls|php|locks|updates|ssh|firewall|proc) STEPS+=("$arg") ;;
+    -h|--help) sed -n '2,22p' "$0"; exit 0 ;;
     *) echo "Unknown argument: $arg" >&2; exit 1 ;;
   esac
 done
 if [[ ${#STEPS[@]} -eq 0 ]]; then
-  STEPS=(tls php locks updates ssh firewall)
+  STEPS=(tls php locks updates ssh firewall proc)
 fi
 if [[ $EUID -ne 0 ]]; then
   echo "Run with sudo." >&2
@@ -202,6 +204,38 @@ step_firewall() {
   else
     ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null
     echo "   FAILED: the site did not answer; ports 80/443 opened to everyone again" >&2; return 1
+  fi
+}
+
+# Without this, code in the staging PHP pool could read the command lines of root's
+# jobs from /proc (healthcheck URLs, arguments). ProtectProc applies to this service
+# only; a global hidepid mount would also hide processes from systemd-logind and polkit.
+fpm_proc_hidden() {
+  local pid
+  pid=$(cat /run/php/php8.3-fpm.pid 2>/dev/null) || return 1
+  grep -Eq ' /proc .*hidepid=(invisible|2)' "/proc/$pid/mountinfo"
+}
+
+step_proc() {
+  local dir=/etc/systemd/system/php8.3-fpm.service.d
+  local conf=$dir/splyto-protect-proc.conf
+  echo "== proc: $conf"
+  if [[ -f "$conf" ]] && fpm_proc_hidden; then
+    echo "   already in place"; return
+  fi
+  echo "   new: [Service] ProtectProc=invisible, then systemctl restart php8.3-fpm"
+  [[ $APPLY -eq 1 ]] || return 0
+  [[ -f "$conf" ]] && backup "$conf"
+  install -d -o root -g root -m 0755 "$dir"
+  printf '# Splyto: PHP workers cannot see processes of other users.\n[Service]\nProtectProc=invisible\n' > "$conf"
+  chmod 0644 "$conf"
+  systemctl daemon-reload
+  if php-fpm8.3 -t 2>/dev/null && systemctl restart php8.3-fpm && sleep 3 && site_ok && fpm_proc_hidden; then
+    echo "   done"
+  else
+    if [[ -f "$BACKUPS/$(basename "$conf")" ]]; then cp -a "$BACKUPS/$(basename "$conf")" "$conf"; else rm -f "$conf"; fi
+    systemctl daemon-reload; systemctl restart php8.3-fpm
+    echo "   FAILED: previous PHP-FPM service settings restored" >&2; return 1
   fi
 }
 

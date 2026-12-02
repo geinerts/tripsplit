@@ -201,13 +201,72 @@ function trip_report_html(array $report, array $s, string $locale, bool $detaile
 HTML;
 }
 
+/**
+ * True when $dir is a real directory (not a symlink) owned by $euid and closed to
+ * group and others, so no other local user (the staging PHP pool shares /tmp) can
+ * plant files or links in it.
+ */
+function trip_report_dir_is_private(string $dir, int $euid): bool
+{
+    clearstatcache(true, $dir);
+    $stat = @lstat($dir);
+    if ($stat === false || ($stat['mode'] & 0170000) !== 0040000) {
+        return false;
+    }
+    return $stat['uid'] === $euid && ($stat['mode'] & 0077) === 0;
+}
+
+/**
+ * dompdf's font cache and temp directory. The per-user directory in the temp folder
+ * is used only when it is private to this user. If anyone else created that name
+ * first, this render gets a fresh random directory instead (returned as [path, true]
+ * so the caller removes it): a planted directory can neither feed dompdf files nor
+ * stop PDF exports.
+ *
+ * @return array{0: string, 1: bool}
+ */
+function trip_report_pdf_work_dir(?string $base = null, ?int $euid = null): array
+{
+    $base = rtrim($base ?? sys_get_temp_dir(), '/');
+    $euid ??= function_exists('posix_geteuid') ? posix_geteuid() : null;
+    if ($euid !== null) {
+        $shared = $base . '/splyto-dompdf-' . $euid;
+        @mkdir($shared, 0700);
+        if (trip_report_dir_is_private($shared, $euid)) {
+            return [$shared, false];
+        }
+    }
+    for ($attempt = 0; $attempt < 3; $attempt++) {
+        $fresh = $base . '/splyto-dompdf-' . bin2hex(random_bytes(12));
+        // mkdir fails when the name exists, so this is always a directory we created.
+        if (@mkdir($fresh, 0700)) {
+            return [$fresh, true];
+        }
+    }
+    throw new RuntimeException('PDF working directory is unavailable.');
+}
+
+/** Removes a one-off work directory made by trip_report_pdf_work_dir(). */
+function trip_report_remove_work_dir(string $dir): void
+{
+    foreach (scandir($dir) ?: [] as $entry) {
+        if ($entry === '.' || $entry === '..') {
+            continue;
+        }
+        $path = $dir . '/' . $entry;
+        if (is_dir($path) && !is_link($path)) {
+            trip_report_remove_work_dir($path);
+        } else {
+            @unlink($path);
+        }
+    }
+    @rmdir($dir);
+}
+
 function trip_report_render_pdf(string $html): string
 {
     require_once __DIR__ . '/../dompdf/packages/autoload.php';
-    $work = sys_get_temp_dir() . '/splyto-dompdf-' . (function_exists('posix_geteuid') ? posix_geteuid() : 'app');
-    if (!is_dir($work) && !@mkdir($work, 0700, true) && !is_dir($work)) {
-        throw new RuntimeException('PDF working directory is unavailable.');
-    }
+    [$work, $oneOff] = trip_report_pdf_work_dir();
     $options = new \Dompdf\Options();
     $options->setIsRemoteEnabled(false);
     $options->setIsPhpEnabled(false);
@@ -216,7 +275,7 @@ function trip_report_render_pdf(string $html): string
     $options->setDefaultFont('DejaVu Sans');
     $options->setFontCache($work);
     $options->setTempDir($work);
-    $options->setLogOutputFile($work . '/dompdf.log');
+    // No dompdf log file: it is only for debugging layouts.
 
     // Third-party deprecation notices must not reach API responses or the worker's output.
     $previous = error_reporting(error_reporting() & ~E_DEPRECATED & ~E_USER_DEPRECATED);
@@ -228,6 +287,9 @@ function trip_report_render_pdf(string $html): string
         return (string) $dompdf->output();
     } finally {
         error_reporting($previous);
+        if ($oneOff) {
+            trip_report_remove_work_dir($work);
+        }
     }
 }
 

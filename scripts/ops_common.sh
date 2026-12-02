@@ -95,6 +95,20 @@ send_alert_now() {
   return 0
 }
 
+# Pings a secret URL (a healthcheck ping, for example) without putting it on the
+# command line: the URL goes to curl on stdin, so other local users cannot read it
+# from the process list. Backslashes and double quotes are escaped for curl's config
+# syntax. Never fails the caller.
+curl_secret_url() {
+  local url="$1"
+  shift
+  [[ -n "$url" ]] || return 0
+  url="${url//\\/\\\\}"
+  url="${url//\"/\\\"}"
+  printf 'url = "%s"\n' "$url" | curl -K - "$@" || true
+  return 0
+}
+
 # Root-only state for alert cooldowns and open incidents. Not /tmp: anyone on the
 # host could create these names there and silence the alerts.
 ops_alert_state_dir() {
