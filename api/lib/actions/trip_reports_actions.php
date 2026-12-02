@@ -3,6 +3,9 @@ declare(strict_types=1);
 
 // Above this many expenses the detailed PDF export answers with a CSV suggestion.
 const TRIP_EXPORT_PDF_MAX_EXPENSES = 3000;
+// The PDF also grows with each expense's share list, so the number of expense
+// participant rows is capped too (3000 expenses x 10 people).
+const TRIP_EXPORT_PDF_MAX_SHARE_ROWS = 30000;
 
 require_once __DIR__ . '/../helpers/helper_trip_report.php';
 require_once __DIR__ . '/../helpers/helper_trip_report_render.php';
@@ -53,14 +56,22 @@ function trip_export_action(): void
     }
     enforce_rate_limit($pdo, 'trip_export_user', (string) ((int) $me['id']), 20, 900);
 
+    // The detailed PDF lists every expense with its shares and is drawn inside the
+    // request: check its size before loading anything, and draw one at a time per
+    // account so parallel requests cannot hold every PHP worker.
+    if ($format === 'pdf') {
+        if (trip_export_pdf_too_large($pdo, (int) $trip['id'])) {
+            json_out(['ok' => false, 'code' => 'trip_too_large_for_pdf',
+                'error' => 'This trip has too many expenses for a PDF. Export a CSV instead.'], 409);
+        }
+        if (!trip_export_pdf_lock($pdo, (int) $me['id'])) {
+            json_out(['ok' => false, 'error' => 'Too many requests. Try again later.'], 429);
+        }
+    }
+
     $report = trip_report_load($pdo, (int) $trip['id'], (int) $me['id']);
     if ($report === null) {
         json_out(['ok' => false, 'error' => 'Trip not found.'], 404);
-    }
-    // The detailed PDF lists every expense and is drawn inside the request.
-    if ($format === 'pdf' && (int) $report['expense_count'] > TRIP_EXPORT_PDF_MAX_EXPENSES) {
-        json_out(['ok' => false, 'code' => 'trip_too_large_for_pdf',
-            'error' => 'This trip has too many expenses for a PDF. Export a CSV instead.'], 409);
     }
     $requested = trim((string) ($_GET['locale'] ?? ''));
     $locale = $requested !== '' ? normalize_push_locale_code($requested) : trip_report_user_locale($pdo, (int) $me['id']);
@@ -80,6 +91,34 @@ function trip_export_action(): void
         'mime_type' => $format === 'pdf' ? 'application/pdf' : 'text/csv',
         'content_base64' => base64_encode($content),
     ]);
+}
+
+function trip_export_pdf_too_large(PDO $pdo, int $tripId): bool
+{
+    $expenses = $pdo->prepare('SELECT COUNT(*) FROM ' . table_name('expenses') . ' WHERE trip_id = :id');
+    $expenses->execute(['id' => $tripId]);
+    if ((int) $expenses->fetchColumn() > TRIP_EXPORT_PDF_MAX_EXPENSES) {
+        return true;
+    }
+    $shares = $pdo->prepare('SELECT COUNT(*) FROM ' . table_name('expense_participants') . ' p JOIN '
+        . table_name('expenses') . ' e ON e.id = p.expense_id WHERE e.trip_id = :id');
+    $shares->execute(['id' => $tripId]);
+    return (int) $shares->fetchColumn() > TRIP_EXPORT_PDF_MAX_SHARE_ROWS;
+}
+
+/**
+ * One detailed PDF at a time per account. A MySQL named lock is held by this request's
+ * connection and released when the request ends, also after an error or a timeout.
+ * Other databases (the test suite) have no named locks and are not limited.
+ */
+function trip_export_pdf_lock(PDO $pdo, int $userId): bool
+{
+    if ($pdo->getAttribute(PDO::ATTR_DRIVER_NAME) !== 'mysql') {
+        return true;
+    }
+    $stmt = $pdo->prepare('SELECT GET_LOCK(:name, 0)');
+    $stmt->execute(['name' => 'splyto_trip_pdf_' . $userId]);
+    return (int) $stmt->fetchColumn() === 1;
 }
 
 function travel_year_summary_action(?int $now = null): void

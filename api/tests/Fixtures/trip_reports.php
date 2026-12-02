@@ -211,6 +211,19 @@ invitation_expect($export['status'] === 200 && $export['body']['mime_type'] === 
 invitation_expect(str_starts_with((string) base64_decode($export['body']['content_base64']), '%PDF-'), 'Output is a PDF');
 $pdo->exec('UPDATE trip_trips SET status = "archived" WHERE id = 10');
 invitation_expect(invitation_call('trip_export_action', 4)['status'] === 200, 'Archived trip PDF remains available');
+// Too many share rows for a detailed PDF: refused before anything is loaded; CSV still works.
+$firstExpense = (int) $pdo->query('SELECT MIN(id) FROM trip_expenses WHERE trip_id = 10')->fetchColumn();
+$pdo->beginTransaction();
+$share = $pdo->prepare('INSERT INTO trip_expense_participants (expense_id, user_id) VALUES (:e, :u)');
+for ($i = 0; $i <= TRIP_EXPORT_PDF_MAX_SHARE_ROWS; $i++) {
+    $share->execute(['e' => $firstExpense, 'u' => 100000 + $i]);
+}
+$pdo->commit();
+$tooLarge = invitation_call('trip_export_action', 4);
+invitation_expect($tooLarge['status'] === 409 && $tooLarge['body']['code'] === 'trip_too_large_for_pdf',
+    'A PDF with too many share rows is refused');
+$pdo->exec('DELETE FROM trip_expense_participants WHERE user_id >= 100000');
+invitation_expect(invitation_call('trip_export_action', 4)['status'] === 200, 'The PDF works again below the share limit');
 $detailed = trip_report_html(trip_report_load($pdo, 10, 4), trip_report_strings('en'), 'en', true);
 invitation_expect(str_contains($detailed, '=SUM(A1) dinner') && str_contains($detailed, '&lt;b&gt;lesson'), 'Detailed report lists escaped expenses');
 invitation_expect(str_contains($detailed, 'All expenses') && !str_contains($detailed, '<b>lesson'), 'Detailed report has its section');

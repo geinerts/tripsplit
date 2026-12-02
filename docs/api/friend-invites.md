@@ -29,6 +29,17 @@ from that sender answers `409 {"ok":false,"error":"Invite already sent."}` and s
 no notification. Cancelling your own invite does not block you. Rows closed before
 this change have no `closed_by` and are not blocked.
 
+## Notifications per sender (approved 2 December 2026)
+
+Cancelling your own invite does not block you, so a sender could cancel and send again
+in a loop and push a notification to the same person every minute; the person never
+saw a pending invite to refuse. Now one sender causes at most 3 `friend_invite_received`
+notifications (in-app and push) to one person per UTC day
+(`FRIEND_INVITE_NOTIFICATIONS_PER_PAIR_PER_DAY`, `friend_invite_notify_pair` in the
+request limiter). Beyond that the invite is still stored and shown as pending, and the
+answer is unchanged (`200`, `status: "pending"`); only the notification is left out.
+Accepting an invite (`friend_invite_accepted`) is not counted.
+
 ## Data
 
 Migration `sql/migrations/2026-11-30-friend-invite-guards.sql` adds

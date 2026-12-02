@@ -194,3 +194,21 @@ names or notes don't render in the PDF. The CSV keeps them.
   request. Above 3000 expenses it answers
   `409 {"ok":false,"code":"trip_too_large_for_pdf","error":"This trip has too many expenses for a PDF. Export a CSV instead."}`.
   CSV export has no such limit.
+
+## PDF load limits (approved 2 December 2026)
+
+The detailed PDF grows with expenses times people (each row lists every share), and
+Dompdf draws it inside the request, so a few parallel requests could hold every PHP
+worker. Two limits now apply to `trip_export` with `format=pdf` only:
+
+- Size is checked with two counts before anything is loaded: more than 3000 expenses,
+  or more than 30000 expense share rows (`TRIP_EXPORT_PDF_MAX_SHARE_ROWS`, for example
+  3000 expenses x 10 people), answers the same
+  `409 {"ok":false,"code":"trip_too_large_for_pdf",...}` as before. The app already
+  shows that message; no app change.
+- One detailed PDF is drawn at a time per account (a MySQL named lock held for the
+  request). A second PDF request from the same account while one is being drawn answers
+  `429 {"ok":false,"error":"Too many requests. Try again later."}`, the shared
+  rate-limit answer. The lock ends with the request, also after an error or timeout.
+
+CSV export is unchanged.
