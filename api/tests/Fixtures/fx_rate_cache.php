@@ -45,5 +45,33 @@ $out['read_after_budget'] = convert_expense_amount_to_target_currency_cents(1000
 try { fetch_historical_fx_rate('USD', 'EUR', '2025-01-01'); } catch (RuntimeException $error) {
     $out['failed_memo'] = $error->getMessage();
 }
+
+// Today's rates and failures are shared between requests through trip_fx_rate_recent.
+$pdo->exec('CREATE TABLE trip_fx_rate_recent (rate_date DATE, from_currency CHAR(3), to_currency CHAR(3),
+    rate DECIMAL(24,10) NULL, fetched_at DATETIME, PRIMARY KEY (rate_date, from_currency, to_currency))');
+$today = gmdate('Y-m-d');
+$now = gmdate('Y-m-d H:i:s');
+$old = gmdate('Y-m-d H:i:s', time() - 7200);
+$recent = $pdo->prepare('INSERT INTO trip_fx_rate_recent VALUES (:d, :f, :t, :r, :at)');
+$recent->execute(['d' => $today, 'f' => 'USD', 't' => 'GBP', 'r' => 0.8, 'at' => $now]);
+$recent->execute(['d' => $today, 'f' => 'USD', 't' => 'JPY', 'r' => 150, 'at' => $old]);
+$recent->execute(['d' => $today, 'f' => 'USD', 't' => 'CHF', 'r' => null, 'at' => $now]);
+$recent->execute(['d' => $today, 'f' => 'USD', 't' => 'SEK', 'r' => null, 'at' => $now]);
+// The read budget is used up above, so these answers come without a provider call.
+$out['recent_today'] = fetch_historical_fx_rate('USD', 'GBP', $today, true);
+$out['recent_future'] = fetch_historical_fx_rate('USD', 'GBP', '9999-12-31', true);
+try { fetch_historical_fx_rate('USD', 'CHF', $today, true); } catch (RuntimeException $error) {
+    $out['recent_failure_read'] = $error->getMessage();
+}
+// A write asks the provider again despite a remembered failure.
+try { fetch_historical_fx_rate('USD', 'SEK', $today); } catch (RuntimeException $error) {
+    $out['recent_failure_write_asked_provider'] = $error->getMessage() !== 'FX rate is unavailable.';
+}
+// A stale rate is not used; the failed new lookup is remembered as a failure.
+try { fetch_historical_fx_rate('USD', 'JPY', $today); } catch (RuntimeException $error) {
+    $out['stale_refetched'] = true;
+}
+$out['stale_now_failure'] = $pdo->query("SELECT rate IS NULL FROM trip_fx_rate_recent WHERE to_currency = 'JPY'")
+    ->fetchColumn() == 1;
 $out['seconds'] = round(microtime(true) - $started, 2);
 echo json_encode($out, JSON_THROW_ON_ERROR);

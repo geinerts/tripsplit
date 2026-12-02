@@ -22,5 +22,11 @@ final class FxRateCacheTest extends TestCase
         self::assertTrue($r['budget_reached']);
         self::assertNull($r['read_after_budget']);
         self::assertSame('FX rate is unavailable.', $r['failed_memo']);
+        self::assertSame(0.8, $r['recent_today']);
+        self::assertSame(0.8, $r['recent_future']);
+        self::assertSame('FX rate is unavailable.', $r['recent_failure_read']);
+        self::assertTrue($r['recent_failure_write_asked_provider']);
+        self::assertTrue($r['stale_refetched']);
+        self::assertTrue($r['stale_now_failure']);
     }
 }

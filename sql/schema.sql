@@ -774,6 +774,16 @@ CREATE TABLE IF NOT EXISTS trip_fx_rate_cache (
   PRIMARY KEY (rate_date, from_currency, to_currency)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS trip_fx_rate_recent (
+  rate_date DATE NOT NULL,
+  from_currency CHAR(3) NOT NULL,
+  to_currency CHAR(3) NOT NULL,
+  rate DECIMAL(24,10) NULL,
+  fetched_at DATETIME NOT NULL,
+  PRIMARY KEY (rate_date, from_currency, to_currency),
+  KEY idx_trip_fx_rate_recent_fetched (fetched_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Feature flags (docs/api/feature-flags.md).
 
 CREATE TABLE IF NOT EXISTS trip_feature_flags (

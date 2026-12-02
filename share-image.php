@@ -16,24 +16,33 @@ $type = strtolower(trim((string) ($_GET['type'] ?? '')));
 
 // Drawing a card costs real CPU and memory (QR code, decoding a trip photo, PNG
 // encoding), and anyone can ask for one. Over the per-IP limit, or if the limiter is
-// unavailable, send the ready-made picture instead of drawing (docs/api/share-preview-delivery.md).
+// unavailable, send the ready-made picture instead of drawing. The limit covers every
+// type, and links with no card of their own get the ready-made picture as well
+// (docs/api/share-preview-delivery.md).
 const SHARE_IMAGE_RENDER_IP_MAX = 60;
 const SHARE_IMAGE_RENDER_WINDOW_SEC = 60;
-if ($type === 'friend' || $type === 'trip' || $type === 'invite') {
+
+function share_image_send_static(): never
+{
+    header('Content-Type: image/jpeg');
+    header('Cache-Control: public, max-age=60');
+    header('X-Content-Type-Options: nosniff');
+    readfile(__DIR__ . '/site/images/share/splyto-share-v2.jpg');
+    exit;
+}
+
+if (!in_array($type, ['friend', 'trip', 'invite', 'quick_split'], true)) {
+    share_image_send_static();
+}
+$mayRender = false;
+try {
+    $mayRender = rate_limit_try(db(), 'share_image_render', client_ip_address(),
+        SHARE_IMAGE_RENDER_IP_MAX, SHARE_IMAGE_RENDER_WINDOW_SEC);
+} catch (Throwable $error) {
     $mayRender = false;
-    try {
-        $mayRender = rate_limit_try(db(), 'share_image_render', client_ip_address(),
-            SHARE_IMAGE_RENDER_IP_MAX, SHARE_IMAGE_RENDER_WINDOW_SEC);
-    } catch (Throwable $error) {
-        $mayRender = false;
-    }
-    if (!$mayRender) {
-        header('Content-Type: image/jpeg');
-        header('Cache-Control: public, max-age=60');
-        header('X-Content-Type-Options: nosniff');
-        readfile(__DIR__ . '/site/images/share/splyto-share-v2.jpg');
-        exit;
-    }
+}
+if (!$mayRender) {
+    share_image_send_static();
 }
 
 if ($type === 'friend') {
@@ -78,7 +87,7 @@ if ($type === 'quick_split') {
         error_log('Quick split share image failed.');
     }
     if ($bill === null) {
-        share_output_image(share_render_fallback_card('Splyto', 'Split bills with friends.'), 60, 'jpeg');
+        share_image_send_static();
     }
     $language = 'en';
     $money = static fn (int $cents): string => splyto_split_money($cents, $bill['currency_code'], $language);
@@ -95,4 +104,4 @@ if ($type === 'quick_split') {
     ]), 0, 'jpeg');
 }
 
-share_output_png(share_render_fallback_card('Splyto', 'Open the link in the app.'), 60);
+share_image_send_static();

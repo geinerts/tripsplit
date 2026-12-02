@@ -57,6 +57,11 @@ limit, or when the limiter is unavailable, it answers with the ready-made
 `site/images/share/splyto-share-v2.jpg` (1200 x 630, cached 60 s) instead of drawing.
 Quick split cards keep their own view limit. Card URLs and query fields are unchanged.
 
+Since 2 December 2026 the drawing limit covers quick split cards too, and nothing is
+drawn without it: an unknown or missing `type`, and a quick split whose code is invalid,
+stopped or over its view limit, get the ready-made picture instead of a drawn fallback
+card. Before this, those paths drew a card on every request with no limit.
+
 ## Friend card without words (1 December 2026)
 
 Chat apps show the page title ("Add <name> on Splyto") under the image, so "Add me on" in

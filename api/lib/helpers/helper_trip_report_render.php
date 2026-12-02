@@ -231,9 +231,21 @@ function trip_report_render_pdf(string $html): string
     }
 }
 
+/**
+ * Keeps member-written text from becoming a spreadsheet formula. The file uses `;`, but
+ * Excel splits a .csv on the system list separator (`,` in many locales), so a formula
+ * sign after a comma, semicolon, tab or line break would start a cell too. An apostrophe
+ * goes before each such sign, quotes and spaces in between included.
+ */
 function trip_report_csv_text(string $value): string
 {
-    return $value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true) ? "'" . $value : $value;
+    if ($value === '') {
+        return $value;
+    }
+    if (in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+        $value = "'" . $value;
+    }
+    return (string) preg_replace('/([,;\t\r\n][\s"]*)(?=[=+\-@])/', "$1'", $value);
 }
 
 /** One row per expense and one share column per person; UTF-8 with BOM and `;` for Excel. */
