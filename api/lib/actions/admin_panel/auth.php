@@ -267,7 +267,8 @@ function admin_panel_session_check_action(): void
 }
 
 // ── TOTP Setup ────────────────────────────────────────────────────────────────
-// Enrolment (no 2FA yet) works from the password-only login session. Replacing an
+// Enrolment (no 2FA yet) works from the password-only login session, only within
+// 24 hours of account creation or a 2FA reset (totp_enroll_until). Replacing an
 // authenticator needs a verified session, the password and a current code.
 // There is no way to turn 2FA off from the panel; recovery is scripts/admin_totp.php.
 

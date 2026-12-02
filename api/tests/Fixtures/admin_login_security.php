@@ -39,7 +39,7 @@ $pdo = new AdminLoginSQLite('sqlite::memory:', null, null, [
 // NOCASE stands in for the MySQL utf8mb4_unicode_ci column (case-insensitive).
 $pdo->exec('CREATE TABLE trip_admin_users (id INTEGER PRIMARY KEY, username TEXT COLLATE NOCASE UNIQUE,
     email TEXT, password_hash TEXT, role TEXT, is_active INTEGER DEFAULT 1, totp_enabled INTEGER DEFAULT 0,
-    totp_secret TEXT, totp_pending_secret TEXT, totp_pending_created_at TEXT, totp_last_counter INTEGER,
+    totp_secret TEXT, totp_pending_secret TEXT, totp_pending_created_at TEXT, totp_last_counter INTEGER, totp_enroll_until TEXT,
     last_login_at TEXT, failed_login_count INTEGER NOT NULL DEFAULT 0, locked_until TEXT)');
 $pdo->exec('CREATE TABLE trip_admin_sessions (token TEXT PRIMARY KEY, admin_user_id INTEGER, ip_address TEXT,
     user_agent TEXT, is_2fa_verified INTEGER DEFAULT 0, expires_at TEXT,

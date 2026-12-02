@@ -18,16 +18,19 @@ and makes 2FA mandatory for every admin account. Not deployed by this change.
 
 | Step | Requirement | Effect |
 | --- | --- | --- |
-| Enrol (no 2FA yet) | Login session + password | New secret stored as **pending** only |
+| Enrol (no 2FA yet) | Login session + password, within 24 h of account creation or 2FA reset (`totp_enroll_until`, since 2026-12-02) | New secret stored as **pending** only; outside the window `403 2fa_enrollment_closed` |
 | Replace (2FA on) | Verified session + password + current code | New secret stored as pending; old one keeps working |
 | Confirm | Code from the pending secret, within 10 minutes | Pending becomes active, every other session of this admin is deleted, this session is verified, audit `admin.totp.enable` / `admin.totp.replace` |
-| Lost authenticator | Superadmin edits another admin ("Reset 2FA"), or operator CLI | 2FA removed, all sessions of that admin deleted; next login must enrol |
+| Lost authenticator | Superadmin edits another admin ("Reset 2FA"), or operator CLI | 2FA removed, all sessions of that admin deleted, 24-hour enrolment window opened; next login must enrol |
 
 A superadmin changing another admin's password or deactivating them also signs
 that admin out everywhere. Setup and confirm are rate limited per IP and per admin.
 
 Known limits: enrolment for an account that has no 2FA yet is protected by the
-password only, so enrol right after deploy. No email is sent when 2FA changes
+password only, so it is allowed only within 24 hours of account creation or a 2FA
+reset (2026-12-02). Before, a guessed password for any admin who had not enrolled
+was enough to enrol the attacker's authenticator and get a full session. An admin
+who misses the window asks a superadmin, or the operator CLI, to reset 2FA. No email is sent when 2FA changes
 (the audit log records it). Sessions are not rotated to a new cookie on verification.
 
 ## Encryption key rotation

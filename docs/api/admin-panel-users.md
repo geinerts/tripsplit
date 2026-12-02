@@ -63,3 +63,26 @@ history remains under "Deleted User". The audit entry keeps the nickname and
 reason, not the email.
 
 Errors: `400` missing `user_id` or `reason`, `404` unknown user, `409` already deleted.
+
+## `admin_panel_setup_totp` and `admin_panel_confirm_totp` (enrolment window, 2026-12-02)
+
+First enrolment (an admin without 2FA) is allowed only within 24 hours after the
+admin account is created or its 2FA is reset (by a superadmin, "Reset 2FA", or by
+`scripts/admin_totp.php reset`). The window is stored in `trip_admin_users.totp_enroll_until`.
+Outside the window both actions answer:
+
+```
+403 {"ok": false, "code": "2fa_enrollment_closed",
+     "error": "The time to set up two-factor authentication has passed. Ask a superadmin to reset 2FA for your account."}
+```
+
+This is checked before the password, so a closed window tells nothing about the password.
+Replacing an existing authenticator is unchanged and has no window. Login and
+`admin_panel_session_check` are unchanged (`requires_2fa_enrollment` stays true), so the
+panel still shows the enrolment card and displays the error from the server.
+
+Rollout: apply `sql/migrations/2026-12-02-admin-totp-enroll-window.sql` **before** deploying
+the backend. The 2FA login check reads the new column, so deploying the code first
+breaks admin login. Existing admins start with the window closed (NULL). An existing
+admin who has not enrolled yet needs `scripts/admin_totp.php reset --username=NAME --apply`
+(or a superadmin's "Reset 2FA"), which opens a new 24-hour window.
