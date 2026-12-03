@@ -63,16 +63,14 @@ for svc in nginx mysql php8.3-fpm fail2ban; do
 done
 values+=(--value "services_down=$(IFS=,; printf '%s' "${down[*]}")")
 
-total_updates=0
-security_updates=0
+# Each pending update goes to the message builder as its apt line, so the digest can say
+# in plain words what would be updated (MySQL, PHP, kernel...) and whether it is a
+# security fix. The empty --update= keeps "no updates" distinct from "not measured".
+updates=(--update=)
 while IFS= read -r line; do
   [[ -z "$line" ]] && continue
-  total_updates=$((total_updates + 1))
-  if [[ "$line" == *"-security"* ]]; then
-    security_updates=$((security_updates + 1))
-  fi
+  updates+=("--update=${line}")
 done < <(apt list --upgradable 2>/dev/null | tail -n +2)
-values+=(--value "total_updates=${total_updates}" --value "security_updates=${security_updates}")
 values+=(--value "reboot_required=$([[ -f /var/run/reboot-required ]] && echo yes || echo no)")
 
 # The automation that refreshes apt lists and installs security updates must itself be
@@ -96,7 +94,7 @@ ssh_failures="$(journalctl -u ssh --since '24 hours ago' --no-pager 2>/dev/null 
   | grep -c -E 'Invalid user|Failed password|authenticating user' || true)"
 values+=(--value "ssh_failures=$(int_or_default "$ssh_failures" 0)")
 
-MESSAGE="$(python3 "$SCRIPT_DIR/ops_digest_message.py" "${values[@]}")"
+MESSAGE="$(python3 "$SCRIPT_DIR/ops_digest_message.py" "${values[@]}" "${updates[@]}")"
 
 if [[ "$MODE" == "--print" ]]; then
   printf '%s\n' "$MESSAGE"

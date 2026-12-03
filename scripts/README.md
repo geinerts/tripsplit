@@ -40,6 +40,10 @@ Alerts (Telegram only, in Latvian; since 2026-11-30):
   `ops_digest_message.py`): verdict on the first line, then API/push/services/jobs,
   backups, disk/RAM/load, SSH attempts, fail2ban bans, HTTP 429s, TLS days, updates and
   receipt AI use, and "Jārīkojas" with what to do. `--print` shows it without sending.
+  Pending updates are listed in plain Latvian by kind of software (MySQL, PHP, nginx,
+  Linux kernel, OpenSSL…, the rest as "Citas sistēmas pakotnes"), with 🔒 for security
+  fixes, a new version number where it means something, and whether installing it restarts
+  a service or needs a reboot. The names live in `PACKAGE_GROUPS` in `ops_digest_message.py`.
   Updates, a needed restart and stopped services appear only here; `monitor_system_updates.sh`
   only writes its log.
 - MySQL passwords go to the client in a defaults file on a pipe (`mysql_with_password`).
