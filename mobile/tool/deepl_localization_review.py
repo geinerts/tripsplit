@@ -20,10 +20,12 @@ from build_localization_review import CATALOGS, NAMES, ROOT, cell, flags
 OUTPUT = ROOT / 'output/localization-review/deepl'
 TARGETS = {code: code.upper() for code in NAMES if code != 'en'}
 TARGETS['pt'] = 'PT-PT'
-# Address form that dominates each catalog. German and Portuguese catalogs mix
-# both forms, so DeepL keeps its default there.
-FORMALITY = {'es': 'prefer_less', 'it': 'prefer_less', 'pl': 'prefer_less',
-             'nl': 'prefer_less', 'fr': 'prefer_more', 'ru': 'prefer_more'}
+# Address form of each catalog (owner decision, 3 December 2026: informal in
+# de, pt and cs; formal in fr, ru and uk). DeepL has no formality option for
+# cs and uk, so those use its default.
+FORMALITY = {'de': 'prefer_less', 'es': 'prefer_less', 'it': 'prefer_less',
+             'pl': 'prefer_less', 'nl': 'prefer_less', 'pt': 'prefer_less',
+             'fr': 'prefer_more', 'ru': 'prefer_more'}
 KEYS = [
     'paymentShareDetailsConsent', 'confirmReceivedAction', 'summaryYouOwe',
     'workspacePaymentSToMarkAsSentToConfirmAsReceived', 'analyticsYouGetBack',
