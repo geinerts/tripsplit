@@ -20,9 +20,15 @@ fixes are locally tested but not yet deployed; see
 - Cloudflare IP allowlist blocks direct origin access with HTTP 403.
 - Admin API routes are restricted to the dedicated HTTPS admin virtual host;
   cookie-authenticated POST requests additionally require the same origin.
-- Cloudflare Access coverage still needs independent policy verification. On
-  2026-10-25, an unauthenticated request from the VPS received the ops login page
-  (HTTP 200). This does not distinguish a bypass rule from missing Access coverage.
+- Cloudflare Access protects the whole `ops.splyto.eu` host (checked 2026-12-04).
+  One self-hosted Access application covers the host with no path, with a single
+  Allow policy for named admin email addresses (no domain or "Everyone" rules, no
+  Bypass) and One-time PIN login, 24-hour session. Without an Access session,
+  `/`, `/admin2/`, `/admin/` and the admin API all answer 302 to the Access login;
+  the public `splyto.eu` API is unaffected. The Access application had been deleted
+  earlier, which left the admin login page public (HTTP 200) until it was re-created
+  that day. Check after any Cloudflare change: a 200 from `ops.splyto.eu` without
+  an Access session means Access is off.
 - Legacy `X-Admin-Key` API actions are not routable.
 - Admin session cookies are Secure, HttpOnly and SameSite=Strict.
 - Only SHA-256 hashes of admin session tokens are stored in MySQL.

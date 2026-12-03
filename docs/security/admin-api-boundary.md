@@ -55,9 +55,10 @@ Mandatory admin 2FA, safe factor replacement and recovery were implemented on
 2026-11-12; see [admin MFA](admin-mfa.md). Until that is deployed and enrolled,
 the boundary does not make password-only admin access equivalent to MFA.
 
-Cloudflare Access policies were not inspected in its dashboard. A VPS-originated
-request to the ops site returned HTTP 200, so enforcement for all clients is not
-established. Origin IP allowlisting still trusts Cloudflare generally, not a
+Cloudflare Access was re-created and checked on 2026-12-04; see
+[security baseline](security-baseline.md). The application still does not treat
+Cloudflare headers as proof of Access, so Access is an outer layer in front of the
+admin password and 2FA, not a replacement. Origin IP allowlisting still trusts Cloudflare generally, not a
 cryptographically authenticated request from this specific zone. AOP/Tunnel is a
 separate step.
 
