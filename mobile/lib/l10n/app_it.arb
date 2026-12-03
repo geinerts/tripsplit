@@ -2160,7 +2160,7 @@
   "tripReportYouPaid": "Hai pagato",
   "tripReportYourShare": "La tua quota",
   "tripReportYourBalance": "Il tuo saldo",
-  "tripReportYourSettlements": "I tuoi saldi",
+  "tripReportYourSettlements": "I tuoi pagamenti di saldo",
   "tripReportYouPay": "Paghi {arg1}",
   "tripReportPaysYou": "{arg1} ti paga",
   "tripReportStatus": "Stato",

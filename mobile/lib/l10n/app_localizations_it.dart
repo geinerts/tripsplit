@@ -5342,7 +5342,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tripReportYourBalance => 'Il tuo saldo';
 
   @override
-  String get tripReportYourSettlements => 'I tuoi saldi';
+  String get tripReportYourSettlements => 'I tuoi pagamenti di saldo';
 
   @override
   String tripReportYouPay(Object arg1) {

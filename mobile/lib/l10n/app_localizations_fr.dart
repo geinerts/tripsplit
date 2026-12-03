@@ -4796,7 +4796,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get expenseTypeOptional => 'facultatif';
 
   @override
-  String get expenseTypeNoneFood => 'Repas simple';
+  String get expenseTypeNoneFood => 'Repas sans précision';
 
   @override
   String get expenseTypeNoneTransport => 'Transport simple';

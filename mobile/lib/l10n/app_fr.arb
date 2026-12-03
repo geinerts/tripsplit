@@ -1944,7 +1944,7 @@
   "expenseTypeTitleFood": "Type de repas",
   "expenseTypeTitleTransport": "Type de transport",
   "expenseTypeOptional": "facultatif",
-  "expenseTypeNoneFood": "Repas simple",
+  "expenseTypeNoneFood": "Repas sans précision",
   "expenseTypeNoneTransport": "Transport simple",
   "expenseTypeCustom": "Type personnalisé…",
   "expenseTypeCustomHint": "Votre type",

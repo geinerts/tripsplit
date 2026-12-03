@@ -5342,7 +5342,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tripReportYourBalance => 'Saldosi';
 
   @override
-  String get tripReportYourSettlements => 'Sinun tilityksesi';
+  String get tripReportYourSettlements => 'Maksujen selvitys';
 
   @override
   String tripReportYouPay(Object arg1) {

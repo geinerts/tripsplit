@@ -5359,7 +5359,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tripReportExpenses => 'Wydatki';
 
   @override
-  String get tripReportYouPaid => 'Zapłacono przez Ciebie';
+  String get tripReportYouPaid => 'Zapłaciłeś(-aś)';
 
   @override
   String get tripReportYourShare => 'Twój udział';

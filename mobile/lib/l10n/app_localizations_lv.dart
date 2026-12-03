@@ -5816,14 +5816,14 @@ class AppLocalizationsLv extends AppLocalizations {
   String get analyticsNoType => 'Bez tipa';
 
   @override
-  String get memberStillToSettle => 'Vēl jānokārto';
+  String get memberStillToSettle => 'Vēl jānorēķinās';
 
   @override
   String get memberSettlePaysYou => 'Maksā tev';
 
   @override
   String memberSettlePaysName(String name) {
-    return 'Maksā dalībniekam $name';
+    return 'Jāmaksā: $name';
   }
 
   @override
@@ -5831,7 +5831,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String memberSettleReceivesFromName(String name) {
-    return 'Saņem no dalībnieka $name';
+    return 'Saņem no: $name';
   }
 
   @override

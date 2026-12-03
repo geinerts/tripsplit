@@ -1,6 +1,7 @@
 # Changed translations, 2–3 December 2026
 
-Generated from `reviews.json`. Rows marked ⚑ need a native speaker's decision;
+Generated from `reviews.json`. Rows marked ⚑ were native-speaker questions; the
+owner decided them on 3 December (see the report; 7 changed again since);
 rows marked (Google) were found by the Google back-translation on 3 December.
 
 ## German (de)

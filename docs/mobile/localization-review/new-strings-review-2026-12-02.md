@@ -154,24 +154,29 @@ Meaning errors fixed in the same rows:
   "inscrito" (= registered), `analyticsLargestShares` "As minhas" (= my),
   `shellTripAlreadyInListOpened` "Abrimos-a".
 
-## Needs a native speaker's decision
+## Native-speaker questions: owner decisions (3 December)
 
-Marked `native_check: true` in the ledger and ⚑ in the change list.
+The 14 rows that were marked `native_check` were decided by the owner on
+3 December. The flag is cleared in the ledger, and the 7 changed rows were
+back-translated with Google.
 
-| Locale | Key | Current | Question |
+| Locale | Key | Before | Now |
 | --- | --- | --- | --- |
-| lv | `memberSettlePaysName` | Maksā dalībniekam {name} | New wording; the old "Maksā {name}" read as "{name} pays". Is the appositive natural? |
-| lv | `memberSettleReceivesFromName` | Saņem no dalībnieka {name} | Same pattern. |
-| lv | `memberStillToSettle` | Vēl jānokārto | Kept; would "Vēl jānorēķinās" be clearer? |
-| fr | `settleStepReady` | Tous prêts | Changed from "Prêts", which reads as "loans" next to "Payer". Is "Tous prêts" natural in the step bar? |
-| fr | `expenseTypeNoneFood` | Repas simple | Kept; may read as "a simple meal" instead of "no specific type". |
-| it | `tripReportYourSettlements` | I tuoi saldi | Kept; "saldi" also means balances. |
-| it | `expenseReceiptChip` | Scontrino | Kept; the catalog uses both "scontrino" and "ricevuta". |
-| pl | `tripReportYouPaid` | Zapłacono przez Ciebie | Kept; passive voice reads stiff in a report column. |
-| fi | `tripReportYourSettlements` | Sinun tilityksesi | Kept; "maksujen selvitys" may read better. |
-| ru | `homeSolo` | Соло | Changed from "Один" (reads as "alone, masculine"). |
-| ru | `quickSplitLabel`, `quickSplitsTitle`, `notificationQuickSplitAddedTitle` | Быстрое разделение | Is this the term native users expect? |
-| ru | `paymentShareDetailsConsent` | … с участником {arg1} | Consent text; the meaning is unchanged, only the grammar. |
+| lv | `memberSettlePaysName` | Maksā dalībniekam {name} | **Jāmaksā: {name}** |
+| lv | `memberSettleReceivesFromName` | Saņem no dalībnieka {name} | **Saņem no: {name}** |
+| lv | `memberStillToSettle` | Vēl jānokārto | **Vēl jānorēķinās** |
+| fr | `expenseTypeNoneFood` | Repas simple | **Repas sans précision** |
+| it | `tripReportYourSettlements` | I tuoi saldi | **I tuoi pagamenti di saldo** |
+| pl | `tripReportYouPaid` | Zapłacono przez Ciebie | **Zapłaciłeś(-aś)** |
+| fi | `tripReportYourSettlements` | Sinun tilityksesi | **Maksujen selvitys** |
+| fr | `settleStepReady` | Tous prêts | kept |
+| it | `expenseReceiptChip` | Scontrino | kept (glossary term) |
+| ru | `homeSolo` | Соло | kept |
+| ru | `quickSplitLabel`, `quickSplitsTitle`, `notificationQuickSplitAddedTitle` | Быстрое разделение / Быстрые разделения | kept |
+| ru | `paymentShareDetailsConsent` | … с участником {arg1} | kept |
+
+The owner is not a native speaker of fr, it, pl, fi or ru; these decisions
+follow the proposals in this report, not a native read.
 
 ## Values identical to English
 
@@ -213,6 +218,10 @@ language. This is a false positive: the plural label intentionally does not show
    key) or stop the exporter from deleting keys it does not own.
 8. `workspaceExpense` and fi `analyticsTrips` use a singular where a plural
    reads better in several languages.
+9. Unused keys with wrong translations: `workspaceYouAreCurrentlySettledInThisTrip`
+   reads as "registered for this trip" in fr, it, pl, nl, sv, da, nb, fi and uk,
+   and `youShouldPay` has a stray full stop in several languages. No Dart code
+   uses either key, so users do not see them; remove them or fix them.
 
 ## Verification
 
@@ -221,8 +230,9 @@ language. This is a false positive: the plural label intentionally does not show
 - `flutter gen-l10n` (Flutter 3.50.1): regenerated.
 - `export_push_locales.py`: regenerated; push catalogs changed for cs, fi, fr, ru
   and uk, trip report catalog for lv; on 3 December push catalogs for cs, de and
-  pt and the trip report catalog for cs (`your_personal` restored by hand each
-  time). **Not deployed.**
+  pt and the trip report catalog for cs, and after the owner decisions the trip report
+  catalogs for fi, it and pl (`your_personal` restored by hand each time).
+  **Not deployed.**
 - `flutter analyze --no-pub` (3.50.1): 0 errors, 0 warnings; 153 info notices,
   all existing deprecations (for example `GlobalMaterialLocalizations` →
   `material_ui`, postponed).

@@ -392039,19 +392039,18 @@
     "locale": "fr",
     "key": "settleStepReady",
     "source": "Ready",
-    "before": "Prêts",
+    "before": "Tous prêts",
     "translation": "Tous prêts",
     "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
       "Google Cloud Translation back-translation of the current wording, compared with the English source",
-      "contextual AI review of rows where the back-translation differed in meaning"
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "Step label next to \"Payer\": a bare \"Prêts\" reads as \"loans\" in a money flow (back-translated as \"Loans\").",
-    "native_check": true,
+    "method": "contextual_ai_review",
+    "note": "Owner decision on the native-check question (3 December 2026): keep \"Tous prêts\" (\"Prêts\" alone read as \"loans\").",
     "previous_reviews": [
       {
         "locale": "fr",
@@ -392068,6 +392067,24 @@
         "status": "ai_reviewed",
         "method": "contextual_ai_review",
         "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
+      },
+      {
+        "locale": "fr",
+        "key": "settleStepReady",
+        "source": "Ready",
+        "before": "Prêts",
+        "translation": "Tous prêts",
+        "date": "2026-12-03",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source",
+          "contextual AI review of rows where the back-translation differed in meaning"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "Step label next to \"Payer\": a bare \"Prêts\" reads as \"loans\" in a money flow (back-translated as \"Loans\").",
+        "native_check": true
       }
     ]
   },
@@ -392654,18 +392671,37 @@
     "key": "expenseTypeNoneFood",
     "source": "Just food",
     "before": "Repas simple",
-    "translation": "Repas simple",
-    "date": "2026-12-02",
+    "translation": "Repas sans précision",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "kept; \"simple\" may read as \"a simple meal\" instead of \"no specific type\" Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_revision",
+    "note": "Owner decision on the native-check question (3 December 2026): \"Repas simple\" read as \"a simple meal\"; the option means food without a more specific type.",
+    "previous_reviews": [
+      {
+        "locale": "fr",
+        "key": "expenseTypeNoneFood",
+        "source": "Just food",
+        "before": "Repas simple",
+        "translation": "Repas simple",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "kept; \"simple\" may read as \"a simple meal\" instead of \"no specific type\" Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "fr:expenseTypeNoneTransport": {
     "locale": "fr",
@@ -397960,17 +397996,36 @@
     "source": "Receipt",
     "before": "Scontrino",
     "translation": "Scontrino",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
-    "note": "kept; the catalog uses both \"scontrino\" and \"ricevuta\" for receipt Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "note": "Owner decision on the native-check question (3 December 2026): keep \"Scontrino\", the glossary term; the scontrino/ricevuta mix stays a follow-up.",
+    "previous_reviews": [
+      {
+        "locale": "it",
+        "key": "expenseReceiptChip",
+        "source": "Receipt",
+        "before": "Scontrino",
+        "translation": "Scontrino",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "kept; the catalog uses both \"scontrino\" and \"ricevuta\" for receipt Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "it:expenseTypeRestaurant": {
     "locale": "it",
@@ -398861,18 +398916,37 @@
     "key": "tripReportYourSettlements",
     "source": "Your settlements",
     "before": "I tuoi saldi",
-    "translation": "I tuoi saldi",
-    "date": "2026-12-02",
+    "translation": "I tuoi pagamenti di saldo",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "kept; \"saldi\" also means balances, \"pagamenti da saldare\" may be clearer Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_revision",
+    "note": "Owner decision on the native-check question (3 December 2026): \"saldi\" also means balances, and the report has a separate balance row (\"Il tuo saldo\").",
+    "previous_reviews": [
+      {
+        "locale": "it",
+        "key": "tripReportYourSettlements",
+        "source": "Your settlements",
+        "before": "I tuoi saldi",
+        "translation": "I tuoi saldi",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "kept; \"saldi\" also means balances, \"pagamenti da saldare\" may be clearer Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "it:tripReportYouPay": {
     "locale": "it",
@@ -410111,18 +410185,37 @@
     "key": "tripReportYouPaid",
     "source": "You paid",
     "before": "Zapłacono przez Ciebie",
-    "translation": "Zapłacono przez Ciebie",
-    "date": "2026-12-02",
+    "translation": "Zapłaciłeś(-aś)",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "kept; passive voice reads stiff in a report column Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_revision",
+    "note": "Owner decision on the native-check question (3 December 2026): the passive \"Zapłacono przez Ciebie\" read stiff in a report column.",
+    "previous_reviews": [
+      {
+        "locale": "pl",
+        "key": "tripReportYouPaid",
+        "source": "You paid",
+        "before": "Zapłacono przez Ciebie",
+        "translation": "Zapłacono przez Ciebie",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "kept; passive voice reads stiff in a report column Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "pl:tripReportYourShare": {
     "locale": "pl",
@@ -438128,18 +438221,37 @@
     "key": "tripReportYourSettlements",
     "source": "Your settlements",
     "before": "Sinun tilityksesi",
-    "translation": "Sinun tilityksesi",
-    "date": "2026-12-02",
+    "translation": "Maksujen selvitys",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "kept; \"tilitys\" is accepted but \"maksujen selvitys\" may read better Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_revision",
+    "note": "Owner decision on the native-check question (3 December 2026): \"Sinun tilityksesi\" read as accounting statements; the section lists who pays whom.",
+    "previous_reviews": [
+      {
+        "locale": "fi",
+        "key": "tripReportYourSettlements",
+        "source": "Your settlements",
+        "before": "Sinun tilityksesi",
+        "translation": "Sinun tilityksesi",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "kept; \"tilitys\" is accepted but \"maksujen selvitys\" may read better Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "fi:tripReportYouPay": {
     "locale": "fi",
@@ -457564,18 +457676,37 @@
     "key": "memberStillToSettle",
     "source": "Still to settle",
     "before": "Vēl jānokārto",
-    "translation": "Vēl jānokārto",
-    "date": "2026-12-02",
+    "translation": "Vēl jānorēķinās",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "kept; \"Vēl jānorēķinās\" may be clearer Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_revision",
+    "note": "Owner decision on the native-check question (3 December 2026): \"Vēl jānorēķinās\" is clearer than \"Vēl jānokārto\".",
+    "previous_reviews": [
+      {
+        "locale": "lv",
+        "key": "memberStillToSettle",
+        "source": "Still to settle",
+        "before": "Vēl jānokārto",
+        "translation": "Vēl jānokārto",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "kept; \"Vēl jānorēķinās\" may be clearer Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "lv:memberSettlePaysYou": {
     "locale": "lv",
@@ -457598,19 +457729,38 @@
     "locale": "lv",
     "key": "memberSettlePaysName",
     "source": "Pays {name}",
-    "before": "Maksā {name}",
-    "translation": "Maksā dalībniekam {name}",
-    "date": "2026-12-02",
+    "before": "Maksā dalībniekam {name}",
+    "translation": "Jāmaksā: {name}",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "a name cannot be declined; the appositive noun carries the case; \"Maksā {name}\" read as \"{name} pays\" Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "note": "Owner decision on the native-check question (3 December 2026): \"Jāmaksā: {name}\". The colon avoids declining the name; the old \"Maksā {name}\" read as \"{name} pays\".",
+    "previous_reviews": [
+      {
+        "locale": "lv",
+        "key": "memberSettlePaysName",
+        "source": "Pays {name}",
+        "before": "Maksā {name}",
+        "translation": "Maksā dalībniekam {name}",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "a name cannot be declined; the appositive noun carries the case; \"Maksā {name}\" read as \"{name} pays\" Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "lv:memberSettleReceivesFromYou": {
     "locale": "lv",
@@ -457633,19 +457783,38 @@
     "locale": "lv",
     "key": "memberSettleReceivesFromName",
     "source": "Receives from {name}",
-    "before": "Saņem no {name}",
-    "translation": "Saņem no dalībnieka {name}",
-    "date": "2026-12-02",
+    "before": "Saņem no dalībnieka {name}",
+    "translation": "Saņem no: {name}",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "a name cannot be declined; the appositive noun carries the case Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "note": "Owner decision on the native-check question (3 December 2026): \"Saņem no: {name}\", same pattern as memberSettlePaysName.",
+    "previous_reviews": [
+      {
+        "locale": "lv",
+        "key": "memberSettleReceivesFromName",
+        "source": "Receives from {name}",
+        "before": "Saņem no {name}",
+        "translation": "Saņem no dalībnieka {name}",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "a name cannot be declined; the appositive noun carries the case Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "lv:activityEventTripGuestAdded": {
     "locale": "lv",
@@ -457957,19 +458126,38 @@
     "locale": "ru",
     "key": "homeSolo",
     "source": "Solo",
-    "before": "Один",
+    "before": "Соло",
     "translation": "Соло",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "\"Один\" reads as \"alone (masculine)\"; the badge marks a solo trip. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_review",
+    "note": "Owner decision on the native-check question (3 December 2026): keep \"Соло\".",
+    "previous_reviews": [
+      {
+        "locale": "ru",
+        "key": "homeSolo",
+        "source": "Solo",
+        "before": "Один",
+        "translation": "Соло",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "\"Один\" reads as \"alone (masculine)\"; the badge marks a solo trip. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "ru:homePeople": {
     "locale": "ru",
@@ -458162,19 +458350,38 @@
     "locale": "ru",
     "key": "paymentShareDetailsConsent",
     "source": "Share my saved payment details with {arg1}",
-    "before": "Поделиться моими платёжными реквизитами с {arg1}",
+    "before": "Поделиться моими платёжными реквизитами с участником {arg1}",
     "translation": "Поделиться моими платёжными реквизитами с участником {arg1}",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "Appositive noun keeps the name grammatical after \"с\"; consent scope unchanged. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_review",
+    "note": "Owner decision on the native-check question (3 December 2026): keep; meaning unchanged, only the grammar after the preposition.",
+    "previous_reviews": [
+      {
+        "locale": "ru",
+        "key": "paymentShareDetailsConsent",
+        "source": "Share my saved payment details with {arg1}",
+        "before": "Поделиться моими платёжными реквизитами с {arg1}",
+        "translation": "Поделиться моими платёжными реквизитами с участником {arg1}",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "Appositive noun keeps the name grammatical after \"с\"; consent scope unchanged. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "ru:paymentShareDetailsScope": {
     "locale": "ru",
@@ -463195,19 +463402,38 @@
     "locale": "ru",
     "key": "notificationQuickSplitAddedTitle",
     "source": "Quick split",
-    "before": "Быстрый раздел",
+    "before": "Быстрое разделение",
     "translation": "Быстрое разделение",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "\"Быстрый раздел\" means \"quick section\"; Quick split is splitting one bill. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_review",
+    "note": "Owner decision on the native-check question (3 December 2026): keep the quick split term.",
+    "previous_reviews": [
+      {
+        "locale": "ru",
+        "key": "notificationQuickSplitAddedTitle",
+        "source": "Quick split",
+        "before": "Быстрый раздел",
+        "translation": "Быстрое разделение",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "\"Быстрый раздел\" means \"quick section\"; Quick split is splitting one bill. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "ru:notificationQuickSplitAddedBodyWithNote": {
     "locale": "ru",
@@ -466767,19 +466993,38 @@
     "locale": "ru",
     "key": "quickSplitsTitle",
     "source": "Quick splits",
-    "before": "Быстрые разделы",
+    "before": "Быстрые разделения",
     "translation": "Быстрые разделения",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "Quick split term (\"раздел\" = section). Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_review",
+    "note": "Owner decision on the native-check question (3 December 2026): keep the quick split term.",
+    "previous_reviews": [
+      {
+        "locale": "ru",
+        "key": "quickSplitsTitle",
+        "source": "Quick splits",
+        "before": "Быстрые разделы",
+        "translation": "Быстрые разделения",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "Quick split term (\"раздел\" = section). Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "ru:homeYourQuickSplits": {
     "locale": "ru",
@@ -466802,19 +467047,38 @@
     "locale": "ru",
     "key": "quickSplitLabel",
     "source": "Quick split",
-    "before": "Быстрый раздел",
+    "before": "Быстрое разделение",
     "translation": "Быстрое разделение",
-    "date": "2026-12-02",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the current wording, compared with the English source",
+      "owner decision on the native-check question (3 December 2026)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "Quick split term (\"раздел\" = section). Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
-    "native_check": true
+    "method": "contextual_ai_review",
+    "note": "Owner decision on the native-check question (3 December 2026): keep the quick split term \"Быстрое разделение\".",
+    "previous_reviews": [
+      {
+        "locale": "ru",
+        "key": "quickSplitLabel",
+        "source": "Quick split",
+        "before": "Быстрый раздел",
+        "translation": "Быстрое разделение",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "Quick split term (\"раздел\" = section). Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+        "native_check": true
+      }
+    ]
   },
   "ru:quickSplitTargetHint": {
     "locale": "ru",

@@ -2160,7 +2160,7 @@
   "tripReportYouPaid": "Sinä maksoit",
   "tripReportYourShare": "Sinun osuutesi",
   "tripReportYourBalance": "Saldosi",
-  "tripReportYourSettlements": "Sinun tilityksesi",
+  "tripReportYourSettlements": "Maksujen selvitys",
   "tripReportYouPay": "Maksat: {arg1}",
   "tripReportPaysYou": "{arg1} maksaa sinulle",
   "tripReportStatus": "Tila",
