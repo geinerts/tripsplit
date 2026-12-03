@@ -70,45 +70,10 @@
       "count": {}
     }
   },
-  "@breakdownConfirmedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownPendingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSentCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSuggestedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@createdByLine": {
     "placeholders": {
       "creator": {},
       "date": {}
-    }
-  },
-  "@currentEmailLabel": {
-    "placeholders": {
-      "email": {}
-    }
-  },
-  "@directlyExplainedByExpenses": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@exactAmountWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@exactSplitMustMatchTotal": {
@@ -116,65 +81,14 @@
       "amount": {}
     }
   },
-  "@expenseIdDate": {
-    "placeholders": {
-      "date": {},
-      "id": {}
-    }
-  },
-  "@expenseImpactLine": {
-    "placeholders": {
-      "date": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
-  "@expenseWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
   "@expensesCount": {
     "placeholders": {
       "count": {}
     }
   },
-  "@forParticipants": {
-    "placeholders": {
-      "participants": {}
-    }
-  },
-  "@fromDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@fromToLine": {
-    "placeholders": {
-      "from": {},
-      "to": {}
-    }
-  },
-  "@helloUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@memberToPaySummary": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {},
-      "waiting": {}
-    }
-  },
   "@moreCount": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@noExpensesByUserYet": {
-    "placeholders": {
-      "name": {}
     }
   },
   "@noteMustBeMaxChars": {
@@ -192,20 +106,9 @@
       "count": {}
     }
   },
-  "@paidOwesLine": {
-    "placeholders": {
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@payerName": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@percentWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@pickedCycleCompleted": {
@@ -238,11 +141,6 @@
       "count": {}
     }
   },
-  "@queuedCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@randomCycleDrawLeft": {
     "placeholders": {
       "cycleNo": {},
@@ -250,85 +148,14 @@
       "remaining": {}
     }
   },
-  "@selectedFileLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementConfirmedProgress": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {}
-    }
-  },
-  "@settlementCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@settlementImpactWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@sharesWithValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitLabelValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitModeEqual": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeExact": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModePercent": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeShares": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@statusWithValue": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "@suggestedTransferRows": {
     "placeholders": {
       "count": {}
     }
   },
-  "@toDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@tripCreated": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@tripStatusWithValue": {
-    "placeholders": {
-      "status": {}
     }
   },
   "@tripWithId": {
@@ -341,49 +168,16 @@
       "count": {}
     }
   },
-  "@userIdLabel": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@userPaidOwesNetLine": {
-    "placeholders": {
-      "net": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@userWithId": {
     "placeholders": {
       "id": {}
     }
   },
-  "@whoOwesWhatWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@youShouldPay": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@youShouldReceive": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "accountSectionTitle": "Account",
   "activeStatus": "Actief",
-  "activeTripPlural": "actieve reizen",
-  "activeTripSingle": "actieve reis",
   "activeTrips": "Actieve reizen",
-  "activitiesComingSoon": "Het gedeelte ‘Activiteiten’ volgt binnenkort.",
   "addAction": "Toevoegen",
   "addExpenseTitle": "Uitgave toevoegen",
   "addExpensesAction": "Uitgaven toevoegen",
-  "addMembersAction": "Leden toevoegen",
-  "addTripMembersTitle": "Nodig reisdeelnemers uit",
   "addedMembersCount": "{count, plural, one{{count} uitnodiging verstuurd} other{{count} uitnodigingen verstuurd}}.",
   "tripInvitationDeclined": "Uitnodiging voor de reis afgewezen.",
   "tripInviteAction": "Uitnodigen",
@@ -392,42 +186,27 @@
   "tripInvitationRevoke": "Uitnodiging annuleren",
   "tripInvitationRevokeFailed": "Uitnodiging kon niet worden geannuleerd. Probeer het opnieuw.",
   "tripInvitationBody": "Je bent uitgenodigd voor een reis. Open de uitnodiging om te reageren.",
-  "allCaughtUp": "Alles bijgewerkt",
   "allFilter": "Alle",
-  "allMembersLabel": "Alle leden",
-  "allPaymentsConfirmed": "Alle betalingen worden bevestigd.",
   "allTrips": "Alle reizen",
-  "amountHint": "12.50",
   "amountLabel": "Bedrag",
   "amountMustBeGreaterThanZero": "Het bedrag moet groter zijn dan 0.",
   "appearance": "Uiterlijk",
   "archivedStatus": "Gearchiveerd",
   "authSubtitleLogin": "Deel reiskosten met vrienden",
   "authSubtitleRegister": "Maak een account aan en begin met het splitsen van reizen",
-  "breakdownConfirmedCount": "bevestigd: {count}",
-  "breakdownPendingCount": "in behandeling: {count}",
-  "breakdownSentCount": "verzonden: {count}",
-  "breakdownSuggestedCount": "voorgesteld: {count}",
   "cancelAction": "Annuleren",
-  "changeEmailWithPasswordHelper": "Voer je wachtwoord in om je e-mailadres te wijzigen.",
   "chooseReceiptFile": "Kies een ontvangstbewijsbestand",
   "completeAccountSetupDescription": "Stel je e-mailadres en wachtwoord in om je account aan te maken.",
   "completeAccountSetupTitle": "Voltooi de accountinstellingen",
   "confirmReceivedAction": "Ontvangst bevestigen",
   "confirmedAllSettlementsArchived": "Alle afrekeningen bevestigd. Reis gearchiveerd.",
   "confirmedAsReceived": "Ontvangst bevestigd.",
-  "confirmedLabel": "Bevestigd",
   "couldNotOpenReceiptLink": "De link naar de ontvangstbevestiging kon niet worden geopend.",
   "createAction": "Aanmaken",
-  "createFirstTripHint": "Maak je eerste reis aan om aan de slag te gaan.",
   "createNewTripTitle": "Maak een nieuwe reis aan",
   "createTripAction": "Reis aanmaken",
-  "createTripFirst": "Maak eerst een reis aan.",
   "createdByLine": "{date}  -  Aangemaakt door {creator}",
-  "creatorMustFinishTripFirst": "De reisorganisator moet de reis afronden om de afrekening te kunnen bevestigen.",
-  "currentEmailLabel": "Huidige e-mail: {email}",
   "currentReceiptAttached": "Het huidige ontvangstbewijs is bijgevoegd.",
-  "dateFormatHint": "YYYY-MM-DD",
   "dateLabel": "Datum",
   "dateMustMatchFormat": "De datum moet in de notatie YYYY-MM-DD worden opgegeven.",
   "dateUnknown": "Datum onbekend",
@@ -436,7 +215,6 @@
   "deleteExpenseTitle": "Uitgave verwijderen",
   "editExpenseConfirmTitle": "Wijzigingen in uitgaven opslaan?",
   "editExpenseConfirmText": "Hierdoor worden de saldi voor iedereen in de reis bijgewerkt.",
-  "directlyExplainedByExpenses": "Direct uitgelegd aan de hand van uitgaven: {amount}",
   "doneStatus": "Klaar",
   "editAction": "Bewerken",
   "editExpenseTitle": "Uitgaven bewerken",
@@ -447,16 +225,10 @@
   "enterValidExactAmounts": "Voer voor alle deelnemers geldige, exacte bedragen in.",
   "enterValidPercentages": "Voer geldige percentages in voor alle deelnemers.",
   "equalSplitLabel": "Gelijk verdelen",
-  "exactAmountWithValue": "Nauwkeurig: {value}",
   "exactAmountsLabel": "Exacte bedragen",
   "exactSplitMustMatchTotal": "De exacte verdeling moet in totaal {amount} opleveren.",
   "expenseAdded": "Kosten toegevoegd.",
-  "expenseBreakdownSubtitle": "Hoe dit lid door elke uitgave wordt beïnvloed.",
-  "expenseBreakdownTitle": "Uitsplitsing van uitgaven",
   "expenseDeleted": "Uitgave verwijderd.",
-  "expenseIdDate": "Uitgave #{id}  -  {date}",
-  "expenseImpactLine": "{date}  -  Betaald {paid}  -  Schuldig {owes}",
-  "expenseReactionsTitle": "Reacties",
   "expenseCommentsTitle": "Opmerkingen",
   "expenseNoComments": "Nog geen reacties.",
   "expenseAddCommentHint": "Voeg een opmerking toe...",
@@ -465,12 +237,9 @@
   "expenseMentionMembersLabel": "Reisleden om te noemen",
   "expenseDeleteCommentTitle": "Reactie verwijderen?",
   "expenseUpdated": "Uitgaven bijgewerkt.",
-  "expenseWithId": "Uitgave #{id}",
   "expensesCount": "{count, plural, one{{count} uitgave} other{{count} uitgaven}}",
   "expensesLabel": "Onkosten",
   "failedToCreateTrip": "Het aanmaken van de reis is mislukt.",
-  "failedToLoadUsersDirectory": "Het laden van de gebruikerslijst is mislukt.",
-  "filterSettlementByMemberSubtitle": "Filter afrekeningen op deelnemer",
   "finishSoloTripConfirmationText": "Deze reis afronden en naar je archief verplaatsen? Je uitgaven blijven beschikbaar om in te zien.",
   "soloTripArchived": "Reis voltooid en gearchiveerd.",
   "finishTripSyncPending": "Synchroniseer je nog niet opgeslagen wijzigingen voordat je deze reis afrondt.",
@@ -478,34 +247,23 @@
   "finishTripConfirmationText": "Deze reis afronden en de afrekening starten?",
   "finishTripStartSettlementsAction": "Afrekeningen afronden en starten",
   "finishTripTitle": "Reis beëindigen",
-  "forParticipants": "Voor: {participants}",
   "forgotPassword": "Wachtwoord vergeten?",
   "profileSetPassword": "Wachtwoord instellen",
   "profileManagePassword": "Wachtwoord instellen of wijzigen",
   "profilePasswordByEmail": "Wachtwoord instellen via e-mail",
   "passwordEmailBackToProfile": "Terug naar profiel",
-  "forgotPasswordSubtitle": "Voer je e-mailadres in en we sturen je een link om je wachtwoord opnieuw in te stellen.",
   "forgotPasswordSuccessMessage": "Als er een account met dit e-mailadres bestaat, hebben we een link voor het opnieuw instellen van het wachtwoord verzonden.",
   "passwordResetSentTitle": "Controleer je inbox",
   "passwordResetSentHint": "De link is 1 uur geldig. Zie je de e-mail niet, kijk dan in je spammap.",
   "forgotPasswordTitle": "Wachtwoord opnieuw instellen",
-  "friendsProgressSubtitle": "Elk lid en de status van zijn of haar bevestiging.",
-  "friendsProgressTitle": "Vrienden vorderen",
-  "friendsSectionComingSoon": "De sectie ‘Vrienden’ komt binnenkort beschikbaar.",
-  "fromDirection": "Van {name}",
-  "fromToLine": "{from} tot {to}",
   "generateTurnAction": "Volgende persoon loten",
   "hasAccountQuestion": "Heb je al een account?",
-  "helloUser": "Hallo, {name}!",
   "iSentAction": "Ik heb verzonden",
   "invalidEmailFormat": "Ongeldig e-mailformaat.",
   "languageAction": "Taal",
   "languageEnglish": "Engels",
-  "languageLatvian": "Lets",
-  "languageSpanish": "Spaans",
   "languageSystem": "Systeem",
   "languageSystemSubtitle": "Apparaattaal gebruiken",
-  "leaveEmptyKeepPasswordHelper": "Laat leeg om het huidige wachtwoord te behouden.",
   "logInButton": "Inloggen",
   "logOutButton": "Uitloggen",
   "logoutFromDeviceQuestion": "Uitloggen op dit apparaat?",
@@ -523,56 +281,26 @@
   "settlementMarkedNotReceived": "Gemarkeerd als niet ontvangen.",
   "confirmSettlementReceivedConfirmTitle": "Bevestiging ontvangen?",
   "confirmSettlementReceivedConfirmText": "Bevestig pas nadat het geld op je rekening zichtbaar is. Deze handeling kan de afwikkeling voltooien.",
-  "memberSummariesSubtitle": "Huidige saldi voor beide partijen.",
-  "memberSummariesTitle": "Overzichten van leden",
-  "memberToPaySummary": "Om te betalen {total}  -  bevestigd {confirmed}  -  in afwachting {waiting}",
-  "membersImpactSubtitle": "Geschatte financiële impact per deelnemer.",
-  "membersImpactTitle": "Invloed van leden",
-  "membersIncludedInExpense": "Inbegrepen leden",
   "membersLabel": "Leden",
   "moreCount": "+ {count} meer",
-  "myFilter": "Mijn",
-  "myImpactTitle": "Mijn impact",
-  "firstNameHint": "Je voornaam",
-  "firstNameLabel": "Voornaam",
-  "firstNameLengthValidation": "De voornaam moet 2-64 tekens lang zijn.",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Volledige naam",
   "fullNameValidation": "Voer voor- en achternaam in (minimaal 2 tekens per naam).",
-  "lastNameHint": "Je achternaam",
-  "lastNameLabel": "Achternaam",
-  "lastNameLengthValidation": "De achternaam moet uit 2 tot 64 tekens bestaan.",
-  "nameHint": "Je naam",
-  "nameLabel": "Naam",
-  "nameLengthValidation": "De naam moet uit minimaal 2 tekens bestaan.",
   "navActivities": "Statistieken",
-  "navAddTrip": "Reis toevoegen",
   "navBalances": "Saldi",
   "navExpenses": "Uitgaven",
   "navFriends": "Vrienden",
   "navHome": "Home",
   "navProfile": "Profiel",
-  "navRandom": "Willekeurig",
-  "netLabel": "Nettosaldo",
   "newPasswordLabel": "Nieuw wachtwoord",
-  "nicknameHint": "Hoe vrienden je zullen zien",
-  "nicknameLabel": "Bijnaam",
-  "nicknameLengthValidation": "Een bijnaam moet uit minimaal 2 tekens bestaan.",
   "noAccountQuestion": "Nog geen account?",
   "noBalancesYet": "Er zijn nog geen saldi.",
   "noChangesToSave": "Geen wijzigingen om op te slaan.",
-  "noDirectExpenseLink": "Er is geen directe link voor een enkele uitgave gevonden. Deze afrekening wordt berekend op basis van het volledige reissaldo.",
-  "noExpenseImpactForMember": "Geen financiële gevolgen voor dit lid.",
-  "noExpensesByUserYet": "{name} heeft nog geen uitgaven.",
   "noExpensesYet": "Nog geen uitgaven.",
-  "noExtraUsersToAdd": "Er hoeven geen extra gebruikers te worden toegevoegd.",
   "noInternetDeleteQueued": "Geen internet. Uit wachtrij verwijderd.",
   "noInternetExpenseQueued": "Geen internet. Uitgave in de wachtrij geplaatst.",
   "noInternetUpdateQueued": "Geen internet. Update in de wachtrij.",
-  "noMatchingRows": "Geen overeenkomende rijen.",
-  "noMembersFound": "Er zijn geen leden gevonden.",
   "noNewMembersAdded": "Deze personen zijn al lid of hebben uitstaande uitnodigingen.",
-  "noNotePlaceholder": "Geen opmerking",
   "notificationsToday": "Vandaag",
   "notificationsEmptyBody": "Updates over reizen, uitgaven en vrienden verschijnen hier.",
   "notificationsCached": "Offline — weergeven van opgeslagen meldingen.",
@@ -596,21 +324,10 @@
   },
   "notificationsUnread": "Ongelezen",
   "noNotificationsYet": "Nog geen meldingen.",
-  "noParticipantData": "Geen deelnemersgegevens.",
-  "noParticipantsSelected": "Er zijn geen deelnemers geselecteerd.",
-  "noPaymentRowsInTrip": "Geen betalingsregels in deze reis.",
-  "noPaymentsNeeded": "Er zijn geen betalingen nodig.",
   "noPicksYet": "Nog geen selecties.",
-  "noSettlementActivityForMember": "Geen afrekeningsactiviteit voor dit lid.",
-  "noSettlementRowsYet": "Nog geen afrekeningsregels.",
   "noSettlements": "Geen verrekeningen",
-  "noTransferNeededForFilter": "Geen overboeking nodig voor het geselecteerde filter.",
-  "noTransferRowsToShow": "Er zijn geen overboekingsregels om weer te geven.",
   "noTripDataLoaded": "Er zijn geen reisgegevens geladen.",
-  "noTripsYet": "Nog geen reizen.",
-  "noUsersFoundYet": "Er zijn nog geen gebruikers gevonden.",
   "notSetValue": "Niet ingesteld",
-  "notYetConfirmedTitle": "Nog niet bevestigd",
   "noteHint": "Diner, taxi, kaartjes...",
   "noteLabel": "Opmerking",
   "noteMustBeMaxChars": "De notitie mag maximaal {max} tekens bevatten.",
@@ -633,9 +350,6 @@
   "notificationFriendInviteAcceptedTitle": "Uitnodiging geaccepteerd",
   "notificationFriendInviteAcceptedBody": "{name} heeft je vriendschapsverzoek geaccepteerd.",
   "notificationFriendInviteAcceptedBodyGeneric": "Je uitnodiging is geaccepteerd.",
-  "notificationFriendInviteRejectedTitle": "Uitnodiging afgewezen",
-  "notificationFriendInviteRejectedBody": "{name} heeft je vriendschapsverzoek afgewezen.",
-  "notificationFriendInviteRejectedBodyGeneric": "Je uitnodiging aan een vriend is afgewezen.",
   "notificationTripAddedTitle": "Toegevoegd aan reis",
   "notificationTripAddedBody": "{name} heeft je toegevoegd aan de reis \"{trip}\".",
   "notificationTripAddedBodyNoActor": "Je bent toegevoegd aan de reis \"{trip}\".",
@@ -685,34 +399,21 @@
   "offlineQueuePendingChanges": "Offlinewachtrij: {count, plural, one{{count} wijziging in behandeling} other{{count} wijzigingen in behandeling}}",
   "syncAllSynced": "Alles gesynchroniseerd",
   "syncChangesWaiting": "{count} wachten op synchronisatie",
-  "syncFailedTapToRetry": "Synchronisatie mislukt, tik om het opnieuw te proberen",
   "offlineQueueStatus": "Offline wachtrij",
   "offlineStatus": "Offline",
   "onlineStatus": "Online",
   "onlyCreatorCanFinishTrip": "Alleen de reisorganisator kan de reis beëindigen.",
   "openLabel": "Open",
   "openReceiptAction": "Bon openen",
-  "openSettlements": "Verrekeningen openen",
-  "overviewTitle": "Overzicht",
-  "owesLabel": "Verschuldigd",
   "paidByLabel": "Betaald door",
   "paidLabel": "Betaald",
-  "paidOwesLine": "Betaald {paid} -  Schuldig {owes}",
-  "participantsEmptyMeansAll": "Deelnemers (leeg = alle leden)",
-  "participantsTitle": "Deelnemers",
   "passwordLabel": "Wachtwoord",
-  "passwordComplexityHelper": "Gebruik ten minste 1 hoofdletter, 1 cijfer en 1 symbool.",
   "passwordComplexityValidation": "Het wachtwoord moet 1 hoofdletter, 1 cijfer en 1 symbool bevatten.",
   "passwordMinLength": "Het wachtwoord moet uit minimaal 8 tekens bestaan.",
   "passwordMinLengthShort": "Het wachtwoord moet uit minimaal 6 tekens bestaan.",
-  "passwordResetComingSoon": "Wachtwoord opnieuw instellen volgt binnenkort.",
   "passwordsDoNotMatch": "De wachtwoorden komen niet overeen.",
   "payerName": "{name} (betaler)",
-  "pendingLabel": "In afwachting",
-  "pendingPaymentsSubtitle": "Betalingen wachten nog op volledige bevestiging.",
   "percentLabel": "Procent",
-  "percentSplitMustBe100": "Het percentage van de verdeling moet in totaal precies 100% bedragen.",
-  "percentWithValue": "{value}",
   "percentagesLabel": "Percentages",
   "pickAtLeastOneParticipant": "Kies ten minste één deelnemer.",
   "pickMembersGenerateTurn": "Kies deelnemers en loot de volgende persoon.",
@@ -721,7 +422,6 @@
   "profileRefreshCachedData": "Profiel kon niet worden vernieuwd. Er worden gegevens uit de cache weergegeven.",
   "profileTitle": "Profiel",
   "profileUpdated": "Profiel bijgewerkt.",
-  "uploadAvatarAction": "Avatar uploaden",
   "takePhotoAction": "Neem een foto.",
   "chooseFromLibraryAction": "Kies uit de bibliotheek",
   "removeAvatarAction": "Avatar verwijderen",
@@ -738,101 +438,44 @@
   "queueUpdateExpenseWithId": "In de wachtrij: uitgave #{id} bijwerken",
   "queuedChange": "Wijzigingen in de wachtrij",
   "queuedChangesTitle": "Wijzigingen in de wachtrij ({count})",
-  "queuedCountLabel": "In de wachtrij ({count})",
   "randomCycleDrawLeft": "Cyclus {cycleNo}, tekening {drawNo} - {remaining} over",
   "receiptFallbackName": "bon",
   "receiptLinkInvalid": "De link naar de ontvangstbevestiging is ongeldig.",
-  "receiptOptionalLabel": "Bon (optioneel)",
   "recentPicksTitle": "Recente lotingen",
-  "reloadProfile": "Profiel opnieuw laden",
-  "rememberMe": "Onthoud mij",
-  "removeCurrentReceipt": "Huidige ontvangstbewijs verwijderen",
   "repeatNewPasswordLabel": "Herhaal het nieuwe wachtwoord",
   "repeatPasswordLabel": "Wachtwoord herhalen",
   "requestFailedTryAgain": "Het verzoek is mislukt. Probeer het opnieuw.",
   "retryAction": "Opnieuw proberen",
-  "rowsLabel": "Rijen",
   "backToLoginAction": "Terug naar inloggen",
   "saveAction": "Opslaan",
   "saveCredentialsButton": "Inloggegevens opslaan",
-  "saveProfileButton": "Profiel opslaan",
   "sendResetLinkButton": "Resetlink verzenden",
-  "searchUsersHint": "Zoek mensen op naam of e-mailadres",
   "selectedPeopleLabel": "Geselecteerde personen",
-  "noSearchMatches": "Er zijn geen overeenkomende gebruikers gevonden.",
   "savingButton": "Bezig met opslaan...",
   "selectAtLeastTwoMembers": "Selecteer ten minste twee deelnemers.",
-  "selectMembersHint": "Leden selecteren",
-  "selectedFileLabel": "Geselecteerd: {name}",
   "selectedLabel": "Geselecteerd",
-  "selectedUserFallback": "Geselecteerde gebruiker",
   "settings": "Instellingen",
-  "settleUpAction": "Afrekenen",
   "settledLabel": "Vereffend",
   "settledStatus": "Vereffend",
-  "settlementActivitySubtitle": "Overboekingen die aan dit lid zijn gekoppeld.",
-  "settlementActivityTitle": "Afwikkelingsactiviteit",
-  "settlementCompletedTitle": "Afwikkeling voltooid",
-  "settlementConfirmedProgress": "{confirmed}{total} bevestigd",
-  "settlementCountLabel": "Verrekeningen: {count}",
-  "settlementImpactTitle": "Gevolgen voor de afwikkeling",
-  "settlementImpactWithFilter": "Gevolgen voor de afwikkeling: {name}",
-  "settlementInProgress": "Afwikkeling aan de gang",
-  "settlementInProgressTitle": "Afwikkeling aan de gang",
-  "settlementLabel": "Verrekening",
-  "settlementOverviewArchivedSubtitle": "Reis gearchiveerd. Alle afrekeningen voltooid.",
-  "settlementOverviewInProgressSubtitle": "Houd afrekeningsbevestigingen bij.",
-  "settlementOverviewPreviewSubtitle": "Bekijk een voorbeeld van de overboekingen voor wanneer de reis is afgelopen.",
-  "settlementPreview": "Voorbeeld van de afrekening",
-  "settlementPreviewTitle": "Voorbeeld van de afrekening",
-  "settlementProgressTripArchived": "Reis gearchiveerd",
-  "settlementWithId": "Afrekening #{id}",
   "settlements": "Verrekeningen",
-  "settlementsAlreadyCompletedSubtitle": "Afrekeningen zijn reeds voltooid.",
-  "settlementsDone": "Afwikkelingen voltooid",
   "settlingStatus": "Afrekenen",
   "shareUnit": "aandeel",
   "sharesLabel": "Aandelen",
-  "sharesMustBePositiveIntegers": "Het aantal aandelen moet een positief geheel getal zijn.",
-  "sharesWithValue": "Aandelen: {value}",
-  "showActiveTrips": "Actieve reizen weergeven",
   "signUpButton": "Registreren",
-  "splitBreakdownSubtitle": "Hoe de kosten worden verdeeld",
   "splitBreakdownTitle": "Uitsplitsing",
   "splitHintEqual": "Verdeel het bedrag gelijkmatig over de geselecteerde deelnemers.",
-  "splitHintExact": "Voer voor elke deelnemer het exacte bedrag in. Het totaal moet overeenkomen met het eindbedrag.",
-  "splitHintPercent": "Voer voor elke deelnemer een percentage in. Het totaal moet 100% zijn.",
-  "splitHintShares": "Voer het aantal deelgenoten in (1, 2, 3...). De kosten worden evenredig verdeeld.",
   "splitLabel": "Splitsen",
-  "splitLabelValue": "Split: {value}",
-  "splitModeEqual": "Gelijke verdeling ({target})",
-  "splitModeExact": "Exacte bedragen ({target})",
   "splitModeLabel": "Split-modus",
-  "splitModePercent": "Percentages ({target})",
-  "splitModeShares": "Aandelen ({target})",
   "statusConfirmed": "Bevestigd",
   "statusPending": "In afwachting",
   "statusSent": "Verzonden",
-  "statusSuggested": "Voorgesteld",
-  "statusWithValue": "Status: {status}",
-  "suggestedTransferDirections": "Voorgestelde betaalrichtingen",
-  "suggestedTransferFromExpense": "Voorgestelde overboeking vanuit onkosten",
   "suggestedTransferRows": "{count, plural, one{{count} voorgestelde overschrijving} other{{count} voorgestelde overschrijvingen}}",
-  "suggestedTransfersSubtitle": "Verwachte betaler -> ontvanger-rijen.",
-  "suggestedTransfersTitle": "Voorgestelde overboekingen",
-  "summarySettledUp": "Vereffend",
-  "summaryYouAreOwed": "Anderen zijn je geld schuldig",
-  "summaryYouOwe": "Je bent verschuldigd",
-  "syncAction": "Synchroniseren",
   "syncNowAction": "Nu synchroniseren",
   "syncingStatus": "Synchroniseren",
-  "tapToViewDetails": "Tik om details te bekijken",
   "themeModeDark": "Donker",
-  "themeModeDarkSubtitle": "Zacht donker (niet puur zwart)",
   "themeModeLight": "Licht",
   "themeModeSystem": "Systeem",
   "themeModeSystemSubtitle": "Gebruik de uiterlijke vorm van het apparaat",
-  "toDirection": "Aan {name}",
   "totalLabel": "Totaal",
   "travelerFallbackName": "Reiziger",
   "tripAlreadyClosed": "Reis is al afgesloten.",
@@ -848,9 +491,7 @@
   "tripNameHint": "Skireis naar Oostenrijk",
   "tripNameLabel": "Reisnaam",
   "tripNameLengthValidation": "De naam van de reis moet uit minimaal 2 tekens bestaan.",
-  "tripSnapshotTitle": "Reisoverzicht",
   "tripTitleShort": "Reis",
-  "tripStatusWithValue": "Reisstatus: {status}",
   "tripWithId": "Reis #{id}",
   "unexpectedErrorLoadingProfile": "Onverwachte fout bij het laden van het profiel",
   "unexpectedErrorLoadingTripData": "Onverwachte fout bij het laden van reisgegevens",
@@ -858,26 +499,11 @@
   "unexpectedErrorSavingChanges": "Onverwachte fout bij het opslaan van wijzigingen",
   "unexpectedErrorSavingCredentials": "Onverwachte fout bij het opslaan van inloggegevens",
   "unexpectedErrorUpdatingProfile": "Onverwachte fout bij het bijwerken van het profiel",
-  "unknownError": "Onbekende fout",
   "unknownLabel": "Onbekend",
-  "unreadLabel": "Ongelezen",
   "unreadUpdates": "{count, plural, one{{count} ongelezen update} other{{count} ongelezen updates}}",
   "missingTripRouteArgument": "Argument voor reisroute ontbreekt.",
-  "userIdLabel": "Gebruikers-ID: {id}",
-  "userPaidOwesNetLine": "Betaald {paid}  -  Verschuldigd {owes}  -  Netto {net}",
   "userWithId": "Gebruiker {id}",
-  "valueLabel": "Waarde",
-  "viewAllTrips": "Bekijk alle reizen",
-  "viewByPersonTitle": "Weergave per persoon",
-  "whoOwesWhatSubtitle": "Wie heeft betaald en wie is nog iets verschuldigd.",
-  "whoOwesWhatTitle": "Wie is wat verschuldigd?",
-  "whoOwesWhatWithFilter": "Wie is wat verschuldigd: {name}",
-  "whyPaymentExistsSubtitle": "Uitgavenregels die bijdragen aan deze overboeking.",
-  "whyPaymentExistsTitle": "Waarom deze betaling bestaat",
   "youLabel": "Je",
-  "youSettledForExpense": "Je hebt jouw deel van deze uitgave vereffend.",
-  "youShouldPay": "Je moet betalen. {amount}",
-  "youShouldReceive": "U moet {amount}",
   "yourShare": "Jouw aandeel",
   "yourTrips": "Je reizen",
   "homeYourActiveTrips": "Je actieve reizen",
@@ -909,8 +535,6 @@
   "quickSplitYourPart": "jouw deel {amount}",
   "quickSplitAddToTrip": "Toevoegen aan een reis",
   "quickSplitAddToTripHint": "Wordt een reisuitgave",
-  "quickSplitAddToTripOnlyPayer": "Alleen wie betaald heeft, kan het aan een reis toevoegen.",
-  "quickSplitNoActiveTrip": "Je hebt geen actieve reis.",
   "quickSplitStillListed": "Aan de reis toegevoegd, maar staat nog bij snelle verdelingen.",
   "quickSplitDeleteTitle": "Snelle verdeling verwijderen?",
   "quickSplitDeleteMessage": "Hij verdwijnt voor iedereen die erin staat.",
@@ -920,27 +544,12 @@
   "quickSplitsOffline": "Snelle verdelingen hebben internet nodig.",
   "quickSplitsShowMore": "Meer tonen",
   "receiptButtonTooltip": "Bon scannen of kiezen",
-  "scanReceiptAction": "Bon scannen",
   "homeYourArchivedTrips": "Je gearchiveerde reizen",
-  "authIntroSplitSmarter": "Slimmer verdelen.",
-  "authIntroTravelFree": "Reis vrijuit.",
-  "authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo": "Houd gedeelde kosten in verschillende valuta bij en reken direct af – geen ongemakkelijke schuldbriefjes.",
-  "authIntroPlanTogether": "Plan samen.",
-  "authIntroPayClearly": "Betaal op een duidelijke manier.",
-  "authIntroCreateTripsSecondsAddFriendsKeepEveryExpense": "Maak in enkele seconden reizen aan, voeg vrienden toe en houd elke uitgave voor iedereen transparant.",
-  "authIntroSettleFast": "Regel het snel.",
-  "authIntroStayFriends": "Blijf vrienden.",
-  "authIntroFromSharedDinnersFullTripsSplytoKeepsBalances": "Van gezamenlijke etentjes tot complete reizen: Splyto zorgt voor een eerlijke en zorgeloze afrekening.",
   "authIntroAppleSignFailedPleaseTryAgain": "Inloggen via Apple is mislukt. Probeer het opnieuw.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Inloggen via Google is mislukt. Probeer het opnieuw.",
   "authIntroCreateAccount": "Maak je account aan.",
-  "authIntroChooseSign": "Kies hoe je je wilt aanmelden.",
   "authIntroContinueGoogle": "Doorgaan met Google",
   "authIntroContinueApple": "Ga verder met Apple",
-  "authIntroBack": "Terug",
-  "authIntroSplitSettled": "Verdeling afgerond",
-  "authIntroParis3Friends": "Parijs · 3 vrienden",
-  "authIntroGetStarted": "Aan de slag",
   "authIntroAlreadyHaveAccount": "Heb je al een account? ",
   "authIntroSignIn": "Inloggen",
   "authIntroSignUpWithEmail": "Meld je aan met je e-mailadres",
@@ -967,30 +576,18 @@
   "profileEmailSendVerification": "Link versturen",
   "profileEmailVerificationSent": "Verificatie-e-mail verstuurd. Controleer je inbox.",
   "profileAccountSectionTitle": "ACCOUNT",
-  "profileAccountSettings": "Accountinstellingen",
   "profileChangePhoto": "Profielfoto wijzigen",
   "profileAppearance": "Uiterlijk",
-  "profileThemeDisplayMode": "Thema & weergavemodus",
   "profileLanguage": "Taal",
-  "profileDisplayLanguage": "Weergavetaal",
-  "profileNotificationsSectionHeading": "MELDINGEN",
   "profileAppBanners": "Banners in de app",
   "profileShowNewNotificationBannersInsideApp": "Toon nieuwe meldingsbanners in de app",
   "profilePushNotificationsTitle": "Pushmeldingen",
   "profilePhoneNotificationsExpensesFriendsTripsSettlements": "Meldingen op de telefoon voor uitgaven, vrienden, reizen en afrekeningen",
-  "profileSupportSectionHeading": "ONDERSTEUNING",
   "profileContactUs": "Neem contact met ons op",
-  "profileReportBugSuggestion": "Fout melden / Suggestie",
   "profileRateSplyto": "Beoordeel Splyto",
-  "profileLeaveStoreRating": "Geef een beoordeling voor de winkel",
-  "profileSecuritySectionHeading": "BEVEILIGING",
   "profileAccountAndSecurity": "Account en beveiliging",
   "profileHelpTitle": "Help",
   "profileChangePassword": "Wachtwoord wijzigen",
-  "profileUpdateAccountPassword": "Wachtwoord van het account bijwerken",
-  "profileDangerZoneSectionHeading": "GEVAARZONE",
-  "profileManageAccountAccess": "Beheer de toegang tot het account",
-  "profileMadeWithLabel": "Gemaakt met",
   "profileStoreRatingActionWillConnectedNextStep": "De beoordelingsfunctie wordt in de volgende stap gekoppeld.",
   "profileFailedSaveNotificationSettings": "Het opslaan van de meldingsinstellingen is mislukt.",
   "profilePushNotificationsSectionTitle": "PUSH-MELDINGEN",
@@ -998,39 +595,21 @@
   "profileInAppTripMemberAddedTitle": "Deelnemer toegevoegd aan reis",
   "profileInAppAutoSettlementReminderTitle": "Automatische herinnering voor afrekening",
   "profileExpenseUpdates": "Uitgavenupdates",
-  "profileExpenseAddedBannersInsideApp": "Banners voor toegevoegde onkosten binnen de app",
   "profileExpenseAddedNotificationsPhone": "Meldingen over toegevoegde uitgaven op de telefoon",
   "profileFriendInvites": "Vriend uitnodigen",
-  "profileFriendInvitesBannersInsideApp": "Banners voor vriendschapsverzoeken en reacties in de app",
   "profileFriendRequestResponseNotifications": "Meldingen over vriendschapsverzoeken en reacties daarop",
   "profileTripUpdates": "Reisupdates",
-  "profileTripUpdatesBannersInsideApp": "Banners over de levenscyclus van de reis en de status van deelnemers in de app",
-  "profileTripLifecycleMemberStatusChanges": "Verloop van de reis en wijzigingen in de status van deelnemers",
   "profileSettlementUpdates": "Updates over de afrekening",
-  "profileSettlementUpdatesBannersInsideApp": "Banners voor ‘verzonden’ en ‘bevestigde betaling’ in de app",
-  "profileMarkedSentConfirmedPaymentUpdates": "Als verzonden gemarkeerde en bevestigde betalingsupdates",
   "profileRemoveImage": "Afbeelding verwijderen",
-  "profileAddDetailsAttachScreenshotBeforeSending": "Voeg details toe of voeg een screenshot toe voordat je het bericht verstuurt",
-  "profileCouldNotOpenWebsite": "De website kon niet worden geopend.",
-  "profileOpenWebsiteQuestion": "Website openen?",
-  "profileOpenPortfolioAction": "Open portfolio.egm.lv",
-  "profileImageFormatNotSupportedDevicePleaseChooseJpg": "Dit afbeeldingsformaat wordt op dit apparaat niet ondersteund. Kies JPG of PNG.",
   "profileEditSetValidEmailEditProfileChangingPassword": "Een geldig e-mailadres voor je account is vereist om je wachtwoord te wijzigen. Neem contact op met de ondersteuning als je e-mailadres ontbreekt of onjuist is.",
-  "profileEditDeletionLinkSentEmail": "De verwijderingslink is naar je e-mailadres verzonden.",
   "profileEditCouldNotSendDeletionLinkTryAgain": "De verwijderingslink kon niet worden verzonden. Probeer het opnieuw.",
-  "profileEditEnterCurrentPasswordChangeEmail": "Voer het huidige wachtwoord in om het e-mailadres te wijzigen.",
-  "profileEditVerificationWasSentNewEmailSecurityNoticeWas": "Er is een verificatiebericht verzonden naar het nieuwe e-mailadres. Er is een beveiligingsmelding verzonden naar je huidige e-mailadres.",
   "profileEditOverviewCurrency": "Jouw valuta",
   "profileEditPaymentMethod": "Betaalmethode",
   "profileEditBankTransferRevolutPaypalMe": "Bankoverschrijving, Revolut, PayPal.me",
-  "profileEditEnterPasswordOptionalGoogleApple": "Voer je wachtwoord in (optioneel voor Google/Apple)",
-  "profileEditSendDeletionLinkEmail": "Verzend een verwijderingslink naar e-mail",
   "profileEditBackProfile": "Terug naar profiel",
-  "profileEditSetValidEmailProfileChangingPassword": "Stel een geldig e-mailadres in je profiel in voordat je het wachtwoord wijzigt.",
   "profileEditPasswordUpdated": "Wachtwoord bijgewerkt.",
   "profileEditFailedUpdatePassword": "Het bijwerken van het wachtwoord is mislukt.",
   "profileEditEmail": "Account: {email}",
-  "profileEditPrimary": "Primair",
   "profileEditSearchCurrency": "Zoek valuta",
   "profileEditNoCurrenciesFound": "Geen valuta's gevonden",
   "profileEditOverviewTotalsConvertedCurrency": "Je aandeel op Home wordt ook in deze valuta opgeteld, en nieuwe reizen beginnen ermee.",
@@ -1042,7 +621,6 @@
   "profileEditRevtagRevolutMe": "Revtag / revolut.me",
   "profileEditPaypalMeLink": "paypal.me-link",
   "profileEditChoosePaymentMethod": "Kies een betaalmethode",
-  "profileEditTapChange": "Tik om te wijzigen",
   "profileEditUkTransfersSortCode6DigitsNumber8": "Voor overschrijvingen in het Verenigd Koninkrijk moet de sortcode uit 6 cijfers bestaan en het rekeningnummer uit 8 cijfers.",
   "profileEditPaymentInfo": "Betalingsgegevens",
   "profileEditSaveDetails": "Gegevens opslaan",
@@ -1070,7 +648,6 @@
   "profileEditRevolutMe": "Revolut.me",
   "imageCropperAdjustAvatar": "Pas de avatar aan",
   "imageCropperAdjustTripImage": "Pas de reisfoto aan",
-  "receiptCropHint": "Sleep de randen om de hele bon in beeld te brengen.",
   "imageCropRotate": "Foto draaien",
   "imageCropReset": "Uitsnede herstellen",
   "imageCropEditAction": "Uitsnede bewerken",
@@ -1221,14 +798,12 @@
   "shellYesAction": "Ja",
   "shellOnlyTripCreatorCanDelete": "Alleen de aanmaker van de reis kan deze reis verwijderen.",
   "shellOnlyActiveTripsCanDelete": "Alleen actieve reizen kunnen worden verwijderd.",
-  "shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded": "\"{tripLabel}\" verwijderen? Dit is alleen toegestaan voordat er uitgaven zijn toegevoegd.",
   "shellTripDeleted": "Reis verwijderd.",
   "shellFailedToDeleteTrip": "Het verwijderen van de reis is mislukt.",
   "shellFailedToLoadNotifications": "Het laden van meldingen is mislukt.",
   "shellNewNotificationTitle": "Nieuwe melding: {title}",
   "shellFailedToUpdateNotifications": "Meldingen konden niet worden bijgewerkt.",
   "shellMarkAllAsReadAction": "Alles als gelezen markeren",
-  "shellNewSection": "Nieuw",
   "shellEarlierSection": "Eerder",
   "shellShowMoreEarlierAction": "Meer eerdere resultaten weergeven",
   "shellLoadingMore": "Meer laden...",
@@ -1239,8 +814,6 @@
   "shellYesterday": "Gisteren",
   "shellInviteAlreadyMemberOpenTripNow": "Je bent al lid van \"{tripName}\". Wil je deze reis nu openen?\n\nUitgenodigd door: {inviterName}",
   "shellInviteJoinTripQuestion": "Wil je deelnemen aan reis \"{tripName}\"?\n\nUitgenodigd door: {inviterName}",
-  "tripsSelectedImage": "Geselecteerde afbeelding: {arg1}",
-  "tripsTripImageAlreadySet": "Reisafbeelding is al ingesteld.",
   "tripsTripCreatedButImageUploadFailed": "Reis aangemaakt, maar het uploaden van de afbeelding is mislukt.",
   "tripsTripCreatedButImageUploadFailedWithReason": "Reis aangemaakt, maar het uploaden van de afbeelding is mislukt: {arg1}",
   "@tripsTripCreatedButImageUploadFailedWithReason": {
@@ -1248,18 +821,8 @@
       "arg1": {}
     }
   },
-  "tripsJoinTripViaInvite": "Deel aan de reis via een uitnodiging",
-  "tripsTotalTrips": "Totaal aantal reizen",
-  "tripsTotalSpent": "Totaal uitgegeven",
-  "tripsMixedCurrencies": "Gemengde valuta’s",
-  "tripsShowActive": "Toon actief",
-  "tripsSeeAll": "Alles bekijken",
-  "tripsGridView": "Rasterweergave",
-  "tripsListView": "Lijstweergave",
-  "tripsAddNewTrip": "Nieuwe reis toevoegen",
   "tripsLoadMore": "Meer laden",
   "tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded": "\"{arg1}\" verwijderen? Dit is alleen toegestaan voordat er uitgaven zijn toegevoegd.",
-  "tripsTripDates": "Reisdata",
   "tripsFrom": "Van",
   "tripsSelectDate": "Selecteer datum",
   "tripsTo": "Om",
@@ -1267,68 +830,28 @@
   "tripsSelectStartDate": "Kies wanneer de reis begint.",
   "tripsEndDateOptional": "Optioneel",
   "tripsClearEndDate": "Einddatum verwijderen",
-  "tripsTripEndDateMustBeOnOrAfterStartDate": "De einddatum van de reis moet op of na de startdatum liggen.",
-  "tripsTripPeriodFormatIsInvalidPleasePickDatesAgain": "Het formaat van de reisperiode is ongeldig. Kies alstublieft opnieuw een datum.",
-  "tripsYouAreAlreadyAMemberOfThisTrip": "Je bent al lid van deze reis.",
-  "tripsJoinedTripSuccessfully": "Je bent succesvol toegevoegd aan de reis.",
-  "tripsFailedToJoinTripFromInvite": "Het is niet gelukt om via de uitnodiging deel te nemen aan de reis.",
-  "tripsJoinTrip": "Deel aan de reis",
-  "tripsPasteInviteLinkOrInviteToken": "Plak de uitnodigingslink of het uitnodigingstoken.",
-  "tripsHttpsInviteNorthSeaAbc123def4": "https://.../?invite=north-sea-abc123def4",
-  "tripsEnterAValidInviteLinkOrToken": "Voer een geldige uitnodigingslink of token in.",
-  "tripsClipboardIsEmpty": "Het klembord is leeg.",
-  "tripsPaste": "Plakken",
-  "tripsJoin": "Deelnemen",
   "workspaceTripMembers": "Reisdeelnemers",
   "workspaceFailedToLoadFriends": "Het laden van vrienden is mislukt.",
-  "workspaceFailedToGenerateInviteLink": "Het genereren van de uitnodigingslink is mislukt.",
-  "workspaceInviteLink": "Uitnodigingslink",
-  "workspaceGeneratingInviteLink": "Uitnodigingslink wordt gegenereerd...",
-  "workspaceInviteLinkUnavailable": "Uitnodigingslink niet beschikbaar.",
-  "workspaceCopyInviteLink": "Kopieer uitnodigingslink",
-  "workspaceInviteLinkCopied": "Uitnodigingslink gekopieerd.",
-  "workspaceExpiresUtc": "Vervalt: {arg1} UTC",
   "workspaceNoFriendsAvailableAddFriendsFirst": "Er zijn geen vrienden beschikbaar. Voeg eerst vrienden toe.",
   "workspaceSettle": "Afrekenen",
   "workspaceOwesToTheGroup": "Is verschuldigd aan de groep",
-  "workspaceGetsBackFromGroup": "Krijgt geld terug van de groep",
-  "workspaceShowingTop4ByBalanceDifference": "Weergave van de top 4 op basis van saldo-verschil.",
   "workspaceOpenFlow": "Details",
-  "workspaceFriend": "Vriend",
-  "workspaceSettlementTransfer": "Overboeking",
-  "workspaceCompleted": "Voltooid",
-  "workspaceWaitingForConfirmation": "Wachten op bevestiging",
-  "workspaceWaitingForPayment": "Wachten op betaling",
-  "workspaceActionNeeded": "Noodzakelijke actie",
-  "workspacePaymentSToMarkAsSentToConfirmAsReceived": "Betalingen om als verzonden te markeren: {arg1}; om als ontvangen te bevestigen: {arg2}.",
   "workspaceReadyToSettle": "Klaar om af te rekenen",
-  "workspaceAllMembersAreReadyYouCanStartSettlements": "Alle deelnemers zijn klaar. U kunt beginnen met de afrekeningen.",
-  "workspaceWaitingForEveryoneToMarkReady": "Wachten tot iedereen aangeeft dat hij/zij klaar is.",
   "workspaceIMReady": "Ik ben er klaar voor",
-  "workspaceConfirmThatYouAddedAllYourExpenses": "Controleer of je al je uitgaven hebt toegevoegd.",
-  "workspaceFinishButtonUnlocksOnceEveryoneMarksReady": "De knop ‘Voltooien’ wordt ontgrendeld zodra iedereen aangeeft klaar te zijn.",
   "workspaceGetsBackFromTheGroup": "Krijgt geld terug van de groep",
   "workspaceSettledWithTheGroup": "Afgesproken met de groep",
-  "workspaceTotalPaid": "Totaal betaald",
-  "workspaceTotalOwes": "Totaal verschuldigd",
-  "workspaceTransactionHistory": "Transactiegeschiedenis",
-  "workspaceNoTransactionsYetForThisMember": "Nog geen transacties voor dit lid.",
-  "workspaceSettlements": "Afrekeningen: {arg1}",
   "workspaceAllMembersMustMarkReadyBeforeStartingSettlements": "Alle deelnemers moeten aangeven dat ze klaar zijn voordat de afrekeningen kunnen beginnen.",
   "workspaceYouMarkedYourselfReadyToSettle": "Je hebt aangegeven dat je klaar bent om af te rekenen.",
   "workspaceReadyToSettleMarkRemoved": "De markering ‘Klaar voor afrekening’ is verwijderd.",
   "workspaceReminderSent": "Herinnering verzonden.",
-  "workspaceInviteLinkOrAddFromFriends": "Uitnodigingslink of toevoegen via vrienden",
   "workspaceOnlyTripCreatorCanEditThisTrip": "Alleen de reisorganisator kan deze reis bewerken.",
   "workspaceTripUpdated": "Reis bijgewerkt.",
   "workspaceFailedToUpdateTrip": "Het bijwerken van de reis is mislukt.",
-  "workspaceNoMembersSelectedYet": "Er zijn nog geen leden geselecteerd.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Geen internet. De uitgave wordt opgeslagen zonder afbeelding van de bon.",
   "workspaceRandomPicker": "Willekeurige selectie",
   "workspaceCurrency": "Valuta",
   "workspaceCategory": "Categorie",
   "workspaceCustomCategory": "Aangepaste categorie",
-  "workspaceCategoryName": "Categorienaam",
   "workspaceApartmentRentParkingEtc": "Huur van een appartement, parkeren, enz.",
   "workspaceEnterACustomCategory": "Voer een aangepaste categorie in.",
   "workspacePickAnExpenseCategory": "Kies een onkostencategorie.",
@@ -1336,13 +859,6 @@
   "workspaceCategoryMustBeUpTo64Characters": "De categorie mag maximaal 64 tekens bevatten.",
   "workspacePercentageSplitMustTotal100": "Het totaal van de procentuele verdeling moet 100% bedragen.",
   "workspaceSharesMustBeGreaterThan0ForAllParticipants": "Het aantal aandelen moet voor elke deelnemer groter zijn dan 0.",
-  "workspaceTotalAmount": "Totaalbedrag",
-  "workspaceOriginal": "Origineel",
-  "workspaceTotalCost": "Totale kosten",
-  "workspaceStarted": "Gestart {arg1}",
-  "workspaceEnded": "Beëindigd {arg1}",
-  "workspaceArchivedTrip": "Gearchiveerde reis",
-  "workspaceActiveTrip": "Actieve reis",
   "workspaceMemberProfile": "Ledenprofiel",
   "workspaceTripOwner": "Reisorganisator",
   "workspaceMember": "Lid",
@@ -1363,12 +879,7 @@
   "workspaceCommonTrips": "Gezamenlijke reizen",
   "workspaceLoadingCommonTrips": "Gezamenlijke reizen laden…",
   "workspaceNoCommonTripsFoundYet": "Nog geen gezamenlijke reizen gevonden.",
-  "workspaceCouldNotLoadAllCommonTripsShowingCurrentOne": "Niet alle gezamenlijke reizen konden worden geladen. De huidige reis wordt getoond.",
-  "workspaceMembers": "leden",
-  "workspaceExpense": "Onkosten",
-  "workspacePaid": "betaald",
   "workspaceLoadingMoreExpenses": "Meer uitgaven worden geladen...",
-  "workspaceScrollDownToLoadMore": "Scroll naar beneden om meer te laden",
   "workspaceTripFinished": "Reis voltooid",
   "workspaceSettlementsAreUnlockedForThisTrip": "De afrekeningen zijn voor deze reis ontgrendeld.",
   "workspaceFinishTripToStartSettlements": "Rond de reis af om de afrekening te starten.",
@@ -1388,22 +899,7 @@
   "workspaceWaitingForTheOtherMemberToCompleteTheNextStep": "Wachten tot het andere lid de volgende stap voltooit.",
   "workspaceSendReminder": "Herinnering versturen",
   "workspaceInProgress": "In uitvoering",
-  "workspaceTimeUnknown": "Tijd onbekend",
-  "workspaceRemind": "Herinnering",
-  "workspaceYourPosition": "Uw standpunt",
-  "workspaceRecentActivity": "Recente activiteit",
   "workspaceNoRecentActivityYet": "Nog geen recente activiteit.",
-  "workspaceAddAtLeastOneMemberToStartSplittingExpenses": "Voeg ten minste één deelnemer toe om te beginnen met het delen van de kosten.",
-  "workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses": "Geef aan dat je klaar bent om af te rekenen nadat je al je uitgaven hebt toegevoegd.",
-  "workspaceWaitingForMemberSToMarkReady": "Deelnemers die nog niet klaar zijn: {arg1}.",
-  "workspaceAllMembersAreReadyYouCanFinishTheTripAnd": "Alle deelnemers zijn klaar. Je kunt de reis afronden en beginnen met de afrekening.",
-  "workspaceAllMembersAreReadyWaitingForTheTripOwnerTo": "Alle deelnemers zijn klaar. Wachten op de reisorganisator om de afrekening te starten.",
-  "workspaceSettlementInProgressConfirmed": "Afwikkeling bezig: {arg1}/{arg2} bevestigd.",
-  "workspaceNoActionsPendingThisTripIsSettled": "Er zijn geen acties in behandeling. Deze reis is afgerond.",
-  "workspaceNoActionsNeededRightNow": "Er zijn op dit moment geen acties nodig.",
-  "workspaceYouShouldReceive": "U zou {arg1} moeten ontvangen.",
-  "workspaceYouShouldPay": "Je moet {arg1} betalen.",
-  "workspaceYouAreCurrentlySettledInThisTrip": "Je bent momenteel ingeschreven voor deze reis.",
   "workspaceUnknownTime": "Onbekende tijd",
   "workspaceJustNow": "Zojuist",
   "workspaceMinAgo": "{arg1} min geleden",
@@ -1419,32 +915,17 @@
   "friendsMoreActions": "Meer acties",
   "friendsThisFriendHasNotAddedPayoutDetailsYet": "Deze vriend heeft nog geen uitbetalingsgegevens toegevoegd.",
   "friendsCouldNotLoadCommonTripsRightNow": "De gezamenlijke reizen konden nu niet worden geladen.",
-  "friendsFinished": "Klaar",
-  "friendsTrip": "Reis #{arg1}",
   "friendsMembers": "Leden: {arg1}",
-  "friendsNoDate": "Geen datum",
-  "friendsIncomingRequests": "BINNENKOMENDE VERZOEKEN",
-  "friendsSentInvites": "VERZONDEN UITNODIGINGEN",
-  "friendsMyFriends": "MIJN VRIENDEN",
   "friendsRequests": "Verzoeken",
-  "friendsIncoming": "Inkomend",
   "friendsIncomingRequestSubtitle": "wil vrienden worden",
   "friendsOutgoingInviteSubtitle": "Uitnodiging verzonden",
   "friendsNoPendingActivity": "Geen vriendschapsverzoeken",
-  "friendsInviteSentTo": "Uitnodiging verzonden naar {arg1}.",
-  "friendsNoIncomingRequests": "Geen inkomende verzoeken",
   "friendsDecline": "Weigeren",
   "friendsAccept": "Accepteren",
-  "friendsNoSentInvites": "Geen verzonden uitnodigingen",
   "friendsNoFriendsYet": "Nog geen vrienden",
-  "friendsScrollDownToLoadMoreFriends": "Scroll naar beneden om meer vrienden te laden.",
   "friendsUser": "Gebruiker",
-  "friendsSearchUsers": "Gebruikers zoeken",
-  "friendsFindByNameOrEmailAndSendInvite": "Zoek op naam of e-mailadres en verstuur een uitnodiging",
   "friendsScanQr": "Scan QR-code",
-  "friendsScanAnotherUserToAddFriend": "Scan een andere gebruiker om een vriend toe te voegen",
   "friendsMyQr": "Mijn QR",
-  "friendsShowOrShareYourQrCode": "Toon of deel je QR-code",
   "friendsScanFriendQrTitle": "Scan de QR-code van een vriend",
   "friendsPlaceFriendQrInsideFrame": "Plaats de QR-code van een vriend in het kader",
   "friendsHoldFriendQrInsideFrame": "Houd de QR-code binnen het kader",
@@ -1452,7 +933,6 @@
   "friendsConfirmSendFriendInviteText": "{arg1} ontvangt je vriendschapsverzoek.",
   "friendsConfirmAcceptFriendRequestText": "{arg1}'s vriendschapsverzoek accepteren?",
   "friendsMyFriendQrTitle": "My Friend QR",
-  "friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode": "Scan deze QR-code of deel de link om mij toe te voegen op Splyto.",
   "friendsAddMeOnTripSplitFriends": "Voeg me toe op Splyto.",
   "friendsTripSplitFriendCode": "Splyto-vriendenlink",
   "shareAction": "Delen",
@@ -1464,40 +944,16 @@
   "friendsFailedToProcessFriendQr": "Het verwerken van de QR-code van een vriend is mislukt.",
   "friendsCouldNotLoadYourUserProfile": "Je gebruikersprofiel kon niet worden geladen.",
   "friendsMyProfile": "Mijn profiel",
-  "friendsUnexpectedErrorLoadingFriends": "Onverwachte fout bij het laden van vrienden.",
   "friendsFriendAdded": "Vriend toegevoegd.",
   "friendsRequestDeclined": "Verzoek afgewezen.",
   "friendsFailedToUpdateRequest": "Het bijwerken van het verzoek is mislukt.",
-  "friendsCancelInvite": "Uitnodiging annuleren",
-  "friendsCancelInviteTo": "Uitnodiging voor {arg1} annuleren?",
   "friendsKeep": "Behouden",
   "friendsInviteToCancelled": "Uitnodiging voor {arg1} geannuleerd.",
   "friendsFailedToCancelInvite": "Het annuleren van de uitnodiging is mislukt.",
-  "analyticsOther": "Overige",
-  "analyticsSelectATripForAnalytics": "Selecteer een reis voor analyses",
-  "analyticsMembers": "{arg1} • Leden: {arg2} • {arg3} • {arg4}",
   "analyticsDailySpending": "Dagelijkse uitgaven",
-  "analyticsMyDaily": "Mijn dagelijkse uitgaven",
-  "analyticsGroupDaily": "Dagelijkse groepsuitgaven",
-  "analyticsByMember": "Per deelnemer",
-  "analyticsShowLess": "Minder weergeven",
   "analyticsByCategory": "Per categorie",
-  "analyticsQuickInsights": "Snelle inzichten",
-  "analyticsBiggestExpense": "Grootste uitgave: {arg1} ({arg2})",
-  "analyticsTopSpender": "Grootste spender: {arg1} ({arg2})",
-  "analyticsHighestGroupDay": "Dag met de meeste groepsdeelnemers: {arg1} ({arg2})",
-  "analyticsNoDates": "Geen datums",
-  "friendsSearchFailedTryAgain": "Zoeken mislukt. Probeer het opnieuw.",
-  "friendsFailedToSendInvite": "Het verzenden van de uitnodiging is mislukt.",
   "friendsAddFriend": "Vriend toevoegen",
-  "friendsSearchByNameOrEmail": "Zoeken op naam of e-mailadres",
-  "friendsTypeAtLeast2CharactersToSearch": "Typ minimaal 2 tekens om te zoeken.",
-  "friendsNoUsersFound": "Geen gebruikers gevonden",
   "friendsInviteAction": "Uitnodigen",
-  "workspacePaidForGroup": "Betaald voor groep",
-  "workspacePaidForGroupDate": "Betaald voor groep • {arg1}",
-  "workspaceShareOfExpense": "Kostenverdeling",
-  "workspaceShareOfExpenseDate": "Kostenverdeling • {arg1}",
   "paymentHolderNameCopied": "Naam van de houder gekopieerd.",
   "paymentIbanCopied": "IBAN gekopieerd.",
   "paymentSwiftCopied": "SWIFT gekopieerd.",
@@ -1525,7 +981,6 @@
   "paymentNotReceivedTitle": "Betaling niet ontvangen",
   "paymentNotReceivedText": "De betaling van {arg1} van {arg2} markeren als niet ontvangen?",
   "paymentMarkedNotReceived": "Betaling gemarkeerd als niet ontvangen.",
-  "paymentActivityTitle": "Betalingsactiviteit",
   "paymentOpenRequestsCount": "Openstaande betaalverzoeken: {arg1}",
   "paymentAwaitingConfirmationCount": "Betalingen die op bevestiging wachten: {arg1}",
   "paymentRecordedPaymentsTitle": "Geregistreerde betalingen",
@@ -1549,7 +1004,6 @@
   "paymentRequestDeclineText": "Het betaalverzoek van {arg2} voor {arg1} afwijzen? Deze persoon krijgt een melding.",
   "paymentRequestDeclined": "Betalingsverzoek afgewezen.",
   "paymentPendingBeforeFinish": "Los openstaande betalingsverzoeken en onbevestigde betalingen op vóór de definitieve afrekening.",
-  "paymentFinishBlockedByPending": "De voltooiing wordt ontgrendeld nadat betalingsverzoeken en onbevestigde betalingen zijn afgehandeld.",
   "notificationPaymentRequestedTitle": "Betaling aangevraagd",
   "notificationPaymentRequestedBody": "{arg1} heeft {arg2} bij u aangevraagd.",
   "notificationPaymentRequestedBodyGeneric": "Je hebt een betalingsverzoek ontvangen.",
@@ -1577,8 +1031,6 @@
   "quickStartTitle": "Snel aan de slag",
   "quickStartCreateTitle": "Alleen of met vrienden",
   "quickStartCreateBody": "Maak een reis voor jezelf of een groep. Voeg vrienden toe via een link of QR-code en nodig ze uit.",
-  "quickStartInviteTitle": "Reis samen of alleen",
-  "quickStartInviteBody": "Nodig vrienden uit om je reis te delen, of begin zelf een persoonlijke reis.",
   "quickStartExpenseTitle": "Uitgaven in veel valuta",
   "quickStartExpenseBody": "Kies wie betaald heeft en hoe je deelt. Andere valuta worden omgerekend tegen de koers van de aankoopdatum, ook als je ze later toevoegt.",
   "quickStartSettleTitle": "Eenvoudig afrekenen",
@@ -1594,8 +1046,6 @@
   "quickStartSkip": "Overslaan",
   "quickStartCreateAction": "Reis aanmaken",
   "quickStartSignUpAction": "Registreren",
-  "quickStartClose": "Sluit Snelstart",
-  "quickStartSubtitle": "Bekijk hoe reizen en onkosten werken",
   "quickStartStep": "Stap {step} van {total}",
   "@quickStartStep": {
     "placeholders": {
@@ -1609,8 +1059,6 @@
   },
   "workspaceTripTotal": "Totaal van de reis",
   "workspacePersonalTotal": "Totaal uitgegeven",
-  "workspaceBalanceEven": "Je saldo is vereffend",
-  "workspaceBalanceOwe": "Je bent {amount} verschuldigd",
   "workspaceBalanceReceive": "Je krijgt {amount} terug",
   "workspaceMemberCount": "Leden: {count}",
   "workspaceSearchExpenses": "Uitgaven zoeken",
@@ -1624,17 +1072,9 @@
   "workspaceLoadMoreExpenses": "Meer uitgaven laden",
   "workspaceOriginalExpenseAmount": "Oorspronkelijk bedrag: {amount}",
   "workspaceCommentCount": "Opmerkingen: {count}",
-  "workspaceExpenseActions": "Acties met betrekking tot uitgaven",
   "workspaceLoadErrorTitle": "Deze reis kon niet worden geladen",
   "workspaceCachedWarning": "Weergave van opgeslagen gegevens. Deze kunnen verouderd zijn.",
   "workspaceActivityTab": "Activiteit",
-  "@workspaceBalanceOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "@workspaceBalanceReceive": {
     "placeholders": {
       "amount": {
@@ -1666,7 +1106,6 @@
   "workspaceLoadingTrip": "Reis wordt geladen",
   "workspaceRefreshFailed": "Vernieuwen mislukt",
   "expenseDetailsTitle": "Uitgavendetails",
-  "expenseQuickCategories": "Snelle categorieën",
   "expenseReceiptUploading": "Bon uploaden…",
   "expenseReceiptUploadOnSave": "De bon wordt geüpload wanneer je opslaat.",
   "expenseCommentsLoadFailed": "Reacties konden niet worden geladen. Probeer het opnieuw.",
@@ -1682,24 +1121,6 @@
   },
   "balanceEmptyBody": "Saldi worden weergegeven nadat uitgaven zijn toegevoegd.",
   "balanceAfterPayments": "Saldi omvatten bevestigde betalingen.",
-  "balanceExpenseShare": "Kostenverdeling",
-  "balanceHistoryScope": "Geüploade uitgaven en bevestigde betalingen. Deze lijst bevat mogelijk niet de volledige reisgeschiedenis.",
-  "balancePaymentTo": "Betaling aan {name}",
-  "@balancePaymentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "balancePaymentFrom": "Betaling van {name}",
-  "@balancePaymentFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settlementEmptyActive": "Markeer iedereen als ‘klaar’ voordat je begint met de eindafrekening.",
   "settlementEmptyClosed": "Er zijn geen overboekingen vermeld voor deze reis.",
   "settlementConfirmedCount": "{count} van {total} overboekingen bevestigd",
@@ -1726,20 +1147,11 @@
   },
   "settlementMemberReady": "Klaar",
   "settlementMemberNotReady": "Nog niet klaar",
-  "settlementSuggested": "Voorgestelde overboeking",
   "activityLoadFailed": "De activiteit kon niet worden vernieuwd. Eventuele zichtbare vermeldingen zijn mogelijk verouderd.",
   "activityMember": "Reisdeelnemer",
   "friendsEmptyBody": "Zoek een vriend op naam of e-mailadres, of gebruik een QR-code.",
   "friendsDeclineAction": "Weigeren",
   "friendsLoading": "Vrienden worden geladen",
-  "friendsCommonTripsCount": "Gedeelde reizen: {count}",
-  "@friendsCommonTripsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "memberActivityScope": "Gebaseerd op ingevoerde uitgaven; dit dekt mogelijk niet de gehele reis.",
   "sharedTripsLoadedLimit": "Er worden maximaal 20 gedeelde reizen weergegeven.",
   "memberRemoveTitle": "Lid verwijderen?",
@@ -1768,7 +1180,6 @@
   "analyticsYourSpending": "Je uitgaven",
   "analyticsActiveArchived": "Actieve en gearchiveerde reizen",
   "analyticsTrips": "Reizen",
-  "analyticsAveragePerTrip": "Gemiddelde per reis",
   "analyticsPaidByMember": "Betaald door lid",
   "analyticsYouPaid": "Je hebt betaald.",
   "analyticsYouGetBack": "Je krijgt terug",
@@ -1800,7 +1211,6 @@
   "inviteTripMembersAction": "Leden uitnodigen",
   "tripCoverPhoto": "Omslagfoto",
   "tripInviteLaterHint": "Je kunt mensen uitnodigen nadat je de reis hebt aangemaakt.",
-  "inviteClipboardFailed": "Toegang tot het klembord is niet mogelijk. Probeer het opnieuw.",
   "friendInviteToTrip": "Uitnodigen voor een reis",
   "friendChooseTrip": "Kies een reis",
   "friendNoInvitableTrips": "Er zijn geen beschikbare reizen. Je kunt vrienden uitnodigen voor actieve groepsreizen die je beheert, tenzij ze al lid zijn of een uitstaande uitnodiging hebben.",
@@ -1811,7 +1221,6 @@
   "profileContactEmailAction": "Schrijf een e-mail",
   "profileContactEmailUnavailable": "De e-mailapp kon niet worden geopend. Kopieer het adres en stuur ons een e-mail vanuit je eigen e-mailapp.",
   "profilePrivacyPolicy": "Privacybeleid",
-  "privacyLoadFailed": "Het privacybeleid kon niet worden geladen. Probeer het opnieuw.",
   "addReceiptAction": "Ontvangstbewijs toevoegen",
   "receiptPickFailed": "Het ontvangstbewijs kon niet worden geladen. Probeer het opnieuw.",
   "receiptPdfUnreadable": "Deze pdf kon niet worden geopend. Hij is mogelijk beschadigd of met een wachtwoord beveiligd.",
@@ -1829,7 +1238,6 @@
   "removeReceiptAction": "Ontvangstbewijs verwijderen",
   "restoreReceiptAction": "Vorige ontvangstbewijs herstellen",
   "expenseSplitBetween": "Verdeling tussen",
-  "expenseEditParticipants": "Kies deelnemers",
   "expenseCustomSplit": "Aangepaste verdeling",
   "expenseAdjustmentsLabel": "Aanpassingen",
   "expenseAdjustmentFieldLabel": "+ of −",
@@ -1840,7 +1248,6 @@
   "expenseRemoveItem": "Item verwijderen",
   "expenseItemName": "Item",
   "expenseItemExtra": "Belasting of fooi",
-  "expenseItemExtraHint": "Verdeeld naar verhouding van ieders items.",
   "expenseItemsPeople": "Personen",
   "expenseItemsEntered": "Ingevoerd van de bon",
   "expenseItemsEnteredOf": "{entered} van {total}",
@@ -1856,11 +1263,9 @@
   "expenseItemsOfQty": "{count} van {total}",
   "expenseItemsSharedWith": "Gedeeld met {names}",
   "expenseItemsNotAssigned": "Nog niet toegewezen",
-  "expenseItemsNextPerson": "Volgende persoon",
   "expenseItemsAllAssigned": "Alle items toegewezen · {total}",
   "expenseItemsExtraShort": "Naar verhouding",
   "expenseItemShared": "Gedeeld",
-  "expenseItemsInvalid": "Elk item heeft een naam, een bedrag en minstens één persoon nodig.",
   "expenseItemsTotal": "Totaal van items: {total}",
   "expenseItemsMustMatchTotal": "Items moeten samen {total} zijn.",
   "tripGuestAddAction": "Persoon zonder app toevoegen",
@@ -1903,12 +1308,6 @@
   "homeTripShareFailed": "De reis kon niet worden gedeeld. Probeer het opnieuw.",
   "settleStillToReceive": "Nog te ontvangen",
   "settleStillToPay": "Nog te betalen",
-  "settleEstimateCaption": "Schatting op basis van huidige uitgaven. Bedragen kunnen veranderen totdat de reis is afgelopen.",
-  "settleOutstandingCaption": "In afwachting van betaling of bevestiging.",
-  "settleWaitingForYou": "We wachten tot je aangeeft dat je klaar bent.",
-  "settleWhoPaysWhom": "Wie betaalt wie?",
-  "settlePreviewCaption": "Voorbeeld · afgerond wanneer de reis eindigt",
-  "settleOpenPaymentCaption": "Open een betaling om de details en beschikbare acties te bekijken.",
   "settleStepReady": "Klaar",
   "settleStepTripEnds": "Reis eindigt",
   "settleStepPay": "Betalen",
@@ -1998,7 +1397,6 @@
   "travelMapDeleteConfirm": "Wil je dit bezoek van je privékkaart verwijderen?",
   "travelMapFit": "Alle plaatsen weergeven",
   "travelMapSaved": "Bezoek opgeslagen",
-  "travelMapVisited": "Bezocht",
   "travelMapLimit": "Je kaart heeft 1.000 bezoeken bereikt. Verwijder een oud bezoek voordat je een nieuw toevoegt.",
   "travelMapCounts": "{countries, plural, one{{countries} land} other{{countries} landen}} · {cities, plural, one{{cities} stad} other{{cities} steden}}",
   "@travelMapCounts": {
@@ -2124,12 +1522,9 @@
   "activityEventPaymentCancelled": "heeft een betalingsrecord geannuleerd",
   "activityEventPaymentNotReceived": "heeft een betaling gemarkeerd als niet ontvangen",
   "activityEventUnknown": "heeft een wijziging aangebracht",
-  "privacyEnglishFallback": "Het privacybeleid is momenteel beschikbaar in het Engels.",
   "activityRoleAdmin": "Beheerder",
   "accountDeleteTitle": "Account verwijderen",
   "accountDeleteIntro": "Bevestig de verwijdering via e-mail. Na bevestiging kan dit niet ongedaan worden gemaakt.",
-  "accountDeleteConsequences": "Verwijdering is definitief. Je profiel wordt geanonimiseerd en de toegang tot je account wordt ingetrokken. Gedeelde reis- en onkostendossiers blijven bewaard voor andere leden.",
-  "accountDeleteReasonsTitle": "Wat hadden we beter kunnen doen?",
   "accountDeleteReasonsHint": "Reden (optioneel)",
   "accountDeleteReasonNotUsing": "Ik heb Splyto niet langer nodig voor mijn reizen",
   "accountDeleteReasonAnotherWay": "Ik beheer gedeelde uitgaven op een andere manier",
@@ -2137,7 +1532,6 @@
   "accountDeleteReasonTechnical": "Ik ben bugs of technische problemen tegengekomen",
   "accountDeleteReasonPrivacy": "Ik wil mijn accountgegevens liever verwijderen",
   "accountDeleteReasonOther": "Ik stop om een andere reden",
-  "accountDeleteEmailStep": "De volgende stap is bevestiging per e-mail.",
   "accountDeletePasswordHint": "Voer je huidige Splyto-wachtwoord in om de bevestigingsmail aan te vragen. Je account is nog steeds actief.",
   "accountDeleteInboxTitle": "Nog één laatste stap in je inbox",
   "accountDeleteSentBody": "Bevestigingslink verzonden naar {email}.",
@@ -2150,7 +1544,6 @@
       }
     }
   },
-  "friendsShowMore": "Meer tonen",
   "tripReportTitle": "Reisrapport",
   "tripReportDetailedTitle": "Gedetailleerd reisrapport",
   "tripReportDates": "Data",
@@ -2260,8 +1653,6 @@
   "receiptAiTotalsMismatch": "De totalen kloppen niet, controleer de items.",
   "receiptAiCheckItems": "Sommige regels waren moeilijk leesbaar, controleer ze.",
   "receiptAiNoticeTitle": "Bon lezen met AI?",
-  "receiptAiNoticeBody": "De foto van de bon wordt naar OpenAI gestuurd om de items te lezen. Alleen de foto wordt verstuurd, niet je naam, e-mail of reis. Je controleert alles voordat je opslaat. Meer in het privacybeleid.",
-  "receiptAiNoticeContinue": "Doorgaan",
   "expenseItemsAddFirst": "Voeg eerst items toe en kies dan wie wat had.",
   "quickSplitFromAction": "Uit een snelle verdeling",
   "quickSplitFromTitle": "Snelle verdeling toevoegen",
@@ -2300,7 +1691,6 @@
   "yearSummarySeasonNotice": "Je overzicht van het voorgaande jaar is beschikbaar van 1 januari tot en met 31 maart.",
   "expenseItemsClearAll": "Alle items verwijderen",
   "receiptRetakePhoto": "Opnieuw nemen",
-  "receiptUsePhoto": "Foto gebruiken",
   "expenseSplitPersonal": "Persoonlijk",
   "expenseSplitPersonalHint": "Alleen voor wie betaalt. Niet in het reistotaal of de schulden.",
   "expenseFilterOnlyPersonal": "Alleen persoonlijke",
@@ -2310,7 +1700,6 @@
   "expenseLockedExplain": "Alleen wie hem heeft toegevoegd, kan hem openen.",
   "expensePersonalDetailsNote": "Persoonlijk: niet in het reistotaal of de schulden. Anderen zien alleen het bedrag.",
   "workspacePersonalSpentLine": "Persoonlijk {personal} · Totaal uitgegeven {total}",
-  "analyticsPersonalLine": "Persoonlijke uitgaven {amount}",
   "analyticsNoType": "Geen type",
   "memberStillToSettle": "Nog te verrekenen",
   "memberSettlePaysYou": "Betaalt jou",

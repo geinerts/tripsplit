@@ -42,45 +42,10 @@
       "count": {}
     }
   },
-  "@breakdownConfirmedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownPendingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSentCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSuggestedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@createdByLine": {
     "placeholders": {
       "creator": {},
       "date": {}
-    }
-  },
-  "@currentEmailLabel": {
-    "placeholders": {
-      "email": {}
-    }
-  },
-  "@directlyExplainedByExpenses": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@exactAmountWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@exactSplitMustMatchTotal": {
@@ -88,65 +53,14 @@
       "amount": {}
     }
   },
-  "@expenseIdDate": {
-    "placeholders": {
-      "date": {},
-      "id": {}
-    }
-  },
-  "@expenseImpactLine": {
-    "placeholders": {
-      "date": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
-  "@expenseWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
   "@expensesCount": {
     "placeholders": {
       "count": {}
     }
   },
-  "@forParticipants": {
-    "placeholders": {
-      "participants": {}
-    }
-  },
-  "@fromDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@fromToLine": {
-    "placeholders": {
-      "from": {},
-      "to": {}
-    }
-  },
-  "@helloUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@memberToPaySummary": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {},
-      "waiting": {}
-    }
-  },
   "@moreCount": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@noExpensesByUserYet": {
-    "placeholders": {
-      "name": {}
     }
   },
   "@noteMustBeMaxChars": {
@@ -164,20 +78,9 @@
       "count": {}
     }
   },
-  "@paidOwesLine": {
-    "placeholders": {
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@payerName": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@percentWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@pickedCycleCompleted": {
@@ -210,11 +113,6 @@
       "count": {}
     }
   },
-  "@queuedCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@randomCycleDrawLeft": {
     "placeholders": {
       "cycleNo": {},
@@ -222,85 +120,14 @@
       "remaining": {}
     }
   },
-  "@selectedFileLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementConfirmedProgress": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {}
-    }
-  },
-  "@settlementCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@settlementImpactWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@sharesWithValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitLabelValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitModeEqual": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeExact": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModePercent": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeShares": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@statusWithValue": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "@suggestedTransferRows": {
     "placeholders": {
       "count": {}
     }
   },
-  "@toDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@tripCreated": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@tripStatusWithValue": {
-    "placeholders": {
-      "status": {}
     }
   },
   "@tripWithId": {
@@ -313,49 +140,16 @@
       "count": {}
     }
   },
-  "@userIdLabel": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@userPaidOwesNetLine": {
-    "placeholders": {
-      "net": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@userWithId": {
     "placeholders": {
       "id": {}
     }
   },
-  "@whoOwesWhatWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@youShouldPay": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@youShouldReceive": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "accountSectionTitle": "Konts",
   "activeStatus": "Aktīvs",
-  "activeTripPlural": "aktīvi ceļojumi",
-  "activeTripSingle": "aktīvs ceļojums",
   "activeTrips": "Aktīvie ceļojumi",
-  "activitiesComingSoon": "Aktivitāšu sadaļa drīzumā.",
   "addAction": "Pievienot",
   "addExpenseTitle": "Pievienot izdevumu",
   "addExpensesAction": "Pievienot izdevumus",
-  "addMembersAction": "Pievienot dalībniekus",
-  "addTripMembersTitle": "Uzaicināt ceļojuma dalībniekus",
   "tripInvitationDeclined": "Ceļojuma uzaicinājums noraidīts.",
   "tripInviteAction": "Uzaicināt",
   "tripInvitationsPending": "Gaida atbildi",
@@ -364,42 +158,27 @@
   "tripInvitationRevokeFailed": "Neizdevās atsaukt uzaicinājumu. Mēģini vēlreiz.",
   "tripInvitationBody": "Tev ir ceļojuma uzaicinājums. Atver to, lai atbildētu.",
   "addedMembersCount": "{count, plural, zero{Nosūtīti {count} uzaicinājumu.} one{Nosūtīts {count} uzaicinājums.} other{Nosūtīti {count} uzaicinājumi.}}",
-  "allCaughtUp": "Viss apskatīts",
   "allFilter": "Visi",
-  "allMembersLabel": "Visi dalībnieki",
-  "allPaymentsConfirmed": "Visi maksājumi ir apstiprināti.",
   "allTrips": "Visi ceļojumi",
-  "amountHint": "12.50",
   "amountLabel": "Summa",
   "amountMustBeGreaterThanZero": "Summai jābūt lielākai par 0.",
   "appearance": "Izskats",
   "archivedStatus": "Arhivēts",
   "authSubtitleLogin": "Daliet ceļojuma izdevumus ar draugiem",
   "authSubtitleRegister": "Izveido kontu un sāc dalīt ceļojuma izdevumus",
-  "breakdownConfirmedCount": "apstiprināti: {count}",
-  "breakdownPendingCount": "gaida: {count}",
-  "breakdownSentCount": "nosūtīti: {count}",
-  "breakdownSuggestedCount": "ieteikti: {count}",
   "cancelAction": "Atcelt",
-  "changeEmailWithPasswordHelper": "Lai mainītu e-pastu, ievadi paroli.",
   "chooseReceiptFile": "Izvēlēties čeka failu",
   "completeAccountSetupDescription": "Iestati e-pastu un paroli, lai pabeigtu konta iestatīšanu.",
   "completeAccountSetupTitle": "Pabeigt konta iestatīšanu",
   "confirmReceivedAction": "Apstiprināt saņemšanu",
   "confirmedAllSettlementsArchived": "Visi norēķini apstiprināti. Ceļojums arhivēts.",
   "confirmedAsReceived": "Apstiprināts kā saņemts.",
-  "confirmedLabel": "Apstiprināts",
   "couldNotOpenReceiptLink": "Neizdevās atvērt čeka saiti.",
   "createAction": "Izveidot",
-  "createFirstTripHint": "Izveido savu pirmo ceļojumu, lai sāktu.",
   "createNewTripTitle": "Izveidot jaunu ceļojumu",
   "createTripAction": "Izveidot ceļojumu",
-  "createTripFirst": "Vispirms izveido ceļojumu.",
   "createdByLine": "{date} - Izveidoja {creator}",
-  "creatorMustFinishTripFirst": "Lai sāktu norēķinu apstiprināšanu, ceļojumu jāpabeidz izveidotājam.",
-  "currentEmailLabel": "Pašreizējais e-pasts: {email}",
   "currentReceiptAttached": "Esošais čeks ir pievienots.",
-  "dateFormatHint": "YYYY-MM-DD",
   "dateLabel": "Datums",
   "dateMustMatchFormat": "Datumam jāatbilst formātam YYYY-MM-DD.",
   "dateUnknown": "Datums nav zināms",
@@ -408,7 +187,6 @@
   "deleteExpenseTitle": "Dzēst izdevumu",
   "editExpenseConfirmTitle": "Saglabāt izdevuma izmaiņas?",
   "editExpenseConfirmText": "Tas atjauninās bilances visiem šī ceļojuma dalībniekiem.",
-  "directlyExplainedByExpenses": "Tieši izskaidrots ar izdevumiem: {amount}",
   "doneStatus": "Pabeigts",
   "editAction": "Rediģēt",
   "editExpenseTitle": "Rediģēt izdevumu",
@@ -419,16 +197,10 @@
   "enterValidExactAmounts": "Ievadi derīgas precīzās summas visiem dalībniekiem.",
   "enterValidPercentages": "Ievadi derīgus procentus visiem dalībniekiem.",
   "equalSplitLabel": "Vienāda sadale",
-  "exactAmountWithValue": "Precīzi: {value}",
   "exactAmountsLabel": "Precīzās summas",
   "exactSplitMustMatchTotal": "Precīzajai sadalei jāsummējas līdz {amount}.",
   "expenseAdded": "Izdevums pievienots.",
-  "expenseBreakdownSubtitle": "Kā katrs izdevums ietekmē šo dalībnieku.",
-  "expenseBreakdownTitle": "Izdevumu sadalījums",
   "expenseDeleted": "Izdevums dzēsts.",
-  "expenseIdDate": "Izdevums #{id} - {date}",
-  "expenseImpactLine": "{date} - Samaksāts {paid} - Jāmaksā {owes}",
-  "expenseReactionsTitle": "Reakcijas",
   "expenseCommentsTitle": "Komentāri",
   "expenseNoComments": "Komentāru vēl nav.",
   "expenseAddCommentHint": "Pievieno komentāru...",
@@ -437,12 +209,9 @@
   "expenseMentionMembersLabel": "Ceļojuma dalībnieki, ko pieminēt",
   "expenseDeleteCommentTitle": "Dzēst komentāru?",
   "expenseUpdated": "Izdevums atjaunināts.",
-  "expenseWithId": "Izdevums #{id}",
   "expensesCount": "{count, plural, zero{{count} izdevumu} one{{count} izdevums} other{{count} izdevumi}}",
   "expensesLabel": "Izdevumi",
   "failedToCreateTrip": "Neizdevās izveidot ceļojumu.",
-  "failedToLoadUsersDirectory": "Neizdevās ielādēt lietotāju sarakstu.",
-  "filterSettlementByMemberSubtitle": "Filtrēt norēķinus pēc dalībnieka",
   "finishSoloTripConfirmationText": "Noslēgt šo ceļojumu un pārvietot to uz arhīvu? Tavi izdevumi paliks pieejami apskatei.",
   "soloTripArchived": "Ceļojums noslēgts un arhivēts.",
   "finishTripSyncPending": "Pirms ceļojuma noslēgšanas sinhronizē nesaglabātās izmaiņas.",
@@ -450,34 +219,23 @@
   "finishTripConfirmationText": "Pabeigt šo ceļojumu un sākt norēķinus?",
   "finishTripStartSettlementsAction": "Pabeigt ceļojumu un sākt norēķinus",
   "finishTripTitle": "Pabeigt ceļojumu",
-  "forParticipants": "Dalībniekiem: {participants}",
   "forgotPassword": "Aizmirsi paroli?",
   "profileSetPassword": "Iestatīt paroli",
   "profileManagePassword": "Iestatīt vai mainīt paroli",
   "profilePasswordByEmail": "Iestatīt paroli pa e-pastu",
   "passwordEmailBackToProfile": "Atpakaļ uz profilu",
-  "forgotPasswordSubtitle": "Ievadi savu e-pastu, un mēs nosūtīsim paroles atiestatīšanas saiti.",
   "forgotPasswordSuccessMessage": "Ja konts ar šo e-pastu eksistē, paroles atiestatīšanas saite ir nosūtīta.",
   "passwordResetSentTitle": "Pārbaudi savu pastkasti",
   "passwordResetSentHint": "Saite ir derīga 1 stundu. Ja neredzi e-pastu, pārbaudi surogātpasta mapi.",
   "forgotPasswordTitle": "Atiestatīt paroli",
-  "friendsProgressSubtitle": "Katrs dalībnieks un viņa apstiprinājumu statuss.",
-  "friendsProgressTitle": "Draugu progress",
-  "friendsSectionComingSoon": "Draugu sadaļa drīzumā.",
-  "fromDirection": "No {name}",
-  "fromToLine": "{from} -> {to}",
   "generateTurnAction": "Izlozēt nākamo dalībnieku",
   "hasAccountQuestion": "Jau ir konts?",
-  "helloUser": "Sveiki, {name}!",
   "iSentAction": "Es nosūtīju",
   "invalidEmailFormat": "Nederīgs e-pasta formāts.",
   "languageAction": "Valoda",
   "languageEnglish": "Angļu",
-  "languageLatvian": "Latviešu",
-  "languageSpanish": "Spāņu",
   "languageSystem": "Sistēma",
   "languageSystemSubtitle": "Izmantot ierīces valodu",
-  "leaveEmptyKeepPasswordHelper": "Atstāj tukšu, lai parole paliktu nemainīta.",
   "logInButton": "Pieslēgties",
   "logOutButton": "Iziet",
   "logoutFromDeviceQuestion": "Iziet no šīs ierīces?",
@@ -495,57 +253,27 @@
   "settlementMarkedNotReceived": "Atzīmēts kā nesaņemts.",
   "confirmSettlementReceivedConfirmTitle": "Apstiprināt saņemšanu?",
   "confirmSettlementReceivedConfirmText": "Apstiprini tikai tad, ja nauda ir redzama tavā kontā. Šī darbība var pabeigt norēķinu.",
-  "memberSummariesSubtitle": "Pašreizējais bilances stāvoklis abām pusēm.",
-  "memberSummariesTitle": "Dalībnieku kopsavilkumi",
-  "memberToPaySummary": "Jāmaksā {total} - apstiprināts {confirmed} - gaida {waiting}",
-  "membersImpactSubtitle": "Aptuvenā maksājumu ietekme katram dalībniekam.",
-  "membersImpactTitle": "Dalībnieku ietekme",
-  "membersIncludedInExpense": "Izdevumā iekļautie dalībnieki",
   "membersLabel": "Dalībnieki",
   "missingTripRouteArgument": "Trūkst ceļojuma maršruta arguments.",
   "moreCount": "+vēl {count}",
-  "myFilter": "Mani",
-  "myImpactTitle": "Mana ietekme",
-  "firstNameHint": "Tavs vārds",
-  "firstNameLabel": "Vārds",
-  "firstNameLengthValidation": "Vārdam jābūt 2-64 rakstzīmes garam.",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Vārds un uzvārds",
   "fullNameValidation": "Ievadi vārdu un uzvārdu (katram vismaz 2 rakstzīmes).",
-  "lastNameHint": "Tavs uzvārds",
-  "lastNameLabel": "Uzvārds",
-  "lastNameLengthValidation": "Uzvārdam jābūt 2-64 rakstzīmes garam.",
-  "nameHint": "Tavs vārds",
-  "nameLabel": "Vārds",
-  "nameLengthValidation": "Vārdam jābūt vismaz 2 rakstzīmēm.",
   "navActivities": "Analītika",
-  "navAddTrip": "Pievienot",
   "navBalances": "Bilances",
   "navExpenses": "Izdevumi",
   "navFriends": "Draugi",
   "navHome": "Sākums",
   "navProfile": "Profils",
-  "navRandom": "Izloze",
-  "netLabel": "Neto atlikums",
   "newPasswordLabel": "Jaunā parole",
-  "nicknameHint": "Kā tevi redzēs draugi",
-  "nicknameLabel": "Segvārds",
-  "nicknameLengthValidation": "Segvārdam jābūt vismaz 2 rakstzīmēm.",
   "noAccountQuestion": "Nav konta?",
   "noBalancesYet": "Bilances vēl nav.",
   "noChangesToSave": "Nav izmaiņu, ko saglabāt.",
-  "noDirectExpenseLink": "Nav tiešas saites ar vienu izdevumu. Šis norēķins ir aprēķināts no kopējās ceļojuma bilances.",
-  "noExpenseImpactForMember": "Šim dalībniekam nav izdevumu ietekmes.",
-  "noExpensesByUserYet": "Lietotājam {name} vēl nav izdevumu.",
   "noExpensesYet": "Izdevumu vēl nav.",
-  "noExtraUsersToAdd": "Nav papildu lietotāju, ko pievienot.",
   "noInternetDeleteQueued": "Nav interneta. Dzēšana ievietota rindā.",
   "noInternetExpenseQueued": "Nav interneta. Izdevums ievietots rindā.",
   "noInternetUpdateQueued": "Nav interneta. Atjauninājums ievietots rindā.",
-  "noMatchingRows": "Nav atbilstošu rindu.",
-  "noMembersFound": "Dalībnieki nav atrasti.",
   "noNewMembersAdded": "Šie cilvēki jau ir dalībnieki vai gaida uzaicinājuma apstiprināšanu.",
-  "noNotePlaceholder": "Nav piezīmes",
   "notificationsToday": "Šodien",
   "notificationsEmptyBody": "Šeit parādīsies jaunumi par ceļojumiem, izdevumiem un draugiem.",
   "notificationsCached": "Bezsaistē — redzami saglabātie paziņojumi.",
@@ -569,21 +297,10 @@
   },
   "notificationsUnread": "Nelasīts",
   "noNotificationsYet": "Paziņojumu vēl nav.",
-  "noParticipantData": "Nav dalībnieku datu.",
-  "noParticipantsSelected": "Nav izvēlētu dalībnieku.",
-  "noPaymentRowsInTrip": "Šajā ceļojumā nav maksājumu rindu.",
-  "noPaymentsNeeded": "Maksājumi nav nepieciešami.",
   "noPicksYet": "Izložu vēl nav.",
-  "noSettlementActivityForMember": "Šim dalībniekam nav norēķinu aktivitātes.",
-  "noSettlementRowsYet": "Norēķinu rindu vēl nav.",
   "noSettlements": "Nav norēķinu",
-  "noTransferNeededForFilter": "Izvēlētajam filtram pārskaitījumi nav nepieciešami.",
-  "noTransferRowsToShow": "Nav pārskaitījumu rindu, ko rādīt.",
   "noTripDataLoaded": "Ceļojuma dati nav ielādēti.",
-  "noTripsYet": "Ceļojumu vēl nav.",
-  "noUsersFoundYet": "Lietotāji vēl nav atrasti.",
   "notSetValue": "Nav iestatīts",
-  "notYetConfirmedTitle": "Vēl nav apstiprināts",
   "noteHint": "Vakariņas, taksis, biļetes...",
   "noteLabel": "Piezīme",
   "noteMustBeMaxChars": "Piezīme nedrīkst pārsniegt {max} rakstzīmes.",
@@ -606,9 +323,6 @@
   "notificationFriendInviteAcceptedTitle": "Uzaicinājums pieņemts",
   "notificationFriendInviteAcceptedBody": "{name} apstiprināja tavu drauga uzaicinājumu.",
   "notificationFriendInviteAcceptedBodyGeneric": "Tavs drauga uzaicinājums tika apstiprināts.",
-  "notificationFriendInviteRejectedTitle": "Uzaicinājums noraidīts",
-  "notificationFriendInviteRejectedBody": "{name} noraidīja tavu drauga uzaicinājumu.",
-  "notificationFriendInviteRejectedBodyGeneric": "Tavs drauga uzaicinājums tika noraidīts.",
   "notificationTripAddedTitle": "Pievienots ceļojumam",
   "notificationTripAddedBody": "{name} tevi pievienoja ceļojumam \"{trip}\".",
   "notificationTripAddedBodyNoActor": "Tu tiki pievienots ceļojumam \"{trip}\".",
@@ -658,34 +372,21 @@
   "offlineQueuePendingChanges": "Bezsaistes rinda: {count, plural, zero{{count} neapstrādātu izmaiņu} one{{count} neapstrādāta izmaiņa} other{{count} neapstrādātas izmaiņas}}",
   "syncAllSynced": "Viss sinhronizēts",
   "syncChangesWaiting": "{count} gaida sinhronizāciju",
-  "syncFailedTapToRetry": "Sinhronizācija neizdevās, pieskaries lai mēģinātu vēlreiz",
   "offlineQueueStatus": "Bezsaistes rinda",
   "offlineStatus": "Bezsaistē",
   "onlineStatus": "Tiešsaistē",
   "onlyCreatorCanFinishTrip": "Tikai ceļojuma izveidotājs var pabeigt ceļojumu.",
   "openLabel": "Atvērts",
   "openReceiptAction": "Atvērt čeku",
-  "openSettlements": "Atvērt norēķinus",
-  "overviewTitle": "Pārskats",
-  "owesLabel": "Jāmaksā",
   "paidByLabel": "Samaksāja",
   "paidLabel": "Samaksāts",
-  "paidOwesLine": "Samaksāts {paid} - Jāmaksā {owes}",
-  "participantsEmptyMeansAll": "Dalībnieki (tukšs = visi dalībnieki)",
-  "participantsTitle": "Dalībnieki",
   "passwordLabel": "Parole",
-  "passwordComplexityHelper": "Izmanto vismaz 1 lielo burtu, 1 ciparu un 1 simbolu.",
   "passwordComplexityValidation": "Parolei jāietver 1 lielais burts, 1 cipars un 1 simbols.",
   "passwordMinLength": "Parolei jābūt vismaz 8 rakstzīmēm.",
   "passwordMinLengthShort": "Parolei jābūt vismaz 6 rakstzīmēm.",
-  "passwordResetComingSoon": "Paroles atjaunošana drīzumā.",
   "passwordsDoNotMatch": "Paroles nesakrīt.",
   "payerName": "{name} (maksātājs)",
-  "pendingLabel": "Gaida",
-  "pendingPaymentsSubtitle": "Maksājumi vēl gaida pilnu apstiprinājumu.",
   "percentLabel": "Procenti",
-  "percentSplitMustBe100": "Procentu sadalei jābūt tieši 100%.",
-  "percentWithValue": "{value}",
   "percentagesLabel": "Procenti",
   "pickAtLeastOneParticipant": "Izvēlies vismaz vienu dalībnieku.",
   "pickMembersGenerateTurn": "Izvēlies dalībniekus un izlozē nākamo personu.",
@@ -694,7 +395,6 @@
   "profileRefreshCachedData": "Neizdevās atjaunot profilu. Tiek rādīti saglabātie dati.",
   "profileTitle": "Profils",
   "profileUpdated": "Profils atjaunināts.",
-  "uploadAvatarAction": "Augšupielādēt avataru",
   "takePhotoAction": "Uzņemt bildi",
   "chooseFromLibraryAction": "Izvēlēties no galerijas",
   "removeAvatarAction": "Noņemt avataru",
@@ -711,101 +411,44 @@
   "queueUpdateExpenseWithId": "Rindā: atjaunināt izdevumu #{id}",
   "queuedChange": "Rindā esoša izmaiņa",
   "queuedChangesTitle": "Rindā esošās izmaiņas ({count})",
-  "queuedCountLabel": "Rindā ({count})",
   "randomCycleDrawLeft": "Cikls {cycleNo}, izloze {drawNo} - atlikuši {remaining}",
   "receiptFallbackName": "čeks",
   "receiptLinkInvalid": "Čeka saite nav derīga.",
-  "receiptOptionalLabel": "Čeks (neobligāti)",
   "recentPicksTitle": "Pēdējās izlozes",
-  "reloadProfile": "Pārlādēt profilu",
-  "rememberMe": "Atcerēties mani",
-  "removeCurrentReceipt": "Noņemt esošo čeku",
   "repeatNewPasswordLabel": "Atkārtot jauno paroli",
   "repeatPasswordLabel": "Atkārtot paroli",
   "requestFailedTryAgain": "Pieprasījums neizdevās. Mēģini vēlreiz.",
   "retryAction": "Mēģināt vēlreiz",
-  "rowsLabel": "Rindas",
   "backToLoginAction": "Atpakaļ uz pieslēgšanos",
   "saveAction": "Saglabāt",
   "saveCredentialsButton": "Saglabāt piekļuves datus",
-  "saveProfileButton": "Saglabāt profilu",
   "sendResetLinkButton": "Nosūtīt atiestatīšanas saiti",
-  "searchUsersHint": "Meklē cilvēkus pēc vārda vai e-pasta",
   "selectedPeopleLabel": "Izvēlētie cilvēki",
-  "noSearchMatches": "Atbilstoši lietotāji nav atrasti.",
   "savingButton": "Saglabā...",
   "selectAtLeastTwoMembers": "Izvēlies vismaz divus dalībniekus.",
-  "selectMembersHint": "Izvēlies dalībniekus",
-  "selectedFileLabel": "Izvēlēts: {name}",
   "selectedLabel": "Izvēlēts",
-  "selectedUserFallback": "Izvēlētais lietotājs",
   "settings": "Iestatījumi",
-  "settleUpAction": "Norēķināties",
   "settledLabel": "Norēķināts",
   "settledStatus": "Norēķināts",
-  "settlementActivitySubtitle": "Pārskaitījumi, kas saistīti ar šo dalībnieku.",
-  "settlementActivityTitle": "Norēķinu aktivitāte",
-  "settlementCompletedTitle": "Norēķini pabeigti",
-  "settlementConfirmedProgress": "{confirmed}/{total} apstiprināti",
-  "settlementCountLabel": "Norēķini: {count}",
-  "settlementImpactTitle": "Norēķinu ietekme",
-  "settlementImpactWithFilter": "Norēķinu ietekme: {name}",
-  "settlementInProgress": "Norēķini procesā",
-  "settlementInProgressTitle": "Norēķini procesā",
-  "settlementLabel": "Norēķins",
-  "settlementOverviewArchivedSubtitle": "Ceļojums arhivēts. Visi norēķini pabeigti.",
-  "settlementOverviewInProgressSubtitle": "Seko norēķinu apstiprinājumiem.",
-  "settlementOverviewPreviewSubtitle": "Pārskaitījumu priekšskatījums pēc ceļojuma beigām.",
-  "settlementPreview": "Norēķinu priekšskatījums",
-  "settlementPreviewTitle": "Norēķinu priekšskatījums",
-  "settlementProgressTripArchived": "Ceļojums arhivēts",
-  "settlementWithId": "Norēķins #{id}",
   "settlements": "Norēķini",
-  "settlementsAlreadyCompletedSubtitle": "Norēķini jau pabeigti.",
-  "settlementsDone": "Norēķini pabeigti",
   "settlingStatus": "Norēķini",
   "shareUnit": "daļa",
   "sharesLabel": "Daļas",
-  "sharesMustBePositiveIntegers": "Daļu skaitam jābūt pozitīvam veselam skaitlim.",
-  "sharesWithValue": "Daļas: {value}",
-  "showActiveTrips": "Rādīt aktīvos ceļojumus",
   "signUpButton": "Reģistrēties",
-  "splitBreakdownSubtitle": "Kā izdevums ir sadalīts",
   "splitBreakdownTitle": "Sadalījuma detalizācija",
   "splitHintEqual": "Vienādi sadalīt starp izvēlētajiem dalībniekiem.",
-  "splitHintExact": "Ievadi precīzu summu katram dalībniekam. Summai jāatbilst kopējai summai.",
-  "splitHintPercent": "Ievadi procentus katram dalībniekam. Summai jābūt 100%.",
-  "splitHintShares": "Ievadi daļu vienības (1, 2, 3...). Izmaksas tiek sadalītas proporcionāli.",
   "splitLabel": "Sadalījums",
-  "splitLabelValue": "Sadalījums: {value}",
-  "splitModeEqual": "Vienāda sadale ({target})",
-  "splitModeExact": "Precīzās summas ({target})",
   "splitModeLabel": "Sadalīšanas režīms",
-  "splitModePercent": "Procenti ({target})",
-  "splitModeShares": "Daļas ({target})",
   "statusConfirmed": "Apstiprināts",
   "statusPending": "Gaida",
   "statusSent": "Nosūtīts",
-  "statusSuggested": "Ieteikts",
-  "statusWithValue": "Statuss: {status}",
-  "suggestedTransferDirections": "Ieteiktie maksājumu virzieni",
-  "suggestedTransferFromExpense": "Ieteikts pārskaitījums no izdevuma",
   "suggestedTransferRows": "{count, plural, zero{{count} ieteikto pārskaitījumu rindu} one{{count} ieteiktā pārskaitījuma rinda} other{{count} ieteiktās pārskaitījuma rindas}}",
-  "suggestedTransfersSubtitle": "Sagaidāmās maksātājs -> saņēmējs rindas.",
-  "suggestedTransfersTitle": "Ieteiktie pārskaitījumi",
-  "summarySettledUp": "Norēķināts",
-  "summaryYouAreOwed": "Tev ir parādā",
-  "summaryYouOwe": "Tev jāmaksā",
-  "syncAction": "Sinhronizēt",
   "syncNowAction": "Sinhronizēt tagad",
   "syncingStatus": "Sinhronizējas",
-  "tapToViewDetails": "Pieskaries, lai skatītu detaļas",
   "themeModeDark": "Tumšs",
-  "themeModeDarkSubtitle": "Maigi tumšs (ne pilnīgi melns)",
   "themeModeLight": "Gaišs",
   "themeModeSystem": "Sistēma",
   "themeModeSystemSubtitle": "Izmantot ierīces izskata režīmu",
-  "toDirection": "Saņēmējs: {name}",
   "totalLabel": "Kopā",
   "travelerFallbackName": "Ceļotājs",
   "tripAlreadyClosed": "Ceļojums jau ir slēgts.",
@@ -821,8 +464,6 @@
   "tripNameHint": "Austrijas slēpošanas ceļojums",
   "tripNameLabel": "Ceļojuma nosaukums",
   "tripNameLengthValidation": "Ceļojuma nosaukumam jābūt vismaz 2 rakstzīmēm.",
-  "tripSnapshotTitle": "Ceļojuma kopsavilkums",
-  "tripStatusWithValue": "Ceļojuma statuss: {status}",
   "tripTitleShort": "Ceļojums",
   "tripWithId": "Ceļojums #{id}",
   "unexpectedErrorLoadingProfile": "Neparedzēta kļūda, ielādējot profilu",
@@ -831,25 +472,10 @@
   "unexpectedErrorSavingChanges": "Neparedzēta kļūda, saglabājot izmaiņas",
   "unexpectedErrorSavingCredentials": "Neparedzēta kļūda, saglabājot piekļuves datus",
   "unexpectedErrorUpdatingProfile": "Neparedzēta kļūda, atjauninot profilu",
-  "unknownError": "Nezināma kļūda",
   "unknownLabel": "Nezināms",
-  "unreadLabel": "Nelasīts",
   "unreadUpdates": "{count, plural, zero{{count} nelasītu atjauninājumu} one{{count} nelasīts atjauninājums} other{{count} nelasīti atjauninājumi}}",
-  "userIdLabel": "Lietotāja ID: {id}",
-  "userPaidOwesNetLine": "Samaksāts {paid} - Jāmaksā {owes} - Neto {net}",
   "userWithId": "Lietotājs {id}",
-  "valueLabel": "Vērtība",
-  "viewAllTrips": "Skatīt visus ceļojumus",
-  "viewByPersonTitle": "Skatīt pēc personas",
-  "whoOwesWhatSubtitle": "Kas samaksāja un kam jāmaksā.",
-  "whoOwesWhatTitle": "Kas kam ir parādā",
-  "whoOwesWhatWithFilter": "Kas kam ir parādā: {name}",
-  "whyPaymentExistsSubtitle": "Izdevumu rindas, kas veido šo pārskaitījumu.",
-  "whyPaymentExistsTitle": "Kāpēc šis maksājums pastāv",
   "youLabel": "Tu",
-  "youSettledForExpense": "Tu esi norēķinājies par savu daļu šajā izdevumā.",
-  "youShouldPay": "Tev jāmaksā {amount}",
-  "youShouldReceive": "Tev jāsaņem {amount}",
   "yourShare": "Tava daļa",
   "yourTrips": "Tavi ceļojumi",
   "homeYourActiveTrips": "Tavi aktīvie ceļojumi",
@@ -881,8 +507,6 @@
   "quickSplitYourPart": "tava daļa {amount}",
   "quickSplitAddToTrip": "Pievienot ceļojumam",
   "quickSplitAddToTripHint": "Kļūst par ceļojuma izdevumu",
-  "quickSplitAddToTripOnlyPayer": "Ceļojumam to var pievienot tikai tas, kurš maksāja.",
-  "quickSplitNoActiveTrip": "Tev nav aktīva ceļojuma.",
   "quickSplitStillListed": "Pievienots ceļojumam, bet vēl redzams ātrajās dalīšanās.",
   "quickSplitDeleteTitle": "Dzēst ātro dalīšanu?",
   "quickSplitDeleteMessage": "Tā pazudīs visiem, kas tajā ir.",
@@ -892,27 +516,12 @@
   "quickSplitsOffline": "Ātrajām dalīšanām vajag internetu.",
   "quickSplitsShowMore": "Rādīt vairāk",
   "receiptButtonTooltip": "Skenēt vai izvēlēties čeku",
-  "scanReceiptAction": "Skenēt čeku",
   "homeYourArchivedTrips": "Tavi arhivētie ceļojumi",
-  "authIntroSplitSmarter": "Dali gudrāk.",
-  "authIntroTravelFree": "Ceļo brīvāk.",
-  "authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo": "Seko kopīgajiem izdevumiem dažādās valūtās un norēķinies uzreiz - bez neērtiem parādiem.",
-  "authIntroPlanTogether": "Plāno kopā.",
-  "authIntroPayClearly": "Maksā skaidri.",
-  "authIntroCreateTripsSecondsAddFriendsKeepEveryExpense": "Izveido ceļojumu sekundēs, pievieno draugus un padari katru izdevumu caurspīdīgu visiem.",
-  "authIntroSettleFast": "Norēķinies ātri.",
-  "authIntroStayFriends": "Paliec draugos.",
-  "authIntroFromSharedDinnersFullTripsSplytoKeepsBalances": "No kopīgām vakariņām līdz pilniem ceļojumiem - Splyto palīdz saglabāt taisnīgus un vienkāršus norēķinus.",
   "authIntroAppleSignFailedPleaseTryAgain": "Apple pieslēgšanās neizdevās. Mēģini vēlreiz.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Google pieslēgšanās neizdevās. Mēģini vēlreiz.",
   "authIntroCreateAccount": "Izveido savu kontu.",
-  "authIntroChooseSign": "Izvēlies, kā vēlies reģistrēties.",
   "authIntroContinueGoogle": "Turpināt ar Google",
   "authIntroContinueApple": "Turpināt ar Apple",
-  "authIntroBack": "Atpakaļ",
-  "authIntroSplitSettled": "Norēķins pabeigts",
-  "authIntroParis3Friends": "Parīze · 3 draugi",
-  "authIntroGetStarted": "Sākt",
   "authIntroAlreadyHaveAccount": "Jau ir konts? ",
   "authIntroSignIn": "Ienākt",
   "authIntroSignUpWithEmail": "Reģistrēties ar e-pastu",
@@ -939,30 +548,18 @@
   "profileEmailSendVerification": "Nosūtīt saiti",
   "profileEmailVerificationSent": "Apstiprinājuma e-pasts nosūtīts. Pārbaudi iesūtni.",
   "profileAccountSectionTitle": "KONTS",
-  "profileAccountSettings": "Konta iestatījumi",
   "profileChangePhoto": "Mainīt profila attēlu",
   "profileAppearance": "Izskats",
-  "profileThemeDisplayMode": "Tēma un attēlošanas režīms",
   "profileLanguage": "Valoda",
-  "profileDisplayLanguage": "Lietotnes valoda",
-  "profileNotificationsSectionHeading": "PAZIŅOJUMI",
   "profileAppBanners": "Baneri lietotnē",
   "profileShowNewNotificationBannersInsideApp": "Rādīt jaunus paziņojumu banerus lietotnē",
   "profilePushNotificationsTitle": "Push paziņojumi",
   "profilePhoneNotificationsExpensesFriendsTripsSettlements": "Paziņojumi telefonā par tēriņiem, draugiem, ceļojumiem un norēķiniem",
-  "profileSupportSectionHeading": "ATBALSTS",
   "profileContactUs": "Sazināties ar mums",
-  "profileReportBugSuggestion": "Ziņot par kļūdu / Ieteikums",
   "profileRateSplyto": "Novērtēt Splyto",
-  "profileLeaveStoreRating": "Atstāt vērtējumu veikalā",
-  "profileSecuritySectionHeading": "DROŠĪBA",
   "profileAccountAndSecurity": "Konts un drošība",
   "profileHelpTitle": "Palīdzība",
   "profileChangePassword": "Mainīt paroli",
-  "profileUpdateAccountPassword": "Atjaunināt konta paroli",
-  "profileDangerZoneSectionHeading": "BĪSTAMĀ ZONA",
-  "profileManageAccountAccess": "Pārvaldīt konta piekļuvi",
-  "profileMadeWithLabel": "Veidots ar",
   "profileStoreRatingActionWillConnectedNextStep": "Vērtēšanas darbība veikalā tiks pieslēgta nākamajā solī.",
   "profileFailedSaveNotificationSettings": "Neizdevās saglabāt paziņojumu iestatījumus.",
   "profilePushNotificationsSectionTitle": "PUSH PAZIŅOJUMI",
@@ -970,39 +567,21 @@
   "profileInAppTripMemberAddedTitle": "Dalībnieks pievienots ceļojumam",
   "profileInAppAutoSettlementReminderTitle": "Automātisks norēķina atgādinājums",
   "profileExpenseUpdates": "Tēriņu atjauninājumi",
-  "profileExpenseAddedBannersInsideApp": "Baneri lietotnē par pievienotiem tēriņiem",
   "profileExpenseAddedNotificationsPhone": "Paziņojumi telefonā par pievienotiem tēriņiem",
   "profileFriendInvites": "Draugu uzaicinājumi",
-  "profileFriendInvitesBannersInsideApp": "Baneri lietotnē par draugu pieprasījumiem un atbildēm",
   "profileFriendRequestResponseNotifications": "Paziņojumi par draugu pieprasījumiem un atbildēm",
   "profileTripUpdates": "Ceļojumu atjauninājumi",
-  "profileTripUpdatesBannersInsideApp": "Baneri lietotnē par ceļojuma statusu un dalībnieku izmaiņām",
-  "profileTripLifecycleMemberStatusChanges": "Ceļojuma statusa un dalībnieku izmaiņas",
   "profileSettlementUpdates": "Norēķinu atjauninājumi",
-  "profileSettlementUpdatesBannersInsideApp": "Baneri lietotnē par atzīmētiem un apstiprinātiem maksājumiem",
-  "profileMarkedSentConfirmedPaymentUpdates": "Atzīmēts kā nosūtīts un apstiprināts saņemts",
   "profileRemoveImage": "Noņemt attēlu",
-  "profileAddDetailsAttachScreenshotBeforeSending": "Pirms sūtīšanas pievieno aprakstu vai ekrānattēlu",
-  "profileCouldNotOpenWebsite": "Neizdevās atvērt mājaslapu.",
-  "profileOpenWebsiteQuestion": "Atvērt mājaslapu?",
-  "profileOpenPortfolioAction": "Atvērt portfolio.egm.lv",
-  "profileImageFormatNotSupportedDevicePleaseChooseJpg": "Šis attēla formāts šajā ierīcē netiek atbalstīts. Lūdzu, izvēlies JPG vai PNG.",
   "profileEditSetValidEmailEditProfileChangingPassword": "Paroles maiņai nepieciešama derīga konta e-pasta adrese. Ja tās trūkst vai tā ir nepareiza, sazinies ar atbalstu.",
-  "profileEditDeletionLinkSentEmail": "Dzēšanas saite nosūtīta uz tavu e-pastu.",
   "profileEditCouldNotSendDeletionLinkTryAgain": "Neizdevās nosūtīt dzēšanas saiti. Mēģini vēlreiz.",
-  "profileEditEnterCurrentPasswordChangeEmail": "Lai mainītu e-pastu, ievadi pašreizējo paroli.",
-  "profileEditVerificationWasSentNewEmailSecurityNoticeWas": "Verifikācijas saite nosūtīta uz jauno e-pastu. Drošības paziņojums nosūtīts uz pašreizējo e-pastu.",
   "profileEditOverviewCurrency": "Tava valūta",
   "profileEditPaymentMethod": "Maksājuma metode",
   "profileEditBankTransferRevolutPaypalMe": "Bankas pārskaitījums, Revolut, PayPal.me",
-  "profileEditEnterPasswordOptionalGoogleApple": "Ievadi paroli (Google/Apple nav obligāti)",
-  "profileEditSendDeletionLinkEmail": "Nosūtīt dzēšanas saiti uz e-pastu",
   "profileEditBackProfile": "Atpakaļ uz profilu",
-  "profileEditSetValidEmailProfileChangingPassword": "Pirms paroles maiņas iestati derīgu e-pastu profilā.",
   "profileEditPasswordUpdated": "Parole atjaunināta.",
   "profileEditFailedUpdatePassword": "Neizdevās atjaunināt paroli.",
   "profileEditEmail": "Konts: {email}",
-  "profileEditPrimary": "Primārais",
   "profileEditSearchCurrency": "Meklēt valūtu",
   "profileEditNoCurrenciesFound": "Valūtas netika atrastas",
   "profileEditOverviewTotalsConvertedCurrency": "Sākumlapā tava daļa tiek saskaitīta arī šajā valūtā, un jauni ceļojumi sākas ar to.",
@@ -1014,7 +593,6 @@
   "profileEditRevtagRevolutMe": "Revtag / revolut.me",
   "profileEditPaypalMeLink": "paypal.me saite",
   "profileEditChoosePaymentMethod": "Izvēlies maksājuma metodi",
-  "profileEditTapChange": "Pieskaries, lai mainītu",
   "profileEditUkTransfersSortCode6DigitsNumber8": "UK pārskaitījumiem sort code jābūt 6 cipariem un account number 8 cipariem.",
   "profileEditPaymentInfo": "Maksājumu info",
   "profileEditSaveDetails": "Saglabāt datus",
@@ -1042,7 +620,6 @@
   "profileEditRevolutMe": "Revolut.me",
   "imageCropperAdjustAvatar": "Pielāgot avataru",
   "imageCropperAdjustTripImage": "Pielāgot ceļojuma attēlu",
-  "receiptCropHint": "Pavelc malas, lai ietvertu visu čeku.",
   "imageCropRotate": "Pagriezt attēlu",
   "imageCropReset": "Atiestatīt apgriešanu",
   "imageCropEditAction": "Rediģēt kadrējumu",
@@ -1193,14 +770,12 @@
   "shellYesAction": "Jā",
   "shellOnlyTripCreatorCanDelete": "Šo ceļojumu drīkst dzēst tikai izveidotājs.",
   "shellOnlyActiveTripsCanDelete": "Dzēst var tikai aktīvus ceļojumus.",
-  "shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded": "Dzēst \"{tripLabel}\"? Tas ir atļauts tikai pirms ceļojumam pievienoti izdevumi.",
   "shellTripDeleted": "Ceļojums izdzēsts.",
   "shellFailedToDeleteTrip": "Neizdevās izdzēst ceļojumu.",
   "shellFailedToLoadNotifications": "Neizdevās ielādēt paziņojumus.",
   "shellNewNotificationTitle": "Jauns paziņojums: {title}",
   "shellFailedToUpdateNotifications": "Neizdevās atjaunot paziņojumus.",
   "shellMarkAllAsReadAction": "Atzīmēt visu kā lasītu",
-  "shellNewSection": "Jaunie",
   "shellEarlierSection": "Iepriekšējie",
   "shellShowMoreEarlierAction": "Rādīt vairāk iepriekšējos",
   "shellLoadingMore": "Ielādē vēl...",
@@ -1211,8 +786,6 @@
   "shellYesterday": "Vakar",
   "shellInviteAlreadyMemberOpenTripNow": "Tu jau esi ceļojuma \"{tripName}\" dalībnieks. Atvērt šo ceļojumu tagad?\n\nUzaicināja: {inviterName}",
   "shellInviteJoinTripQuestion": "Vai tiešām pievienoties ceļojumam \"{tripName}\"?\n\nUzaicināja: {inviterName}",
-  "tripsSelectedImage": "Izvēlētais attēls: {arg1}",
-  "tripsTripImageAlreadySet": "Tripa attēls jau ir iestatīts.",
   "tripsTripCreatedButImageUploadFailed": "Ceļojums izveidots, bet attēla augšupielāde neizdevās.",
   "tripsTripCreatedButImageUploadFailedWithReason": "Ceļojums izveidots, bet attēla augšupielāde neizdevās: {arg1}",
   "@tripsTripCreatedButImageUploadFailedWithReason": {
@@ -1220,18 +793,8 @@
       "arg1": {}
     }
   },
-  "tripsJoinTripViaInvite": "Pievienoties ceļojumam ar ielūgumu",
-  "tripsTotalTrips": "Ceļojumi kopā",
-  "tripsTotalSpent": "Kopā iztērēts",
-  "tripsMixedCurrencies": "Jauktas valūtas",
-  "tripsShowActive": "Rādīt aktīvos",
-  "tripsSeeAll": "Skatīt visus",
-  "tripsGridView": "Režģa skats",
-  "tripsListView": "Saraksta skats",
-  "tripsAddNewTrip": "Pievienot ceļojumu",
   "tripsLoadMore": "Ielādēt vēl",
   "tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded": "Dzēst \"{arg1}\"? Tas ir atļauts tikai pirms ceļojumam pievienoti izdevumi.",
-  "tripsTripDates": "Ceļojuma datumi",
   "tripsFrom": "No",
   "tripsSelectDate": "Izvēlies datumu",
   "tripsTo": "Līdz",
@@ -1239,68 +802,28 @@
   "tripsSelectStartDate": "Izvēlies, kad ceļojums sākas.",
   "tripsEndDateOptional": "Nav obligāti",
   "tripsClearEndDate": "Noņemt beigu datumu",
-  "tripsTripEndDateMustBeOnOrAfterStartDate": "Ceļojuma beigu datumam jābūt vienādam vai vēlākam par sākuma datumu.",
-  "tripsTripPeriodFormatIsInvalidPleasePickDatesAgain": "Ceļojuma perioda formāts nav derīgs. Izvēlies datumus vēlreiz.",
-  "tripsYouAreAlreadyAMemberOfThisTrip": "Tu jau esi šī ceļojuma dalībnieks.",
-  "tripsJoinedTripSuccessfully": "Veiksmīgi pievienojies ceļojumam.",
-  "tripsFailedToJoinTripFromInvite": "Neizdevās pievienoties ceļojumam no ielūguma.",
-  "tripsJoinTrip": "Pievienoties ceļojumam",
-  "tripsPasteInviteLinkOrInviteToken": "Ielīmē ielūguma saiti vai ielūguma tokenu.",
-  "tripsHttpsInviteNorthSeaAbc123def4": "https://.../?invite=north-sea-abc123def4",
-  "tripsEnterAValidInviteLinkOrToken": "Ievadi derīgu ielūguma saiti vai tokenu.",
-  "tripsClipboardIsEmpty": "Starpliktuve ir tukša.",
-  "tripsPaste": "Ielīmēt",
-  "tripsJoin": "Pievienoties",
   "workspaceTripMembers": "Ceļojuma dalībnieki",
   "workspaceFailedToLoadFriends": "Neizdevās ielādēt draugus.",
-  "workspaceFailedToGenerateInviteLink": "Neizdevās izveidot ielūguma saiti.",
-  "workspaceInviteLink": "Ielūguma saite",
-  "workspaceGeneratingInviteLink": "Veido ielūguma saiti...",
-  "workspaceInviteLinkUnavailable": "Ielūguma saite nav pieejama.",
-  "workspaceCopyInviteLink": "Kopēt ielūguma saiti",
-  "workspaceInviteLinkCopied": "Ielūguma saite nokopēta.",
-  "workspaceExpiresUtc": "Derīga līdz: {arg1} UTC",
   "workspaceNoFriendsAvailableAddFriendsFirst": "Draugu saraksts ir tukšs. Vispirms pievieno draugus.",
   "workspaceSettle": "Norēķini",
   "workspaceOwesToTheGroup": "Parādā grupai",
-  "workspaceGetsBackFromGroup": "Jāsaņem nauda no grupas",
-  "workspaceShowingTop4ByBalanceDifference": "Rādīti 4 dalībnieki ar lielāko atlikumu starpību.",
   "workspaceOpenFlow": "Detaļas",
-  "workspaceFriend": "Draugs",
-  "workspaceSettlementTransfer": "Norēķina pārskaitījums",
-  "workspaceCompleted": "Pabeigts",
-  "workspaceWaitingForConfirmation": "Gaida apstiprinājumu",
-  "workspaceWaitingForPayment": "Gaida maksājumu",
-  "workspaceActionNeeded": "Nepieciešama darbība",
-  "workspacePaymentSToMarkAsSentToConfirmAsReceived": "Maksājumi, kas jāatzīmē kā nosūtīti: {arg1}; jāapstiprina kā saņemti: {arg2}.",
   "workspaceReadyToSettle": "Gatavi norēķiniem",
-  "workspaceAllMembersAreReadyYouCanStartSettlements": "Visi dalībnieki gatavi. Var sākt norēķinus.",
-  "workspaceWaitingForEveryoneToMarkReady": "Gaidām, kamēr visi atzīmē gatavību.",
   "workspaceIMReady": "Esmu gatavs/-a",
-  "workspaceConfirmThatYouAddedAllYourExpenses": "Apstiprini, ka visi tavi izdevumi ir pievienoti.",
-  "workspaceFinishButtonUnlocksOnceEveryoneMarksReady": "Poga aktivizēsies, kad visi atzīmēs gatavību.",
   "workspaceGetsBackFromTheGroup": "Jāsaņem nauda no grupas",
   "workspaceSettledWithTheGroup": "Norēķināts ar grupu",
-  "workspaceTotalPaid": "Kopā samaksāts",
-  "workspaceTotalOwes": "Kopā parādā",
-  "workspaceTransactionHistory": "Transakciju vēsture",
-  "workspaceNoTransactionsYetForThisMember": "Šim dalībniekam vēl nav transakciju.",
-  "workspaceSettlements": "Norēķini: {arg1}",
   "workspaceAllMembersMustMarkReadyBeforeStartingSettlements": "Pirms norēķinu sākšanas visiem dalībniekiem jāatzīmē gatavība.",
   "workspaceYouMarkedYourselfReadyToSettle": "Tu atzīmēji sevi kā gatavu norēķiniem.",
   "workspaceReadyToSettleMarkRemoved": "Gatavības atzīme noņemta.",
   "workspaceReminderSent": "Atgādinājums nosūtīts.",
-  "workspaceInviteLinkOrAddFromFriends": "Ielūguma saite vai pievienošana no draugiem",
   "workspaceOnlyTripCreatorCanEditThisTrip": "Šo ceļojumu drīkst labot tikai izveidotājs.",
   "workspaceTripUpdated": "Ceļojums atjaunināts.",
   "workspaceFailedToUpdateTrip": "Neizdevās atjaunināt ceļojumu.",
-  "workspaceNoMembersSelectedYet": "Neviens dalībnieks vēl nav izvēlēts.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Nav interneta. Izdevums tiks saglabāts bez čeka attēla.",
   "workspaceRandomPicker": "Izloze",
   "workspaceCurrency": "Valūta",
   "workspaceCategory": "Kategorija",
   "workspaceCustomCategory": "Sava kategorija",
-  "workspaceCategoryName": "Kategorijas nosaukums",
   "workspaceApartmentRentParkingEtc": "Dzīvokļa īre, stāvvieta u.c.",
   "workspaceEnterACustomCategory": "Ievadi savu kategoriju.",
   "workspacePickAnExpenseCategory": "Izvēlies izdevuma kategoriju.",
@@ -1308,13 +831,6 @@
   "workspaceCategoryMustBeUpTo64Characters": "Kategorija var būt līdz 64 rakstzīmēm.",
   "workspacePercentageSplitMustTotal100": "Procentu sadalei jāsummējas līdz 100%.",
   "workspaceSharesMustBeGreaterThan0ForAllParticipants": "Katram dalībniekam daļu skaitam jābūt lielākam par 0.",
-  "workspaceTotalAmount": "Kopējā summa",
-  "workspaceOriginal": "Sākotnēji",
-  "workspaceTotalCost": "Kopējās izmaksas",
-  "workspaceStarted": "Sākts {arg1}",
-  "workspaceEnded": "Noslēgts {arg1}",
-  "workspaceArchivedTrip": "Arhivēts ceļojums",
-  "workspaceActiveTrip": "Aktīvs ceļojums",
   "workspaceMemberProfile": "Dalībnieka profils",
   "workspaceTripOwner": "Ceļojuma īpašnieks",
   "workspaceMember": "Dalībnieks",
@@ -1335,12 +851,7 @@
   "workspaceCommonTrips": "Kopīgie ceļojumi",
   "workspaceLoadingCommonTrips": "Ielādē kopīgos ceļojumus…",
   "workspaceNoCommonTripsFoundYet": "Kopīgi ceļojumi vēl nav atrasti.",
-  "workspaceCouldNotLoadAllCommonTripsShowingCurrentOne": "Neizdevās ielādēt visus kopīgos ceļojumus. Tiek rādīts pašreizējais ceļojums.",
-  "workspaceMembers": "dalībnieki",
-  "workspaceExpense": "Izdevums",
-  "workspacePaid": "apmaksāja",
   "workspaceLoadingMoreExpenses": "Ielādē vēl izdevumus...",
-  "workspaceScrollDownToLoadMore": "Ritini uz leju, lai ielādētu vairāk",
   "workspaceTripFinished": "Trip pabeigts",
   "workspaceSettlementsAreUnlockedForThisTrip": "Norēķini šim tripam ir atvērti.",
   "workspaceFinishTripToStartSettlements": "Pabeidz trip, lai sāktu norēķinus.",
@@ -1360,22 +871,7 @@
   "workspaceWaitingForTheOtherMemberToCompleteTheNextStep": "Gaida, kad otrs dalībnieks pabeigs nākamo soli.",
   "workspaceSendReminder": "Nosūtīt atgādinājumu",
   "workspaceInProgress": "Procesā",
-  "workspaceTimeUnknown": "Laiks nav zināms",
-  "workspaceRemind": "Atgādināt",
-  "workspaceYourPosition": "Tava pozīcija",
-  "workspaceRecentActivity": "Pēdējās aktivitātes",
   "workspaceNoRecentActivityYet": "Pagaidām nav nesenu aktivitāšu.",
-  "workspaceAddAtLeastOneMemberToStartSplittingExpenses": "Pievieno vismaz vienu dalībnieku, lai sāktu dalīt izdevumus.",
-  "workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses": "Atzīmē sevi kā gatavu norēķiniem, kad esi pievienojis visus izdevumus.",
-  "workspaceWaitingForMemberSToMarkReady": "Dalībnieki, kuri vēl nav atzīmējuši gatavību: {arg1}.",
-  "workspaceAllMembersAreReadyYouCanFinishTheTripAnd": "Visi dalībnieki ir gatavi. Vari pabeigt ceļojumu un sākt norēķinus.",
-  "workspaceAllMembersAreReadyWaitingForTheTripOwnerTo": "Visi dalībnieki ir gatavi. Gaida, kad ceļojuma veidotājs sāks norēķinus.",
-  "workspaceSettlementInProgressConfirmed": "Norēķini procesā: apstiprināti {arg1}/{arg2}.",
-  "workspaceNoActionsPendingThisTripIsSettled": "Nav gaidošu darbību. Šis ceļojums ir noslēgts.",
-  "workspaceNoActionsNeededRightNow": "Pašlaik darbības nav nepieciešamas.",
-  "workspaceYouShouldReceive": "Tev jāsaņem {arg1}.",
-  "workspaceYouShouldPay": "Tev jāsamaksā {arg1}.",
-  "workspaceYouAreCurrentlySettledInThisTrip": "Šobrīd šajā ceļojumā esi norēķinājies.",
   "workspaceUnknownTime": "Nezināms laiks",
   "workspaceJustNow": "Tikko",
   "workspaceMinAgo": "Pirms {arg1} min",
@@ -1391,32 +887,17 @@
   "friendsMoreActions": "Vairāk darbību",
   "friendsThisFriendHasNotAddedPayoutDetailsYet": "Šis draugs vēl nav pievienojis izmaksu datus.",
   "friendsCouldNotLoadCommonTripsRightNow": "Pašlaik neizdevās ielādēt kopīgos ceļojumus.",
-  "friendsFinished": "Pabeigts",
-  "friendsTrip": "Trips #{arg1}",
   "friendsMembers": "Dalībnieki: {arg1}",
-  "friendsNoDate": "Nav datuma",
-  "friendsIncomingRequests": "SAŅEMTIE PIEPRASĪJUMI",
-  "friendsSentInvites": "NOSŪTĪTIE UZAICINĀJUMI",
-  "friendsMyFriends": "MANI DRAUGI",
   "friendsRequests": "Pieprasījumi",
-  "friendsIncoming": "Saņemtie",
   "friendsIncomingRequestSubtitle": "vēlas būt draugos",
   "friendsOutgoingInviteSubtitle": "Uzaicinājums nosūtīts",
   "friendsNoPendingActivity": "Nav draugu pieprasījumu",
-  "friendsInviteSentTo": "Uzaicinājums nosūtīts lietotājam {arg1}.",
-  "friendsNoIncomingRequests": "Nav saņemtu pieprasījumu",
   "friendsDecline": "Noraidīt",
   "friendsAccept": "Apstiprināt",
-  "friendsNoSentInvites": "Nav nosūtītu uzaicinājumu",
   "friendsNoFriendsYet": "Draugu vēl nav",
-  "friendsScrollDownToLoadMoreFriends": "Ritini uz leju, lai ielādētu vēl draugus.",
   "friendsUser": "Lietotājs",
-  "friendsSearchUsers": "Meklēt lietotājus",
-  "friendsFindByNameOrEmailAndSendInvite": "Meklē pēc vārda vai e-pasta un nosūti uzaicinājumu",
   "friendsScanQr": "Skenēt QR",
-  "friendsScanAnotherUserToAddFriend": "Noskenē cita lietotāja QR, lai pievienotu draugu",
   "friendsMyQr": "Mans QR",
-  "friendsShowOrShareYourQrCode": "Parādi vai nošēro savu QR kodu",
   "friendsScanFriendQrTitle": "Skenēt drauga QR",
   "friendsPlaceFriendQrInsideFrame": "Novieto drauga QR kodu rāmī",
   "friendsHoldFriendQrInsideFrame": "Paturi QR kodu rāmī",
@@ -1424,7 +905,6 @@
   "friendsConfirmSendFriendInviteText": "{arg1} saņems tavu drauga uzaicinājumu.",
   "friendsConfirmAcceptFriendRequestText": "Apstiprināt {arg1} drauga pieprasījumu?",
   "friendsMyFriendQrTitle": "Mans drauga QR",
-  "friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode": "Noskenē šo QR vai nošēro saiti, lai mani pievienotu Splyto draugos.",
   "friendsAddMeOnTripSplitFriends": "Pievieno mani Splyto draugos.",
   "friendsTripSplitFriendCode": "Splyto drauga saite",
   "shareAction": "Kopīgot",
@@ -1436,40 +916,16 @@
   "friendsFailedToProcessFriendQr": "Neizdevās apstrādāt drauga QR.",
   "friendsCouldNotLoadYourUserProfile": "Neizdevās ielādēt tavu profilu.",
   "friendsMyProfile": "Mans profils",
-  "friendsUnexpectedErrorLoadingFriends": "Negaidīta kļūda ielādējot draugus.",
   "friendsFriendAdded": "Draugs pievienots.",
   "friendsRequestDeclined": "Pieprasījums noraidīts.",
   "friendsFailedToUpdateRequest": "Neizdevās atjaunināt pieprasījumu.",
-  "friendsCancelInvite": "Atcelt uzaicinājumu",
-  "friendsCancelInviteTo": "Atcelt uzaicinājumu lietotājam {arg1}?",
   "friendsKeep": "Atstāt",
   "friendsInviteToCancelled": "Uzaicinājums lietotājam {arg1} atcelts.",
   "friendsFailedToCancelInvite": "Neizdevās atcelt uzaicinājumu.",
-  "analyticsOther": "Pārējās",
-  "analyticsSelectATripForAnalytics": "Izvēlies ceļojumu analītikai",
-  "analyticsMembers": "{arg1} • Dalībnieki: {arg2} • {arg3} • {arg4}",
   "analyticsDailySpending": "Dienas tēriņi",
-  "analyticsMyDaily": "Mani dienas izdevumi",
-  "analyticsGroupDaily": "Grupas dienas izdevumi",
-  "analyticsByMember": "Pēc dalībnieka",
-  "analyticsShowLess": "Rādīt mazāk",
   "analyticsByCategory": "Pa kategorijām",
-  "analyticsQuickInsights": "Ātrie ieskati",
-  "analyticsBiggestExpense": "Lielākā kategorija: {arg1} ({arg2})",
-  "analyticsTopSpender": "Lielākais tērētājs: {arg1} ({arg2})",
-  "analyticsHighestGroupDay": "Lielākais grupas tēriņš: {arg1} ({arg2})",
-  "analyticsNoDates": "Nav datumu",
-  "friendsSearchFailedTryAgain": "Meklēšana neizdevās. Mēģini vēlreiz.",
-  "friendsFailedToSendInvite": "Neizdevās nosūtīt uzaicinājumu.",
   "friendsAddFriend": "Pievienot draugu",
-  "friendsSearchByNameOrEmail": "Meklēt pēc vārda vai e-pasta",
-  "friendsTypeAtLeast2CharactersToSearch": "Ievadi vismaz 2 simbolus, lai meklētu.",
-  "friendsNoUsersFound": "Lietotāji nav atrasti",
   "friendsInviteAction": "Uzaicināt",
-  "workspacePaidForGroup": "Apmaksāts grupai",
-  "workspacePaidForGroupDate": "Apmaksāts grupai • {arg1}",
-  "workspaceShareOfExpense": "Dalība izdevumā",
-  "workspaceShareOfExpenseDate": "Dalība izdevumā • {arg1}",
   "paymentHolderNameCopied": "Turētāja vārds nokopēts.",
   "paymentIbanCopied": "IBAN nokopēts.",
   "paymentSwiftCopied": "SWIFT nokopēts.",
@@ -1497,7 +953,6 @@
   "paymentNotReceivedTitle": "Maksājums nav saņemts",
   "paymentNotReceivedText": "Atzīmēt {arg1} maksājumu no {arg2} kā nesaņemtu?",
   "paymentMarkedNotReceived": "Maksājums atzīmēts kā nesaņemts.",
-  "paymentActivityTitle": "Maksājumu aktivitāte",
   "paymentOpenRequestsCount": "Atvērti maksājumu pieprasījumi: {arg1}",
   "paymentAwaitingConfirmationCount": "Maksājumi, kas gaida apstiprinājumu: {arg1}",
   "paymentRecordedPaymentsTitle": "Reģistrētie maksājumi",
@@ -1521,7 +976,6 @@
   "paymentRequestDeclineText": "Noraidīt {arg2} maksājuma pieprasījumu par {arg1}? Šī persona saņems paziņojumu.",
   "paymentRequestDeclined": "Maksājuma pieprasījums noraidīts.",
   "paymentPendingBeforeFinish": "Pirms gala norēķina atrisini atvērtos maksājumu pieprasījumus un neapstiprinātos maksājumus.",
-  "paymentFinishBlockedByPending": "Ceļojumu varēs pabeigt, kad būs atrisināti maksājumu pieprasījumi un neapstiprinātie maksājumi.",
   "notificationPaymentRequestedTitle": "Pieprasīts maksājums",
   "notificationPaymentRequestedBody": "{arg1} pieprasīja no tevis {arg2}.",
   "notificationPaymentRequestedBodyGeneric": "Tu saņēmi maksājuma pieprasījumu.",
@@ -1549,8 +1003,6 @@
   "quickStartTitle": "Īsā pamācība",
   "quickStartCreateTitle": "Viens vai ar draugiem",
   "quickStartCreateBody": "Izveido ceļojumu sev vai grupai. Pievieno draugus ar saiti vai QR kodu un uzaicini viņus.",
-  "quickStartInviteTitle": "Ceļo kopā vai vienatnē",
-  "quickStartInviteBody": "Uzaicini draugus kopīgā ceļojumā vai sāc personīgo ceļojumu patstāvīgi.",
   "quickStartExpenseTitle": "Izdevumi dažādās valūtās",
   "quickStartExpenseBody": "Norādi, kurš maksāja un kā dalīt. Citas valūtas tiek konvertētas pēc pirkuma dienas kursa, pat ja pievieno vēlāk.",
   "quickStartSettleTitle": "Norēķinies vienkārši",
@@ -1566,8 +1018,6 @@
   "quickStartSkip": "Izlaist",
   "quickStartCreateAction": "Izveidot ceļojumu",
   "quickStartSignUpAction": "Reģistrēties",
-  "quickStartClose": "Aizvērt pamācību",
-  "quickStartSubtitle": "Uzzini, kā lietot ceļojumus un izdevumus",
   "quickStartStep": "{step}. solis no {total}",
   "@quickStartStep": {
     "placeholders": {
@@ -1581,8 +1031,6 @@
   },
   "workspaceTripTotal": "Ceļojuma kopsumma",
   "workspacePersonalTotal": "Kopā iztērēts",
-  "workspaceBalanceEven": "Tavs atlikums ir izlīdzināts",
-  "workspaceBalanceOwe": "Tev jāmaksā {amount}",
   "workspaceBalanceReceive": "Tev jāsaņem {amount}",
   "workspaceMemberCount": "Dalībnieki: {count}",
   "workspaceSearchExpenses": "Meklēt izdevumus",
@@ -1596,17 +1044,9 @@
   "workspaceLoadMoreExpenses": "Ielādēt vairāk izdevumu",
   "workspaceOriginalExpenseAmount": "Sākotnējā summa: {amount}",
   "workspaceCommentCount": "Komentāri: {count}",
-  "workspaceExpenseActions": "Izdevuma darbības",
   "workspaceLoadErrorTitle": "Ceļojumu neizdevās ielādēt",
   "workspaceCachedWarning": "Redzami saglabātie dati. Tie var būt novecojuši.",
   "workspaceActivityTab": "Aktivitāte",
-  "@workspaceBalanceOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "@workspaceBalanceReceive": {
     "placeholders": {
       "amount": {
@@ -1638,7 +1078,6 @@
   "workspaceLoadingTrip": "Ielādē ceļojumu",
   "workspaceRefreshFailed": "Neizdevās atjaunināt",
   "expenseDetailsTitle": "Izdevuma detaļas",
-  "expenseQuickCategories": "Ātrā kategoriju izvēle",
   "expenseReceiptUploading": "Augšupielādē čeku…",
   "expenseReceiptUploadOnSave": "Čeks tiks augšupielādēts, kad saglabāsi.",
   "expenseCommentsLoadFailed": "Komentārus neizdevās ielādēt. Mēģini vēlreiz.",
@@ -1654,24 +1093,6 @@
   },
   "balanceEmptyBody": "Bilances parādīsies pēc izdevumu pievienošanas.",
   "balanceAfterPayments": "Bilancēs iekļauti apstiprinātie maksājumi.",
-  "balanceExpenseShare": "Izdevumu daļa",
-  "balanceHistoryScope": "Ielādētie izdevumi un apstiprinātie maksājumi. Sarakstā var nebūt visa ceļojuma vēsture.",
-  "balancePaymentTo": "Maksājums saņēmējam {name}",
-  "@balancePaymentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "balancePaymentFrom": "Maksājums no {name}",
-  "@balancePaymentFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settlementEmptyActive": "Pirms noslēguma norēķiniem visiem jāatzīmē gatavība.",
   "settlementEmptyClosed": "Šim ceļojumam nav norādītu pārskaitījumu.",
   "settlementConfirmedCount": "Apstiprināti {count} no {total} pārskaitījumiem",
@@ -1698,20 +1119,11 @@
   },
   "settlementMemberReady": "Gatavs",
   "settlementMemberNotReady": "Vēl nav gatavs",
-  "settlementSuggested": "Ieteiktais pārskaitījums",
   "activityLoadFailed": "Aktivitāti neizdevās atjaunot. Redzamie ieraksti var būt novecojuši.",
   "activityMember": "Ceļojuma dalībnieks",
   "friendsEmptyBody": "Atrodi draugu pēc vārda vai e-pasta vai izmanto QR kodu.",
   "friendsDeclineAction": "Noraidīt",
   "friendsLoading": "Ielādē draugus",
-  "friendsCommonTripsCount": "Kopīgie ceļojumi: {count}",
-  "@friendsCommonTripsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "memberActivityScope": "Dati par ielādētajiem izdevumiem; tie var neaptvert visu ceļojumu.",
   "sharedTripsLoadedLimit": "Parādīti līdz 20 kopīgajiem ceļojumiem.",
   "memberRemoveTitle": "Noņemt dalībnieku?",
@@ -1740,7 +1152,6 @@
   "analyticsYourSpending": "Tavi izdevumi",
   "analyticsActiveArchived": "Aktīvie un arhivētie ceļojumi",
   "analyticsTrips": "Ceļojumi",
-  "analyticsAveragePerTrip": "Vidēji ceļojumā",
   "analyticsPaidByMember": "Samaksāts pa dalībniekiem",
   "analyticsYouPaid": "Tu samaksāji",
   "analyticsYouGetBack": "Tev jāsaņem",
@@ -1772,7 +1183,6 @@
   "inviteTripMembersAction": "Uzaicināt dalībniekus",
   "tripCoverPhoto": "Vāka attēls",
   "tripInviteLaterHint": "Dalībniekus vari uzaicināt pēc ceļojuma izveides.",
-  "inviteClipboardFailed": "Neizdevās piekļūt starpliktuvei. Mēģini vēlreiz.",
   "friendInviteToTrip": "Uzaicināt ceļojumā",
   "friendChooseTrip": "Izvēlies ceļojumu",
   "friendNoInvitableTrips": "Nav pieejamu ceļojumu. Draugus vari uzaicināt aktīvos grupas ceļojumos, kurus pārvaldi, ja viņi vēl nav dalībnieki un viņiem nav gaidoša uzaicinājuma.",
@@ -1783,7 +1193,6 @@
   "profileContactEmailAction": "Rakstīt e-pastu",
   "profileContactEmailUnavailable": "Neizdevās atvērt e-pasta lietotni. Nokopē adresi un raksti mums no savas e-pasta lietotnes.",
   "profilePrivacyPolicy": "Privātuma politika",
-  "privacyLoadFailed": "Neizdevās ielādēt privātuma politiku. Mēģiniet vēlreiz.",
   "addReceiptAction": "Pievienot čeku",
   "receiptPickFailed": "Neizdevās ielādēt čeku. Mēģini vēlreiz.",
   "receiptPdfUnreadable": "Neizdevās atvērt šo PDF. Tas var būt bojāts vai aizsargāts ar paroli.",
@@ -1801,7 +1210,6 @@
   "removeReceiptAction": "Noņemt čeku",
   "restoreReceiptAction": "Atjaunot iepriekšējo čeku",
   "expenseSplitBetween": "Sadalīt starp",
-  "expenseEditParticipants": "Izvēlēties dalībniekus",
   "expenseCustomSplit": "Pielāgots sadalījums",
   "expenseAdjustmentsLabel": "Pielāgojumi",
   "expenseAdjustmentFieldLabel": "+ vai −",
@@ -1812,7 +1220,6 @@
   "expenseRemoveItem": "Noņemt pozīciju",
   "expenseItemName": "Pozīcija",
   "expenseItemExtra": "Nodoklis vai dzeramnauda",
-  "expenseItemExtraHint": "Sadalās proporcionāli katra cilvēka pozīcijām.",
   "expenseItemsPeople": "Cilvēki",
   "expenseItemsEntered": "Ievadīts no čeka",
   "expenseItemsEnteredOf": "{entered} no {total}",
@@ -1828,11 +1235,9 @@
   "expenseItemsOfQty": "{count} no {total}",
   "expenseItemsSharedWith": "Kopā ar {names}",
   "expenseItemsNotAssigned": "Vēl nav sadalīts",
-  "expenseItemsNextPerson": "Nākamais cilvēks",
   "expenseItemsAllAssigned": "Visas pozīcijas sadalītas · {total}",
   "expenseItemsExtraShort": "Pēc daļām",
   "expenseItemShared": "Kopīgs",
-  "expenseItemsInvalid": "Katrai pozīcijai vajag nosaukumu, summu un vismaz vienu cilvēku.",
   "expenseItemsTotal": "Kopā no pozīcijām: {total}",
   "expenseItemsMustMatchTotal": "Pozīcijām kopā jābūt {total}.",
   "tripGuestAddAction": "Pievienot cilvēku bez lietotnes",
@@ -1875,12 +1280,6 @@
   "homeTripShareFailed": "Neizdevās kopīgot ceļojumu. Mēģiniet vēlreiz.",
   "settleStillToReceive": "Vēl jāsaņem",
   "settleStillToPay": "Vēl jāsamaksā",
-  "settleEstimateCaption": "Aprēķins pēc pašreizējiem izdevumiem. Summas līdz ceļojuma noslēgšanai var mainīties.",
-  "settleOutstandingCaption": "Gaida pārskaitījumu vai saņemšanas apstiprinājumu.",
-  "settleWaitingForYou": "Gaida tavu gatavības apstiprinājumu.",
-  "settleWhoPaysWhom": "Kurš kam maksā",
-  "settlePreviewCaption": "Priekšskatījums · gala summas pēc ceļojuma noslēgšanas",
-  "settleOpenPaymentCaption": "Atver maksājumu, lai skatītu detaļas un pieejamās darbības.",
   "settleStepReady": "Gatavi",
   "settleStepTripEnds": "Ceļojums beidzas",
   "settleStepPay": "Maksājumi",
@@ -1970,7 +1369,6 @@
   "travelMapDeleteConfirm": "Noņemt šo apmeklējumu no tavas privātās kartes?",
   "travelMapFit": "Rādīt visas vietas",
   "travelMapSaved": "Apmeklējums saglabāts",
-  "travelMapVisited": "Apmeklēts",
   "travelMapLimit": "Kartē sasniegti 1000 apmeklējumi. Pirms jauna pievienošanas noņem kādu vecāku apmeklējumu.",
   "travelMapCounts": "{countries, plural, zero{{countries} valstu} one{{countries} valsts} other{{countries} valstis}} · {cities, plural, zero{{cities} pilsētu} one{{cities} pilsēta} other{{cities} pilsētas}}",
   "@travelMapCounts": {
@@ -2096,12 +1494,9 @@
   "activityEventPaymentCancelled": "atcēla maksājuma ierakstu",
   "activityEventPaymentNotReceived": "atzīmēja maksājumu kā nesaņemtu",
   "activityEventUnknown": "veica izmaiņas",
-  "privacyEnglishFallback": "Privātuma politika pašlaik ir pieejama angļu valodā.",
   "activityRoleAdmin": "Administrators",
   "accountDeleteTitle": "Dzēst kontu",
   "accountDeleteIntro": "Dzēšanu apstiprināsi e-pastā. Pēc apstiprināšanas to nevar atsaukt.",
-  "accountDeleteConsequences": "Dzēšana ir neatgriezeniska. Tavs profils tiks anonimizēts un piekļuve kontam pārtraukta. Kopīgo ceļojumu un izdevumu ieraksti saglabāsies pārējiem dalībniekiem.",
-  "accountDeleteReasonsTitle": "Ko mēs varējām izdarīt labāk?",
   "accountDeleteReasonsHint": "Iemesls (nav obligāti)",
   "accountDeleteReasonNotUsing": "Maniem ceļojumiem Splyto vairs nav vajadzīgs",
   "accountDeleteReasonAnotherWay": "Kopīgos izdevumus pārvaldu citā veidā",
@@ -2109,7 +1504,6 @@
   "accountDeleteReasonTechnical": "Saskāros ar kļūdām vai tehniskām problēmām",
   "accountDeleteReasonPrivacy": "Vēlos dzēst sava konta datus",
   "accountDeleteReasonOther": "Vēlos dzēst kontu cita iemesla dēļ",
-  "accountDeleteEmailStep": "Nākamajā solī dzēšanu apstiprināsi e-pastā.",
   "accountDeletePasswordHint": "Ievadi pašreizējo Splyto paroli, lai saņemtu apstiprinājuma e-pastu. Tavs konts joprojām ir aktīvs.",
   "accountDeleteInboxTitle": "Atlicis apstiprināt e-pastā",
   "accountDeleteSentBody": "Apstiprinājuma saite nosūtīta uz {email}.",
@@ -2122,7 +1516,6 @@
       }
     }
   },
-  "friendsShowMore": "Rādīt vairāk",
   "tripReportTitle": "Ceļojuma atskaite",
   "tripReportDetailedTitle": "Detalizēta ceļojuma atskaite",
   "tripReportDates": "Datumi",
@@ -2232,8 +1625,6 @@
   "receiptAiTotalsMismatch": "Summas nesakrīt, pārbaudi pozīcijas.",
   "receiptAiCheckItems": "Dažas rindas bija grūti nolasīt, pārbaudi tās.",
   "receiptAiNoticeTitle": "Nolasīt čeku ar AI?",
-  "receiptAiNoticeBody": "Čeka foto tiek nosūtīts OpenAI, lai nolasītu pozīcijas. Tiek sūtīts tikai foto, ne tavs vārds, e-pasts vai ceļojums. Pirms saglabāšanas tu visu pārbaudi. Vairāk privātuma politikā.",
-  "receiptAiNoticeContinue": "Turpināt",
   "expenseItemsAddFirst": "Vispirms pievieno pozīcijas, tad izvēlies, kurš ko ņēma.",
   "quickSplitFromAction": "No ātrās dalīšanas",
   "quickSplitFromTitle": "Pievienot ātro dalīšanu",
@@ -2248,7 +1639,6 @@
   "yearSummarySeasonNotice": "Iepriekšējā gada kopsavilkums ir pieejams no 1. janvāra līdz 31. martam.",
   "expenseItemsClearAll": "Dzēst visas pozīcijas",
   "receiptRetakePhoto": "Fotografēt vēlreiz",
-  "receiptUsePhoto": "Izmantot foto",
   "expenseSplitPersonal": "Personīgs",
   "expenseSplitPersonalHint": "Tikai maksātājam. Neietilpst ceļojuma kopsummā un parādos.",
   "expenseFilterOnlyPersonal": "Tikai personīgie",
@@ -2258,7 +1648,6 @@
   "expenseLockedExplain": "To var atvērt tikai tas, kas to pievienoja.",
   "expensePersonalDetailsNote": "Personīgs: neietilpst ceļojuma kopsummā un parādos. Citi redz tikai summu.",
   "workspacePersonalSpentLine": "Personīgie {personal} · Kopā iztērēts {total}",
-  "analyticsPersonalLine": "Personīgie izdevumi {amount}",
   "analyticsNoType": "Bez tipa",
   "memberStillToSettle": "Vēl jānorēķinās",
   "memberSettlePaysYou": "Maksā tev",

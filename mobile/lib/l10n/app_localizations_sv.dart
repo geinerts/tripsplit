@@ -123,22 +123,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get premiumRefreshStatus => 'Uppdatera planens status';
 
   @override
-  String get accountSectionTitle => 'Konto';
-
-  @override
   String get activeStatus => 'Aktiv';
 
   @override
-  String get activeTripPlural => 'aktiva resor';
-
-  @override
-  String get activeTripSingle => 'aktiv resa';
-
-  @override
   String get activeTrips => 'Aktiva resor';
-
-  @override
-  String get activitiesComingSoon => 'Avsnittet om aktiviteter kommer snart.';
 
   @override
   String get addAction => 'Lägg till';
@@ -148,12 +136,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get addExpensesAction => 'Lägg till utgifter';
-
-  @override
-  String get addMembersAction => 'Lägg till deltagare';
-
-  @override
-  String get addTripMembersTitle => 'Bjud in resedeltagare';
 
   @override
   String addedMembersCount(num count) {
@@ -188,22 +170,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get tripInvitationBody => 'Du har blivit inbjuden till en resa. Öppna inbjudan för att svara.';
 
   @override
-  String get allCaughtUp => 'Allt är uppdaterat';
-
-  @override
   String get allFilter => 'Alla';
 
   @override
-  String get allMembersLabel => 'Alla deltagare';
-
-  @override
-  String get allPaymentsConfirmed => 'Alla betalningar bekräftas.';
-
-  @override
   String get allTrips => 'Alla resor';
-
-  @override
-  String get amountHint => '12.50';
 
   @override
   String get amountLabel => 'Belopp';
@@ -224,30 +194,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get authSubtitleRegister => 'Skapa ett konto och börja dela resekostnader';
 
   @override
-  String breakdownConfirmedCount(Object count) {
-    return 'bekräftade: $count';
-  }
-
-  @override
-  String breakdownPendingCount(Object count) {
-    return 'väntar på: $count';
-  }
-
-  @override
-  String breakdownSentCount(Object count) {
-    return 'skickat: $count';
-  }
-
-  @override
-  String breakdownSuggestedCount(Object count) {
-    return 'förslag: $count';
-  }
-
-  @override
   String get cancelAction => 'Avbryt';
-
-  @override
-  String get changeEmailWithPasswordHelper => 'Ange ditt lösenord för att ändra e-postadress.';
 
   @override
   String get chooseReceiptFile => 'Välj kvittensfil';
@@ -268,16 +215,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get confirmedAsReceived => 'Bekräftat som mottaget.';
 
   @override
-  String get confirmedLabel => 'Bekräftad';
-
-  @override
   String get couldNotOpenReceiptLink => 'Det gick inte att öppna länken till kvittot.';
 
   @override
   String get createAction => 'Skapa';
-
-  @override
-  String get createFirstTripHint => 'Skapa din första resa för att komma igång.';
 
   @override
   String get createNewTripTitle => 'Skapa ny resa';
@@ -286,26 +227,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get createTripAction => 'Skapa resa';
 
   @override
-  String get createTripFirst => 'Skapa först en resa.';
-
-  @override
   String createdByLine(Object creator, Object date) {
     return '$date  -  Skapad av $creator';
   }
 
   @override
-  String get creatorMustFinishTripFirst => 'Resans skapare måste avsluta resan för att påbörja bekräftelsen av avräkningen.';
-
-  @override
-  String currentEmailLabel(Object email) {
-    return 'Aktuell e-postadress: $email';
-  }
-
-  @override
   String get currentReceiptAttached => 'Aktuellt kvitto bifogas.';
-
-  @override
-  String get dateFormatHint => 'YYYY-MM-DD';
 
   @override
   String get dateLabel => 'Datum';
@@ -330,11 +257,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get editExpenseConfirmText => 'Detta kommer att uppdatera saldon för alla i resan.';
-
-  @override
-  String directlyExplainedByExpenses(Object amount) {
-    return 'Förklaras direkt genom utgifter: $amount';
-  }
 
   @override
   String get doneStatus => 'Klart';
@@ -367,11 +289,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get equalSplitLabel => 'Dela lika';
 
   @override
-  String exactAmountWithValue(Object value) {
-    return 'Exakt: $value';
-  }
-
-  @override
   String get exactAmountsLabel => 'Exakta belopp';
 
   @override
@@ -383,26 +300,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get expenseAdded => 'Utgift tillagd.';
 
   @override
-  String get expenseBreakdownSubtitle => 'Hur denna medlem påverkas av varje utgift.';
-
-  @override
-  String get expenseBreakdownTitle => 'Kostnadsfördelning';
-
-  @override
   String get expenseDeleted => 'Utgiften har raderats.';
-
-  @override
-  String expenseIdDate(Object date, Object id) {
-    return 'Utgift nr $id  -  $date';
-  }
-
-  @override
-  String expenseImpactLine(Object date, Object owes, Object paid) {
-    return '$date  -  Betalt $paid  -  Skyldig $owes';
-  }
-
-  @override
-  String get expenseReactionsTitle => 'Reaktioner';
 
   @override
   String get expenseCommentsTitle => 'Kommentarer';
@@ -429,11 +327,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get expenseUpdated => 'Utgifter uppdaterade.';
 
   @override
-  String expenseWithId(Object id) {
-    return 'Utgift nr $id';
-  }
-
-  @override
   String expensesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -449,12 +342,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get failedToCreateTrip => 'Det gick inte att skapa resan.';
-
-  @override
-  String get failedToLoadUsersDirectory => 'Det gick inte att ladda användarkatalogen.';
-
-  @override
-  String get filterSettlementByMemberSubtitle => 'Filtrera avräkningar efter medlem';
 
   @override
   String get finishSoloTripConfirmationText => 'Vill du avsluta denna resa och flytta den till ditt arkiv? Dina utgifter kommer fortfarande att vara tillgängliga att se.';
@@ -478,11 +365,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get finishTripTitle => 'Avsluta resan';
 
   @override
-  String forParticipants(Object participants) {
-    return 'För: $participants';
-  }
-
-  @override
   String get forgotPassword => 'Har du glömt lösenordet?';
 
   @override
@@ -498,9 +380,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get passwordEmailBackToProfile => 'Tillbaka till profilen';
 
   @override
-  String get forgotPasswordSubtitle => 'Ange din e-postadress så skickar vi en länk för att återställa lösenordet.';
-
-  @override
   String get forgotPasswordSuccessMessage => 'Om det finns ett konto med den här e-postadressen har vi skickat en länk för att återställa lösenordet.';
 
   @override
@@ -513,34 +392,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get forgotPasswordTitle => 'Återställ lösenord';
 
   @override
-  String get friendsProgressSubtitle => 'Varje medlem och dennes bekräftelsestatus.';
-
-  @override
-  String get friendsProgressTitle => 'Vännernas framsteg';
-
-  @override
-  String get friendsSectionComingSoon => 'Avsnittet ”Vänner” kommer snart.';
-
-  @override
-  String fromDirection(Object name) {
-    return 'Från $name';
-  }
-
-  @override
-  String fromToLine(Object from, Object to) {
-    return '$from till $to';
-  }
-
-  @override
   String get generateTurnAction => 'Lotta nästa person';
 
   @override
   String get hasAccountQuestion => 'Har du redan ett konto?';
-
-  @override
-  String helloUser(Object name) {
-    return 'Hej, $name!';
-  }
 
   @override
   String get iSentAction => 'Jag skickade';
@@ -555,19 +410,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get languageEnglish => 'Engelska';
 
   @override
-  String get languageLatvian => 'Lettiska';
-
-  @override
-  String get languageSpanish => 'Spanska';
-
-  @override
   String get languageSystem => 'System';
 
   @override
   String get languageSystemSubtitle => 'Använd enhetens språk';
-
-  @override
-  String get leaveEmptyKeepPasswordHelper => 'Lämna fältet tomt för att behålla det nuvarande lösenordet.';
 
   @override
   String get logInButton => 'Logga in';
@@ -621,47 +467,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get confirmSettlementReceivedConfirmText => 'Bekräfta först när pengarna syns på ditt konto. Denna åtgärd kan slutföra avräkningen.';
 
   @override
-  String get memberSummariesSubtitle => 'Aktuellt saldotillstånd för båda parter.';
-
-  @override
-  String get memberSummariesTitle => 'Medlemsöversikter';
-
-  @override
-  String memberToPaySummary(Object confirmed, Object total, Object waiting) {
-    return 'För att betala $total  -  bekräftad $confirmed  -  väntar $waiting';
-  }
-
-  @override
-  String get membersImpactSubtitle => 'Uppskattad betalningspåverkan per medlem.';
-
-  @override
-  String get membersImpactTitle => 'Medlemmarnas inverkan';
-
-  @override
-  String get membersIncludedInExpense => 'Medlemmar som ingår';
-
-  @override
   String get membersLabel => 'Medlemmar';
 
   @override
   String moreCount(Object count) {
     return '+ $count fler';
   }
-
-  @override
-  String get myFilter => 'Min';
-
-  @override
-  String get myImpactTitle => 'Min påverkan';
-
-  @override
-  String get firstNameHint => 'Ditt förnamn';
-
-  @override
-  String get firstNameLabel => 'Förnamn';
-
-  @override
-  String get firstNameLengthValidation => 'Förnamnet måste bestå av 2–64 tecken.';
 
   @override
   String get fullNameHint => 'John Smith';
@@ -673,28 +484,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get fullNameValidation => 'Ange för- och efternamn (minst 2 tecken vardera).';
 
   @override
-  String get lastNameHint => 'Ditt efternamn';
-
-  @override
-  String get lastNameLabel => 'efternamn';
-
-  @override
-  String get lastNameLengthValidation => 'Efternamnet måste bestå av 2–64 tecken.';
-
-  @override
-  String get nameHint => 'Ditt namn';
-
-  @override
-  String get nameLabel => 'Namnnamn';
-
-  @override
-  String get nameLengthValidation => 'Namnet måste bestå av minst 2 tecken.';
-
-  @override
   String get navActivities => 'Statistik';
-
-  @override
-  String get navAddTrip => 'Lägg till resa';
 
   @override
   String get navBalances => 'Saldon';
@@ -712,22 +502,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get navProfile => 'Profil';
 
   @override
-  String get navRandom => 'Slumpmässigt';
-
-  @override
-  String get netLabel => 'Nettosaldo';
-
-  @override
   String get newPasswordLabel => 'Nytt lösenord';
-
-  @override
-  String get nicknameHint => 'Hur dina vänner ser dig';
-
-  @override
-  String get nicknameLabel => 'Smeknamn';
-
-  @override
-  String get nicknameLengthValidation => 'Smeknamnet måste bestå av minst 2 tecken.';
 
   @override
   String get noAccountQuestion => 'Har du inget konto ännu?';
@@ -739,21 +514,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get noChangesToSave => 'Inga ändringar att spara.';
 
   @override
-  String get noDirectExpenseLink => 'Ingen direkt länk till en enskild utgift hittades. Denna avräkning beräknas utifrån resans totala saldo.';
-
-  @override
-  String get noExpenseImpactForMember => 'Ingen kostnad för denna medlem.';
-
-  @override
-  String noExpensesByUserYet(Object name) {
-    return 'Inga utgifter för $name ännu.';
-  }
-
-  @override
   String get noExpensesYet => 'Inga utgifter ännu.';
-
-  @override
-  String get noExtraUsersToAdd => 'Inga ytterligare användare att lägga till.';
 
   @override
   String get noInternetDeleteQueued => 'Inget internet. Ta bort från kö.';
@@ -765,16 +526,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get noInternetUpdateQueued => 'Inget internet. Uppdatering i kö.';
 
   @override
-  String get noMatchingRows => 'Inga matchande rader.';
-
-  @override
-  String get noMembersFound => 'Inga medlemmar hittades.';
-
-  @override
   String get noNewMembersAdded => 'Dessa personer är redan medlemmar eller har inbjudningar som väntar på svar.';
-
-  @override
-  String get noNotePlaceholder => 'Ingen anmärkning';
 
   @override
   String get notificationsToday => 'Idag';
@@ -808,49 +560,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get noNotificationsYet => 'Inga meddelanden ännu.';
 
   @override
-  String get noParticipantData => 'Inga deltagaruppgifter.';
-
-  @override
-  String get noParticipantsSelected => 'Inga deltagare har valts ut.';
-
-  @override
-  String get noPaymentRowsInTrip => 'Inga betalningsrader för denna resa.';
-
-  @override
-  String get noPaymentsNeeded => 'Inga betalningar krävs.';
-
-  @override
   String get noPicksYet => 'Inga val ännu.';
-
-  @override
-  String get noSettlementActivityForMember => 'Ingen avräkningsaktivitet för denna medlem.';
-
-  @override
-  String get noSettlementRowsYet => 'Inga avräkningsrader ännu.';
 
   @override
   String get noSettlements => 'Inga avräkningar';
 
   @override
-  String get noTransferNeededForFilter => 'Ingen överföring krävs för det valda filtret.';
-
-  @override
-  String get noTransferRowsToShow => 'Inga överföringsrader att visa.';
-
-  @override
   String get noTripDataLoaded => 'Inga resedata har laddats.';
 
   @override
-  String get noTripsYet => 'Inga resor ännu.';
-
-  @override
-  String get noUsersFoundYet => 'Inga användare hittades ännu.';
-
-  @override
   String get notSetValue => 'Ej angivet';
-
-  @override
-  String get notYetConfirmedTitle => 'Ännu inte bekräftat';
 
   @override
   String get noteHint => 'Middag, taxi, biljetter...';
@@ -937,17 +656,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get notificationFriendInviteAcceptedBodyGeneric => 'Din inbjudan till en vän har godkänts.';
-
-  @override
-  String get notificationFriendInviteRejectedTitle => 'Inbjudan avböjd';
-
-  @override
-  String notificationFriendInviteRejectedBody(Object name) {
-    return '$name har avböjt din vänförfrågan.';
-  }
-
-  @override
-  String get notificationFriendInviteRejectedBodyGeneric => 'Din inbjudan till en vän har avvisats.';
 
   @override
   String get notificationTripAddedTitle => 'Lagt till i resan';
@@ -1149,9 +857,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get syncFailedTapToRetry => 'Synkroniseringen misslyckades, tryck för att försöka igen';
-
-  @override
   String get offlineQueueStatus => 'Offlinekö';
 
   @override
@@ -1170,36 +875,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get openReceiptAction => 'Öppna kvitto';
 
   @override
-  String get openSettlements => 'Öppna avräkningar';
-
-  @override
-  String get overviewTitle => 'Översikt';
-
-  @override
-  String get owesLabel => 'Är skyldig';
-
-  @override
   String get paidByLabel => 'Betalas av';
 
   @override
   String get paidLabel => 'Betalt';
 
   @override
-  String paidOwesLine(Object owes, Object paid) {
-    return 'Betalt $paid -  Skyldig $owes';
-  }
-
-  @override
-  String get participantsEmptyMeansAll => 'Deltagare (tomt = alla medlemmar)';
-
-  @override
-  String get participantsTitle => 'Deltagare';
-
-  @override
   String get passwordLabel => 'Lösenord';
-
-  @override
-  String get passwordComplexityHelper => 'Använd minst 1 versal, 1 siffra och 1 symbol.';
 
   @override
   String get passwordComplexityValidation => 'Lösenordet måste innehålla 1 versal, 1 siffra och 1 symbol.';
@@ -1211,9 +893,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get passwordMinLengthShort => 'Lösenordet måste bestå av minst 6 tecken.';
 
   @override
-  String get passwordResetComingSoon => 'Återställning av lösenord kommer snart.';
-
-  @override
   String get passwordsDoNotMatch => 'Lösenorden stämmer inte överens.';
 
   @override
@@ -1222,21 +901,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get pendingLabel => 'Väntar';
-
-  @override
-  String get pendingPaymentsSubtitle => 'Betalningar väntar fortfarande på fullständig bekräftelse.';
-
-  @override
   String get percentLabel => 'Procent';
-
-  @override
-  String get percentSplitMustBe100 => 'Procentfördelningen måste summera till exakt 100 %.';
-
-  @override
-  String percentWithValue(Object value) {
-    return '$value';
-  }
 
   @override
   String get percentagesLabel => 'Procentandelar';
@@ -1265,9 +930,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get profileUpdated => 'Profilen har uppdaterats.';
-
-  @override
-  String get uploadAvatarAction => 'Ladda upp avatar';
 
   @override
   String get takePhotoAction => 'Ta en bild';
@@ -1326,11 +988,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String queuedCountLabel(Object count) {
-    return 'I kö ($count)';
-  }
-
-  @override
   String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
     return 'Cykel $cycleNo, dra $drawNo – $remaining kvar';
   }
@@ -1342,19 +999,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get receiptLinkInvalid => 'Länken till kvittot är ogiltig.';
 
   @override
-  String get receiptOptionalLabel => 'Kvitto (valfritt)';
-
-  @override
   String get recentPicksTitle => 'Senaste lottningar';
-
-  @override
-  String get reloadProfile => 'Uppdatera profilen';
-
-  @override
-  String get rememberMe => 'Kom ihåg mig';
-
-  @override
-  String get removeCurrentReceipt => 'Ta bort nuvarande kvitto';
 
   @override
   String get repeatNewPasswordLabel => 'Upprepa nytt lösenord';
@@ -1369,9 +1014,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get retryAction => 'Försök igen';
 
   @override
-  String get rowsLabel => 'Rader';
-
-  @override
   String get backToLoginAction => 'Tillbaka till inloggning';
 
   @override
@@ -1381,19 +1023,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get saveCredentialsButton => 'Spara inloggningsuppgifter';
 
   @override
-  String get saveProfileButton => 'Spara profil';
-
-  @override
   String get sendResetLinkButton => 'Skicka återställningslänk';
 
   @override
-  String get searchUsersHint => 'Sök efter personer efter namn eller e-postadress';
-
-  @override
   String get selectedPeopleLabel => 'Utvalda personer';
-
-  @override
-  String get noSearchMatches => 'Inga matchande användare hittades.';
 
   @override
   String get savingButton => 'Sparar...';
@@ -1402,24 +1035,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get selectAtLeastTwoMembers => 'Välj minst två deltagare.';
 
   @override
-  String get selectMembersHint => 'Välj deltagare';
-
-  @override
-  String selectedFileLabel(Object name) {
-    return 'Vald: $name';
-  }
-
-  @override
   String get selectedLabel => 'Utvalda';
 
   @override
-  String get selectedUserFallback => 'Vald användare';
-
-  @override
   String get settings => 'Inställningar';
-
-  @override
-  String get settleUpAction => 'Gör upp';
 
   @override
   String get settledLabel => 'Reglerat';
@@ -1428,72 +1047,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settledStatus => 'Reglerat';
 
   @override
-  String get settlementActivitySubtitle => 'Överföringar kopplade till denna medlem.';
-
-  @override
-  String get settlementActivityTitle => 'Avräkningsaktivitet';
-
-  @override
-  String get settlementCompletedTitle => 'Avräkningen är slutförd';
-
-  @override
-  String settlementConfirmedProgress(Object confirmed, Object total) {
-    return '$confirmed / $total bekräftade';
-  }
-
-  @override
-  String settlementCountLabel(Object count) {
-    return 'Avräkningar: $count';
-  }
-
-  @override
-  String get settlementImpactTitle => 'Konsekvenser för avräkningen';
-
-  @override
-  String settlementImpactWithFilter(Object name) {
-    return 'Konsekvenser för avräkningen: $name';
-  }
-
-  @override
-  String get settlementInProgress => 'Avräkning pågår';
-
-  @override
-  String get settlementInProgressTitle => 'Avräkning pågår';
-
-  @override
-  String get settlementLabel => 'Avräkning';
-
-  @override
-  String get settlementOverviewArchivedSubtitle => 'Resan har arkiverats. Alla avräkningar är slutförda.';
-
-  @override
-  String get settlementOverviewInProgressSubtitle => 'Spåra bekräftelser av betalningar.';
-
-  @override
-  String get settlementOverviewPreviewSubtitle => 'Förhandsgranska överföringar för när resan avslutas.';
-
-  @override
-  String get settlementPreview => 'Förhandsgranskning av avräkningen';
-
-  @override
-  String get settlementPreviewTitle => 'Förhandsgranskning av avräkningen';
-
-  @override
-  String get settlementProgressTripArchived => 'Resan arkiverad';
-
-  @override
-  String settlementWithId(Object id) {
-    return 'Avräkning nr $id';
-  }
-
-  @override
   String get settlements => 'Avräkningar';
-
-  @override
-  String get settlementsAlreadyCompletedSubtitle => 'Avräkningar redan genomförda.';
-
-  @override
-  String get settlementsDone => 'Avräkningar genomförda';
 
   @override
   String get settlingStatus => 'Avräkning';
@@ -1505,21 +1059,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get sharesLabel => 'Andelar';
 
   @override
-  String get sharesMustBePositiveIntegers => 'Antalet andelar måste vara ett positivt heltal.';
-
-  @override
-  String sharesWithValue(Object value) {
-    return 'Andelar: $value';
-  }
-
-  @override
-  String get showActiveTrips => 'Visa aktiva resor';
-
-  @override
   String get signUpButton => 'Registrera dig';
-
-  @override
-  String get splitBreakdownSubtitle => 'Hur kostnaden fördelas';
 
   @override
   String get splitBreakdownTitle => 'Uppdelning av kostnader';
@@ -1528,44 +1068,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get splitHintEqual => 'Dela lika mellan de valda deltagarna.';
 
   @override
-  String get splitHintExact => 'Ange exakt belopp för varje deltagare. Summan måste stämma överens med totalbeloppet.';
-
-  @override
-  String get splitHintPercent => 'Ange procentandel för varje deltagare. Summan måste vara 100 %.';
-
-  @override
-  String get splitHintShares => 'Ange delningsenheter (1, 2, 3...). Kostnaden delas proportionellt.';
-
-  @override
   String get splitLabel => 'Split';
 
   @override
-  String splitLabelValue(Object value) {
-    return 'Split: $value';
-  }
-
-  @override
-  String splitModeEqual(Object target) {
-    return 'Jämn fördelning ($target)';
-  }
-
-  @override
-  String splitModeExact(Object target) {
-    return 'Exakta belopp ($target)';
-  }
-
-  @override
   String get splitModeLabel => 'Delat läge';
-
-  @override
-  String splitModePercent(Object target) {
-    return 'Procenttal ($target)';
-  }
-
-  @override
-  String splitModeShares(Object target) {
-    return 'Andelar ($target)';
-  }
 
   @override
   String get statusConfirmed => 'Bekräftad';
@@ -1575,20 +1081,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get statusSent => 'Sent';
-
-  @override
-  String get statusSuggested => 'Föreslagen';
-
-  @override
-  String statusWithValue(Object status) {
-    return 'Status: $status';
-  }
-
-  @override
-  String get suggestedTransferDirections => 'Föreslagna betalningsriktningar';
-
-  @override
-  String get suggestedTransferFromExpense => 'Föreslagen överföring från utgifter';
 
   @override
   String suggestedTransferRows(num count) {
@@ -1602,37 +1094,13 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get suggestedTransfersSubtitle => 'Förväntade rader för betalare -> mottagare.';
-
-  @override
-  String get suggestedTransfersTitle => 'Föreslagna överföringar';
-
-  @override
-  String get summarySettledUp => 'Reglerat';
-
-  @override
-  String get summaryYouAreOwed => 'Andra är skyldiga dig';
-
-  @override
-  String get summaryYouOwe => 'Du är skyldig';
-
-  @override
-  String get syncAction => 'Synkronisering';
-
-  @override
   String get syncNowAction => 'Synkronisera nu';
 
   @override
   String get syncingStatus => 'Synkronisering';
 
   @override
-  String get tapToViewDetails => 'Tryck för att visa detaljer';
-
-  @override
   String get themeModeDark => 'Mörkt';
-
-  @override
-  String get themeModeDarkSubtitle => 'Mjuk mörk färg (inte helt svart)';
 
   @override
   String get themeModeLight => 'Ljust';
@@ -1642,11 +1110,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get themeModeSystemSubtitle => 'Använd enhetens utseende';
-
-  @override
-  String toDirection(Object name) {
-    return 'Till $name';
-  }
 
   @override
   String get totalLabel => 'Totalt';
@@ -1696,15 +1159,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get tripNameLengthValidation => 'Resans namn måste bestå av minst 2 tecken.';
 
   @override
-  String get tripSnapshotTitle => 'Resöversikt';
-
-  @override
   String get tripTitleShort => 'Resan';
-
-  @override
-  String tripStatusWithValue(Object status) {
-    return 'Resestatus: $status';
-  }
 
   @override
   String tripWithId(Object id) {
@@ -1730,13 +1185,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get unexpectedErrorUpdatingProfile => 'Oväntat fel vid uppdatering av profil';
 
   @override
-  String get unknownError => 'Okänt fel';
-
-  @override
   String get unknownLabel => 'Okänt';
-
-  @override
-  String get unreadLabel => 'Oläst';
 
   @override
   String unreadUpdates(num count) {
@@ -1753,61 +1202,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get missingTripRouteArgument => 'Argumentet för resrutten saknas.';
 
   @override
-  String userIdLabel(Object id) {
-    return 'Användar-ID: $id';
-  }
-
-  @override
-  String userPaidOwesNetLine(Object net, Object owes, Object paid) {
-    return 'Betalt $paid  -  Skyldig $owes  -  Netto $net';
-  }
-
-  @override
   String userWithId(Object id) {
     return 'Användare $id';
   }
 
   @override
-  String get valueLabel => 'Värde';
-
-  @override
-  String get viewAllTrips => 'Visa alla resor';
-
-  @override
-  String get viewByPersonTitle => 'Visa per person';
-
-  @override
-  String get whoOwesWhatSubtitle => 'Vem som har betalat och vem som är skyldig.';
-
-  @override
-  String get whoOwesWhatTitle => 'Vem är skyldig vad';
-
-  @override
-  String whoOwesWhatWithFilter(Object name) {
-    return 'Vem är skyldig vad: $name';
-  }
-
-  @override
-  String get whyPaymentExistsSubtitle => 'Utgiftsrader som ingår i denna överföring.';
-
-  @override
-  String get whyPaymentExistsTitle => 'Varför denna betalning finns';
-
-  @override
   String get youLabel => 'Du';
-
-  @override
-  String get youSettledForExpense => 'Du har reglerat din del av den här utgiften.';
-
-  @override
-  String youShouldPay(Object amount) {
-    return 'Du bör betala $amount';
-  }
-
-  @override
-  String youShouldReceive(Object amount) {
-    return 'Du bör ta emot $amount';
-  }
 
   @override
   String get yourShare => 'Din andel';
@@ -1913,12 +1313,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get quickSplitAddToTripHint => 'Blir en utgift i resan';
 
   @override
-  String get quickSplitAddToTripOnlyPayer => 'Bara den som betalade kan lägga till den i en resa.';
-
-  @override
-  String get quickSplitNoActiveTrip => 'Du har ingen aktiv resa.';
-
-  @override
   String get quickSplitStillListed => 'Tillagd i resan, men finns kvar bland snabbdelningar.';
 
   @override
@@ -1946,37 +1340,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get receiptButtonTooltip => 'Skanna eller välj ett kvitto';
 
   @override
-  String get scanReceiptAction => 'Skanna kvitto';
-
-  @override
   String get homeYourArchivedTrips => 'Dina arkiverade resor';
-
-  @override
-  String get authIntroSplitSmarter => 'Dela upp på ett smartare sätt.';
-
-  @override
-  String get authIntroTravelFree => 'Res fritt.';
-
-  @override
-  String get authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo => 'Spåra delade kostnader i olika valutor och gör upp räkningen direkt – inga besvärliga skuldsedlar.';
-
-  @override
-  String get authIntroPlanTogether => 'Planera tillsammans.';
-
-  @override
-  String get authIntroPayClearly => 'Betala tydligt.';
-
-  @override
-  String get authIntroCreateTripsSecondsAddFriendsKeepEveryExpense => 'Skapa resor på några sekunder, lägg till vänner och se till att alla utgifter är transparenta för alla.';
-
-  @override
-  String get authIntroSettleFast => 'Avsluta snabbt.';
-
-  @override
-  String get authIntroStayFriends => 'Håll kontakten.';
-
-  @override
-  String get authIntroFromSharedDinnersFullTripsSplytoKeepsBalances => 'Från gemensamma middagar till hela resor – Splyto ser till att avräkningen blir rättvis och stressfri.';
 
   @override
   String get authIntroAppleSignFailedPleaseTryAgain => 'Inloggning via Apple misslyckades. Försök igen.';
@@ -1988,25 +1352,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get authIntroCreateAccount => 'Skapa ditt konto.';
 
   @override
-  String get authIntroChooseSign => 'Välj hur du vill registrera dig.';
-
-  @override
   String get authIntroContinueGoogle => 'Fortsätt med Google';
 
   @override
   String get authIntroContinueApple => 'Fortsätt med Apple';
-
-  @override
-  String get authIntroBack => 'Tillbaka';
-
-  @override
-  String get authIntroSplitSettled => 'Delad betalning';
-
-  @override
-  String get authIntroParis3Friends => 'Paris · 3 vänner';
-
-  @override
-  String get authIntroGetStarted => 'Kom igång';
 
   @override
   String get authIntroAlreadyHaveAccount => 'Har du redan ett konto? ';
@@ -2089,25 +1438,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get profileAccountSectionTitle => 'KONTO';
 
   @override
-  String get profileAccountSettings => 'Kontoinställningar';
-
-  @override
   String get profileChangePhoto => 'Ändra profilbild';
 
   @override
   String get profileAppearance => 'Utseende';
 
   @override
-  String get profileThemeDisplayMode => 'Tema och visningsläge';
-
-  @override
   String get profileLanguage => 'Språk';
-
-  @override
-  String get profileDisplayLanguage => 'Visningsspråk';
-
-  @override
-  String get profileNotificationsSectionHeading => 'MEDDELANDEN';
 
   @override
   String get profileAppBanners => 'Banners i appen';
@@ -2122,22 +1459,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get profilePhoneNotificationsExpensesFriendsTripsSettlements => 'Telefonaviseringar för utgifter, vänner, resor och avräkningar';
 
   @override
-  String get profileSupportSectionHeading => 'SUPPORT';
-
-  @override
   String get profileContactUs => 'Kontakta oss';
 
   @override
-  String get profileReportBugSuggestion => 'Rapportera fel / Förslag';
-
-  @override
   String get profileRateSplyto => 'Betygsätt Splyto';
-
-  @override
-  String get profileLeaveStoreRating => 'Lämna ett betyg på butiken';
-
-  @override
-  String get profileSecuritySectionHeading => 'SÄKERHET';
 
   @override
   String get profileAccountAndSecurity => 'Konto och säkerhet';
@@ -2147,18 +1472,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get profileChangePassword => 'Ändra lösenord';
-
-  @override
-  String get profileUpdateAccountPassword => 'Uppdatera kontots lösenord';
-
-  @override
-  String get profileDangerZoneSectionHeading => 'FARZON';
-
-  @override
-  String get profileManageAccountAccess => 'Hantera åtkomst till kontot';
-
-  @override
-  String get profileMadeWithLabel => 'Skapad med';
 
   @override
   String get profileStoreRatingActionWillConnectedNextStep => 'Funktionen för att lämna betyg kommer att kopplas in i nästa steg.';
@@ -2182,16 +1495,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get profileExpenseUpdates => 'Uppdateringar av utgifter';
 
   @override
-  String get profileExpenseAddedBannersInsideApp => 'Banners för tillagda utgifter i appen';
-
-  @override
   String get profileExpenseAddedNotificationsPhone => 'Meddelanden om tillagda utgifter till telefonen';
 
   @override
   String get profileFriendInvites => 'Väninbjudningar';
-
-  @override
-  String get profileFriendInvitesBannersInsideApp => 'Banners för vänförfrågningar och svar i appen';
 
   @override
   String get profileFriendRequestResponseNotifications => 'Meddelanden om vänförfrågningar och svar';
@@ -2200,52 +1507,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get profileTripUpdates => 'Resuppdateringar';
 
   @override
-  String get profileTripUpdatesBannersInsideApp => 'Banners om resans livscykel och deltagarnas status i appen';
-
-  @override
-  String get profileTripLifecycleMemberStatusChanges => 'Resans livscykel och förändringar i deltagarnas status';
-
-  @override
   String get profileSettlementUpdates => 'Uppdateringar om avräkning';
-
-  @override
-  String get profileSettlementUpdatesBannersInsideApp => 'Markerade banners för skickade och bekräftade betalningar i appen';
-
-  @override
-  String get profileMarkedSentConfirmedPaymentUpdates => 'Uppdateringar om skickade och bekräftade betalningar';
 
   @override
   String get profileRemoveImage => 'Ta bort bild';
 
   @override
-  String get profileAddDetailsAttachScreenshotBeforeSending => 'Lägg till detaljer eller bifoga en skärmdump innan du skickar';
-
-  @override
-  String get profileCouldNotOpenWebsite => 'Det gick inte att öppna webbplatsen.';
-
-  @override
-  String get profileOpenWebsiteQuestion => 'Öppna webbplatsen?';
-
-  @override
-  String get profileOpenPortfolioAction => 'Öppna portfolio.egm.lv';
-
-  @override
-  String get profileImageFormatNotSupportedDevicePleaseChooseJpg => 'Detta bildformat stöds inte på den här enheten. Välj JPG eller PNG.';
-
-  @override
   String get profileEditSetValidEmailEditProfileChangingPassword => 'En giltig e-postadress för kontot krävs för att ändra ditt lösenord. Kontakta supporten om din e-postadress saknas eller är felaktig.';
 
   @override
-  String get profileEditDeletionLinkSentEmail => 'En länk för borttagning har skickats till din e-postadress.';
-
-  @override
   String get profileEditCouldNotSendDeletionLinkTryAgain => 'Det gick inte att skicka länken för borttagning. Försök igen.';
-
-  @override
-  String get profileEditEnterCurrentPasswordChangeEmail => 'Ange ditt nuvarande lösenord för att ändra e-postadress.';
-
-  @override
-  String get profileEditVerificationWasSentNewEmailSecurityNoticeWas => 'Verifieringsmeddelandet har skickats till den nya e-postadressen. Säkerhetsmeddelandet har skickats till din nuvarande e-postadress.';
 
   @override
   String get profileEditOverviewCurrency => 'Din valuta';
@@ -2257,16 +1528,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get profileEditBankTransferRevolutPaypalMe => 'Banköverföring, Revolut, PayPal.me';
 
   @override
-  String get profileEditEnterPasswordOptionalGoogleApple => 'Ange ditt lösenord (valfritt för Google/Apple)';
-
-  @override
-  String get profileEditSendDeletionLinkEmail => 'Skicka en länk för radering till e-post';
-
-  @override
   String get profileEditBackProfile => 'Tillbaka till profilen';
-
-  @override
-  String get profileEditSetValidEmailProfileChangingPassword => 'Ange en giltig e-postadress i profilen innan du byter lösenord.';
 
   @override
   String get profileEditPasswordUpdated => 'Lösenordet har uppdaterats.';
@@ -2278,9 +1540,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String profileEditEmail(Object email) {
     return 'Konto: $email';
   }
-
-  @override
-  String get profileEditPrimary => 'Primär';
 
   @override
   String get profileEditSearchCurrency => 'Sök valuta';
@@ -2314,9 +1573,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get profileEditChoosePaymentMethod => 'Välj betalningssätt';
-
-  @override
-  String get profileEditTapChange => 'Tryck för att ändra';
 
   @override
   String get profileEditUkTransfersSortCode6DigitsNumber8 => 'För överföringar i Storbritannien måste sorteringskoden bestå av 6 siffror och kontonumret av 8 siffror.';
@@ -2398,9 +1654,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get imageCropperAdjustTripImage => 'Justera resebilden';
-
-  @override
-  String get receiptCropHint => 'Dra i kanterna så att hela kvittot kommer med.';
 
   @override
   String get imageCropRotate => 'Rotera foto';
@@ -2853,11 +2106,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get shellOnlyActiveTripsCanDelete => 'Endast aktiva resor kan raderas.';
 
   @override
-  String shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded(Object tripLabel) {
-    return 'Ta bort ”$tripLabel”? Detta är endast tillåtet innan några utgifter har lagts till.';
-  }
-
-  @override
   String get shellTripDeleted => 'Resan har raderats.';
 
   @override
@@ -2876,9 +2124,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get shellMarkAllAsReadAction => 'Markera alla som lästa';
-
-  @override
-  String get shellNewSection => 'Ny';
 
   @override
   String get shellEarlierSection => 'Tidigare';
@@ -2915,14 +2160,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String tripsSelectedImage(Object arg1) {
-    return 'Valad bild: $arg1';
-  }
-
-  @override
-  String get tripsTripImageAlreadySet => 'Resebild redan inställd.';
-
-  @override
   String get tripsTripCreatedButImageUploadFailed => 'Resan har skapats, men bilduppladdningen misslyckades.';
 
   @override
@@ -2931,42 +2168,12 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get tripsJoinTripViaInvite => 'Gå med i resan via inbjudan';
-
-  @override
-  String get tripsTotalTrips => 'Totalt antal resor';
-
-  @override
-  String get tripsTotalSpent => 'Totalt spenderat';
-
-  @override
-  String get tripsMixedCurrencies => 'Blandade valutor';
-
-  @override
-  String get tripsShowActive => 'Visa aktiva';
-
-  @override
-  String get tripsSeeAll => 'Visa alla';
-
-  @override
-  String get tripsGridView => 'Rutnätsvy';
-
-  @override
-  String get tripsListView => 'Listvy';
-
-  @override
-  String get tripsAddNewTrip => 'Lägg till ny resa';
-
-  @override
   String get tripsLoadMore => 'Ladda mer';
 
   @override
   String tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded(Object arg1) {
     return 'Ta bort ”$arg1”? Detta är endast tillåtet innan några utgifter har lagts till.';
   }
-
-  @override
-  String get tripsTripDates => 'Resedatum';
 
   @override
   String get tripsFrom => 'Från';
@@ -2990,69 +2197,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get tripsClearEndDate => 'Ta bort slutdatum';
 
   @override
-  String get tripsTripEndDateMustBeOnOrAfterStartDate => 'Resans slutdatum måste vara på eller efter startdatumet.';
-
-  @override
-  String get tripsTripPeriodFormatIsInvalidPleasePickDatesAgain => 'Formatet för resans tidsperiod är ogiltigt. Välj datum på nytt.';
-
-  @override
-  String get tripsYouAreAlreadyAMemberOfThisTrip => 'Du är redan medlem i denna resa.';
-
-  @override
-  String get tripsJoinedTripSuccessfully => 'Du har anslutit dig till resan.';
-
-  @override
-  String get tripsFailedToJoinTripFromInvite => 'Det gick inte att ansluta sig till resan från inbjudan.';
-
-  @override
-  String get tripsJoinTrip => 'Gå med i resan';
-
-  @override
-  String get tripsPasteInviteLinkOrInviteToken => 'Klistra in inbjudningslänken eller inbjudningstoken.';
-
-  @override
-  String get tripsHttpsInviteNorthSeaAbc123def4 => 'https://.../?invite=north-sea-abc123def4';
-
-  @override
-  String get tripsEnterAValidInviteLinkOrToken => 'Ange en giltig inbjudningslänk eller ett giltigt token.';
-
-  @override
-  String get tripsClipboardIsEmpty => 'Urklipp är tomt.';
-
-  @override
-  String get tripsPaste => 'Klistra in';
-
-  @override
-  String get tripsJoin => 'Gå med';
-
-  @override
   String get workspaceTripMembers => 'Resedeltagare';
 
   @override
   String get workspaceFailedToLoadFriends => 'Det gick inte att ladda vänner.';
-
-  @override
-  String get workspaceFailedToGenerateInviteLink => 'Det gick inte att skapa en inbjudningslänk.';
-
-  @override
-  String get workspaceInviteLink => 'Inbjudningslänk';
-
-  @override
-  String get workspaceGeneratingInviteLink => 'Skapar inbjudningslänk...';
-
-  @override
-  String get workspaceInviteLinkUnavailable => 'Inbjudningslänken är inte tillgänglig.';
-
-  @override
-  String get workspaceCopyInviteLink => 'Kopiera inbjudningslänken';
-
-  @override
-  String get workspaceInviteLinkCopied => 'Inbjudningslänken har kopierats.';
-
-  @override
-  String workspaceExpiresUtc(Object arg1) {
-    return 'Giltighetstid: $arg1 UTC';
-  }
 
   @override
   String get workspaceNoFriendsAvailableAddFriendsFirst => 'Inga vänner tillgängliga. Lägg till vänner först.';
@@ -3064,77 +2212,19 @@ class AppLocalizationsSv extends AppLocalizations {
   String get workspaceOwesToTheGroup => 'Skyldig gruppen';
 
   @override
-  String get workspaceGetsBackFromGroup => 'Ska få pengar tillbaka från gruppen';
-
-  @override
-  String get workspaceShowingTop4ByBalanceDifference => 'Visar de 4 bästa efter saldoskillnad.';
-
-  @override
   String get workspaceOpenFlow => 'Detaljer';
-
-  @override
-  String get workspaceFriend => 'Vän';
-
-  @override
-  String get workspaceSettlementTransfer => 'Överföring av betalning';
-
-  @override
-  String get workspaceCompleted => 'Slutfört';
-
-  @override
-  String get workspaceWaitingForConfirmation => 'Väntar på bekräftelse';
-
-  @override
-  String get workspaceWaitingForPayment => 'Väntar på betalning';
-
-  @override
-  String get workspaceActionNeeded => 'Åtgärd krävs';
-
-  @override
-  String workspacePaymentSToMarkAsSentToConfirmAsReceived(Object arg1, Object arg2) {
-    return 'Betalningar att markera som skickade: $arg1; att bekräfta som mottagna: $arg2.';
-  }
 
   @override
   String get workspaceReadyToSettle => 'Redo att reglera';
 
   @override
-  String get workspaceAllMembersAreReadyYouCanStartSettlements => 'Alla deltagare är redo. Du kan påbörja avräkningen.';
-
-  @override
-  String get workspaceWaitingForEveryoneToMarkReady => 'Väntar på att alla ska markera sig som redo.';
-
-  @override
   String get workspaceIMReady => 'Jag är redo';
-
-  @override
-  String get workspaceConfirmThatYouAddedAllYourExpenses => 'Kontrollera att du har lagt till alla dina utgifter.';
-
-  @override
-  String get workspaceFinishButtonUnlocksOnceEveryoneMarksReady => 'Knappen ”Avsluta” låses upp när alla har markerat att de är redo.';
 
   @override
   String get workspaceGetsBackFromTheGroup => 'Ska få pengar tillbaka från gruppen';
 
   @override
   String get workspaceSettledWithTheGroup => 'Överenskommet med gruppen';
-
-  @override
-  String get workspaceTotalPaid => 'Totalt betalt';
-
-  @override
-  String get workspaceTotalOwes => 'Totalt belopp att betala';
-
-  @override
-  String get workspaceTransactionHistory => 'Transaktionshistorik';
-
-  @override
-  String get workspaceNoTransactionsYetForThisMember => 'Inga transaktioner ännu för denna medlem.';
-
-  @override
-  String workspaceSettlements(Object arg1) {
-    return 'Avräkningar: $arg1';
-  }
 
   @override
   String get workspaceAllMembersMustMarkReadyBeforeStartingSettlements => 'Alla deltagare måste markera sig som redo innan avräkningen påbörjas.';
@@ -3149,9 +2239,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get workspaceReminderSent => 'Påminnelse skickad.';
 
   @override
-  String get workspaceInviteLinkOrAddFromFriends => 'Inbjudningslänk eller lägg till från vänner';
-
-  @override
   String get workspaceOnlyTripCreatorCanEditThisTrip => 'Endast resans skapare kan redigera denna resa.';
 
   @override
@@ -3159,9 +2246,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get workspaceFailedToUpdateTrip => 'Det gick inte att uppdatera resan.';
-
-  @override
-  String get workspaceNoMembersSelectedYet => 'Inga medlemmar har valts ut ännu.';
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Inget internet. Utgiften sparas utan bild på kvittot.';
@@ -3177,9 +2261,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get workspaceCustomCategory => 'Anpassad kategori';
-
-  @override
-  String get workspaceCategoryName => 'Kategorinamn';
 
   @override
   String get workspaceApartmentRentParkingEtc => 'Hyra för lägenhet, parkering m.m.';
@@ -3201,31 +2282,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get workspaceSharesMustBeGreaterThan0ForAllParticipants => 'Antalet andelar måste vara större än 0 för varje deltagare.';
-
-  @override
-  String get workspaceTotalAmount => 'Totalt belopp';
-
-  @override
-  String get workspaceOriginal => 'Original';
-
-  @override
-  String get workspaceTotalCost => 'Total kostnad';
-
-  @override
-  String workspaceStarted(Object arg1) {
-    return 'Startad $arg1';
-  }
-
-  @override
-  String workspaceEnded(Object arg1) {
-    return 'Avslutad $arg1';
-  }
-
-  @override
-  String get workspaceArchivedTrip => 'Arkiverad resa';
-
-  @override
-  String get workspaceActiveTrip => 'Aktiv resa';
 
   @override
   String get workspaceMemberProfile => 'Medlemsprofil';
@@ -3288,22 +2344,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get workspaceNoCommonTripsFoundYet => 'Inga gemensamma resor hittades ännu.';
 
   @override
-  String get workspaceCouldNotLoadAllCommonTripsShowingCurrentOne => 'Alla gemensamma resor kunde inte laddas. Den aktuella resan visas.';
-
-  @override
-  String get workspaceMembers => 'medlemmar';
-
-  @override
-  String get workspaceExpense => 'Utgifter';
-
-  @override
-  String get workspacePaid => 'betald';
-
-  @override
   String get workspaceLoadingMoreExpenses => 'Laddar fler utgifter...';
-
-  @override
-  String get workspaceScrollDownToLoadMore => 'Bläddra nedåt för att ladda mer';
 
   @override
   String get workspaceTripFinished => 'Resan är avslutad';
@@ -3371,60 +2412,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get workspaceInProgress => 'Pågår';
 
   @override
-  String get workspaceTimeUnknown => 'Tid okänd';
-
-  @override
-  String get workspaceRemind => 'Påminnelse';
-
-  @override
-  String get workspaceYourPosition => 'Din ståndpunkt';
-
-  @override
-  String get workspaceRecentActivity => 'Senaste aktivitet';
-
-  @override
   String get workspaceNoRecentActivityYet => 'Ingen aktivitet på senare tid ännu.';
-
-  @override
-  String get workspaceAddAtLeastOneMemberToStartSplittingExpenses => 'Lägg till minst en deltagare för att börja dela på utgifterna.';
-
-  @override
-  String get workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses => 'Markera dig som redo att göra upp räkningen efter att du har lagt till alla dina utgifter.';
-
-  @override
-  String workspaceWaitingForMemberSToMarkReady(Object arg1) {
-    return 'Deltagare som inte är redo än: $arg1.';
-  }
-
-  @override
-  String get workspaceAllMembersAreReadyYouCanFinishTheTripAnd => 'Alla deltagare är redo. Du kan avsluta resan och påbörja avräkningen.';
-
-  @override
-  String get workspaceAllMembersAreReadyWaitingForTheTripOwnerTo => 'Alla deltagare är redo. Väntar på att resans arrangör ska påbörja avräkningen.';
-
-  @override
-  String workspaceSettlementInProgressConfirmed(Object arg1, Object arg2) {
-    return 'Avräkning pågår: $arg1/$arg2 bekräftat.';
-  }
-
-  @override
-  String get workspaceNoActionsPendingThisTripIsSettled => 'Inga åtgärder väntar. Denna resa är avslutad.';
-
-  @override
-  String get workspaceNoActionsNeededRightNow => 'Inga åtgärder behövs just nu.';
-
-  @override
-  String workspaceYouShouldReceive(Object arg1) {
-    return 'Du bör få $arg1.';
-  }
-
-  @override
-  String workspaceYouShouldPay(Object arg1) {
-    return 'Du bör betala $arg1.';
-  }
-
-  @override
-  String get workspaceYouAreCurrentlySettledInThisTrip => 'Du är för närvarande anmäld till denna resa.';
 
   @override
   String get workspaceUnknownTime => 'Okänd tid';
@@ -3480,35 +2468,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get friendsCouldNotLoadCommonTripsRightNow => 'Det gick inte att ladda gemensamma resor just nu.';
 
   @override
-  String get friendsFinished => 'Klart';
-
-  @override
-  String friendsTrip(Object arg1) {
-    return 'Resa nr $arg1';
-  }
-
-  @override
   String friendsMembers(Object arg1) {
     return 'Medlemmar: $arg1';
   }
 
   @override
-  String get friendsNoDate => 'Inget datum';
-
-  @override
-  String get friendsIncomingRequests => 'INKOMMANDE FÖRFRÅGNINGAR';
-
-  @override
-  String get friendsSentInvites => 'SKICKADE INBJUDNINGAR';
-
-  @override
-  String get friendsMyFriends => 'MINA VÄNNER';
-
-  @override
   String get friendsRequests => 'Förfrågningar';
-
-  @override
-  String get friendsIncoming => 'Inkommande';
 
   @override
   String get friendsIncomingRequestSubtitle => 'vill bli vänner';
@@ -3520,48 +2485,22 @@ class AppLocalizationsSv extends AppLocalizations {
   String get friendsNoPendingActivity => 'Inga vänförfrågningar';
 
   @override
-  String friendsInviteSentTo(Object arg1) {
-    return 'Inbjudan skickad till $arg1.';
-  }
-
-  @override
-  String get friendsNoIncomingRequests => 'Inga inkommande förfrågningar';
-
-  @override
   String get friendsDecline => 'Avvisa';
 
   @override
   String get friendsAccept => 'Godkänn';
 
   @override
-  String get friendsNoSentInvites => 'Inga skickade inbjudningar';
-
-  @override
   String get friendsNoFriendsYet => 'Inga vänner ännu';
-
-  @override
-  String get friendsScrollDownToLoadMoreFriends => 'Bläddra nedåt för att ladda fler vänner.';
 
   @override
   String get friendsUser => 'Användare';
 
   @override
-  String get friendsSearchUsers => 'Sök efter användare';
-
-  @override
-  String get friendsFindByNameOrEmailAndSendInvite => 'Sök efter namn eller e-postadress och skicka en inbjudan';
-
-  @override
   String get friendsScanQr => 'Skanna QR-koden';
 
   @override
-  String get friendsScanAnotherUserToAddFriend => 'Skanna en annan användare för att lägga till en vän';
-
-  @override
   String get friendsMyQr => 'Min QR';
-
-  @override
-  String get friendsShowOrShareYourQrCode => 'Visa eller dela din QR-kod';
 
   @override
   String get friendsScanFriendQrTitle => 'Skanna väns QR-kod';
@@ -3589,9 +2528,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get friendsMyFriendQrTitle => 'My Friend QR';
-
-  @override
-  String get friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode => 'Skanna denna QR-kod eller dela länken för att lägga till mig på Splyto.';
 
   @override
   String get friendsAddMeOnTripSplitFriends => 'Lägg till mig på Splyto.';
@@ -3627,9 +2563,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get friendsMyProfile => 'Min profil';
 
   @override
-  String get friendsUnexpectedErrorLoadingFriends => 'Oväntat fel vid inläsning av vänner.';
-
-  @override
   String get friendsFriendAdded => 'Vän tillagd.';
 
   @override
@@ -3637,14 +2570,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get friendsFailedToUpdateRequest => 'Det gick inte att uppdatera begäran.';
-
-  @override
-  String get friendsCancelInvite => 'Avbryt inbjudan';
-
-  @override
-  String friendsCancelInviteTo(Object arg1) {
-    return 'Avbryta inbjudan till $arg1?';
-  }
 
   @override
   String get friendsKeep => 'Behåll';
@@ -3658,91 +2583,16 @@ class AppLocalizationsSv extends AppLocalizations {
   String get friendsFailedToCancelInvite => 'Det gick inte att avboka inbjudan.';
 
   @override
-  String get analyticsOther => 'Övrigt';
-
-  @override
-  String get analyticsSelectATripForAnalytics => 'Välj en resa för analys';
-
-  @override
-  String analyticsMembers(Object arg1, Object arg2, Object arg3, Object arg4) {
-    return '$arg1 • Medlemmar: $arg2 • $arg3 • $arg4';
-  }
-
-  @override
   String get analyticsDailySpending => 'Dagliga utgifter';
-
-  @override
-  String get analyticsMyDaily => 'Mina dagliga utgifter';
-
-  @override
-  String get analyticsGroupDaily => 'Gruppens dagliga utgifter';
-
-  @override
-  String get analyticsByMember => 'Per deltagare';
-
-  @override
-  String get analyticsShowLess => 'Visa mindre';
 
   @override
   String get analyticsByCategory => 'Efter kategori';
 
   @override
-  String get analyticsQuickInsights => 'Snabba insikter';
-
-  @override
-  String analyticsBiggestExpense(Object arg1, Object arg2) {
-    return 'Största utgiften: $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsTopSpender(Object arg1, Object arg2) {
-    return 'Största utgiftsansvarig: $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsHighestGroupDay(Object arg1, Object arg2) {
-    return 'Gruppens högsta dag: $arg1 ($arg2)';
-  }
-
-  @override
-  String get analyticsNoDates => 'Inga datum';
-
-  @override
-  String get friendsSearchFailedTryAgain => 'Sökningen misslyckades. Försök igen.';
-
-  @override
-  String get friendsFailedToSendInvite => 'Det gick inte att skicka inbjudan.';
-
-  @override
   String get friendsAddFriend => 'Lägg till vän';
 
   @override
-  String get friendsSearchByNameOrEmail => 'Sök efter namn eller e-postadress';
-
-  @override
-  String get friendsTypeAtLeast2CharactersToSearch => 'Skriv minst 2 tecken för att söka.';
-
-  @override
-  String get friendsNoUsersFound => 'Inga användare hittades';
-
-  @override
   String get friendsInviteAction => 'Bjud in';
-
-  @override
-  String get workspacePaidForGroup => 'Betalt för gruppen';
-
-  @override
-  String workspacePaidForGroupDate(Object arg1) {
-    return 'Betalt för gruppen • $arg1';
-  }
-
-  @override
-  String get workspaceShareOfExpense => 'Kostnadsdelning';
-
-  @override
-  String workspaceShareOfExpenseDate(Object arg1) {
-    return 'Kostnadsdelning • $arg1';
-  }
 
   @override
   String get paymentHolderNameCopied => 'Innehavarens namn har kopierats.';
@@ -3838,9 +2688,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get paymentMarkedNotReceived => 'Betalningen har markerats som ej mottagen.';
 
   @override
-  String get paymentActivityTitle => 'Betalningsaktivitet';
-
-  @override
   String paymentOpenRequestsCount(Object arg1) {
     return 'Öppna betalningsbegäranden: $arg1';
   }
@@ -3924,9 +2771,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get paymentPendingBeforeFinish => 'Lös öppna betalningsförfrågningar och obekräftade betalningar innan den slutliga avräkningen.';
-
-  @override
-  String get paymentFinishBlockedByPending => 'Avslutningen låses upp efter att betalningsförfrågningar och obekräftade betalningar har lösts.';
 
   @override
   String get notificationPaymentRequestedTitle => 'Betalning begärs';
@@ -4026,12 +2870,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get quickStartCreateBody => 'Skapa en resa för dig själv eller en grupp. Lägg till vänner med länk eller QR-kod och bjud in dem.';
 
   @override
-  String get quickStartInviteTitle => 'Res tillsammans eller på egen hand';
-
-  @override
-  String get quickStartInviteBody => 'Bjud in vänner att dela din resa, eller starta en personlig resa på egen hand.';
-
-  @override
   String get quickStartExpenseTitle => 'Utgifter i många valutor';
 
   @override
@@ -4077,12 +2915,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get quickStartSignUpAction => 'Registrera dig';
 
   @override
-  String get quickStartClose => 'Stäng snabbstart';
-
-  @override
-  String get quickStartSubtitle => 'Se hur resor och utgifter fungerar';
-
-  @override
   String quickStartStep(int step, int total) {
     return 'Steg $step av $total';
   }
@@ -4092,14 +2924,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get workspacePersonalTotal => 'Totalt spenderat';
-
-  @override
-  String get workspaceBalanceEven => 'Ditt saldo är balanserat';
-
-  @override
-  String workspaceBalanceOwe(String amount) {
-    return 'Du är skyldig $amount';
-  }
 
   @override
   String workspaceBalanceReceive(String amount) {
@@ -4149,9 +2973,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get workspaceExpenseActions => 'Åtgärder rörande utgifter';
-
-  @override
   String get workspaceLoadErrorTitle => 'Det gick inte att ladda denna resa';
 
   @override
@@ -4168,9 +2989,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get expenseDetailsTitle => 'Uppgifter om utgifter';
-
-  @override
-  String get expenseQuickCategories => 'Snabbkategorier';
 
   @override
   String get expenseReceiptUploading => 'Laddar upp kvittot…';
@@ -4199,22 +3017,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get balanceAfterPayments => 'Saldo inkluderar bekräftade betalningar.';
 
   @override
-  String get balanceExpenseShare => 'Kostnadsdelning';
-
-  @override
-  String get balanceHistoryScope => 'Inlagda utgifter och bekräftade betalningar. Denna lista innehåller eventuellt inte hela resehistoriken.';
-
-  @override
-  String balancePaymentTo(String name) {
-    return 'Betalning till $name';
-  }
-
-  @override
-  String balancePaymentFrom(String name) {
-    return 'Betalning från $name';
-  }
-
-  @override
   String get settlementEmptyActive => 'Markera alla som redo innan du påbörjar slutavräkningen.';
 
   @override
@@ -4237,9 +3039,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get settlementMemberNotReady => 'Inte redo';
 
   @override
-  String get settlementSuggested => 'Föreslagen överföring';
-
-  @override
   String get activityLoadFailed => 'Det gick inte att uppdatera aktiviteten. Eventuella synliga poster kan vara inaktuella.';
 
   @override
@@ -4253,11 +3052,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get friendsLoading => 'Laddar vänner';
-
-  @override
-  String friendsCommonTripsCount(int count) {
-    return 'Delade resor: $count';
-  }
 
   @override
   String get memberActivityScope => 'Baserat på inlagda utgifter; detta täcker eventuellt inte hela resan.';
@@ -4304,9 +3098,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get analyticsTrips => 'Resor';
-
-  @override
-  String get analyticsAveragePerTrip => 'Genomsnitt per resa';
 
   @override
   String get analyticsPaidByMember => 'Betalas av medlemmen';
@@ -4389,9 +3180,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get tripInviteLaterHint => 'Du kan bjuda in personer efter att du har skapat resan.';
 
   @override
-  String get inviteClipboardFailed => 'Det gick inte att komma åt urklipp. Försök igen.';
-
-  @override
   String get friendInviteToTrip => 'Bjud in till resa';
 
   @override
@@ -4420,9 +3208,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get profilePrivacyPolicy => 'Integritetspolicy';
-
-  @override
-  String get privacyLoadFailed => 'Det gick inte att ladda integritetspolicyn. Försök igen.';
 
   @override
   String get addReceiptAction => 'Lägg till kvitto';
@@ -4478,9 +3263,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get expenseSplitBetween => 'Uppdelning mellan';
 
   @override
-  String get expenseEditParticipants => 'Välj deltagare';
-
-  @override
   String get expenseCustomSplit => 'Anpassad fördelning';
 
   @override
@@ -4509,9 +3291,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get expenseItemExtra => 'Skatt eller dricks';
-
-  @override
-  String get expenseItemExtraHint => 'Delas i proportion till varje persons artiklar.';
 
   @override
   String get expenseItemsPeople => 'Personer';
@@ -4581,9 +3360,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get expenseItemsNotAssigned => 'Inte fördelat ännu';
 
   @override
-  String get expenseItemsNextPerson => 'Nästa person';
-
-  @override
   String expenseItemsAllAssigned(String total) {
     return 'Alla artiklar fördelade · $total';
   }
@@ -4593,9 +3369,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get expenseItemShared => 'Delad';
-
-  @override
-  String get expenseItemsInvalid => 'Varje artikel behöver ett namn, ett belopp och minst en person.';
 
   @override
   String expenseItemsTotal(String total) {
@@ -4671,24 +3444,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settleStillToPay => 'Återstår att betala';
-
-  @override
-  String get settleEstimateCaption => 'Uppskattning baserad på aktuella utgifter. Beloppen kan ändras fram till resans slut.';
-
-  @override
-  String get settleOutstandingCaption => 'Väntar på betalning eller bekräftelse.';
-
-  @override
-  String get settleWaitingForYou => 'Väntar på att du ska markera dig som redo.';
-
-  @override
-  String get settleWhoPaysWhom => 'Vem betalar vem?';
-
-  @override
-  String get settlePreviewCaption => 'Förhandsgranskning · slutförs när resan avslutas';
-
-  @override
-  String get settleOpenPaymentCaption => 'Öppna en betalning för att se detaljer och tillgängliga åtgärder.';
 
   @override
   String get settleStepReady => 'Redo';
@@ -4958,9 +3713,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get travelMapSaved => 'Besök sparade';
-
-  @override
-  String get travelMapVisited => 'Besökta';
 
   @override
   String get travelMapLimit => 'Din karta har nått 1 000 besök. Ta bort ett gammalt besök innan du lägger till ett nytt.';
@@ -5253,9 +4005,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get activityEventUnknown => 'gjorde en ändring';
 
   @override
-  String get privacyEnglishFallback => 'Integritetspolicyn finns för närvarande på engelska.';
-
-  @override
   String get activityRoleAdmin => 'Admin';
 
   @override
@@ -5263,12 +4012,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get accountDeleteIntro => 'Bekräfta raderingen via e-post. Efter bekräftelsen går den inte att ångra.';
-
-  @override
-  String get accountDeleteConsequences => 'Radering är permanent. Din profil anonymiseras och åtkomsten till kontot tas bort. Delade rese- och utgiftsuppgifter sparas för andra medlemmar.';
-
-  @override
-  String get accountDeleteReasonsTitle => 'Vad kunde vi ha gjort bättre?';
 
   @override
   String get accountDeleteReasonsHint => 'Anledning (valfritt)';
@@ -5292,9 +4035,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get accountDeleteReasonOther => 'Jag lämnar av en annan anledning';
 
   @override
-  String get accountDeleteEmailStep => 'Nästa steg är bekräftelse via e-post.';
-
-  @override
   String get accountDeletePasswordHint => 'Ange ditt nuvarande Splyto-lösenord för att begära bekräftelsemejlet. Ditt konto är fortfarande aktivt.';
 
   @override
@@ -5310,9 +4050,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get accountDeleteSending => 'Skickar bekräftelsemejl';
-
-  @override
-  String get friendsShowMore => 'Visa fler';
 
   @override
   String get tripReportTitle => 'Resrapport';
@@ -5698,12 +4435,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Läsa kvittot med AI?';
 
   @override
-  String get receiptAiNoticeBody => 'Fotot av kvittot skickas till OpenAI för att läsa artiklarna. Bara fotot skickas, inte ditt namn, din e-post eller din resa. Du kontrollerar allt innan du sparar. Mer i integritetspolicyn.';
-
-  @override
-  String get receiptAiNoticeContinue => 'Fortsätt';
-
-  @override
   String get expenseItemsAddFirst => 'Lägg först till artiklar och välj sedan vem som hade vad.';
 
   @override
@@ -5758,9 +4489,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get receiptRetakePhoto => 'Ta om';
 
   @override
-  String get receiptUsePhoto => 'Använd bild';
-
-  @override
   String get expenseSplitPersonal => 'Personlig';
 
   @override
@@ -5787,11 +4515,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String workspacePersonalSpentLine(String personal, String total) {
     return 'Personligt $personal · Totalt spenderat $total';
-  }
-
-  @override
-  String analyticsPersonalLine(String amount) {
-    return 'Personliga utgifter $amount';
   }
 
   @override

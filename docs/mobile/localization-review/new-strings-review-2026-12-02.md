@@ -223,8 +223,9 @@ language. This is a false positive: the plural label intentionally does not show
    reads better in several languages.
 9. Unused keys with wrong translations: `workspaceYouAreCurrentlySettledInThisTrip`
    reads as "registered for this trip" in fr, it, pl, nl, sv, da, nb, fi and uk,
-   and `youShouldPay` has a stray full stop in several languages. No Dart code
-   uses either key, so users do not see them; remove them or fix them.
+   and `youShouldPay` has a stray full stop in several languages. **Done:** these
+   and 381 other keys that no code uses were removed; see
+   [unused-keys-removed-2026-12-03.md](unused-keys-removed-2026-12-03.md).
 
 ## Verification
 

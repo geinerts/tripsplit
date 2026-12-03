@@ -77,6 +77,12 @@ has no pending or stale rows. See
 [the December review](localization-review/new-strings-review-2026-12-02.md) for
 the risks, the native-speaker questions and the follow-ups.
 
+On 3 December 2026, 383 message keys that no app, API or tool code used were
+removed from every catalog (1,759 → 1,376 messages per language). They were
+left over from removed or redesigned screens. Their ledger records were removed
+too; Git history keeps them. Before adding a message, check that the code uses
+it; `check_localization_structure.py` does not detect unused keys.
+
 ## Traceable AI review
 
 See [the review workflow](localization-review/README.md),

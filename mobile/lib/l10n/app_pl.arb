@@ -70,45 +70,10 @@
       "count": {}
     }
   },
-  "@breakdownConfirmedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownPendingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSentCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSuggestedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@createdByLine": {
     "placeholders": {
       "creator": {},
       "date": {}
-    }
-  },
-  "@currentEmailLabel": {
-    "placeholders": {
-      "email": {}
-    }
-  },
-  "@directlyExplainedByExpenses": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@exactAmountWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@exactSplitMustMatchTotal": {
@@ -116,65 +81,14 @@
       "amount": {}
     }
   },
-  "@expenseIdDate": {
-    "placeholders": {
-      "date": {},
-      "id": {}
-    }
-  },
-  "@expenseImpactLine": {
-    "placeholders": {
-      "date": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
-  "@expenseWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
   "@expensesCount": {
     "placeholders": {
       "count": {}
     }
   },
-  "@forParticipants": {
-    "placeholders": {
-      "participants": {}
-    }
-  },
-  "@fromDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@fromToLine": {
-    "placeholders": {
-      "from": {},
-      "to": {}
-    }
-  },
-  "@helloUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@memberToPaySummary": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {},
-      "waiting": {}
-    }
-  },
   "@moreCount": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@noExpensesByUserYet": {
-    "placeholders": {
-      "name": {}
     }
   },
   "@noteMustBeMaxChars": {
@@ -192,20 +106,9 @@
       "count": {}
     }
   },
-  "@paidOwesLine": {
-    "placeholders": {
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@payerName": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@percentWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@pickedCycleCompleted": {
@@ -238,11 +141,6 @@
       "count": {}
     }
   },
-  "@queuedCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@randomCycleDrawLeft": {
     "placeholders": {
       "cycleNo": {},
@@ -250,85 +148,14 @@
       "remaining": {}
     }
   },
-  "@selectedFileLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementConfirmedProgress": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {}
-    }
-  },
-  "@settlementCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@settlementImpactWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@sharesWithValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitLabelValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitModeEqual": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeExact": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModePercent": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeShares": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@statusWithValue": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "@suggestedTransferRows": {
     "placeholders": {
       "count": {}
     }
   },
-  "@toDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@tripCreated": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@tripStatusWithValue": {
-    "placeholders": {
-      "status": {}
     }
   },
   "@tripWithId": {
@@ -341,49 +168,16 @@
       "count": {}
     }
   },
-  "@userIdLabel": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@userPaidOwesNetLine": {
-    "placeholders": {
-      "net": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@userWithId": {
     "placeholders": {
       "id": {}
     }
   },
-  "@whoOwesWhatWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@youShouldPay": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@youShouldReceive": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "accountSectionTitle": "Konto",
   "activeStatus": "Aktywne",
-  "activeTripPlural": "aktywne wycieczki",
-  "activeTripSingle": "aktywna wycieczka",
   "activeTrips": "Aktywne wycieczki",
-  "activitiesComingSoon": "Sekcja „Działania” wkrótce.",
   "addAction": "Dodaj",
   "addExpenseTitle": "Dodaj wydatek",
   "addExpensesAction": "Dodaj wydatki",
-  "addMembersAction": "Dodaj uczestników",
-  "addTripMembersTitle": "Zaproś uczestników wycieczki",
   "addedMembersCount": "{count, plural, one{{count} wysłane zaproszenie} few{{count} wysłane zaproszenia} many{{count} wysłanych zaproszeń} other{{count} wysłanych zaproszeń}}.",
   "tripInvitationDeclined": "Zaproszenie na wycieczkę zostało odrzucone.",
   "tripInviteAction": "Zaproś",
@@ -392,42 +186,27 @@
   "tripInvitationRevoke": "Anuluj zaproszenie",
   "tripInvitationRevokeFailed": "Nie udało się anulować zaproszenia. Spróbuj ponownie.",
   "tripInvitationBody": "Zostałeś zaproszony na wycieczkę. Otwórz zaproszenie, aby odpowiedzieć.",
-  "allCaughtUp": "Wszystko na bieżąco",
   "allFilter": "Wszystkie",
-  "allMembersLabel": "Wszyscy członkowie",
-  "allPaymentsConfirmed": "Wszystkie płatności są potwierdzane.",
   "allTrips": "Wszystkie wycieczki",
-  "amountHint": "12.50",
   "amountLabel": "Kwota",
   "amountMustBeGreaterThanZero": "Kwota musi być większa od 0.",
   "appearance": "Wygląd",
   "archivedStatus": "Archiwizowane",
   "authSubtitleLogin": "Podziel się kosztami podróży z przyjaciółmi",
   "authSubtitleRegister": "Załóż konto i zacznij dzielić koszty podróży",
-  "breakdownConfirmedCount": "potwierdzono: {count}",
-  "breakdownPendingCount": "oczekujące: {count}",
-  "breakdownSentCount": "wysłano: {count}",
-  "breakdownSuggestedCount": "sugerowane: {count}",
   "cancelAction": "Anuluj",
-  "changeEmailWithPasswordHelper": "Wprowadź hasło, aby zmienić adres e-mail.",
   "chooseReceiptFile": "Wybierz plik z potwierdzeniem",
   "completeAccountSetupDescription": "Ustaw swój adres e-mail i hasło, aby zakończyć tworzenie konta.",
   "completeAccountSetupTitle": "Zakończ konfigurację konta",
   "confirmReceivedAction": "Potwierdź otrzymanie",
   "confirmedAllSettlementsArchived": "Wszystkie rozliczenia potwierdzone. Wycieczka zarchiwizowana.",
   "confirmedAsReceived": "Potwierdzono odbiór.",
-  "confirmedLabel": "Potwierdzone",
   "couldNotOpenReceiptLink": "Nie udało się otworzyć linku do paragonu.",
   "createAction": "Utwórz",
-  "createFirstTripHint": "Utwórz swoją pierwszą podróż, aby rozpocząć.",
   "createNewTripTitle": "Utwórz nową wycieczkę",
   "createTripAction": "Utwórz wycieczkę",
-  "createTripFirst": "Najpierw utwórz wycieczkę.",
   "createdByLine": "{date} -  Utworzone przez {creator}",
-  "creatorMustFinishTripFirst": "Organizator wycieczki musi zakończyć wycieczkę, aby rozpocząć proces potwierdzania rozliczenia.",
-  "currentEmailLabel": "Aktualny adres e-mail: {email}",
   "currentReceiptAttached": "Aktualny dowód wpłaty znajduje się w załączniku.",
-  "dateFormatHint": "YYYY-MM-DD",
   "dateLabel": "Data",
   "dateMustMatchFormat": "Data musi być podana w formacie YYYY-MM-DD.",
   "dateUnknown": "Data nieznana",
@@ -436,7 +215,6 @@
   "deleteExpenseTitle": "Usuń wydatek",
   "editExpenseConfirmTitle": "Zapisać zmiany w wydatkach?",
   "editExpenseConfirmText": "Spowoduje to aktualizację sald wszystkich uczestników wycieczki.",
-  "directlyExplainedByExpenses": "Wyjaśnienie bezpośrednio na podstawie wydatków: {amount}",
   "doneStatus": "Gotowe",
   "editAction": "Edytuj",
   "editExpenseTitle": "Edytuj wydatek",
@@ -447,16 +225,10 @@
   "enterValidExactAmounts": "Wprowadź prawidłowe, dokładne kwoty dla wszystkich uczestników.",
   "enterValidPercentages": "Wprowadź prawidłowe wartości procentowe dla wszystkich uczestników.",
   "equalSplitLabel": "Podział po równo",
-  "exactAmountWithValue": "Dokładnie: {value}",
   "exactAmountsLabel": "Dokładne kwoty",
   "exactSplitMustMatchTotal": "Dokładny podział musi dać w sumie {amount}.",
   "expenseAdded": "Dodano wydatek.",
-  "expenseBreakdownSubtitle": "W jaki sposób każdy wydatek wpływa na tego uczestnika.",
-  "expenseBreakdownTitle": "Zestawienie wydatków",
   "expenseDeleted": "Wydatek usunięty.",
-  "expenseIdDate": "Wydatek nr {id}  -  {date}",
-  "expenseImpactLine": "{date}  -  Opłacone {paid}  -  Zadłużone {owes}",
-  "expenseReactionsTitle": "Reakcje",
   "expenseCommentsTitle": "Komentarze",
   "expenseNoComments": "Brak komentarzy.",
   "expenseAddCommentHint": "Dodaj komentarz...",
@@ -465,12 +237,9 @@
   "expenseMentionMembersLabel": "Uczestnicy wycieczki do oznaczenia",
   "expenseDeleteCommentTitle": "Usunąć komentarz?",
   "expenseUpdated": "Zaktualizowano wydatki.",
-  "expenseWithId": "Wydatek nr {id}",
   "expensesCount": "{count, plural, one{{count} wydatek} few{{count} wydatki} many{{count} wydatków} other{{count} wydatków}}",
   "expensesLabel": "Wydatki",
   "failedToCreateTrip": "Nie udało się utworzyć wycieczki.",
-  "failedToLoadUsersDirectory": "Nie udało się załadować katalogu użytkowników.",
-  "filterSettlementByMemberSubtitle": "Filtruj rozliczenia według uczestników",
   "finishSoloTripConfirmationText": "Chcesz zakończyć tę podróż i przenieść ją do archiwum? Twoje wydatki pozostaną dostępne do wglądu.",
   "soloTripArchived": "Wycieczka zakończona i zarchiwizowana.",
   "finishTripSyncPending": "Zsynchronizuj oczekujące zmiany przed zakończeniem tej podróży.",
@@ -478,34 +247,23 @@
   "finishTripConfirmationText": "Zakończyć tę podróż i rozpocząć rozliczenia?",
   "finishTripStartSettlementsAction": "Zakończ i rozpocznij rozliczenia",
   "finishTripTitle": "Zakończ wycieczkę",
-  "forParticipants": "Dla: {participants}",
   "forgotPassword": "Nie pamiętasz hasła?",
   "profileSetPassword": "Ustaw hasło",
   "profileManagePassword": "Ustaw lub zmień hasło",
   "profilePasswordByEmail": "Ustaw hasło za pomocą wiadomości e-mail",
   "passwordEmailBackToProfile": "Powrót do profilu",
-  "forgotPasswordSubtitle": "Wpisz swój adres e-mail, a wyślemy Ci link do zresetowania hasła.",
   "forgotPasswordSuccessMessage": "Jeśli istnieje konto z tym adresem e-mail, wysłaliśmy link do zresetowania hasła.",
   "passwordResetSentTitle": "Sprawdź skrzynkę odbiorczą",
   "passwordResetSentHint": "Link jest ważny przez 1 godzinę. Jeśli nie widzisz wiadomości, sprawdź folder spam.",
   "forgotPasswordTitle": "Zresetuj hasło",
-  "friendsProgressSubtitle": "Każdy uczestnik i jego status potwierdzenia.",
-  "friendsProgressTitle": "Postępy znajomych",
-  "friendsSectionComingSoon": "Sekcja „Znajomi” wkrótce.",
-  "fromDirection": "Od {name}",
-  "fromToLine": "{from} do {to}",
   "generateTurnAction": "Wylosuj następną osobę",
   "hasAccountQuestion": "Masz już konto?",
-  "helloUser": "Cześć, {name}!",
   "iSentAction": "Wysłałem",
   "invalidEmailFormat": "Nieprawidłowy format adresu e-mail.",
   "languageAction": "Język",
   "languageEnglish": "angielski",
-  "languageLatvian": "Łotewski",
-  "languageSpanish": "Hiszpański",
   "languageSystem": "System",
   "languageSystemSubtitle": "Używaj języka urządzenia",
-  "leaveEmptyKeepPasswordHelper": "Pozostaw puste, aby zachować aktualne hasło.",
   "logInButton": "Zaloguj się",
   "logOutButton": "Wyloguj się",
   "logoutFromDeviceQuestion": "Wylogować się z tego urządzenia?",
@@ -523,56 +281,26 @@
   "settlementMarkedNotReceived": "Oznaczone jako nieodebrane.",
   "confirmSettlementReceivedConfirmTitle": "Czy potwierdzasz odbiór?",
   "confirmSettlementReceivedConfirmText": "Potwierdź dopiero po pojawieniu się środków na Twoim koncie. Ta czynność może zakończyć rozliczenie.",
-  "memberSummariesSubtitle": "Aktualny stan salda dla obu stron.",
-  "memberSummariesTitle": "Podsumowania dotyczące uczestników",
-  "memberToPaySummary": "Aby zapłacić {total}  -  potwierdzone {confirmed}  -  oczekujące {waiting}",
-  "membersImpactSubtitle": "Szacowany wpływ płatności na jednego uczestnika.",
-  "membersImpactTitle": "Wpływ uczestników",
-  "membersIncludedInExpense": "Uczestnicy uwzględnieni",
   "membersLabel": "Uczestnicy",
   "moreCount": "+jeszcze {count}",
-  "myFilter": "Moje",
-  "myImpactTitle": "Mój wpływ",
-  "firstNameHint": "Twoje imię",
-  "firstNameLabel": "Imię",
-  "firstNameLengthValidation": "Imię musi składać się z 2–64 znaków.",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Imię i nazwisko",
   "fullNameValidation": "Wprowadź imię i nazwisko (co najmniej 2 znaki w każdym polu).",
-  "lastNameHint": "Twoje nazwisko",
-  "lastNameLabel": "Nazwisko",
-  "lastNameLengthValidation": "Nazwisko musi składać się z 2–64 znaków.",
-  "nameHint": "Twoje imię i nazwisko",
-  "nameLabel": "Nazwa",
-  "nameLengthValidation": "Nazwa musi składać się z co najmniej 2 znaków.",
   "navActivities": "Statystyki",
-  "navAddTrip": "Dodaj wycieczkę",
   "navBalances": "Salda",
   "navExpenses": "Wydatki",
   "navFriends": "Znajomi",
   "navHome": "Strona główna",
   "navProfile": "Profil",
-  "navRandom": "Losowe",
-  "netLabel": "Saldo netto",
   "newPasswordLabel": "Nowe hasło",
-  "nicknameHint": "Jak będą Cię postrzegać znajomi",
-  "nicknameLabel": "Pseudonim",
-  "nicknameLengthValidation": "Pseudonim musi składać się z co najmniej 2 znaków.",
   "noAccountQuestion": "Nie masz jeszcze konta?",
   "noBalancesYet": "Brak sald.",
   "noChangesToSave": "Brak zmian do zapisania.",
-  "noDirectExpenseLink": "Nie znaleziono bezpośredniego linku do pojedynczego wydatku. Rozliczenie to jest obliczane na podstawie pełnego salda wycieczki.",
-  "noExpenseImpactForMember": "Nie ma to wpływu na wydatki tego uczestnika.",
-  "noExpensesByUserYet": "{name} nie ma jeszcze żadnych wydatków.",
   "noExpensesYet": "Na razie nie ma żadnych wydatków.",
-  "noExtraUsersToAdd": "Nie ma potrzeby dodawania dodatkowych użytkowników.",
   "noInternetDeleteQueued": "Brak połączenia z internetem. Usunięto z kolejki.",
   "noInternetExpenseQueued": "Brak połączenia z internetem. Wydatek w kolejce.",
   "noInternetUpdateQueued": "Brak połączenia z internetem. Aktualizacja w kolejce.",
-  "noMatchingRows": "Brak pasujących wierszy.",
-  "noMembersFound": "Nie znaleziono żadnych uczestników.",
   "noNewMembersAdded": "Osoby te są już członkami lub mają zaproszenia oczekujące na akceptację.",
-  "noNotePlaceholder": "Brak uwagi",
   "notificationsToday": "Dzisiaj",
   "notificationsEmptyBody": "W tym miejscu będą pojawiać się aktualizacje dotyczące wycieczek, wydatków i znajomych.",
   "notificationsCached": "Tryb offline — wyświetlanie zapisanych powiadomień.",
@@ -596,21 +324,10 @@
   },
   "notificationsUnread": "Nieprzeczytane",
   "noNotificationsYet": "Brak powiadomień.",
-  "noParticipantData": "Brak danych uczestników.",
-  "noParticipantsSelected": "Nie wybrano żadnych uczestników.",
-  "noPaymentRowsInTrip": "W tej podróży nie ma żadnych pozycji dotyczących płatności.",
-  "noPaymentsNeeded": "Nie są wymagane żadne płatności.",
   "noPicksYet": "Brak dotychczasowych wyborów.",
-  "noSettlementActivityForMember": "Brak operacji rozliczeniowych dla tego członka.",
-  "noSettlementRowsYet": "Brak jeszcze wierszy rozliczeniowych.",
   "noSettlements": "Brak rozliczeń",
-  "noTransferNeededForFilter": "Dla wybranego filtra nie jest wymagany żaden przelew.",
-  "noTransferRowsToShow": "Nie ma wierszy dotyczących przelewów do wyświetlenia.",
   "noTripDataLoaded": "Nie załadowano żadnych danych dotyczących podróży.",
-  "noTripsYet": "Brak wycieczek.",
-  "noUsersFoundYet": "Nie znaleziono jeszcze żadnych użytkowników.",
   "notSetValue": "Nie ustalono",
-  "notYetConfirmedTitle": "Jeszcze niepotwierdzone",
   "noteHint": "Kolacja, taksówka, bilety...",
   "noteLabel": "Uwaga",
   "noteMustBeMaxChars": "Notatka może zawierać maksymalnie {max} znaków.",
@@ -633,9 +350,6 @@
   "notificationFriendInviteAcceptedTitle": "Zaproszenie zaakceptowane",
   "notificationFriendInviteAcceptedBody": "{name} zaakceptował Twoje zaproszenie do grona znajomych.",
   "notificationFriendInviteAcceptedBodyGeneric": "Twoje zaproszenie do grona znajomych zostało zaakceptowane.",
-  "notificationFriendInviteRejectedTitle": "Zaproszenie odrzucone",
-  "notificationFriendInviteRejectedBody": "{name} odrzucił Twoje zaproszenie do grona znajomych.",
-  "notificationFriendInviteRejectedBodyGeneric": "Twoje zaproszenie dla znajomego zostało odrzucone.",
   "notificationTripAddedTitle": "Dodano do wycieczki",
   "notificationTripAddedBody": "{name} dodał(a) Cię do wycieczki „{trip}”.",
   "notificationTripAddedBodyNoActor": "Zostałeś dodany do wycieczki „{trip}”.",
@@ -685,34 +399,21 @@
   "offlineQueuePendingChanges": "Kolejka offline: {count, plural, one{{count} oczekująca zmiana} few{{count} oczekujące zmiany} many{{count} oczekujących zmian} other{{count} oczekujących zmian}}",
   "syncAllSynced": "Wszystkie zsynchronizowane",
   "syncChangesWaiting": "{count} oczekuje na synchronizację",
-  "syncFailedTapToRetry": "Synchronizacja nie powiodła się, dotknij, aby spróbować ponownie",
   "offlineQueueStatus": "Kolejka offline",
   "offlineStatus": "Tryb offline",
   "onlineStatus": "Online",
   "onlyCreatorCanFinishTrip": "Tylko organizator wycieczki może zakończyć wycieczkę.",
   "openLabel": "Otwórz",
   "openReceiptAction": "Otwórz paragon",
-  "openSettlements": "Otwórz rozliczenia",
-  "overviewTitle": "Przegląd",
-  "owesLabel": "Do zapłaty",
   "paidByLabel": "Opłacone przez",
   "paidLabel": "Płatne",
-  "paidOwesLine": "Opłacone {paid} -  Zadłużone {owes}",
-  "participantsEmptyMeansAll": "Uczestnicy (puste = wszyscy członkowie)",
-  "participantsTitle": "Uczestnicy",
   "passwordLabel": "Hasło",
-  "passwordComplexityHelper": "Użyj co najmniej 1 wielkiej litery, 1 cyfry i 1 symbolu.",
   "passwordComplexityValidation": "Hasło musi zawierać 1 wielką literę, 1 cyfrę i 1 znak specjalny.",
   "passwordMinLength": "Hasło musi składać się z co najmniej 8 znaków.",
   "passwordMinLengthShort": "Hasło musi składać się z co najmniej 6 znaków.",
-  "passwordResetComingSoon": "Wkrótce dostępna będzie funkcja resetowania hasła.",
   "passwordsDoNotMatch": "Hasła nie są zgodne.",
   "payerName": "{name} (płatnik)",
-  "pendingLabel": "Oczekujące",
-  "pendingPaymentsSubtitle": "Płatności wciąż oczekują na pełne potwierdzenie.",
   "percentLabel": "Procent",
-  "percentSplitMustBe100": "Suma procentowych podziałów musi wynosić dokładnie 100%.",
-  "percentWithValue": "{value}",
   "percentagesLabel": "Procenty",
   "pickAtLeastOneParticipant": "Wybierz co najmniej jednego uczestnika.",
   "pickMembersGenerateTurn": "Wybierz uczestników i wylosuj następną osobę.",
@@ -721,7 +422,6 @@
   "profileRefreshCachedData": "Nie udało się odświeżyć profilu. Wyświetlane są dane z pamięci podręcznej.",
   "profileTitle": "Profil",
   "profileUpdated": "Profil zaktualizowany.",
-  "uploadAvatarAction": "Prześlij awatar",
   "takePhotoAction": "Zrób zdjęcie.",
   "chooseFromLibraryAction": "Wybierz z biblioteki",
   "removeAvatarAction": "Usuń awatar",
@@ -738,101 +438,44 @@
   "queueUpdateExpenseWithId": "W kolejce: aktualizacja wydatku nr {id}",
   "queuedChange": "Zmiany w kolejce",
   "queuedChangesTitle": "Zmiany w kolejce ({count})",
-  "queuedCountLabel": "W kolejce ({count})",
   "randomCycleDrawLeft": "Cykl {cycleNo}, losowanie {drawNo} – pozostało {remaining}",
   "receiptFallbackName": "paragon",
   "receiptLinkInvalid": "Link do potwierdzenia płatności jest nieprawidłowy.",
-  "receiptOptionalLabel": "Paragon (opcjonalnie)",
   "recentPicksTitle": "Ostatnie losowania",
-  "reloadProfile": "Odśwież profil",
-  "rememberMe": "Zapamiętaj mnie",
-  "removeCurrentReceipt": "Usuń aktualny dowód wpłaty",
   "repeatNewPasswordLabel": "Powtórz nowe hasło",
   "repeatPasswordLabel": "Powtórz hasło",
   "requestFailedTryAgain": "Żądanie nie powiodło się. Spróbuj ponownie.",
   "retryAction": "Spróbuj ponownie",
-  "rowsLabel": "Wiersze",
   "backToLoginAction": "Powrót do logowania",
   "saveAction": "Zapisz",
   "saveCredentialsButton": "Zapisz dane uwierzytelniające",
-  "saveProfileButton": "Zapisz profil",
   "sendResetLinkButton": "Wyślij link do resetowania",
-  "searchUsersHint": "Wyszukuj osoby według nazwiska lub adresu e-mail",
   "selectedPeopleLabel": "Wybrane osoby",
-  "noSearchMatches": "Nie znaleziono pasujących użytkowników.",
   "savingButton": "Zapisywanie...",
   "selectAtLeastTwoMembers": "Wybierz co najmniej dwóch uczestników.",
-  "selectMembersHint": "Wybierz uczestników",
-  "selectedFileLabel": "Wybrany: {name}",
   "selectedLabel": "Wybrane",
-  "selectedUserFallback": "Wybrany użytkownik",
   "settings": "Ustawienia",
-  "settleUpAction": "Rozlicz się",
   "settledLabel": "Rozliczone",
   "settledStatus": "Rozliczone",
-  "settlementActivitySubtitle": "Przelewy powiązane z tym uczestnikiem.",
-  "settlementActivityTitle": "Działania związane z rozliczeniami",
-  "settlementCompletedTitle": "Rozliczenie zakończone",
-  "settlementConfirmedProgress": "{confirmed} / {total} potwierdzonych",
-  "settlementCountLabel": "Rozliczenia: {count}",
-  "settlementImpactTitle": "Wpływ na rozliczenia",
-  "settlementImpactWithFilter": "Wpływ na rozliczenie: {name}",
-  "settlementInProgress": "Trwa rozliczanie",
-  "settlementInProgressTitle": "Trwa rozliczanie",
-  "settlementLabel": "Rozliczenie",
-  "settlementOverviewArchivedSubtitle": "Wycieczka zarchiwizowana. Wszystkie rozliczenia zakończone.",
-  "settlementOverviewInProgressSubtitle": "Śledź potwierdzenia rozliczeń.",
-  "settlementOverviewPreviewSubtitle": "Podgląd przelewów po zakończeniu wycieczki.",
-  "settlementPreview": "Podgląd rozliczenia",
-  "settlementPreviewTitle": "Podgląd rozliczenia",
-  "settlementProgressTripArchived": "Wycieczka zarchiwizowana",
-  "settlementWithId": "Rozliczenie nr {id}",
   "settlements": "Rozliczenia",
-  "settlementsAlreadyCompletedSubtitle": "Rozliczenia zostały już zakończone.",
-  "settlementsDone": "Rozliczenia zakończone",
   "settlingStatus": "Rozliczanie",
   "shareUnit": "udział",
   "sharesLabel": "Udziały",
-  "sharesMustBePositiveIntegers": "Liczba udziałów musi być dodatnią liczbą całkowitą.",
-  "sharesWithValue": "Udziały: {value}",
-  "showActiveTrips": "Pokaż aktywne wycieczki",
   "signUpButton": "Zarejestruj się",
-  "splitBreakdownSubtitle": "Jak dzielone są wydatki",
   "splitBreakdownTitle": "Podział kosztów",
   "splitHintEqual": "Podziel równo między wybranych uczestników.",
-  "splitHintExact": "Wprowadź dokładną kwotę dla każdego uczestnika. Suma musi być zgodna z kwotą całkowitą.",
-  "splitHintPercent": "Wprowadź wartość procentową dla każdego uczestnika. Suma musi wynosić 100%.",
-  "splitHintShares": "Wprowadź liczbę osób, z którymi chcesz dzielić się kosztami (1, 2, 3...). Koszt zostanie podzielony proporcjonalnie.",
   "splitLabel": "Podziel",
-  "splitLabelValue": "Podział: {value}",
-  "splitModeEqual": "Równy podział ({target})",
-  "splitModeExact": "Dokładne kwoty ({target})",
   "splitModeLabel": "Tryb podziału",
-  "splitModePercent": "Wartości procentowe ({target})",
-  "splitModeShares": "Udziały ({target})",
   "statusConfirmed": "Potwierdzone",
   "statusPending": "Oczekujące",
   "statusSent": "Wysłany",
-  "statusSuggested": "Sugerowane",
-  "statusWithValue": "Status: {status}",
-  "suggestedTransferDirections": "Sugerowane kierunki płatności",
-  "suggestedTransferFromExpense": "Sugerowany przelew z wydatków",
   "suggestedTransferRows": "{count, plural, one{{count} sugerowany przelew} few{{count} sugerowane przelewy} many{{count} sugerowanych przelewów} other{{count} sugerowanych przelewów}}",
-  "suggestedTransfersSubtitle": "Przewidywane wiersze „płatnik” -> „odbiorca”.",
-  "suggestedTransfersTitle": "Sugerowane przelewy",
-  "summarySettledUp": "Rozliczone",
-  "summaryYouAreOwed": "Inni są Ci winni",
-  "summaryYouOwe": "Do zapłaty",
-  "syncAction": "Synchronizacja",
   "syncNowAction": "Zsynchronizuj teraz",
   "syncingStatus": "Synchronizacja",
-  "tapToViewDetails": "Kliknij, aby wyświetlić szczegóły",
   "themeModeDark": "Ciemny",
-  "themeModeDarkSubtitle": "Delikatna czerń (nie czysta czerń)",
   "themeModeLight": "Jasny",
   "themeModeSystem": "System",
   "themeModeSystemSubtitle": "Wykorzystaj wygląd urządzenia",
-  "toDirection": "Do {name}",
   "totalLabel": "Razem",
   "travelerFallbackName": "Podróżny",
   "tripAlreadyClosed": "Wycieczka została już zamknięta.",
@@ -848,9 +491,7 @@
   "tripNameHint": "Wycieczka narciarska do Austrii",
   "tripNameLabel": "Nazwa wycieczki",
   "tripNameLengthValidation": "Nazwa wycieczki musi składać się z co najmniej 2 znaków.",
-  "tripSnapshotTitle": "Podsumowanie wycieczki",
   "tripTitleShort": "Wycieczka",
-  "tripStatusWithValue": "Status wycieczki: {status}",
   "tripWithId": "Wycieczka nr {id}",
   "unexpectedErrorLoadingProfile": "Wystąpił nieoczekiwany błąd podczas ładowania profilu",
   "unexpectedErrorLoadingTripData": "Wystąpił nieoczekiwany błąd podczas ładowania danych dotyczących wycieczki",
@@ -858,26 +499,11 @@
   "unexpectedErrorSavingChanges": "Nieoczekiwany błąd podczas zapisywania zmian",
   "unexpectedErrorSavingCredentials": "Nieoczekiwany błąd podczas zapisywania danych uwierzytelniających",
   "unexpectedErrorUpdatingProfile": "Wystąpił nieoczekiwany błąd podczas aktualizacji profilu",
-  "unknownError": "Nieznany błąd",
   "unknownLabel": "Nieznane",
-  "unreadLabel": "Nieprzeczytane",
   "unreadUpdates": "{count, plural, one{{count} nieprzeczytana aktualizacja} few{{count} nieprzeczytane aktualizacje} many{{count} nieprzeczytanych aktualizacji} other{{count} nieprzeczytanych aktualizacji}}",
   "missingTripRouteArgument": "Brak argumentu trasy podróży.",
-  "userIdLabel": "Identyfikator użytkownika: {id}",
-  "userPaidOwesNetLine": "Opłacone {paid}  -  Zadłużone {owes}  -  Netto {net}",
   "userWithId": "Użytkownik {id}",
-  "valueLabel": "Wartość",
-  "viewAllTrips": "Wyświetl wszystkie wycieczki",
-  "viewByPersonTitle": "Widok według osoby",
-  "whoOwesWhatSubtitle": "Kto zapłacił, a kto jest winien.",
-  "whoOwesWhatTitle": "Kto jest komu winien",
-  "whoOwesWhatWithFilter": "Kto jest komu winien: {name}",
-  "whyPaymentExistsSubtitle": "Wiersze wydatków składające się na ten przelew.",
-  "whyPaymentExistsTitle": "Dlaczego ta płatność istnieje",
   "youLabel": "Ty",
-  "youSettledForExpense": "Twoja część tego wydatku została rozliczona.",
-  "youShouldPay": "Powinieneś zapłacić. {amount}",
-  "youShouldReceive": "Pacjent powinien otrzymywać {amount}",
   "yourShare": "Twój udział",
   "yourTrips": "Twoje wycieczki",
   "homeYourActiveTrips": "Twoje aktywne wycieczki",
@@ -909,8 +535,6 @@
   "quickSplitYourPart": "twoja część {amount}",
   "quickSplitAddToTrip": "Dodaj do podróży",
   "quickSplitAddToTripHint": "Staje się wydatkiem podróży",
-  "quickSplitAddToTripOnlyPayer": "Do podróży może to dodać tylko osoba, która zapłaciła.",
-  "quickSplitNoActiveTrip": "Nie masz aktywnej podróży.",
   "quickSplitStillListed": "Dodano do podróży, ale nadal jest w szybkich podziałach.",
   "quickSplitDeleteTitle": "Usunąć szybki podział?",
   "quickSplitDeleteMessage": "Zniknie u wszystkich, którzy w nim są.",
@@ -920,27 +544,12 @@
   "quickSplitsOffline": "Szybkie podziały wymagają internetu.",
   "quickSplitsShowMore": "Pokaż więcej",
   "receiptButtonTooltip": "Zeskanuj lub wybierz paragon",
-  "scanReceiptAction": "Zeskanuj paragon",
   "homeYourArchivedTrips": "Twoje zarchiwizowane wycieczki",
-  "authIntroSplitSmarter": "Dziel się mądrzej.",
-  "authIntroTravelFree": "Podróżuj swobodnie.",
-  "authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo": "Śledź wspólne wydatki w różnych walutach i rozliczaj się natychmiast – bez niezręcznych weksli.",
-  "authIntroPlanTogether": "Planujcie razem.",
-  "authIntroPayClearly": "Płać w przejrzysty sposób.",
-  "authIntroCreateTripsSecondsAddFriendsKeepEveryExpense": "Twórz wycieczki w kilka sekund, dodawaj znajomych i dbaj o przejrzystość wszystkich wydatków dla wszystkich.",
-  "authIntroSettleFast": "Działaj szybko.",
-  "authIntroStayFriends": "Pozostańmy przyjaciółmi.",
-  "authIntroFromSharedDinnersFullTripsSplytoKeepsBalances": "Od wspólnych kolacji po pełne wycieczki — Splyto dba o sprawiedliwy podział kosztów i pozwala uniknąć stresu.",
   "authIntroAppleSignFailedPleaseTryAgain": "Nie udało się zalogować za pomocą konta Apple. Spróbuj ponownie.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Nie udało się zalogować za pomocą konta Google. Spróbuj ponownie.",
   "authIntroCreateAccount": "Załóż konto.",
-  "authIntroChooseSign": "Wybierz sposób rejestracji.",
   "authIntroContinueGoogle": "Kontynuuj z Google",
   "authIntroContinueApple": "Kontynuuj z Apple",
-  "authIntroBack": "Powrót",
-  "authIntroSplitSettled": "Podział rozliczony",
-  "authIntroParis3Friends": "Paryż · 3 znajomych",
-  "authIntroGetStarted": "Rozpocznij",
   "authIntroAlreadyHaveAccount": "Masz już konto? ",
   "authIntroSignIn": "Zaloguj się",
   "authIntroSignUpWithEmail": "Zarejestruj się za pomocą adresu e-mail",
@@ -967,30 +576,18 @@
   "profileEmailSendVerification": "Wyślij link",
   "profileEmailVerificationSent": "Wysłano e-mail weryfikacyjny. Sprawdź skrzynkę odbiorczą.",
   "profileAccountSectionTitle": "KONTO",
-  "profileAccountSettings": "Ustawienia konta",
   "profileChangePhoto": "Zmień zdjęcie profilowe",
   "profileAppearance": "Wygląd",
-  "profileThemeDisplayMode": "Motyw i tryb wyświetlania",
   "profileLanguage": "Język",
-  "profileDisplayLanguage": "Język wyświetlania",
-  "profileNotificationsSectionHeading": "POWIADOMIENIA",
   "profileAppBanners": "Banery w aplikacji",
   "profileShowNewNotificationBannersInsideApp": "Wyświetlaj nowe banery powiadomień w aplikacji",
   "profilePushNotificationsTitle": "Powiadomienia push",
   "profilePhoneNotificationsExpensesFriendsTripsSettlements": "Powiadomienia na telefon dotyczące wydatków, znajomych, wycieczek i rozliczeń",
-  "profileSupportSectionHeading": "WSPARCIE",
   "profileContactUs": "Skontaktuj się z nami",
-  "profileReportBugSuggestion": "Zgłoś błąd / Sugestia",
   "profileRateSplyto": "Oceń Splyto",
-  "profileLeaveStoreRating": "Zostaw ocenę sklepu",
-  "profileSecuritySectionHeading": "BEZPIECZEŃSTWO",
   "profileAccountAndSecurity": "Konto i bezpieczeństwo",
   "profileHelpTitle": "Pomoc",
   "profileChangePassword": "Zmień hasło",
-  "profileUpdateAccountPassword": "Zaktualizuj hasło do konta",
-  "profileDangerZoneSectionHeading": "STREFA ZAGROŻENIA",
-  "profileManageAccountAccess": "Zarządzaj dostępem do konta",
-  "profileMadeWithLabel": "Stworzono przy użyciu",
   "profileStoreRatingActionWillConnectedNextStep": "Funkcja oceniania sklepu zostanie uruchomiona w następnym kroku.",
   "profileFailedSaveNotificationSettings": "Nie udało się zapisać ustawień powiadomień.",
   "profilePushNotificationsSectionTitle": "POWIADOMIENIA PUSH",
@@ -998,39 +595,21 @@
   "profileInAppTripMemberAddedTitle": "Członek dodany do wycieczki",
   "profileInAppAutoSettlementReminderTitle": "Automatyczne przypomnienie o rozliczeniu",
   "profileExpenseUpdates": "Aktualizacje wydatków",
-  "profileExpenseAddedBannersInsideApp": "Bannery dotyczące dodanych wydatków w aplikacji",
   "profileExpenseAddedNotificationsPhone": "Powiadomienia o dodanych wydatkach na telefon",
   "profileFriendInvites": "Zaproszenia od znajomych",
-  "profileFriendInvitesBannersInsideApp": "Banery z prośbami o dodanie do znajomych i odpowiedziami w aplikacji",
   "profileFriendRequestResponseNotifications": "Powiadomienia o zaproszeniach do grona znajomych i odpowiedziach na nie",
   "profileTripUpdates": "Aktualizacje dotyczące wycieczki",
-  "profileTripUpdatesBannersInsideApp": "Paski informacyjne dotyczące cyklu życia wycieczki i statusu uczestników w aplikacji",
-  "profileTripLifecycleMemberStatusChanges": "Cykl życia wycieczki i zmiany statusu uczestników",
   "profileSettlementUpdates": "Aktualizacje dotyczące rozliczeń",
-  "profileSettlementUpdatesBannersInsideApp": "Oznaczone jako wysłane i potwierdzone banery płatności w aplikacji",
-  "profileMarkedSentConfirmedPaymentUpdates": "Oznaczone jako wysłane i potwierdzone aktualizacje dotyczące płatności",
   "profileRemoveImage": "Usuń obrazek",
-  "profileAddDetailsAttachScreenshotBeforeSending": "Przed wysłaniem dodaj szczegóły lub załącz zrzut ekranu",
-  "profileCouldNotOpenWebsite": "Nie udało się otworzyć strony internetowej.",
-  "profileOpenWebsiteQuestion": "Otwórz stronę internetową?",
-  "profileOpenPortfolioAction": "Otwórz portfolio.egm.lv",
-  "profileImageFormatNotSupportedDevicePleaseChooseJpg": "Ten format obrazu nie jest obsługiwany na tym urządzeniu. Wybierz format JPG lub PNG.",
   "profileEditSetValidEmailEditProfileChangingPassword": "Do zmiany hasła wymagany jest prawidłowy adres e-mail konta. Skontaktuj się z pomocą techniczną, jeśli brakuje adresu e-mail lub jest on nieprawidłowy.",
-  "profileEditDeletionLinkSentEmail": "Link do usunięcia został wysłany na Twój adres e-mail.",
   "profileEditCouldNotSendDeletionLinkTryAgain": "Nie udało się wysłać linku do usunięcia. Spróbuj ponownie.",
-  "profileEditEnterCurrentPasswordChangeEmail": "Wprowadź aktualne hasło, aby zmienić adres e-mail.",
-  "profileEditVerificationWasSentNewEmailSecurityNoticeWas": "Wiadomość weryfikacyjna została wysłana na nowy adres e-mail. Powiadomienie dotyczące bezpieczeństwa zostało wysłane na Twój aktualny adres e-mail.",
   "profileEditOverviewCurrency": "Twoja waluta",
   "profileEditPaymentMethod": "Metoda płatności",
   "profileEditBankTransferRevolutPaypalMe": "Przelew bankowy, Revolut, PayPal.me",
-  "profileEditEnterPasswordOptionalGoogleApple": "Wprowadź hasło (opcjonalnie w przypadku Google/Apple)",
-  "profileEditSendDeletionLinkEmail": "Wyślij link do usunięcia na adres e-mail",
   "profileEditBackProfile": "Powrót do profilu",
-  "profileEditSetValidEmailProfileChangingPassword": "Przed zmianą hasła należy podać prawidłowy adres e-mail w profilu.",
   "profileEditPasswordUpdated": "Zaktualizowano hasło.",
   "profileEditFailedUpdatePassword": "Nie udało się zaktualizować hasła.",
   "profileEditEmail": "Konto: {email}",
-  "profileEditPrimary": "Podstawowe",
   "profileEditSearchCurrency": "Wyszukiwanie waluty",
   "profileEditNoCurrenciesFound": "Nie znaleziono walut",
   "profileEditOverviewTotalsConvertedCurrency": "Twój udział na stronie głównej jest też sumowany w tej walucie, a nowe podróże zaczynają się w niej.",
@@ -1042,7 +621,6 @@
   "profileEditRevtagRevolutMe": "Revtag / revolut.me",
   "profileEditPaypalMeLink": "link paypal.me",
   "profileEditChoosePaymentMethod": "Wybierz metodę płatności",
-  "profileEditTapChange": "Dotknij, aby zmienić",
   "profileEditUkTransfersSortCode6DigitsNumber8": "W przypadku przelewów w Wielkiej Brytanii kod sortujący musi składać się z 6 cyfr, a numer konta z 8 cyfr.",
   "profileEditPaymentInfo": "Informacje o płatnościach",
   "profileEditSaveDetails": "Zapisz szczegóły",
@@ -1070,7 +648,6 @@
   "profileEditRevolutMe": "Revolut.me",
   "imageCropperAdjustAvatar": "Dostosuj awatar",
   "imageCropperAdjustTripImage": "Dostosuj zdjęcie wycieczki",
-  "receiptCropHint": "Przeciągnij krawędzie, aby objąć cały paragon.",
   "imageCropRotate": "Obróć zdjęcie",
   "imageCropReset": "Resetuj kadrowanie",
   "imageCropEditAction": "Edytuj kadrowanie",
@@ -1221,14 +798,12 @@
   "shellYesAction": "Tak",
   "shellOnlyTripCreatorCanDelete": "Tylko twórca wycieczki może usunąć tę wycieczkę.",
   "shellOnlyActiveTripsCanDelete": "Usunąć można wyłącznie aktywne wycieczki.",
-  "shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded": "Usunąć „{tripLabel}”? Jest to dozwolone wyłącznie przed dodaniem jakichkolwiek wydatków.",
   "shellTripDeleted": "Wycieczka została usunięta.",
   "shellFailedToDeleteTrip": "Nie udało się usunąć wycieczki.",
   "shellFailedToLoadNotifications": "Nie udało się załadować powiadomień.",
   "shellNewNotificationTitle": "Nowe powiadomienie: {title}",
   "shellFailedToUpdateNotifications": "Nie udało się zaktualizować powiadomień.",
   "shellMarkAllAsReadAction": "Oznacz wszystko jako przeczytane",
-  "shellNewSection": "Nowe",
   "shellEarlierSection": "Wcześniej",
   "shellShowMoreEarlierAction": "Pokaż więcej wcześniejszych wpisów",
   "shellLoadingMore": "Ładowanie kolejnych danych...",
@@ -1239,8 +814,6 @@
   "shellYesterday": "Wczoraj",
   "shellInviteAlreadyMemberOpenTripNow": "Jesteś już członkiem wycieczki „{tripName}”. Czy chcesz otworzyć tę wycieczkę teraz?\n\nZaprosił: {inviterName}",
   "shellInviteJoinTripQuestion": "Czy chcesz dołączyć do wycieczki „{tripName}”?\n\nZaprosił: {inviterName}",
-  "tripsSelectedImage": "Wybrany obraz: {arg1}",
-  "tripsTripImageAlreadySet": "Zdjęcie wycieczki zostało już ustawione.",
   "tripsTripCreatedButImageUploadFailed": "Wycieczka została utworzona, ale nie udało się przesłać zdjęcia.",
   "tripsTripCreatedButImageUploadFailedWithReason": "Wycieczka utworzona, ale nie udało się przesłać zdjęcia: {arg1}",
   "@tripsTripCreatedButImageUploadFailedWithReason": {
@@ -1248,18 +821,8 @@
       "arg1": {}
     }
   },
-  "tripsJoinTripViaInvite": "Dołącz do wycieczki poprzez zaproszenie",
-  "tripsTotalTrips": "Łączna liczba wycieczek",
-  "tripsTotalSpent": "Łączna kwota wydatków",
-  "tripsMixedCurrencies": "Mieszane waluty",
-  "tripsShowActive": "Pokaż aktywne",
-  "tripsSeeAll": "Zobacz wszystkie",
-  "tripsGridView": "Widok siatki",
-  "tripsListView": "Widok listy",
-  "tripsAddNewTrip": "Dodaj nową wycieczkę",
   "tripsLoadMore": "Pobierz więcej",
   "tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded": "Usunąć „{arg1}”? Jest to dozwolone wyłącznie przed dodaniem jakichkolwiek wydatków.",
-  "tripsTripDates": "Terminy wycieczki",
   "tripsFrom": "Z",
   "tripsSelectDate": "Wybierz datę",
   "tripsTo": "Do",
@@ -1267,68 +830,28 @@
   "tripsSelectStartDate": "Wybierz, kiedy zaczyna się podróż.",
   "tripsEndDateOptional": "Opcjonalnie",
   "tripsClearEndDate": "Usuń datę końca",
-  "tripsTripEndDateMustBeOnOrAfterStartDate": "Data zakończenia wycieczki musi przypadać w dniu rozpoczęcia lub później.",
-  "tripsTripPeriodFormatIsInvalidPleasePickDatesAgain": "Format okresu podróży jest nieprawidłowy. Wybierz daty ponownie.",
-  "tripsYouAreAlreadyAMemberOfThisTrip": "Jesteś już uczestnikiem tej wycieczki.",
-  "tripsJoinedTripSuccessfully": "Pomyślnie dołączyłeś do wycieczki.",
-  "tripsFailedToJoinTripFromInvite": "Nie udało się dołączyć do wycieczki na podstawie zaproszenia.",
-  "tripsJoinTrip": "Dołącz do wycieczki",
-  "tripsPasteInviteLinkOrInviteToken": "Wklej link zaproszenia lub token zaproszenia.",
-  "tripsHttpsInviteNorthSeaAbc123def4": "https://.../?invite=north-sea-abc123def4",
-  "tripsEnterAValidInviteLinkOrToken": "Wprowadź prawidłowy link zaproszeniowy lub token.",
-  "tripsClipboardIsEmpty": "Schowek jest pusty.",
-  "tripsPaste": "Wklej",
-  "tripsJoin": "Dołącz",
   "workspaceTripMembers": "Uczestnicy wycieczki",
   "workspaceFailedToLoadFriends": "Nie udało się załadować znajomych.",
-  "workspaceFailedToGenerateInviteLink": "Nie udało się wygenerować linku zaproszeniowego.",
-  "workspaceInviteLink": "Link zaproszeniowy",
-  "workspaceGeneratingInviteLink": "Tworzenie linku zaproszeniowego...",
-  "workspaceInviteLinkUnavailable": "Link zaproszeniowy niedostępny.",
-  "workspaceCopyInviteLink": "Skopiuj link zaproszenia",
-  "workspaceInviteLinkCopied": "Link zaproszenia skopiowany.",
-  "workspaceExpiresUtc": "Wygasanie: {arg1} UTC",
   "workspaceNoFriendsAvailableAddFriendsFirst": "Brak dostępnych znajomych. Najpierw dodaj znajomych.",
   "workspaceSettle": "Rozlicz",
   "workspaceOwesToTheGroup": "Zobowiązania wobec grupy",
-  "workspaceGetsBackFromGroup": "Ma otrzymać pieniądze od grupy",
-  "workspaceShowingTop4ByBalanceDifference": "Wyświetlanie 4 najlepszych wyników według różnicy salda.",
   "workspaceOpenFlow": "Szczegóły",
-  "workspaceFriend": "Przyjaciel",
-  "workspaceSettlementTransfer": "Przelew rozliczeniowy",
-  "workspaceCompleted": "Zakończono",
-  "workspaceWaitingForConfirmation": "Oczekiwanie na potwierdzenie",
-  "workspaceWaitingForPayment": "Oczekiwanie na płatność",
-  "workspaceActionNeeded": "Konieczne działanie",
-  "workspacePaymentSToMarkAsSentToConfirmAsReceived": "{arg1} płatności do oznaczenia jako wysłane, {arg2} do potwierdzenia jako odebrane.",
   "workspaceReadyToSettle": "Gotowi do rozliczenia",
-  "workspaceAllMembersAreReadyYouCanStartSettlements": "Wszyscy członkowie są gotowi. Możesz rozpocząć rozliczenia.",
-  "workspaceWaitingForEveryoneToMarkReady": "Czekamy, aż wszyscy zaznaczą, że są gotowi.",
   "workspaceIMReady": "Jestem gotowy",
-  "workspaceConfirmThatYouAddedAllYourExpenses": "Upewnij się, że dodałeś wszystkie swoje wydatki.",
-  "workspaceFinishButtonUnlocksOnceEveryoneMarksReady": "Przycisk „Zakończ” odblokowuje się, gdy wszyscy zaznaczą, że są gotowi.",
   "workspaceGetsBackFromTheGroup": "Ma otrzymać pieniądze od grupy",
   "workspaceSettledWithTheGroup": "Uzgodnione z grupą",
-  "workspaceTotalPaid": "Łączna kwota zapłacona",
-  "workspaceTotalOwes": "Łączna kwota należności",
-  "workspaceTransactionHistory": "Historia transakcji",
-  "workspaceNoTransactionsYetForThisMember": "Brak transakcji dla tego członka.",
-  "workspaceSettlements": "Rozliczenia: {arg1}",
   "workspaceAllMembersMustMarkReadyBeforeStartingSettlements": "Wszyscy uczestnicy muszą zaznaczyć, że są gotowi, przed rozpoczęciem rozliczeń.",
   "workspaceYouMarkedYourselfReadyToSettle": "Oznaczyłeś, że jesteś gotowy do rozliczenia.",
   "workspaceReadyToSettleMarkRemoved": "Usunięto oznaczenie „gotowe do rozliczenia”.",
   "workspaceReminderSent": "Wysłano przypomnienie.",
-  "workspaceInviteLinkOrAddFromFriends": "Link zaproszeniowy lub dodaj z listy znajomych",
   "workspaceOnlyTripCreatorCanEditThisTrip": "Tylko twórca wycieczki może edytować tę wycieczkę.",
   "workspaceTripUpdated": "Wycieczka zaktualizowana.",
   "workspaceFailedToUpdateTrip": "Nie udało się zaktualizować wycieczki.",
-  "workspaceNoMembersSelectedYet": "Nie wybrano jeszcze żadnych uczestników.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Brak połączenia z internetem. Wydatek zostanie zapisany bez zdjęcia paragonu.",
   "workspaceRandomPicker": "Losowanie",
   "workspaceCurrency": "Waluta",
   "workspaceCategory": "Kategoria",
   "workspaceCustomCategory": "Kategoria niestandardowa",
-  "workspaceCategoryName": "Nazwa kategorii",
   "workspaceApartmentRentParkingEtc": "Czynsz za mieszkanie, parking itp.",
   "workspaceEnterACustomCategory": "Wprowadź własną kategorię.",
   "workspacePickAnExpenseCategory": "Wybierz kategorię wydatków.",
@@ -1336,13 +859,6 @@
   "workspaceCategoryMustBeUpTo64Characters": "Nazwa kategorii musi mieć maksymalnie 64 znaki.",
   "workspacePercentageSplitMustTotal100": "Suma procentowych podziałów musi wynosić 100%.",
   "workspaceSharesMustBeGreaterThan0ForAllParticipants": "Liczba udziałów musi być większa od 0 dla każdego uczestnika.",
-  "workspaceTotalAmount": "Kwota całkowita",
-  "workspaceOriginal": "Oryginał",
-  "workspaceTotalCost": "Całkowity koszt",
-  "workspaceStarted": "Rozpoczęto {arg1}",
-  "workspaceEnded": "Zakończono {arg1}",
-  "workspaceArchivedTrip": "Archiwalna wycieczka",
-  "workspaceActiveTrip": "Aktywna wycieczka",
   "workspaceMemberProfile": "Profil członka",
   "workspaceTripOwner": "Organizator wycieczki",
   "workspaceMember": "Członek",
@@ -1363,12 +879,7 @@
   "workspaceCommonTrips": "Wspólne podróże",
   "workspaceLoadingCommonTrips": "Ładowanie wspólnych podróży…",
   "workspaceNoCommonTripsFoundYet": "Nie znaleziono jeszcze wspólnych podróży.",
-  "workspaceCouldNotLoadAllCommonTripsShowingCurrentOne": "Nie udało się wczytać wszystkich wspólnych podróży. Wyświetlana jest bieżąca podróż.",
-  "workspaceMembers": "uczestnicy",
-  "workspaceExpense": "Wydatki",
-  "workspacePaid": "opłacone",
   "workspaceLoadingMoreExpenses": "Ładowanie kolejnych wydatków...",
-  "workspaceScrollDownToLoadMore": "Przewiń w dół, aby załadować więcej",
   "workspaceTripFinished": "Wycieczka zakończona",
   "workspaceSettlementsAreUnlockedForThisTrip": "Rozliczenia są odblokowane dla tej podróży.",
   "workspaceFinishTripToStartSettlements": "Zakończ wycieczkę, aby rozpocząć rozliczenia.",
@@ -1388,22 +899,7 @@
   "workspaceWaitingForTheOtherMemberToCompleteTheNextStep": "Oczekiwanie na wykonanie kolejnego kroku przez drugiego uczestnika.",
   "workspaceSendReminder": "Wyślij przypomnienie",
   "workspaceInProgress": "W trakcie realizacji",
-  "workspaceTimeUnknown": "Czas nieznany",
-  "workspaceRemind": "Przypomnienie",
-  "workspaceYourPosition": "Twoje stanowisko",
-  "workspaceRecentActivity": "Ostatnia aktywność",
   "workspaceNoRecentActivityYet": "Brak ostatnich działań.",
-  "workspaceAddAtLeastOneMemberToStartSplittingExpenses": "Dodaj co najmniej jednego uczestnika, aby rozpocząć dzielenie kosztów.",
-  "workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses": "Oznacz się jako gotowy do rozliczenia po dodaniu wszystkich wydatków.",
-  "workspaceWaitingForMemberSToMarkReady": "Uczestnicy, którzy nie są jeszcze gotowi: {arg1}.",
-  "workspaceAllMembersAreReadyYouCanFinishTheTripAnd": "Wszyscy uczestnicy są gotowi. Możesz zakończyć wycieczkę i rozpocząć rozliczenia.",
-  "workspaceAllMembersAreReadyWaitingForTheTripOwnerTo": "Wszyscy uczestnicy są gotowi. Czekamy na organizatora wycieczki, aby rozpocząć rozliczenia.",
-  "workspaceSettlementInProgressConfirmed": "Rozliczenie w toku: {arg1} / {arg2} potwierdzone.",
-  "workspaceNoActionsPendingThisTripIsSettled": "Brak działań oczekujących. Ta wycieczka została rozliczona.",
-  "workspaceNoActionsNeededRightNow": "W tej chwili nie są wymagane żadne działania.",
-  "workspaceYouShouldReceive": "Powinieneś otrzymać {arg1}.",
-  "workspaceYouShouldPay": "Powinieneś zapłacić {arg1}.",
-  "workspaceYouAreCurrentlySettledInThisTrip": "Jesteś obecnie zapisany na tę wycieczkę.",
   "workspaceUnknownTime": "Nieznany czas",
   "workspaceJustNow": "Właśnie teraz",
   "workspaceMinAgo": "{arg1} min temu",
@@ -1419,32 +915,17 @@
   "friendsMoreActions": "Więcej działań",
   "friendsThisFriendHasNotAddedPayoutDetailsYet": "Ten znajomy nie dodał jeszcze danych dotyczących wypłaty.",
   "friendsCouldNotLoadCommonTripsRightNow": "Nie udało się teraz wczytać wspólnych podróży.",
-  "friendsFinished": "Zakończono",
-  "friendsTrip": "Wycieczka nr {arg1}",
   "friendsMembers": "Uczestnicy: {arg1}",
-  "friendsNoDate": "Brak daty",
-  "friendsIncomingRequests": "PRZYCHODZĄCE PROŚBY",
-  "friendsSentInvites": "WYSŁANE ZAPROSZENIA",
-  "friendsMyFriends": "MOI ZNAJOMI",
   "friendsRequests": "Prośby",
-  "friendsIncoming": "Wchodzące",
   "friendsIncomingRequestSubtitle": "chce się zaprzyjaźnić",
   "friendsOutgoingInviteSubtitle": "Wysłano zaproszenie",
   "friendsNoPendingActivity": "Brak zaproszeń do grona znajomych",
-  "friendsInviteSentTo": "Zaproszenie wysłane do {arg1}.",
-  "friendsNoIncomingRequests": "Brak przychodzących wniosków",
   "friendsDecline": "Odrzuć",
   "friendsAccept": "Akceptuj",
-  "friendsNoSentInvites": "Brak wysłanych zaproszeń",
   "friendsNoFriendsYet": "Nie masz jeszcze znajomych",
-  "friendsScrollDownToLoadMoreFriends": "Przewiń w dół, aby załadować więcej znajomych.",
   "friendsUser": "Użytkownik",
-  "friendsSearchUsers": "Wyszukiwanie użytkowników",
-  "friendsFindByNameOrEmailAndSendInvite": "Wyszukaj według nazwiska lub adresu e-mail i wyślij zaproszenie",
   "friendsScanQr": "Zeskanuj kod QR",
-  "friendsScanAnotherUserToAddFriend": "Zeskanuj innego użytkownika, aby dodać go do znajomych",
   "friendsMyQr": "Mój kod QR",
-  "friendsShowOrShareYourQrCode": "Pokaż lub udostępnij swój kod QR",
   "friendsScanFriendQrTitle": "Zeskanuj kod QR znajomego",
   "friendsPlaceFriendQrInsideFrame": "Umieść kod QR znajomego w ramce",
   "friendsHoldFriendQrInsideFrame": "Trzymaj kod QR w kadrze",
@@ -1452,7 +933,6 @@
   "friendsConfirmSendFriendInviteText": "{arg1} otrzyma Twoje zaproszenie do grona znajomych.",
   "friendsConfirmAcceptFriendRequestText": "Czy zaakceptować zaproszenie do grona znajomych od {arg1}?",
   "friendsMyFriendQrTitle": "My Friend QR",
-  "friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode": "Zeskanuj ten kod QR lub udostępnij link, aby dodać mnie na Splyto.",
   "friendsAddMeOnTripSplitFriends": "Dodaj mnie na Splyto.",
   "friendsTripSplitFriendCode": "Link do znajomego w Splyto",
   "shareAction": "Udostępnij",
@@ -1464,40 +944,16 @@
   "friendsFailedToProcessFriendQr": "Nie udało się przetworzyć kodu QR znajomego.",
   "friendsCouldNotLoadYourUserProfile": "Nie udało się załadować Twojego profilu użytkownika.",
   "friendsMyProfile": "Mój profil",
-  "friendsUnexpectedErrorLoadingFriends": "Wystąpił nieoczekiwany błąd podczas ładowania znajomych.",
   "friendsFriendAdded": "Dodano znajomego.",
   "friendsRequestDeclined": "Wniosek odrzucony.",
   "friendsFailedToUpdateRequest": "Nie udało się zaktualizować żądania.",
-  "friendsCancelInvite": "Anuluj zaproszenie",
-  "friendsCancelInviteTo": "Czy chcesz anulować zaproszenie dla {arg1}?",
   "friendsKeep": "Zachowaj",
   "friendsInviteToCancelled": "Zaproszenie do {arg1} zostało anulowane.",
   "friendsFailedToCancelInvite": "Nie udało się anulować zaproszenia.",
-  "analyticsOther": "Inne",
-  "analyticsSelectATripForAnalytics": "Wybierz wycieczkę do analizy",
-  "analyticsMembers": "{arg1} • Uczestnicy: {arg2} • {arg3} • {arg4}",
   "analyticsDailySpending": "Codzienne wydatki",
-  "analyticsMyDaily": "Moje dzienne wydatki",
-  "analyticsGroupDaily": "Dzienne wydatki grupy",
-  "analyticsByMember": "Według uczestnika",
-  "analyticsShowLess": "Pokaż mniej",
   "analyticsByCategory": "Według kategorii",
-  "analyticsQuickInsights": "Szybki przegląd",
-  "analyticsBiggestExpense": "Największy wydatek: {arg1} ({arg2})",
-  "analyticsTopSpender": "Największy wydawca: {arg1} ({arg2})",
-  "analyticsHighestGroupDay": "Najwyższy dzień w grupie: {arg1} ({arg2})",
-  "analyticsNoDates": "Brak dat",
-  "friendsSearchFailedTryAgain": "Wyszukiwanie nie powiodło się. Spróbuj ponownie.",
-  "friendsFailedToSendInvite": "Nie udało się wysłać zaproszenia.",
   "friendsAddFriend": "Dodaj znajomego",
-  "friendsSearchByNameOrEmail": "Wyszukiwanie według nazwiska lub adresu e-mail",
-  "friendsTypeAtLeast2CharactersToSearch": "Wpisz co najmniej 2 znaki, aby rozpocząć wyszukiwanie.",
-  "friendsNoUsersFound": "Nie znaleziono żadnych użytkowników",
   "friendsInviteAction": "Zaproś",
-  "workspacePaidForGroup": "Płatna grupa",
-  "workspacePaidForGroupDate": "Opłacona grupa • {arg1}",
-  "workspaceShareOfExpense": "Podział kosztów",
-  "workspaceShareOfExpenseDate": "Podział kosztów • {arg1}",
   "paymentHolderNameCopied": "Skopiowano nazwisko posiadacza.",
   "paymentIbanCopied": "Skopiowano numer IBAN.",
   "paymentSwiftCopied": "Kopiowano z SWIFT.",
@@ -1525,7 +981,6 @@
   "paymentNotReceivedTitle": "Płatność nie została otrzymana",
   "paymentNotReceivedText": "Czy oznaczyć płatność {arg1} od {arg2} jako nieotrzymaną?",
   "paymentMarkedNotReceived": "Płatność oznaczona jako nieotrzymana.",
-  "paymentActivityTitle": "Działania związane z płatnościami",
   "paymentOpenRequestsCount": "Otwarte prośby o płatność: {arg1}",
   "paymentAwaitingConfirmationCount": "Płatności oczekujące na potwierdzenie: {arg1}",
   "paymentRecordedPaymentsTitle": "Zarejestrowane płatności",
@@ -1549,7 +1004,6 @@
   "paymentRequestDeclineText": "Odrzucić prośbę o zapłatę kwoty {arg1} od osoby {arg2}? Ta osoba otrzyma powiadomienie.",
   "paymentRequestDeclined": "Prośba o płatność została odrzucona.",
   "paymentPendingBeforeFinish": "Przed ostatecznym rozliczeniem należy rozstrzygnąć otwarte wnioski o płatność i niepotwierdzone płatności.",
-  "paymentFinishBlockedByPending": "Zakończenie zostaje odblokowane po rozstrzygnięciu żądań płatności i niepotwierdzonych płatności.",
   "notificationPaymentRequestedTitle": "Wniosek o płatność",
   "notificationPaymentRequestedBody": "{arg1} poprosił Cię o {arg2}.",
   "notificationPaymentRequestedBodyGeneric": "Otrzymałeś prośbę o płatność.",
@@ -1577,8 +1031,6 @@
   "quickStartTitle": "Szybki start",
   "quickStartCreateTitle": "Solo lub ze znajomymi",
   "quickStartCreateBody": "Utwórz wycieczkę dla siebie lub grupy. Dodaj znajomych przez link lub kod QR i zaproś ich.",
-  "quickStartInviteTitle": "Podróżujcie razem lub samodzielnie",
-  "quickStartInviteBody": "Zaproś znajomych, aby dołączyli do Twojej podróży, lub rozpocznij własną, prywatną podróż.",
   "quickStartExpenseTitle": "Wydatki w wielu walutach",
   "quickStartExpenseBody": "Wybierz, kto zapłacił i jak podzielić. Inne waluty są przeliczane po kursie z dnia zakupu, nawet jeśli dodasz je później.",
   "quickStartSettleTitle": "Rozliczaj się łatwo",
@@ -1594,8 +1046,6 @@
   "quickStartSkip": "Pomiń",
   "quickStartCreateAction": "Utwórz wycieczkę",
   "quickStartSignUpAction": "Zarejestruj się",
-  "quickStartClose": "Zamknij „Szybki start”",
-  "quickStartSubtitle": "Zobacz, jak działają wycieczki i wydatki",
   "quickStartStep": "Krok {step} z {total}",
   "@quickStartStep": {
     "placeholders": {
@@ -1609,8 +1059,6 @@
   },
   "workspaceTripTotal": "Suma za wycieczkę",
   "workspacePersonalTotal": "Łączna kwota wydatków",
-  "workspaceBalanceEven": "Twoje saldo jest wyrównane",
-  "workspaceBalanceOwe": "Masz do zapłaty {amount}",
   "workspaceBalanceReceive": "Masz do otrzymania {amount}",
   "workspaceMemberCount": "Uczestnicy: {count}",
   "workspaceSearchExpenses": "Wyszukiwanie wydatków",
@@ -1624,17 +1072,9 @@
   "workspaceLoadMoreExpenses": "Załaduj więcej wydatków",
   "workspaceOriginalExpenseAmount": "Pierwotna kwota: {amount}",
   "workspaceCommentCount": "Komentarze: {count}",
-  "workspaceExpenseActions": "Czynności związane z wydatkami",
   "workspaceLoadErrorTitle": "Nie udało się załadować tej wycieczki",
   "workspaceCachedWarning": "Wyświetlanie zapisanych danych. Mogą one być nieaktualne.",
   "workspaceActivityTab": "Aktywność",
-  "@workspaceBalanceOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "@workspaceBalanceReceive": {
     "placeholders": {
       "amount": {
@@ -1666,7 +1106,6 @@
   "workspaceLoadingTrip": "Ładowanie wycieczki",
   "workspaceRefreshFailed": "Odświeżanie nie powiodło się",
   "expenseDetailsTitle": "Szczegóły wydatków",
-  "expenseQuickCategories": "Szybkie kategorie",
   "expenseReceiptUploading": "Przesyłanie paragonu…",
   "expenseReceiptUploadOnSave": "Paragon zostanie przesłany po zapisaniu.",
   "expenseCommentsLoadFailed": "Nie udało się załadować komentarzy. Spróbuj ponownie.",
@@ -1682,24 +1121,6 @@
   },
   "balanceEmptyBody": "Salda pojawiają się po dodaniu wydatków.",
   "balanceAfterPayments": "Salda obejmują potwierdzone płatności.",
-  "balanceExpenseShare": "Podział kosztów",
-  "balanceHistoryScope": "Zaksięgowane wydatki i potwierdzone płatności. Lista ta może nie obejmować całej historii podróży.",
-  "balancePaymentTo": "Płatność na rzecz {name}",
-  "@balancePaymentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "balancePaymentFrom": "Płatność od {name}",
-  "@balancePaymentFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settlementEmptyActive": "Przed rozpoczęciem ostatecznych rozliczeń zaznacz wszystkich jako gotowych.",
   "settlementEmptyClosed": "Dla tej wycieczki nie ma żadnych przelewów.",
   "settlementConfirmedCount": "Potwierdzono {count} z {total} przelewów",
@@ -1726,20 +1147,11 @@
   },
   "settlementMemberReady": "Gotowe",
   "settlementMemberNotReady": "Nie gotowy",
-  "settlementSuggested": "Sugerowany przelew",
   "activityLoadFailed": "Nie udało się odświeżyć aktywności. Wszelkie widoczne wpisy mogą być nieaktualne.",
   "activityMember": "Uczestnik wycieczki",
   "friendsEmptyBody": "Znajdź znajomego po imieniu lub adresie e-mail albo skorzystaj z kodu QR.",
   "friendsDeclineAction": "Odrzuć",
   "friendsLoading": "Ładowanie znajomych",
-  "friendsCommonTripsCount": "Wspólne wycieczki: {count}",
-  "@friendsCommonTripsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "memberActivityScope": "Na podstawie wprowadzonych wydatków; kwota ta może nie obejmować całej podróży.",
   "sharedTripsLoadedLimit": "Wyświetla maksymalnie 20 udostępnionych wycieczek.",
   "memberRemoveTitle": "Usunąć uczestnika?",
@@ -1768,7 +1180,6 @@
   "analyticsYourSpending": "Twoje wydatki",
   "analyticsActiveArchived": "Aktywne i zarchiwizowane wycieczki",
   "analyticsTrips": "Wycieczki",
-  "analyticsAveragePerTrip": "Średnia na wycieczkę",
   "analyticsPaidByMember": "Opłata uiszczana przez uczestnika",
   "analyticsYouPaid": "Zapłaciłeś.",
   "analyticsYouGetBack": "Do otrzymania",
@@ -1800,7 +1211,6 @@
   "inviteTripMembersAction": "Zaproś uczestników",
   "tripCoverPhoto": "Zdjęcie w tle",
   "tripInviteLaterHint": "Możesz zapraszać osoby po utworzeniu wycieczki.",
-  "inviteClipboardFailed": "Nie udało się uzyskać dostępu do schowka. Spróbuj ponownie.",
   "friendInviteToTrip": "Zaproś na wycieczkę",
   "friendChooseTrip": "Wybierz wycieczkę",
   "friendNoInvitableTrips": "Brak dostępnych wycieczek. Możesz zapraszać znajomych do aktywnych wycieczek grupowych, którymi zarządzasz, o ile nie są oni już członkami lub nie mają zaproszenia oczekującego na akceptację.",
@@ -1811,7 +1221,6 @@
   "profileContactEmailAction": "Napisz wiadomość e-mail",
   "profileContactEmailUnavailable": "Nie udało się otworzyć aplikacji pocztowej. Skopiuj adres i napisz do nas z poziomu swojej aplikacji pocztowej.",
   "profilePrivacyPolicy": "Polityka prywatności",
-  "privacyLoadFailed": "Nie udało się załadować polityki prywatności. Spróbuj ponownie.",
   "addReceiptAction": "Dodaj pokwitowanie",
   "receiptPickFailed": "Nie udało się załadować potwierdzenia. Spróbuj ponownie.",
   "receiptPdfUnreadable": "Nie udało się otworzyć tego pliku PDF. Może być uszkodzony lub chroniony hasłem.",
@@ -1829,7 +1238,6 @@
   "removeReceiptAction": "Usuń potwierdzenie",
   "restoreReceiptAction": "Przywróć poprzedni paragon",
   "expenseSplitBetween": "Podział na",
-  "expenseEditParticipants": "Wybierz uczestników",
   "expenseCustomSplit": "Indywidualny podział kosztów",
   "expenseAdjustmentsLabel": "Korekty",
   "expenseAdjustmentFieldLabel": "+ lub −",
@@ -1840,7 +1248,6 @@
   "expenseRemoveItem": "Usuń pozycję",
   "expenseItemName": "Pozycja",
   "expenseItemExtra": "Podatek lub napiwek",
-  "expenseItemExtraHint": "Dzielone proporcjonalnie do pozycji każdej osoby.",
   "expenseItemsPeople": "Osoby",
   "expenseItemsEntered": "Wpisano z paragonu",
   "expenseItemsEnteredOf": "{entered} z {total}",
@@ -1856,11 +1263,9 @@
   "expenseItemsOfQty": "{count} z {total}",
   "expenseItemsSharedWith": "Wspólne z: {names}",
   "expenseItemsNotAssigned": "Jeszcze nieprzypisane",
-  "expenseItemsNextPerson": "Następna osoba",
   "expenseItemsAllAssigned": "Wszystkie pozycje przypisane · {total}",
   "expenseItemsExtraShort": "Proporcjonalnie",
   "expenseItemShared": "Wspólne",
-  "expenseItemsInvalid": "Każda pozycja wymaga nazwy, kwoty i co najmniej jednej osoby.",
   "expenseItemsTotal": "Suma pozycji: {total}",
   "expenseItemsMustMatchTotal": "Pozycje muszą sumować się do {total}.",
   "tripGuestAddAction": "Dodaj osobę bez aplikacji",
@@ -1903,12 +1308,6 @@
   "homeTripShareFailed": "Nie udało się udostępnić wycieczki. Spróbuj ponownie.",
   "settleStillToReceive": "Jeszcze do otrzymania",
   "settleStillToPay": "Nadal do zapłacenia",
-  "settleEstimateCaption": "Szacunki oparte są na bieżących wydatkach. Kwoty mogą ulec zmianie do momentu zakończenia podróży.",
-  "settleOutstandingCaption": "Oczekiwanie na płatność lub potwierdzenie.",
-  "settleWaitingForYou": "Czekamy, aż zaznaczysz, że jesteś gotowy.",
-  "settleWhoPaysWhom": "Kto płaci komu",
-  "settlePreviewCaption": "Podgląd · sfinalizowane po zakończeniu wycieczki",
-  "settleOpenPaymentCaption": "Otwórz płatność, aby wyświetlić szczegóły i dostępne działania.",
   "settleStepReady": "Gotowi",
   "settleStepTripEnds": "Koniec podróży",
   "settleStepPay": "Płatność",
@@ -1998,7 +1397,6 @@
   "travelMapDeleteConfirm": "Chcesz usunąć tę wizytę ze swojej prywatnej mapy?",
   "travelMapFit": "Pokaż wszystkie miejsca",
   "travelMapSaved": "Odwiedź zapisane",
-  "travelMapVisited": "Odwiedzone",
   "travelMapLimit": "Twoja mapa osiągnęła 1 000 odwiedzin. Usuń starą wizytę przed dodaniem kolejnej.",
   "travelMapCounts": "{countries, plural, one{{countries} kraj} few{{countries} kraje} many{{countries} krajów} other{{countries} krajów}} · {cities, plural, one{{cities} miasto} few{{cities} miasta} many{{cities} miast} other{{cities} miast}}",
   "@travelMapCounts": {
@@ -2124,12 +1522,9 @@
   "activityEventPaymentCancelled": "anulował(a) zapis płatności",
   "activityEventPaymentNotReceived": "oznaczył(a) płatność jako nieotrzymaną",
   "activityEventUnknown": "wprowadził(a) zmianę",
-  "privacyEnglishFallback": "Polityka prywatności jest obecnie dostępna w języku angielskim.",
   "activityRoleAdmin": "Administrator",
   "accountDeleteTitle": "Usuń konto",
   "accountDeleteIntro": "Potwierdź usunięcie przez e-mail. Po potwierdzeniu nie można go cofnąć.",
-  "accountDeleteConsequences": "Usunięcie jest nieodwracalne. Twój profil zostanie zanonimizowany, a dostęp do konta zostanie cofnięty. Udostępnione zapisy dotyczące podróży i wydatków są przechowywane dla pozostałych uczestników.",
-  "accountDeleteReasonsTitle": "Co mogliśmy zrobić lepiej?",
   "accountDeleteReasonsHint": "Powód (opcjonalnie)",
   "accountDeleteReasonNotUsing": "Nie potrzebuję już Splyto do moich podróży",
   "accountDeleteReasonAnotherWay": "Zarządzam wspólnymi wydatkami w inny sposób",
@@ -2137,7 +1532,6 @@
   "accountDeleteReasonTechnical": "Pojawiają się błędy lub problemy techniczne",
   "accountDeleteReasonPrivacy": "Wolę usunąć dane mojego konta",
   "accountDeleteReasonOther": "Chcę usunąć konto z innego powodu",
-  "accountDeleteEmailStep": "Kolejnym krokiem jest potwierdzenie za pośrednictwem poczty elektronicznej.",
   "accountDeletePasswordHint": "Wprowadź swoje aktualne hasło do Splyto, aby poprosić o e-mail z potwierdzeniem. Twoje konto jest nadal aktywne.",
   "accountDeleteInboxTitle": "Ostatni krok w skrzynce odbiorczej",
   "accountDeleteSentBody": "Link potwierdzający wysłano na {email}.",
@@ -2150,7 +1544,6 @@
       }
     }
   },
-  "friendsShowMore": "Pokaż więcej",
   "tripReportTitle": "Raport z podróży",
   "tripReportDetailedTitle": "Szczegółowy raport z podróży",
   "tripReportDates": "Daty",
@@ -2260,8 +1653,6 @@
   "receiptAiTotalsMismatch": "Sumy się nie zgadzają, sprawdź pozycje.",
   "receiptAiCheckItems": "Niektóre wiersze były trudne do odczytania, sprawdź je.",
   "receiptAiNoticeTitle": "Odczytać paragon za pomocą AI?",
-  "receiptAiNoticeBody": "Zdjęcie paragonu jest wysyłane do OpenAI, aby odczytać pozycje. Wysyłane jest tylko zdjęcie, bez Twojego imienia, e-maila czy podróży. Wszystko sprawdzasz przed zapisaniem. Więcej w Polityce prywatności.",
-  "receiptAiNoticeContinue": "Dalej",
   "expenseItemsAddFirst": "Najpierw dodaj pozycje, potem wybierz, kto co miał.",
   "quickSplitFromAction": "Z szybkiego podziału",
   "quickSplitFromTitle": "Dodaj szybki podział",
@@ -2300,7 +1691,6 @@
   "yearSummarySeasonNotice": "Podsumowanie poprzedniego roku jest dostępne od 1 stycznia do 31 marca.",
   "expenseItemsClearAll": "Usuń wszystkie pozycje",
   "receiptRetakePhoto": "Zrób ponownie",
-  "receiptUsePhoto": "Użyj zdjęcia",
   "expenseSplitPersonal": "Osobisty",
   "expenseSplitPersonalHint": "Tylko dla płacącego. Nie wlicza się do sumy wycieczki ani długów.",
   "expenseFilterOnlyPersonal": "Tylko osobiste",
@@ -2310,7 +1700,6 @@
   "expenseLockedExplain": "Otworzyć go może tylko osoba, która go dodała.",
   "expensePersonalDetailsNote": "Osobisty: nie wlicza się do sumy wycieczki ani długów. Inni widzą tylko kwotę.",
   "workspacePersonalSpentLine": "Osobiste {personal} · Łącznie wydano {total}",
-  "analyticsPersonalLine": "Wydatki osobiste {amount}",
   "analyticsNoType": "Bez typu",
   "memberStillToSettle": "Do rozliczenia",
   "memberSettlePaysYou": "Płaci tobie",

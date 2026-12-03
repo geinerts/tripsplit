@@ -127,22 +127,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get premiumRefreshStatus => 'Обновить статус тарифа';
 
   @override
-  String get accountSectionTitle => 'Аккаунт';
-
-  @override
   String get activeStatus => 'Активна';
 
   @override
-  String get activeTripPlural => 'активных поездок';
-
-  @override
-  String get activeTripSingle => 'активная поездка';
-
-  @override
   String get activeTrips => 'Активные поездки';
-
-  @override
-  String get activitiesComingSoon => 'Раздел активности скоро появится.';
 
   @override
   String get addAction => 'Добавить';
@@ -152,12 +140,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get addExpensesAction => 'Добавить расходы';
-
-  @override
-  String get addMembersAction => 'Добавить участников';
-
-  @override
-  String get addTripMembersTitle => 'Пригласить участников поездки';
 
   @override
   String addedMembersCount(num count) {
@@ -194,22 +176,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tripInvitationBody => 'Вас пригласили в поездку. Откройте приглашение, чтобы ответить.';
 
   @override
-  String get allCaughtUp => 'Новых уведомлений нет';
-
-  @override
   String get allFilter => 'Все';
 
   @override
-  String get allMembersLabel => 'Все участники';
-
-  @override
-  String get allPaymentsConfirmed => 'Все платежи подтверждены.';
-
-  @override
   String get allTrips => 'Все поездки';
-
-  @override
-  String get amountHint => '12.50';
 
   @override
   String get amountLabel => 'Сумма';
@@ -230,30 +200,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authSubtitleRegister => 'Создайте аккаунт и начните делить расходы';
 
   @override
-  String breakdownConfirmedCount(Object count) {
-    return 'подтверждено: $count';
-  }
-
-  @override
-  String breakdownPendingCount(Object count) {
-    return 'ожидает: $count';
-  }
-
-  @override
-  String breakdownSentCount(Object count) {
-    return 'отправлено: $count';
-  }
-
-  @override
-  String breakdownSuggestedCount(Object count) {
-    return 'предложено: $count';
-  }
-
-  @override
   String get cancelAction => 'Отмена';
-
-  @override
-  String get changeEmailWithPasswordHelper => 'Введите пароль, чтобы изменить эл. почту.';
 
   @override
   String get chooseReceiptFile => 'Выбрать файл чека';
@@ -274,16 +221,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get confirmedAsReceived => 'Получение подтверждено.';
 
   @override
-  String get confirmedLabel => 'Подтверждено';
-
-  @override
   String get couldNotOpenReceiptLink => 'Не удалось открыть ссылку на чек.';
 
   @override
   String get createAction => 'Создать';
-
-  @override
-  String get createFirstTripHint => 'Создайте первую поездку, чтобы начать.';
 
   @override
   String get createNewTripTitle => 'Новая поездка';
@@ -292,26 +233,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get createTripAction => 'Создать поездку';
 
   @override
-  String get createTripFirst => 'Сначала создайте поездку.';
-
-  @override
   String createdByLine(Object creator, Object date) {
     return '$date  -  Создал(а): $creator';
   }
 
   @override
-  String get creatorMustFinishTripFirst => 'Создатель поездки должен её завершить, чтобы началось подтверждение расчётов.';
-
-  @override
-  String currentEmailLabel(Object email) {
-    return 'Текущая эл. почта: $email';
-  }
-
-  @override
   String get currentReceiptAttached => 'Текущий чек прикреплён.';
-
-  @override
-  String get dateFormatHint => 'ГГГГ-ММ-ДД';
 
   @override
   String get dateLabel => 'Дата';
@@ -336,11 +263,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get editExpenseConfirmText => 'Балансы всех участников поездки будут обновлены.';
-
-  @override
-  String directlyExplainedByExpenses(Object amount) {
-    return 'Напрямую объясняется расходами: $amount';
-  }
 
   @override
   String get doneStatus => 'Готово';
@@ -373,11 +295,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get equalSplitLabel => 'Поровну';
 
   @override
-  String exactAmountWithValue(Object value) {
-    return 'Точно: $value';
-  }
-
-  @override
   String get exactAmountsLabel => 'Точные суммы';
 
   @override
@@ -389,26 +306,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get expenseAdded => 'Расход добавлен.';
 
   @override
-  String get expenseBreakdownSubtitle => 'Как каждый расход влияет на этого участника.';
-
-  @override
-  String get expenseBreakdownTitle => 'Разбивка расходов';
-
-  @override
   String get expenseDeleted => 'Расход удалён.';
-
-  @override
-  String expenseIdDate(Object date, Object id) {
-    return 'Расход №$id  -  $date';
-  }
-
-  @override
-  String expenseImpactLine(Object date, Object owes, Object paid) {
-    return '$date  -  Оплачено $paid  -  Должен $owes';
-  }
-
-  @override
-  String get expenseReactionsTitle => 'Реакции';
 
   @override
   String get expenseCommentsTitle => 'Комментарии';
@@ -435,11 +333,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get expenseUpdated => 'Расход обновлён.';
 
   @override
-  String expenseWithId(Object id) {
-    return 'Расход №$id';
-  }
-
-  @override
   String expensesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -457,12 +350,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get failedToCreateTrip => 'Не удалось создать поездку.';
-
-  @override
-  String get failedToLoadUsersDirectory => 'Не удалось загрузить список пользователей.';
-
-  @override
-  String get filterSettlementByMemberSubtitle => 'Фильтр расчётов по участнику';
 
   @override
   String get finishSoloTripConfirmationText => 'Завершить поездку и переместить её в архив? Ваши расходы останутся доступны для просмотра.';
@@ -486,11 +373,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get finishTripTitle => 'Завершить поездку';
 
   @override
-  String forParticipants(Object participants) {
-    return 'Для: $participants';
-  }
-
-  @override
   String get forgotPassword => 'Забыли пароль?';
 
   @override
@@ -506,9 +388,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get passwordEmailBackToProfile => 'Назад в профиль';
 
   @override
-  String get forgotPasswordSubtitle => 'Введите эл. почту, и мы отправим ссылку для сброса пароля.';
-
-  @override
   String get forgotPasswordSuccessMessage => 'Если аккаунт с этой эл. почтой существует, мы отправили ссылку для сброса пароля.';
 
   @override
@@ -521,34 +400,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get forgotPasswordTitle => 'Сброс пароля';
 
   @override
-  String get friendsProgressSubtitle => 'Каждый участник и статус его подтверждения.';
-
-  @override
-  String get friendsProgressTitle => 'Прогресс друзей';
-
-  @override
-  String get friendsSectionComingSoon => 'Раздел друзей скоро появится.';
-
-  @override
-  String fromDirection(Object name) {
-    return 'От: $name';
-  }
-
-  @override
-  String fromToLine(Object from, Object to) {
-    return '$from → $to';
-  }
-
-  @override
   String get generateTurnAction => 'Выбрать очередь';
 
   @override
   String get hasAccountQuestion => 'Уже есть аккаунт?';
-
-  @override
-  String helloUser(Object name) {
-    return 'Привет, $name!';
-  }
 
   @override
   String get iSentAction => 'Я отправил(а)';
@@ -563,19 +418,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get languageEnglish => 'Английский';
 
   @override
-  String get languageLatvian => 'Латышский';
-
-  @override
-  String get languageSpanish => 'Испанский';
-
-  @override
   String get languageSystem => 'Системный';
 
   @override
   String get languageSystemSubtitle => 'Использовать язык устройства';
-
-  @override
-  String get leaveEmptyKeepPasswordHelper => 'Оставьте пустым, чтобы сохранить текущий пароль.';
 
   @override
   String get logInButton => 'Войти';
@@ -629,47 +475,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get confirmSettlementReceivedConfirmText => 'Подтверждайте только после поступления денег на ваш счёт. Это действие может завершить расчёт.';
 
   @override
-  String get memberSummariesSubtitle => 'Текущий баланс обеих сторон.';
-
-  @override
-  String get memberSummariesTitle => 'Сводка по участникам';
-
-  @override
-  String memberToPaySummary(Object confirmed, Object total, Object waiting) {
-    return 'К оплате $total  -  подтверждено $confirmed  -  ожидает $waiting';
-  }
-
-  @override
-  String get membersImpactSubtitle => 'Примерная сумма платежа для каждого участника.';
-
-  @override
-  String get membersImpactTitle => 'Влияние на участников';
-
-  @override
-  String get membersIncludedInExpense => 'Включённые участники';
-
-  @override
   String get membersLabel => 'Участники';
 
   @override
   String moreCount(Object count) {
     return 'Ещё +$count';
   }
-
-  @override
-  String get myFilter => 'Мои';
-
-  @override
-  String get myImpactTitle => 'Моё участие';
-
-  @override
-  String get firstNameHint => 'Ваше имя';
-
-  @override
-  String get firstNameLabel => 'Имя';
-
-  @override
-  String get firstNameLengthValidation => 'Имя должно содержать от 2 до 64 символов.';
 
   @override
   String get fullNameHint => 'John Smith';
@@ -681,28 +492,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get fullNameValidation => 'Введите имя и фамилию (минимум по 2 символа).';
 
   @override
-  String get lastNameHint => 'Ваша фамилия';
-
-  @override
-  String get lastNameLabel => 'Фамилия';
-
-  @override
-  String get lastNameLengthValidation => 'Фамилия должна содержать от 2 до 64 символов.';
-
-  @override
-  String get nameHint => 'Ваше имя';
-
-  @override
-  String get nameLabel => 'Имя';
-
-  @override
-  String get nameLengthValidation => 'Имя должно содержать минимум 2 символа.';
-
-  @override
   String get navActivities => 'Аналитика';
-
-  @override
-  String get navAddTrip => 'Добавить поездку';
 
   @override
   String get navBalances => 'Балансы';
@@ -720,22 +510,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get navProfile => 'Профиль';
 
   @override
-  String get navRandom => 'Жребий';
-
-  @override
-  String get netLabel => 'Итог';
-
-  @override
   String get newPasswordLabel => 'Новый пароль';
-
-  @override
-  String get nicknameHint => 'Как вас будут видеть друзья';
-
-  @override
-  String get nicknameLabel => 'Псевдоним';
-
-  @override
-  String get nicknameLengthValidation => 'Псевдоним должен содержать минимум 2 символа.';
 
   @override
   String get noAccountQuestion => 'Ещё нет аккаунта?';
@@ -747,21 +522,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noChangesToSave => 'Нет изменений для сохранения.';
 
   @override
-  String get noDirectExpenseLink => 'Прямой связи с одним расходом нет. Этот расчёт основан на общем балансе поездки.';
-
-  @override
-  String get noExpenseImpactForMember => 'Расходы не влияют на этого участника.';
-
-  @override
-  String noExpensesByUserYet(Object name) {
-    return '$name: расходов пока нет.';
-  }
-
-  @override
   String get noExpensesYet => 'Расходов пока нет.';
-
-  @override
-  String get noExtraUsersToAdd => 'Больше некого добавить.';
 
   @override
   String get noInternetDeleteQueued => 'Нет интернета. Удаление в очереди.';
@@ -773,16 +534,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noInternetUpdateQueued => 'Нет интернета. Обновление в очереди.';
 
   @override
-  String get noMatchingRows => 'Подходящих строк нет.';
-
-  @override
-  String get noMembersFound => 'Участники не найдены.';
-
-  @override
   String get noNewMembersAdded => 'Эти люди уже участвуют или имеют ожидающие приглашения.';
-
-  @override
-  String get noNotePlaceholder => 'Без примечания';
 
   @override
   String get notificationsToday => 'Сегодня';
@@ -816,49 +568,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get noNotificationsYet => 'Уведомлений пока нет.';
 
   @override
-  String get noParticipantData => 'Нет данных об участниках.';
-
-  @override
-  String get noParticipantsSelected => 'Участники не выбраны.';
-
-  @override
-  String get noPaymentRowsInTrip => 'В этой поездке нет платежей.';
-
-  @override
-  String get noPaymentsNeeded => 'Платежи не нужны.';
-
-  @override
   String get noPicksYet => 'Выборов пока нет.';
-
-  @override
-  String get noSettlementActivityForMember => 'У этого участника нет операций по расчётам.';
-
-  @override
-  String get noSettlementRowsYet => 'Расчётов пока нет.';
 
   @override
   String get noSettlements => 'Нет расчётов';
 
   @override
-  String get noTransferNeededForFilter => 'Для выбранного фильтра переводы не нужны.';
-
-  @override
-  String get noTransferRowsToShow => 'Нет переводов для показа.';
-
-  @override
   String get noTripDataLoaded => 'Данные поездки не загружены.';
 
   @override
-  String get noTripsYet => 'Поездок пока нет.';
-
-  @override
-  String get noUsersFoundYet => 'Пользователи пока не найдены.';
-
-  @override
   String get notSetValue => 'Не указано';
-
-  @override
-  String get notYetConfirmedTitle => 'Ещё не подтверждено';
 
   @override
   String get noteHint => 'Ужин, такси, билеты...';
@@ -945,17 +664,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get notificationFriendInviteAcceptedBodyGeneric => 'Ваше приглашение в друзья принято.';
-
-  @override
-  String get notificationFriendInviteRejectedTitle => 'Приглашение отклонено';
-
-  @override
-  String notificationFriendInviteRejectedBody(Object name) {
-    return '$name отклоняет ваше приглашение в друзья.';
-  }
-
-  @override
-  String get notificationFriendInviteRejectedBodyGeneric => 'Ваше приглашение в друзья отклонено.';
 
   @override
   String get notificationTripAddedTitle => 'Добавление в поездку';
@@ -1159,9 +867,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get syncFailedTapToRetry => 'Сбой синхронизации, нажмите для повтора';
-
-  @override
   String get offlineQueueStatus => 'Офлайн-очередь';
 
   @override
@@ -1180,36 +885,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get openReceiptAction => 'Открыть чек';
 
   @override
-  String get openSettlements => 'Открытые расчёты';
-
-  @override
-  String get overviewTitle => 'Обзор';
-
-  @override
-  String get owesLabel => 'Должен';
-
-  @override
   String get paidByLabel => 'Кто оплатил';
 
   @override
   String get paidLabel => 'Оплачено';
 
   @override
-  String paidOwesLine(Object owes, Object paid) {
-    return 'Оплачено $paid  -  Должен $owes';
-  }
-
-  @override
-  String get participantsEmptyMeansAll => 'Участники (пусто = все)';
-
-  @override
-  String get participantsTitle => 'Участники';
-
-  @override
   String get passwordLabel => 'Пароль';
-
-  @override
-  String get passwordComplexityHelper => 'Используйте минимум 1 заглавную букву, 1 цифру и 1 символ.';
 
   @override
   String get passwordComplexityValidation => 'Пароль должен содержать 1 заглавную букву, 1 цифру и 1 символ.';
@@ -1221,9 +903,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get passwordMinLengthShort => 'Пароль должен содержать минимум 6 символов.';
 
   @override
-  String get passwordResetComingSoon => 'Сброс пароля скоро появится.';
-
-  @override
   String get passwordsDoNotMatch => 'Пароли не совпадают.';
 
   @override
@@ -1232,21 +911,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get pendingLabel => 'Ожидает';
-
-  @override
-  String get pendingPaymentsSubtitle => 'Платежи, ожидающие полного подтверждения.';
-
-  @override
   String get percentLabel => 'Процент';
-
-  @override
-  String get percentSplitMustBe100 => 'Сумма процентов должна равняться ровно 100%.';
-
-  @override
-  String percentWithValue(Object value) {
-    return '$value';
-  }
 
   @override
   String get percentagesLabel => 'Проценты';
@@ -1275,9 +940,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileUpdated => 'Профиль обновлён.';
-
-  @override
-  String get uploadAvatarAction => 'Загрузить аватар';
 
   @override
   String get takePhotoAction => 'Сделать снимок';
@@ -1336,11 +998,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String queuedCountLabel(Object count) {
-    return 'В очереди ($count)';
-  }
-
-  @override
   String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
     return 'Круг $cycleNo, жребий $drawNo — осталось $remaining';
   }
@@ -1352,19 +1009,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptLinkInvalid => 'Ссылка на чек недействительна.';
 
   @override
-  String get receiptOptionalLabel => 'Чек (необязательно)';
-
-  @override
   String get recentPicksTitle => 'Последние жеребьёвки';
-
-  @override
-  String get reloadProfile => 'Перезагрузить профиль';
-
-  @override
-  String get rememberMe => 'Запомнить меня';
-
-  @override
-  String get removeCurrentReceipt => 'Удалить текущий чек';
 
   @override
   String get repeatNewPasswordLabel => 'Повторите новый пароль';
@@ -1379,9 +1024,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get retryAction => 'Повторить';
 
   @override
-  String get rowsLabel => 'Строки';
-
-  @override
   String get backToLoginAction => 'Назад ко входу';
 
   @override
@@ -1391,19 +1033,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get saveCredentialsButton => 'Сохранить данные входа';
 
   @override
-  String get saveProfileButton => 'Сохранить профиль';
-
-  @override
   String get sendResetLinkButton => 'Отправить ссылку для сброса';
 
   @override
-  String get searchUsersHint => 'Поиск людей по имени или эл. почте';
-
-  @override
   String get selectedPeopleLabel => 'Выбранные люди';
-
-  @override
-  String get noSearchMatches => 'Подходящие пользователи не найдены.';
 
   @override
   String get savingButton => 'Сохранение...';
@@ -1412,24 +1045,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get selectAtLeastTwoMembers => 'Выберите минимум двух участников.';
 
   @override
-  String get selectMembersHint => 'Выберите участников';
-
-  @override
-  String selectedFileLabel(Object name) {
-    return 'Выбрано: $name';
-  }
-
-  @override
   String get selectedLabel => 'Выбрано';
 
   @override
-  String get selectedUserFallback => 'Выбранный пользователь';
-
-  @override
   String get settings => 'Настройки';
-
-  @override
-  String get settleUpAction => 'Рассчитаться';
 
   @override
   String get settledLabel => 'Рассчитано';
@@ -1438,72 +1057,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settledStatus => 'Рассчитано';
 
   @override
-  String get settlementActivitySubtitle => 'Переводы, связанные с этим участником.';
-
-  @override
-  String get settlementActivityTitle => 'Операции по расчётам';
-
-  @override
-  String get settlementCompletedTitle => 'Расчёт завершён';
-
-  @override
-  String settlementConfirmedProgress(Object confirmed, Object total) {
-    return 'Подтверждено $confirmed из $total';
-  }
-
-  @override
-  String settlementCountLabel(Object count) {
-    return 'Расчётов: $count';
-  }
-
-  @override
-  String get settlementImpactTitle => 'Влияние на расчёты';
-
-  @override
-  String settlementImpactWithFilter(Object name) {
-    return 'Влияние на расчёты: $name';
-  }
-
-  @override
-  String get settlementInProgress => 'Идут расчёты';
-
-  @override
-  String get settlementInProgressTitle => 'Идут расчёты';
-
-  @override
-  String get settlementLabel => 'Расчёт';
-
-  @override
-  String get settlementOverviewArchivedSubtitle => 'Поездка в архиве. Все расчёты завершены.';
-
-  @override
-  String get settlementOverviewInProgressSubtitle => 'Отслеживайте подтверждения расчётов.';
-
-  @override
-  String get settlementOverviewPreviewSubtitle => 'Предварительные переводы на момент завершения поездки.';
-
-  @override
-  String get settlementPreview => 'Предпросмотр расчётов';
-
-  @override
-  String get settlementPreviewTitle => 'Предпросмотр расчётов';
-
-  @override
-  String get settlementProgressTripArchived => 'Поездка в архиве';
-
-  @override
-  String settlementWithId(Object id) {
-    return 'Расчёт №$id';
-  }
-
-  @override
   String get settlements => 'Расчёты';
-
-  @override
-  String get settlementsAlreadyCompletedSubtitle => 'Расчёты уже завершены.';
-
-  @override
-  String get settlementsDone => 'Расчёты завершены';
 
   @override
   String get settlingStatus => 'Расчёты';
@@ -1515,21 +1069,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get sharesLabel => 'Доли';
 
   @override
-  String get sharesMustBePositiveIntegers => 'Доли должны быть целыми положительными числами.';
-
-  @override
-  String sharesWithValue(Object value) {
-    return 'Доли: $value';
-  }
-
-  @override
-  String get showActiveTrips => 'Показать активные поездки';
-
-  @override
   String get signUpButton => 'Зарегистрироваться';
-
-  @override
-  String get splitBreakdownSubtitle => 'Как делится расход';
 
   @override
   String get splitBreakdownTitle => 'Разбивка расхода';
@@ -1538,44 +1078,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get splitHintEqual => 'Поровну между выбранными участниками.';
 
   @override
-  String get splitHintExact => 'Введите точную сумму для каждого участника. Сумма должна совпадать с итогом.';
-
-  @override
-  String get splitHintPercent => 'Введите процент для каждого участника. Сумма должна быть 100%.';
-
-  @override
-  String get splitHintShares => 'Введите количество долей (1, 2, 3...). Расход делится пропорционально.';
-
-  @override
   String get splitLabel => 'Деление';
 
   @override
-  String splitLabelValue(Object value) {
-    return 'Деление: $value';
-  }
-
-  @override
-  String splitModeEqual(Object target) {
-    return 'Поровну ($target)';
-  }
-
-  @override
-  String splitModeExact(Object target) {
-    return 'Точные суммы ($target)';
-  }
-
-  @override
   String get splitModeLabel => 'Способ деления';
-
-  @override
-  String splitModePercent(Object target) {
-    return 'Проценты ($target)';
-  }
-
-  @override
-  String splitModeShares(Object target) {
-    return 'Доли ($target)';
-  }
 
   @override
   String get statusConfirmed => 'Подтверждено';
@@ -1585,20 +1091,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get statusSent => 'Отправлено';
-
-  @override
-  String get statusSuggested => 'Предложено';
-
-  @override
-  String statusWithValue(Object status) {
-    return 'Статус: $status';
-  }
-
-  @override
-  String get suggestedTransferDirections => 'Предлагаемые направления переводов';
-
-  @override
-  String get suggestedTransferFromExpense => 'Предлагаемый перевод по расходу';
 
   @override
   String suggestedTransferRows(num count) {
@@ -1614,37 +1106,13 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get suggestedTransfersSubtitle => 'Плательщик → получатель.';
-
-  @override
-  String get suggestedTransfersTitle => 'Предлагаемые переводы';
-
-  @override
-  String get summarySettledUp => 'Всё рассчитано';
-
-  @override
-  String get summaryYouAreOwed => 'Вам должны';
-
-  @override
-  String get summaryYouOwe => 'Вы должны';
-
-  @override
-  String get syncAction => 'Синхронизировать';
-
-  @override
   String get syncNowAction => 'Синхронизировать сейчас';
 
   @override
   String get syncingStatus => 'Синхронизация';
 
   @override
-  String get tapToViewDetails => 'Нажмите, чтобы посмотреть детали';
-
-  @override
   String get themeModeDark => 'Тёмная';
-
-  @override
-  String get themeModeDarkSubtitle => 'Мягкая тёмная (не чисто чёрная)';
 
   @override
   String get themeModeLight => 'Светлая';
@@ -1654,11 +1122,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get themeModeSystemSubtitle => 'Как на устройстве';
-
-  @override
-  String toDirection(Object name) {
-    return 'Кому: $name';
-  }
 
   @override
   String get totalLabel => 'Итого';
@@ -1708,15 +1171,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tripNameLengthValidation => 'Название поездки должно содержать минимум 2 символа.';
 
   @override
-  String get tripSnapshotTitle => 'Сводка поездки';
-
-  @override
   String get tripTitleShort => 'Поездка';
-
-  @override
-  String tripStatusWithValue(Object status) {
-    return 'Статус поездки: $status';
-  }
 
   @override
   String tripWithId(Object id) {
@@ -1742,13 +1197,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unexpectedErrorUpdatingProfile => 'Непредвиденная ошибка при обновлении профиля';
 
   @override
-  String get unknownError => 'Неизвестная ошибка';
-
-  @override
   String get unknownLabel => 'Неизвестно';
-
-  @override
-  String get unreadLabel => 'Не прочитано';
 
   @override
   String unreadUpdates(num count) {
@@ -1767,61 +1216,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get missingTripRouteArgument => 'Отсутствует аргумент маршрута поездки.';
 
   @override
-  String userIdLabel(Object id) {
-    return 'ID пользователя: $id';
-  }
-
-  @override
-  String userPaidOwesNetLine(Object net, Object owes, Object paid) {
-    return 'Оплачено $paid  -  Должен $owes  -  Итог $net';
-  }
-
-  @override
   String userWithId(Object id) {
     return 'Пользователь $id';
   }
 
   @override
-  String get valueLabel => 'Значение';
-
-  @override
-  String get viewAllTrips => 'Все поездки';
-
-  @override
-  String get viewByPersonTitle => 'По людям';
-
-  @override
-  String get whoOwesWhatSubtitle => 'Кто заплатил и кто должен.';
-
-  @override
-  String get whoOwesWhatTitle => 'Кто кому должен';
-
-  @override
-  String whoOwesWhatWithFilter(Object name) {
-    return 'Кто кому должен: $name';
-  }
-
-  @override
-  String get whyPaymentExistsSubtitle => 'Расходы, из которых складывается этот перевод.';
-
-  @override
-  String get whyPaymentExistsTitle => 'Откуда этот платёж';
-
-  @override
   String get youLabel => 'Вы';
-
-  @override
-  String get youSettledForExpense => 'Вы рассчитались за этот расход.';
-
-  @override
-  String youShouldPay(Object amount) {
-    return 'Вам нужно заплатить $amount';
-  }
-
-  @override
-  String youShouldReceive(Object amount) {
-    return 'Вам должны заплатить $amount';
-  }
 
   @override
   String get yourShare => 'Ваша доля';
@@ -1927,12 +1327,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickSplitAddToTripHint => 'Станет расходом поездки';
 
   @override
-  String get quickSplitAddToTripOnlyPayer => 'Добавить в поездку может только тот, кто платил.';
-
-  @override
-  String get quickSplitNoActiveTrip => 'У вас нет активной поездки.';
-
-  @override
   String get quickSplitStillListed => 'Добавлено в поездку, но всё ещё в быстрых разделениях.';
 
   @override
@@ -1960,37 +1354,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptButtonTooltip => 'Сканировать или выбрать чек';
 
   @override
-  String get scanReceiptAction => 'Сканировать чек';
-
-  @override
   String get homeYourArchivedTrips => 'Ваши архивные поездки';
-
-  @override
-  String get authIntroSplitSmarter => 'Делите умнее.';
-
-  @override
-  String get authIntroTravelFree => 'Путешествуйте свободно.';
-
-  @override
-  String get authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo => 'Учитывайте общие расходы в разных валютах и рассчитывайтесь сразу, без неловких долгов.';
-
-  @override
-  String get authIntroPlanTogether => 'Планируйте вместе.';
-
-  @override
-  String get authIntroPayClearly => 'Платите прозрачно.';
-
-  @override
-  String get authIntroCreateTripsSecondsAddFriendsKeepEveryExpense => 'Создавайте поездки за секунды, добавляйте друзей, и каждый расход будет понятен всем.';
-
-  @override
-  String get authIntroSettleFast => 'Рассчитайтесь быстро.';
-
-  @override
-  String get authIntroStayFriends => 'Оставайтесь друзьями.';
-
-  @override
-  String get authIntroFromSharedDinnersFullTripsSplytoKeepsBalances => 'От общего ужина до целой поездки: с Splyto балансы честные и без стресса.';
 
   @override
   String get authIntroAppleSignFailedPleaseTryAgain => 'Не удалось войти через Apple. Повторите попытку.';
@@ -2002,25 +1366,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get authIntroCreateAccount => 'Создайте аккаунт.';
 
   @override
-  String get authIntroChooseSign => 'Выберите способ регистрации.';
-
-  @override
   String get authIntroContinueGoogle => 'Продолжить с Google';
 
   @override
   String get authIntroContinueApple => 'Продолжить с Apple';
-
-  @override
-  String get authIntroBack => 'Назад';
-
-  @override
-  String get authIntroSplitSettled => 'Расчёт завершён';
-
-  @override
-  String get authIntroParis3Friends => 'Париж · 3 друга';
-
-  @override
-  String get authIntroGetStarted => 'Начать';
 
   @override
   String get authIntroAlreadyHaveAccount => 'Уже есть аккаунт? ';
@@ -2103,25 +1452,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileAccountSectionTitle => 'АККАУНТ';
 
   @override
-  String get profileAccountSettings => 'Настройки аккаунта';
-
-  @override
   String get profileChangePhoto => 'Изменить фото профиля';
 
   @override
   String get profileAppearance => 'Оформление';
 
   @override
-  String get profileThemeDisplayMode => 'Тема и режим отображения';
-
-  @override
   String get profileLanguage => 'Язык';
-
-  @override
-  String get profileDisplayLanguage => 'Язык интерфейса';
-
-  @override
-  String get profileNotificationsSectionHeading => 'УВЕДОМЛЕНИЯ';
 
   @override
   String get profileAppBanners => 'Баннеры в приложении';
@@ -2136,22 +1473,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profilePhoneNotificationsExpensesFriendsTripsSettlements => 'Уведомления на телефон о расходах, друзьях, поездках и расчётах';
 
   @override
-  String get profileSupportSectionHeading => 'ПОДДЕРЖКА';
-
-  @override
   String get profileContactUs => 'Связаться с нами';
 
   @override
-  String get profileReportBugSuggestion => 'Сообщить об ошибке / предложение';
-
-  @override
   String get profileRateSplyto => 'Оценить Splyto';
-
-  @override
-  String get profileLeaveStoreRating => 'Оставить оценку в магазине';
-
-  @override
-  String get profileSecuritySectionHeading => 'БЕЗОПАСНОСТЬ';
 
   @override
   String get profileAccountAndSecurity => 'Аккаунт и безопасность';
@@ -2161,18 +1486,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileChangePassword => 'Изменить пароль';
-
-  @override
-  String get profileUpdateAccountPassword => 'Обновить пароль аккаунта';
-
-  @override
-  String get profileDangerZoneSectionHeading => 'ОПАСНАЯ ЗОНА';
-
-  @override
-  String get profileManageAccountAccess => 'Управление доступом к аккаунту';
-
-  @override
-  String get profileMadeWithLabel => 'Сделано с';
 
   @override
   String get profileStoreRatingActionWillConnectedNextStep => 'Оценка в магазине будет подключена на следующем этапе.';
@@ -2196,16 +1509,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileExpenseUpdates => 'Обновления расходов';
 
   @override
-  String get profileExpenseAddedBannersInsideApp => 'Баннеры о новых расходах в приложении';
-
-  @override
   String get profileExpenseAddedNotificationsPhone => 'Уведомления о новых расходах на телефон';
 
   @override
   String get profileFriendInvites => 'Приглашения в друзья';
-
-  @override
-  String get profileFriendInvitesBannersInsideApp => 'Баннеры о запросах в друзья и ответах в приложении';
 
   @override
   String get profileFriendRequestResponseNotifications => 'Уведомления о запросах в друзья и ответах';
@@ -2214,52 +1521,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileTripUpdates => 'Обновления поездок';
 
   @override
-  String get profileTripUpdatesBannersInsideApp => 'Баннеры об этапах поездки и статусе участников в приложении';
-
-  @override
-  String get profileTripLifecycleMemberStatusChanges => 'Этапы поездки и изменения статуса участников';
-
-  @override
   String get profileSettlementUpdates => 'Обновления расчётов';
-
-  @override
-  String get profileSettlementUpdatesBannersInsideApp => 'Баннеры об отправленных и подтверждённых платежах в приложении';
-
-  @override
-  String get profileMarkedSentConfirmedPaymentUpdates => 'Обновления об отправленных и подтверждённых платежах';
 
   @override
   String get profileRemoveImage => 'Удалить изображение';
 
   @override
-  String get profileAddDetailsAttachScreenshotBeforeSending => 'Перед отправкой добавьте описание или снимок экрана';
-
-  @override
-  String get profileCouldNotOpenWebsite => 'Не удалось открыть сайт.';
-
-  @override
-  String get profileOpenWebsiteQuestion => 'Открыть сайт?';
-
-  @override
-  String get profileOpenPortfolioAction => 'Открыть portfolio.egm.lv';
-
-  @override
-  String get profileImageFormatNotSupportedDevicePleaseChooseJpg => 'Этот формат изображения не поддерживается на устройстве. Выберите JPG или PNG.';
-
-  @override
   String get profileEditSetValidEmailEditProfileChangingPassword => 'Для смены пароля нужна действующая эл. почта аккаунта. Если она отсутствует или неверна, обратитесь в поддержку.';
 
   @override
-  String get profileEditDeletionLinkSentEmail => 'Ссылка для удаления отправлена на вашу эл. почту.';
-
-  @override
   String get profileEditCouldNotSendDeletionLinkTryAgain => 'Не удалось отправить ссылку для удаления. Повторите попытку.';
-
-  @override
-  String get profileEditEnterCurrentPasswordChangeEmail => 'Введите текущий пароль, чтобы изменить эл. почту.';
-
-  @override
-  String get profileEditVerificationWasSentNewEmailSecurityNoticeWas => 'Подтверждение отправлено на новый адрес. Уведомление о безопасности отправлено на текущий адрес.';
 
   @override
   String get profileEditOverviewCurrency => 'Ваша валюта';
@@ -2271,16 +1542,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileEditBankTransferRevolutPaypalMe => 'Банковский перевод, Revolut, PayPal.me';
 
   @override
-  String get profileEditEnterPasswordOptionalGoogleApple => 'Введите пароль (необязательно для Google/Apple)';
-
-  @override
-  String get profileEditSendDeletionLinkEmail => 'Отправить ссылку для удаления на эл. почту';
-
-  @override
   String get profileEditBackProfile => 'Назад в профиль';
-
-  @override
-  String get profileEditSetValidEmailProfileChangingPassword => 'Перед сменой пароля укажите в профиле действующую эл. почту.';
 
   @override
   String get profileEditPasswordUpdated => 'Пароль обновлён.';
@@ -2292,9 +1554,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String profileEditEmail(Object email) {
     return 'Аккаунт: $email';
   }
-
-  @override
-  String get profileEditPrimary => 'Основной';
 
   @override
   String get profileEditSearchCurrency => 'Поиск валюты';
@@ -2328,9 +1587,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profileEditChoosePaymentMethod => 'Выберите способ оплаты';
-
-  @override
-  String get profileEditTapChange => 'Нажмите, чтобы изменить';
 
   @override
   String get profileEditUkTransfersSortCode6DigitsNumber8 => 'Для переводов в Великобритании код банка (sort code) содержит 6 цифр, а номер счёта 8 цифр.';
@@ -2412,9 +1668,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get imageCropperAdjustTripImage => 'Настроить изображение поездки';
-
-  @override
-  String get receiptCropHint => 'Перетащите края, чтобы весь чек попал в рамку.';
 
   @override
   String get imageCropRotate => 'Повернуть фото';
@@ -2867,11 +2120,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shellOnlyActiveTripsCanDelete => 'Удалять можно только активные поездки.';
 
   @override
-  String shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded(Object tripLabel) {
-    return 'Удалить «$tripLabel»? Это возможно только до добавления расходов.';
-  }
-
-  @override
   String get shellTripDeleted => 'Поездка удалена.';
 
   @override
@@ -2890,9 +2138,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shellMarkAllAsReadAction => 'Отметить все как прочитанные';
-
-  @override
-  String get shellNewSection => 'Новые';
 
   @override
   String get shellEarlierSection => 'Ранее';
@@ -2929,14 +2174,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String tripsSelectedImage(Object arg1) {
-    return 'Выбрано изображение: $arg1';
-  }
-
-  @override
-  String get tripsTripImageAlreadySet => 'Изображение поездки уже задано.';
-
-  @override
   String get tripsTripCreatedButImageUploadFailed => 'Поездка создана, но изображение не загрузилось.';
 
   @override
@@ -2945,42 +2182,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get tripsJoinTripViaInvite => 'Присоединиться по приглашению';
-
-  @override
-  String get tripsTotalTrips => 'Всего поездок';
-
-  @override
-  String get tripsTotalSpent => 'Всего потрачено';
-
-  @override
-  String get tripsMixedCurrencies => 'Разные валюты';
-
-  @override
-  String get tripsShowActive => 'Показать активные';
-
-  @override
-  String get tripsSeeAll => 'Все';
-
-  @override
-  String get tripsGridView => 'Сетка';
-
-  @override
-  String get tripsListView => 'Список';
-
-  @override
-  String get tripsAddNewTrip => 'Добавить поездку';
-
-  @override
   String get tripsLoadMore => 'Загрузить ещё';
 
   @override
   String tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded(Object arg1) {
     return 'Удалить «$arg1»? Это возможно только до добавления расходов.';
   }
-
-  @override
-  String get tripsTripDates => 'Даты поездки';
 
   @override
   String get tripsFrom => 'С';
@@ -3004,69 +2211,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tripsClearEndDate => 'Удалить дату окончания';
 
   @override
-  String get tripsTripEndDateMustBeOnOrAfterStartDate => 'Дата окончания не может быть раньше даты начала.';
-
-  @override
-  String get tripsTripPeriodFormatIsInvalidPleasePickDatesAgain => 'Неверный формат периода поездки. Выберите даты ещё раз.';
-
-  @override
-  String get tripsYouAreAlreadyAMemberOfThisTrip => 'Вы уже участник этой поездки.';
-
-  @override
-  String get tripsJoinedTripSuccessfully => 'Вы присоединились к поездке.';
-
-  @override
-  String get tripsFailedToJoinTripFromInvite => 'Не удалось присоединиться к поездке по приглашению.';
-
-  @override
-  String get tripsJoinTrip => 'Присоединиться к поездке';
-
-  @override
-  String get tripsPasteInviteLinkOrInviteToken => 'Вставьте ссылку-приглашение или код приглашения.';
-
-  @override
-  String get tripsHttpsInviteNorthSeaAbc123def4 => 'https://.../?invite=north-sea-abc123def4';
-
-  @override
-  String get tripsEnterAValidInviteLinkOrToken => 'Введите действительную ссылку или код приглашения.';
-
-  @override
-  String get tripsClipboardIsEmpty => 'Буфер обмена пуст.';
-
-  @override
-  String get tripsPaste => 'Вставить';
-
-  @override
-  String get tripsJoin => 'Присоединиться';
-
-  @override
   String get workspaceTripMembers => 'Участники поездки';
 
   @override
   String get workspaceFailedToLoadFriends => 'Не удалось загрузить друзей.';
-
-  @override
-  String get workspaceFailedToGenerateInviteLink => 'Не удалось создать ссылку-приглашение.';
-
-  @override
-  String get workspaceInviteLink => 'Ссылка-приглашение';
-
-  @override
-  String get workspaceGeneratingInviteLink => 'Создаём ссылку-приглашение...';
-
-  @override
-  String get workspaceInviteLinkUnavailable => 'Ссылка-приглашение недоступна.';
-
-  @override
-  String get workspaceCopyInviteLink => 'Скопировать ссылку-приглашение';
-
-  @override
-  String get workspaceInviteLinkCopied => 'Ссылка-приглашение скопирована.';
-
-  @override
-  String workspaceExpiresUtc(Object arg1) {
-    return 'Действует до: $arg1 UTC';
-  }
 
   @override
   String get workspaceNoFriendsAvailableAddFriendsFirst => 'Нет доступных друзей. Сначала добавьте друзей.';
@@ -3078,77 +2226,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get workspaceOwesToTheGroup => 'Должен группе';
 
   @override
-  String get workspaceGetsBackFromGroup => 'Группа должна вернуть';
-
-  @override
-  String get workspaceShowingTop4ByBalanceDifference => 'Показаны 4 участника с наибольшей разницей баланса.';
-
-  @override
   String get workspaceOpenFlow => 'Подробнее';
-
-  @override
-  String get workspaceFriend => 'Друг';
-
-  @override
-  String get workspaceSettlementTransfer => 'Перевод для расчёта';
-
-  @override
-  String get workspaceCompleted => 'Завершено';
-
-  @override
-  String get workspaceWaitingForConfirmation => 'Ожидает подтверждения';
-
-  @override
-  String get workspaceWaitingForPayment => 'Ожидает оплаты';
-
-  @override
-  String get workspaceActionNeeded => 'Требуется действие';
-
-  @override
-  String workspacePaymentSToMarkAsSentToConfirmAsReceived(Object arg1, Object arg2) {
-    return 'Отметить как отправленные: $arg1. Подтвердить получение: $arg2.';
-  }
 
   @override
   String get workspaceReadyToSettle => 'Готов к расчётам';
 
   @override
-  String get workspaceAllMembersAreReadyYouCanStartSettlements => 'Все участники готовы. Можно начинать расчёты.';
-
-  @override
-  String get workspaceWaitingForEveryoneToMarkReady => 'Ждём, пока все отметят готовность.';
-
-  @override
   String get workspaceIMReady => 'Я готов(а)';
-
-  @override
-  String get workspaceConfirmThatYouAddedAllYourExpenses => 'Подтвердите, что добавили все свои расходы.';
-
-  @override
-  String get workspaceFinishButtonUnlocksOnceEveryoneMarksReady => 'Кнопка завершения станет доступна, когда все отметят готовность.';
 
   @override
   String get workspaceGetsBackFromTheGroup => 'Группа должна вернуть';
 
   @override
   String get workspaceSettledWithTheGroup => 'Рассчитан(а) с группой';
-
-  @override
-  String get workspaceTotalPaid => 'Всего оплачено';
-
-  @override
-  String get workspaceTotalOwes => 'Всего должен';
-
-  @override
-  String get workspaceTransactionHistory => 'История операций';
-
-  @override
-  String get workspaceNoTransactionsYetForThisMember => 'У этого участника пока нет операций.';
-
-  @override
-  String workspaceSettlements(Object arg1) {
-    return 'Расчёты: $arg1';
-  }
 
   @override
   String get workspaceAllMembersMustMarkReadyBeforeStartingSettlements => 'Перед началом расчётов все участники должны отметить готовность.';
@@ -3163,9 +2253,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get workspaceReminderSent => 'Напоминание отправлено.';
 
   @override
-  String get workspaceInviteLinkOrAddFromFriends => 'Ссылка-приглашение или добавление из друзей';
-
-  @override
   String get workspaceOnlyTripCreatorCanEditThisTrip => 'Изменять поездку может только её создатель.';
 
   @override
@@ -3173,9 +2260,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspaceFailedToUpdateTrip => 'Не удалось обновить поездку.';
-
-  @override
-  String get workspaceNoMembersSelectedYet => 'Участники пока не выбраны.';
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Нет интернета. Расход будет сохранён без изображения чека.';
@@ -3191,9 +2275,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspaceCustomCategory => 'Своя категория';
-
-  @override
-  String get workspaceCategoryName => 'Название категории';
 
   @override
   String get workspaceApartmentRentParkingEtc => 'Аренда квартиры, парковка и т. д.';
@@ -3215,31 +2296,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspaceSharesMustBeGreaterThan0ForAllParticipants => 'Доли всех участников должны быть больше 0.';
-
-  @override
-  String get workspaceTotalAmount => 'Общая сумма';
-
-  @override
-  String get workspaceOriginal => 'Исходная';
-
-  @override
-  String get workspaceTotalCost => 'Общая стоимость';
-
-  @override
-  String workspaceStarted(Object arg1) {
-    return 'Начало: $arg1';
-  }
-
-  @override
-  String workspaceEnded(Object arg1) {
-    return 'Окончание: $arg1';
-  }
-
-  @override
-  String get workspaceArchivedTrip => 'Поездка в архиве';
-
-  @override
-  String get workspaceActiveTrip => 'Активная поездка';
 
   @override
   String get workspaceMemberProfile => 'Профиль участника';
@@ -3302,22 +2358,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get workspaceNoCommonTripsFoundYet => 'Общих поездок пока нет.';
 
   @override
-  String get workspaceCouldNotLoadAllCommonTripsShowingCurrentOne => 'Не удалось загрузить все общие поездки. Показана текущая.';
-
-  @override
-  String get workspaceMembers => 'участников';
-
-  @override
-  String get workspaceExpense => 'Расход';
-
-  @override
-  String get workspacePaid => 'оплачено';
-
-  @override
   String get workspaceLoadingMoreExpenses => 'Загружаем ещё расходы...';
-
-  @override
-  String get workspaceScrollDownToLoadMore => 'Прокрутите вниз, чтобы загрузить ещё';
 
   @override
   String get workspaceTripFinished => 'Поездка завершена';
@@ -3385,60 +2426,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get workspaceInProgress => 'В процессе';
 
   @override
-  String get workspaceTimeUnknown => 'Время неизвестно';
-
-  @override
-  String get workspaceRemind => 'Напомнить';
-
-  @override
-  String get workspaceYourPosition => 'Ваша позиция';
-
-  @override
-  String get workspaceRecentActivity => 'Недавняя активность';
-
-  @override
   String get workspaceNoRecentActivityYet => 'Недавней активности пока нет.';
-
-  @override
-  String get workspaceAddAtLeastOneMemberToStartSplittingExpenses => 'Добавьте хотя бы одного участника, чтобы делить расходы.';
-
-  @override
-  String get workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses => 'Отметьте готовность к расчётам, когда добавите все свои расходы.';
-
-  @override
-  String workspaceWaitingForMemberSToMarkReady(Object arg1) {
-    return 'Участников, ещё не отметивших готовность: $arg1.';
-  }
-
-  @override
-  String get workspaceAllMembersAreReadyYouCanFinishTheTripAnd => 'Все участники готовы. Можно завершить поездку и начать расчёты.';
-
-  @override
-  String get workspaceAllMembersAreReadyWaitingForTheTripOwnerTo => 'Все участники готовы. Ждём, пока владелец поездки начнёт расчёты.';
-
-  @override
-  String workspaceSettlementInProgressConfirmed(Object arg1, Object arg2) {
-    return 'Идут расчёты: подтверждено $arg1 из $arg2.';
-  }
-
-  @override
-  String get workspaceNoActionsPendingThisTripIsSettled => 'Действий не требуется. Поездка рассчитана.';
-
-  @override
-  String get workspaceNoActionsNeededRightNow => 'Сейчас действий не требуется.';
-
-  @override
-  String workspaceYouShouldReceive(Object arg1) {
-    return 'Вам должны заплатить $arg1.';
-  }
-
-  @override
-  String workspaceYouShouldPay(Object arg1) {
-    return 'Вам нужно заплатить $arg1.';
-  }
-
-  @override
-  String get workspaceYouAreCurrentlySettledInThisTrip => 'Сейчас у вас нет долгов в этой поездке.';
 
   @override
   String get workspaceUnknownTime => 'Неизвестное время';
@@ -3494,35 +2482,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get friendsCouldNotLoadCommonTripsRightNow => 'Сейчас не удалось загрузить общие поездки.';
 
   @override
-  String get friendsFinished => 'Завершена';
-
-  @override
-  String friendsTrip(Object arg1) {
-    return 'Поездка №$arg1';
-  }
-
-  @override
   String friendsMembers(Object arg1) {
     return 'Участников: $arg1';
   }
 
   @override
-  String get friendsNoDate => 'Без даты';
-
-  @override
-  String get friendsIncomingRequests => 'ВХОДЯЩИЕ ЗАПРОСЫ';
-
-  @override
-  String get friendsSentInvites => 'ОТПРАВЛЕННЫЕ ПРИГЛАШЕНИЯ';
-
-  @override
-  String get friendsMyFriends => 'МОИ ДРУЗЬЯ';
-
-  @override
   String get friendsRequests => 'Запросы';
-
-  @override
-  String get friendsIncoming => 'Входящие';
 
   @override
   String get friendsIncomingRequestSubtitle => 'хочет добавить вас в друзья';
@@ -3534,48 +2499,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get friendsNoPendingActivity => 'Нет запросов в друзья';
 
   @override
-  String friendsInviteSentTo(Object arg1) {
-    return 'Приглашение отправлено: $arg1.';
-  }
-
-  @override
-  String get friendsNoIncomingRequests => 'Нет входящих запросов';
-
-  @override
   String get friendsDecline => 'Отклонить';
 
   @override
   String get friendsAccept => 'Принять';
 
   @override
-  String get friendsNoSentInvites => 'Нет отправленных приглашений';
-
-  @override
   String get friendsNoFriendsYet => 'Друзей пока нет';
-
-  @override
-  String get friendsScrollDownToLoadMoreFriends => 'Прокрутите вниз, чтобы загрузить ещё друзей.';
 
   @override
   String get friendsUser => 'Пользователь';
 
   @override
-  String get friendsSearchUsers => 'Поиск пользователей';
-
-  @override
-  String get friendsFindByNameOrEmailAndSendInvite => 'Найдите по имени или эл. почте и отправьте приглашение';
-
-  @override
   String get friendsScanQr => 'Сканировать QR';
 
   @override
-  String get friendsScanAnotherUserToAddFriend => 'Отсканируйте код другого пользователя, чтобы добавить в друзья';
-
-  @override
   String get friendsMyQr => 'Мой QR';
-
-  @override
-  String get friendsShowOrShareYourQrCode => 'Покажите QR-код или поделитесь им';
 
   @override
   String get friendsScanFriendQrTitle => 'Сканировать QR друга';
@@ -3603,9 +2542,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get friendsMyFriendQrTitle => 'Мой QR-код для друзей';
-
-  @override
-  String get friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode => 'Отсканируйте этот QR-код или поделитесь ссылкой, чтобы добавить меня в Splyto.';
 
   @override
   String get friendsAddMeOnTripSplitFriends => 'Добавьте меня в Splyto.';
@@ -3641,9 +2577,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get friendsMyProfile => 'Мой профиль';
 
   @override
-  String get friendsUnexpectedErrorLoadingFriends => 'Непредвиденная ошибка при загрузке друзей.';
-
-  @override
   String get friendsFriendAdded => 'Друг добавлен.';
 
   @override
@@ -3651,14 +2584,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get friendsFailedToUpdateRequest => 'Не удалось обновить запрос.';
-
-  @override
-  String get friendsCancelInvite => 'Отменить приглашение';
-
-  @override
-  String friendsCancelInviteTo(Object arg1) {
-    return 'Отменить приглашение для пользователя $arg1?';
-  }
 
   @override
   String get friendsKeep => 'Оставить';
@@ -3672,91 +2597,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get friendsFailedToCancelInvite => 'Не удалось отменить приглашение.';
 
   @override
-  String get analyticsOther => 'Другое';
-
-  @override
-  String get analyticsSelectATripForAnalytics => 'Выберите поездку для аналитики';
-
-  @override
-  String analyticsMembers(Object arg1, Object arg2, Object arg3, Object arg4) {
-    return '$arg1 • участников: $arg2 • $arg3 • $arg4';
-  }
-
-  @override
   String get analyticsDailySpending => 'Расходы по дням';
-
-  @override
-  String get analyticsMyDaily => 'Мои за день';
-
-  @override
-  String get analyticsGroupDaily => 'Группа за день';
-
-  @override
-  String get analyticsByMember => 'По участникам';
-
-  @override
-  String get analyticsShowLess => 'Свернуть';
 
   @override
   String get analyticsByCategory => 'По категориям';
 
   @override
-  String get analyticsQuickInsights => 'Коротко о главном';
-
-  @override
-  String analyticsBiggestExpense(Object arg1, Object arg2) {
-    return 'Самый большой расход: $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsTopSpender(Object arg1, Object arg2) {
-    return 'Больше всех потратил(а): $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsHighestGroupDay(Object arg1, Object arg2) {
-    return 'Самый дорогой день группы: $arg1 ($arg2)';
-  }
-
-  @override
-  String get analyticsNoDates => 'Без дат';
-
-  @override
-  String get friendsSearchFailedTryAgain => 'Поиск не удался. Повторите попытку.';
-
-  @override
-  String get friendsFailedToSendInvite => 'Не удалось отправить приглашение.';
-
-  @override
   String get friendsAddFriend => 'Добавить друга';
 
   @override
-  String get friendsSearchByNameOrEmail => 'Поиск по имени или эл. почте';
-
-  @override
-  String get friendsTypeAtLeast2CharactersToSearch => 'Для поиска введите минимум 2 символа.';
-
-  @override
-  String get friendsNoUsersFound => 'Пользователи не найдены';
-
-  @override
   String get friendsInviteAction => 'Пригласить';
-
-  @override
-  String get workspacePaidForGroup => 'Оплачено за группу';
-
-  @override
-  String workspacePaidForGroupDate(Object arg1) {
-    return 'Оплачено за группу • $arg1';
-  }
-
-  @override
-  String get workspaceShareOfExpense => 'Доля расхода';
-
-  @override
-  String workspaceShareOfExpenseDate(Object arg1) {
-    return 'Доля расхода • $arg1';
-  }
 
   @override
   String get paymentHolderNameCopied => 'Имя владельца скопировано.';
@@ -3852,9 +2702,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get paymentMarkedNotReceived => 'Платёж отмечен как не полученный.';
 
   @override
-  String get paymentActivityTitle => 'Операции по платежам';
-
-  @override
   String paymentOpenRequestsCount(Object arg1) {
     return 'Открытых запросов на платёж: $arg1';
   }
@@ -3938,9 +2785,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paymentPendingBeforeFinish => 'Перед итоговым расчётом закройте открытые запросы и неподтверждённые платежи.';
-
-  @override
-  String get paymentFinishBlockedByPending => 'Завершение станет доступно, когда все запросы и неподтверждённые платежи будут закрыты.';
 
   @override
   String get notificationPaymentRequestedTitle => 'Запрос на платёж';
@@ -4040,12 +2884,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickStartCreateBody => 'Создайте поездку для себя или группы. Добавляйте друзей по ссылке или QR-коду и приглашайте их.';
 
   @override
-  String get quickStartInviteTitle => 'Вместе или в одиночку';
-
-  @override
-  String get quickStartInviteBody => 'Пригласите друзей в поездку или начните личную поездку самостоятельно.';
-
-  @override
   String get quickStartExpenseTitle => 'Расходы в разных валютах';
 
   @override
@@ -4091,12 +2929,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get quickStartSignUpAction => 'Зарегистрироваться';
 
   @override
-  String get quickStartClose => 'Закрыть быстрый старт';
-
-  @override
-  String get quickStartSubtitle => 'Как работают поездки и расходы';
-
-  @override
   String quickStartStep(int step, int total) {
     return 'Шаг $step из $total';
   }
@@ -4106,14 +2938,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspacePersonalTotal => 'Всего потрачено';
-
-  @override
-  String get workspaceBalanceEven => 'Ваш баланс на нуле';
-
-  @override
-  String workspaceBalanceOwe(String amount) {
-    return 'Вы должны $amount';
-  }
 
   @override
   String workspaceBalanceReceive(String amount) {
@@ -4163,9 +2987,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get workspaceExpenseActions => 'Действия с расходом';
-
-  @override
   String get workspaceLoadErrorTitle => 'Не удалось загрузить поездку';
 
   @override
@@ -4182,9 +3003,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get expenseDetailsTitle => 'Детали расхода';
-
-  @override
-  String get expenseQuickCategories => 'Быстрые категории';
 
   @override
   String get expenseReceiptUploading => 'Загружаем чек…';
@@ -4213,22 +3031,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get balanceAfterPayments => 'Балансы учитывают подтверждённые платежи.';
 
   @override
-  String get balanceExpenseShare => 'Доля расхода';
-
-  @override
-  String get balanceHistoryScope => 'Загруженные расходы и подтверждённые платежи. В списке может быть не вся история поездки.';
-
-  @override
-  String balancePaymentTo(String name) {
-    return 'Платёж участнику $name';
-  }
-
-  @override
-  String balancePaymentFrom(String name) {
-    return 'Платёж от участника $name';
-  }
-
-  @override
   String get settlementEmptyActive => 'Перед началом итоговых расчётов все должны отметить готовность.';
 
   @override
@@ -4251,9 +3053,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settlementMemberNotReady => 'Не готов';
 
   @override
-  String get settlementSuggested => 'Предлагаемый перевод';
-
-  @override
   String get activityLoadFailed => 'Не удалось обновить активность. Показанные записи могут быть устаревшими.';
 
   @override
@@ -4267,11 +3066,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get friendsLoading => 'Загрузка друзей';
-
-  @override
-  String friendsCommonTripsCount(int count) {
-    return 'Общих поездок: $count';
-  }
 
   @override
   String get memberActivityScope => 'На основе загруженных расходов; возможно, это не вся поездка.';
@@ -4318,9 +3112,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get analyticsTrips => 'Поездки';
-
-  @override
-  String get analyticsAveragePerTrip => 'В среднем за поездку';
 
   @override
   String get analyticsPaidByMember => 'Оплачено участниками';
@@ -4405,9 +3196,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tripInviteLaterHint => 'Пригласить людей можно после создания поездки.';
 
   @override
-  String get inviteClipboardFailed => 'Нет доступа к буферу обмена. Повторите попытку.';
-
-  @override
   String get friendInviteToTrip => 'Пригласить в поездку';
 
   @override
@@ -4436,9 +3224,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get profilePrivacyPolicy => 'Политика конфиденциальности';
-
-  @override
-  String get privacyLoadFailed => 'Не удалось загрузить политику конфиденциальности. Повторите попытку.';
 
   @override
   String get addReceiptAction => 'Добавить чек';
@@ -4494,9 +3279,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get expenseSplitBetween => 'Разделить между';
 
   @override
-  String get expenseEditParticipants => 'Выбрать участников';
-
-  @override
   String get expenseCustomSplit => 'Своё деление';
 
   @override
@@ -4525,9 +3307,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get expenseItemExtra => 'Налог или чаевые';
-
-  @override
-  String get expenseItemExtraHint => 'Делится пропорционально позициям каждого.';
 
   @override
   String get expenseItemsPeople => 'Люди';
@@ -4599,9 +3378,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get expenseItemsNotAssigned => 'Ещё не распределено';
 
   @override
-  String get expenseItemsNextPerson => 'Следующий человек';
-
-  @override
   String expenseItemsAllAssigned(String total) {
     return 'Все позиции распределены · $total';
   }
@@ -4611,9 +3387,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get expenseItemShared => 'Общее';
-
-  @override
-  String get expenseItemsInvalid => 'У каждой позиции должны быть название, сумма и хотя бы один человек.';
 
   @override
   String expenseItemsTotal(String total) {
@@ -4689,24 +3462,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settleStillToPay => 'Ещё заплатить';
-
-  @override
-  String get settleEstimateCaption => 'Оценка по текущим расходам. Суммы могут измениться до конца поездки.';
-
-  @override
-  String get settleOutstandingCaption => 'Ожидает оплаты или подтверждения.';
-
-  @override
-  String get settleWaitingForYou => 'Ждём, пока вы отметите готовность.';
-
-  @override
-  String get settleWhoPaysWhom => 'Кто кому платит';
-
-  @override
-  String get settlePreviewCaption => 'Предпросмотр · окончательно после завершения поездки';
-
-  @override
-  String get settleOpenPaymentCaption => 'Откройте платёж, чтобы увидеть детали и доступные действия.';
 
   @override
   String get settleStepReady => 'Готовы';
@@ -4976,9 +3731,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get travelMapSaved => 'Посещение сохранено';
-
-  @override
-  String get travelMapVisited => 'Посещено';
 
   @override
   String get travelMapLimit => 'На карте уже 1000 посещений. Удалите старое, прежде чем добавить новое.';
@@ -5279,9 +4031,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get activityEventUnknown => 'вносит изменение';
 
   @override
-  String get privacyEnglishFallback => 'Политика конфиденциальности сейчас доступна на английском языке.';
-
-  @override
   String get activityRoleAdmin => 'Администратор';
 
   @override
@@ -5289,12 +4038,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get accountDeleteIntro => 'Подтвердите удаление по эл. почте. После подтверждения его нельзя отменить.';
-
-  @override
-  String get accountDeleteConsequences => 'Удаление необратимо. Ваш профиль будет обезличен, а доступ к аккаунту закрыт. Общие записи о поездках и расходах останутся у других участников.';
-
-  @override
-  String get accountDeleteReasonsTitle => 'Что мы могли бы сделать лучше?';
 
   @override
   String get accountDeleteReasonsHint => 'Причина (необязательно)';
@@ -5318,9 +4061,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get accountDeleteReasonOther => 'Я ухожу по другой причине';
 
   @override
-  String get accountDeleteEmailStep => 'Следующий шаг: подтверждение по эл. почте.';
-
-  @override
   String get accountDeletePasswordHint => 'Введите текущий пароль Splyto, чтобы запросить письмо с подтверждением. Ваш аккаунт пока активен.';
 
   @override
@@ -5336,9 +4076,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get accountDeleteSending => 'Отправляем письмо с подтверждением';
-
-  @override
-  String get friendsShowMore => 'Показать ещё';
 
   @override
   String get tripReportTitle => 'Отчёт о поездке';
@@ -5732,12 +4469,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Прочитать чек с помощью ИИ?';
 
   @override
-  String get receiptAiNoticeBody => 'Фото чека отправляется в OpenAI, чтобы распознать позиции. Отправляется только фото, без вашего имени, почты и поездки. Вы проверяете всё перед сохранением. Подробнее в Политике конфиденциальности.';
-
-  @override
-  String get receiptAiNoticeContinue => 'Продолжить';
-
-  @override
   String get expenseItemsAddFirst => 'Сначала добавьте позиции, потом выберите, кто что брал.';
 
   @override
@@ -5794,9 +4525,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get receiptRetakePhoto => 'Переснять';
 
   @override
-  String get receiptUsePhoto => 'Использовать фото';
-
-  @override
   String get expenseSplitPersonal => 'Личный';
 
   @override
@@ -5823,11 +4551,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String workspacePersonalSpentLine(String personal, String total) {
     return 'Личные $personal · Всего потрачено $total';
-  }
-
-  @override
-  String analyticsPersonalLine(String amount) {
-    return 'Личные расходы $amount';
   }
 
   @override

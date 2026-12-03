@@ -27,8 +27,7 @@ FORMALITY = {'de': 'prefer_less', 'es': 'prefer_less', 'it': 'prefer_less',
              'pl': 'prefer_less', 'nl': 'prefer_less', 'pt': 'prefer_less',
              'fr': 'prefer_more', 'ru': 'prefer_more'}
 KEYS = [
-    'paymentShareDetailsConsent', 'confirmReceivedAction', 'summaryYouOwe',
-    'workspacePaymentSToMarkAsSentToConfirmAsReceived', 'analyticsYouGetBack',
+    'paymentShareDetailsConsent', 'confirmReceivedAction', 'analyticsYouGetBack',
     'analyticsYouOwe', 'profilePaymentSharingDescription', 'liveConsent',
     'livePermissionError',
 ]
