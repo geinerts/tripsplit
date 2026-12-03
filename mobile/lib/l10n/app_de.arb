@@ -577,6 +577,7 @@
   "profileEmailVerificationSent": "Bestätigungs-E-Mail gesendet. Sieh in deinem Postfach nach.",
   "profileAccountSectionTitle": "KONTO",
   "profileChangePhoto": "Profilfoto ändern",
+  "profileUploadingPhoto": "Foto wird hochgeladen…",
   "profileAppearance": "Darstellung",
   "profileLanguage": "Sprache",
   "profileAppBanners": "In-App-Banner",

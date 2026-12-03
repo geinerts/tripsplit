@@ -1441,6 +1441,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get profileChangePhoto => 'Endre profilbilde';
 
   @override
+  String get profileUploadingPhoto => 'Laster opp bilde…';
+
+  @override
   String get profileAppearance => 'Utseende';
 
   @override

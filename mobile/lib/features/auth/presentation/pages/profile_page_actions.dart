@@ -391,7 +391,7 @@ extension _ProfilePageActions on _ProfilePageState {
   }
 
   Future<void> _onAvatarTapped() async {
-    if (_isSubmitting || _isLoading) {
+    if (_isSubmitting || _isLoading || _isUploadingAvatar) {
       return;
     }
 
@@ -464,7 +464,7 @@ extension _ProfilePageActions on _ProfilePageState {
   }
 
   Future<void> _pickAvatarFromSource(ImageSource source) async {
-    if (_isSubmitting || _isLoading) {
+    if (_isSubmitting || _isLoading || _isUploadingAvatar) {
       return;
     }
 
@@ -489,11 +489,17 @@ extension _ProfilePageActions on _ProfilePageState {
         return;
       }
 
-      final updated = await widget.controller.uploadAvatar(
-        fileName: 'avatar.jpg',
-        bytes: bytes,
-        cropSource: pick.source,
-      );
+      _updateState(() => _isUploadingAvatar = true);
+      final AuthUser? updated;
+      try {
+        updated = await widget.controller.uploadAvatar(
+          fileName: 'avatar.jpg',
+          bytes: bytes,
+          cropSource: pick.source,
+        );
+      } finally {
+        _updateState(() => _isUploadingAvatar = false);
+      }
       if (!mounted || updated == null) {
         return;
       }
@@ -520,10 +526,11 @@ extension _ProfilePageActions on _ProfilePageState {
   }
 
   Future<void> _onRemoveAvatarPressed() async {
-    if (_isSubmitting || _isLoading) {
+    if (_isSubmitting || _isLoading || _isUploadingAvatar) {
       return;
     }
     AuthUser? updated;
+    _updateState(() => _isUploadingAvatar = true);
     try {
       updated = await widget.controller.removeAvatar();
     } on ApiException catch (error) {
@@ -534,6 +541,8 @@ extension _ProfilePageActions on _ProfilePageState {
         context,
       ).showSnackBar(SnackBar(content: Text(error.message)));
       return;
+    } finally {
+      _updateState(() => _isUploadingAvatar = false);
     }
     if (!mounted || updated == null) {
       return;

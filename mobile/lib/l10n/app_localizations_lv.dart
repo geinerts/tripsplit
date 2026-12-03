@@ -1448,6 +1448,9 @@ class AppLocalizationsLv extends AppLocalizations {
   String get profileChangePhoto => 'Mainīt profila attēlu';
 
   @override
+  String get profileUploadingPhoto => 'Augšupielādē attēlu…';
+
+  @override
   String get profileAppearance => 'Izskats';
 
   @override

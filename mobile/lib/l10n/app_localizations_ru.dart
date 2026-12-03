@@ -1455,6 +1455,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get profileChangePhoto => 'Изменить фото профиля';
 
   @override
+  String get profileUploadingPhoto => 'Загружаем фото…';
+
+  @override
   String get profileAppearance => 'Оформление';
 
   @override

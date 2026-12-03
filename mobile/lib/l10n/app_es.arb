@@ -549,6 +549,7 @@
   "profileEmailVerificationSent": "Correo de verificación enviado. Revisa tu bandeja de entrada.",
   "profileAccountSectionTitle": "CUENTA",
   "profileChangePhoto": "Cambiar foto de perfil",
+  "profileUploadingPhoto": "Subiendo la foto…",
   "profileAppearance": "Apariencia",
   "profileLanguage": "Idioma",
   "profileAppBanners": "Banners en la aplicación",

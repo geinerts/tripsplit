@@ -695,6 +695,10 @@
   "profileEmailVerificationSent": "Verification email sent. Check your inbox.",
   "profileAccountSectionTitle": "ACCOUNT",
   "profileChangePhoto": "Change profile photo",
+  "profileUploadingPhoto": "Uploading photo…",
+  "@profileUploadingPhoto": {
+    "description": "Screen reader label on the profile photo while a new photo is uploading."
+  },
   "profileAppearance": "Appearance",
   "profileLanguage": "Language",
   "profileAppBanners": "In-app banners",

@@ -1441,6 +1441,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get profileChangePhoto => 'Skift profilbillede';
 
   @override
+  String get profileUploadingPhoto => 'Uploader billede…';
+
+  @override
   String get profileAppearance => 'Udseende';
 
   @override

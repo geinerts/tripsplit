@@ -577,6 +577,7 @@
   "profileEmailVerificationSent": "Лист для підтвердження надіслано. Перевірте вхідні.",
   "profileAccountSectionTitle": "ОБЛІКОВИЙ ЗАПИС",
   "profileChangePhoto": "Змінити фото профілю",
+  "profileUploadingPhoto": "Завантаження фото…",
   "profileAppearance": "Зовнішній вигляд",
   "profileLanguage": "Мова",
   "profileAppBanners": "Банери в додатку",

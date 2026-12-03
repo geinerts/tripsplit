@@ -2643,6 +2643,12 @@ abstract class AppLocalizations {
   /// **'Change profile photo'**
   String get profileChangePhoto;
 
+  /// Screen reader label on the profile photo while a new photo is uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading photo…'**
+  String get profileUploadingPhoto;
+
   /// No description provided for @profileAppearance.
   ///
   /// In en, this message translates to:

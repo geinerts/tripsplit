@@ -1441,6 +1441,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileChangePhoto => 'Profilfoto ändern';
 
   @override
+  String get profileUploadingPhoto => 'Foto wird hochgeladen…';
+
+  @override
   String get profileAppearance => 'Darstellung';
 
   @override

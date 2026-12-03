@@ -1455,6 +1455,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get profileChangePhoto => 'Змінити фото профілю';
 
   @override
+  String get profileUploadingPhoto => 'Завантаження фото…';
+
+  @override
   String get profileAppearance => 'Зовнішній вигляд';
 
   @override
