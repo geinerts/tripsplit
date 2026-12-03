@@ -27,6 +27,8 @@ With an empty `q`, the search lists the newest accounts first.
 and `premium_for_everyone` (bool) for the whole response. Optional query parameters:
 `sort` (`newest` default, `oldest`, `last_active`, `trips`), `platform` (`ios`, `android`),
 `sign_in` (`email`, `apple`, `google`), `premium=1`, `unverified=1` (email set but not verified).
+`sign_in=email` uses the same rule as the `email` entry in `sign_in_methods`, so the filter
+and the badge always agree: a placeholder hash from an Apple/Google sign-up does not match.
 `q` matches nickname or email; `%` and `_` are literal. Guests are never listed.
 
 `admin_panel_user_detail` also returns `sessions` (active app sessions: `id`,
