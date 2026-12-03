@@ -9,6 +9,42 @@ previous text for entries that have a recorded review.
 The full 2 November 2026 pass covers all 14 translation languages and the
 English source catalog. See [the audit results](full-audit-2026-11-02.md).
 The 127 entries reviewed in earlier partial passes retain their history.
+The 2 December 2026 pass reviewed Russian and every message added after
+2 November; see [its report](new-strings-review-2026-12-02.md).
+
+## Tools for a review of new strings
+
+Run from the repository root. None of them call a service unless asked.
+
+- `mobile/tool/check_localization_structure.py`: missing keys, placeholders, ICU
+  syntax, required plural categories, values identical to English, labels over
+  1.6× English, glossary breaks. `--locales`, `--keys-file`, `--json`,
+  `--markdown`. Exits 1 on errors; warnings are prompts, not defects.
+- `glossary.json` (this folder): the Splyto terms with the preferred and accepted
+  form per language. The structural check reads it, and the DeepL tool sends it.
+  DeepL Free allows only one glossary per account, so the tool creates a single
+  multilingual (v3) glossary and caches its id in the ignored output folder.
+- `mobile/tool/deepl_localization_review.py --keys-file <file> --glossary
+  --name <run>`: forward candidates for a chosen set of keys.
+- `mobile/tool/backtranslate_localization_review.py --current --keys-file <file>
+  --name <run> [--engine google]`: back-translation of the current wording
+  (plural and select messages are skipped). `--engine google` uses Google Cloud
+  Translation (Basic v2) through `google_translate_client.py`; the API key is read
+  from the ignored `.env.google-translate.local` (`GOOGLE_TRANSLATE_API_KEY=...`)
+  in this checkout or the main checkout, sent only in a request header and never
+  printed. The key should be restricted to the Cloud Translation API.
+  `--max-characters` caps one run (250,000 by default).
+- `mobile/tool/backtranslate_plural_forms.py [--keys-file <file>] [--locales ...]
+  [--translate]`: renders each ICU plural form with a sample number for its
+  category and back-translates it with Google, for a read of meaning and number
+  agreement.
+- `mobile/tool/triage_localization_review.py`: combines forward, back-translation
+  and structural warnings into rows that need a contextual look.
+- `mobile/tool/apply_localization_review.py <plan.json> [--write]`: applies one
+  decision file (see its docstring), rewrites only the changed ARB values, writes
+  one ledger record per row in scope with only the checks that actually ran,
+  keeps the earlier record under `previous_reviews`, and adds `@key`
+  descriptions. Dry run by default.
 
 `ai_reviewed` records individual contextual AI review; `automated_reviewed`
 records full-catalog engine comparison and technical validation, not individual

@@ -12,7 +12,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get homeFirstTrip => 'Ваша перша подорож';
 
   @override
-  String get homeYourShareAllTrips => 'Твоя частка в усіх подорожах';
+  String get homeYourShareAllTrips => 'Ваша частка в усіх подорожах';
 
   @override
   String get homeAllTime => 'За весь час';
@@ -884,7 +884,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String notificationHeadlineSentYou(String name, String amount) {
-    return '$name надсилає тобі $amount';
+    return '$name надсилає вам $amount';
   }
 
   @override
@@ -894,12 +894,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String notificationHeadlineFriendAccepted(String name) {
-    return '$name тепер твій друг';
+    return '$name тепер ваш друг';
   }
 
   @override
   String notificationHeadlineMentioned(String name) {
-    return '$name згадує тебе';
+    return '$name згадує вас';
   }
 
   @override
@@ -909,7 +909,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String notificationHeadlineInvited(String trip) {
-    return 'Запрошення до $trip';
+    return 'Запрошення до подорожі $trip';
   }
 
   @override
@@ -994,12 +994,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String notificationCommentMentionBody(Object name, Object note) {
-    return '$name згадав вас у коментарі до «$note».';
+    return '$name згадує вас у коментарі до «$note».';
   }
 
   @override
   String notificationCommentMentionBodyGeneric(Object name) {
-    return '$name згадав вас у коментарі.';
+    return '$name згадує вас у коментарі.';
   }
 
   @override
@@ -1097,23 +1097,23 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get notificationTripStartsTomorrowBodyGeneric => 'Твоя подорож починається завтра.';
+  String get notificationTripStartsTomorrowBodyGeneric => 'Ваша подорож починається завтра.';
 
   @override
   String get notificationQuickSplitAddedTitle => 'Швидкий поділ';
 
   @override
   String notificationQuickSplitAddedBodyWithNote(String name, String note) {
-    return '$name додає тебе до швидкого поділу: $note';
+    return '$name додає вас до швидкого поділу: $note';
   }
 
   @override
   String notificationQuickSplitAddedBodyWithAmount(String name, String amount) {
-    return '$name додає тебе до швидкого поділу на $amount';
+    return '$name додає вас до швидкого поділу на $amount';
   }
 
   @override
-  String get notificationQuickSplitAddedBodyGeneric => 'Тебе додано до швидкого поділу.';
+  String get notificationQuickSplitAddedBodyGeneric => 'Вас додано до швидкого поділу.';
 
   @override
   String get notificationSettlementSentTitle => 'Переказ позначено як надісланий';
@@ -1255,7 +1255,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Оберіть принаймні одного учасника.';
 
   @override
-  String get pickMembersGenerateTurn => 'Обери учасників і визнач наступну людину жеребкуванням.';
+  String get pickMembersGenerateTurn => 'Оберіть учасників і визначте наступну людину жеребкуванням.';
 
   @override
   String pickedCycleCompleted(Object name) {
@@ -1623,10 +1623,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get summarySettledUp => 'Розраховано';
 
   @override
-  String get summaryYouAreOwed => 'Тобі винні';
+  String get summaryYouAreOwed => 'Вам винні';
 
   @override
-  String get summaryYouOwe => 'Твій борг';
+  String get summaryYouOwe => 'Ваш борг';
 
   @override
   String get syncAction => 'Синхронізація';
@@ -1811,7 +1811,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get youLabel => 'Ви';
 
   @override
-  String get youSettledForExpense => 'Ти вже розрахувався за свою частку цієї витрати.';
+  String get youSettledForExpense => 'Ви вже розрахувалися за свою частку цієї витрати.';
 
   @override
   String youShouldPay(Object amount) {
@@ -1836,7 +1836,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quickSplitsTitle => 'Швидкі поділи';
 
   @override
-  String get homeYourQuickSplits => 'Твої швидкі поділи';
+  String get homeYourQuickSplits => 'Ваші швидкі поділи';
 
   @override
   String get quickSplitLabel => 'Швидкий поділ';
@@ -1866,7 +1866,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quickSplitFriendsFailed => 'Не вдалося завантажити друзів. Ім\'я можна додати.';
 
   @override
-  String get quickSplitNeedTwoPeople => 'Додай ще хоча б одну людину.';
+  String get quickSplitNeedTwoPeople => 'Додайте ще хоча б одну людину.';
 
   @override
   String get quickSplitShareResult => 'Поділитися результатом';
@@ -1917,7 +1917,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String quickSplitYourPart(String amount) {
-    return 'твоя частка $amount';
+    return 'ваша частка $amount';
   }
 
   @override
@@ -1930,7 +1930,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quickSplitAddToTripOnlyPayer => 'Додати до подорожі може лише той, хто платив.';
 
   @override
-  String get quickSplitNoActiveTrip => 'У тебе немає активної подорожі.';
+  String get quickSplitNoActiveTrip => 'У вас немає активної подорожі.';
 
   @override
   String get quickSplitStillListed => 'Додано до подорожі, але досі є у швидких поділах.';
@@ -1945,7 +1945,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quickSplitDeleted => 'Швидкий поділ видалено';
 
   @override
-  String get quickSplitsEmpty => 'Тут з\'являться швидкі поділи, у яких ти є.';
+  String get quickSplitsEmpty => 'Тут з\'являться швидкі поділи, у яких ви берете участь.';
 
   @override
   String get quickSplitsLoadFailed => 'Не вдалося завантажити швидкі поділи.';
@@ -2444,7 +2444,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get imageCropChanged => 'Це фото тим часом змінилося. Закрийте цей екран і відкрийте його знову.';
 
   @override
-  String get copyAction => 'Зареєструватися';
+  String get copyAction => 'Копіювати';
 
   @override
   String get currencyNameEur => 'Євро';
@@ -3834,7 +3834,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String paymentCancelRecordText(Object arg1, Object arg2) {
-    return 'Скасувати запис твого платежу на суму $arg1 для $arg2?';
+    return 'Скасувати запис вашого платежу на суму $arg1 для $arg2?';
   }
 
   @override
@@ -3908,7 +3908,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String paymentRequestMarkPaidConfirmText(Object arg1, Object arg2) {
-    return 'Підтверджуй лише після того, як сплатиш суму $arg1 користувачу $arg2 поза межами Splyto.';
+    return 'Підтверджуйте лише після того, як сплатите суму $arg1 користувачу $arg2 поза межами Splyto.';
   }
 
   @override
@@ -4108,16 +4108,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get workspacePersonalTotal => 'Загальна сума витрат';
 
   @override
-  String get workspaceBalanceEven => 'Твій баланс вирівняно';
+  String get workspaceBalanceEven => 'Ваш баланс вирівняно';
 
   @override
   String workspaceBalanceOwe(String amount) {
-    return 'Ти винен $amount';
+    return 'Ви винні $amount';
   }
 
   @override
   String workspaceBalanceReceive(String amount) {
-    return 'Тобі повернуть $amount';
+    return 'Вам повернуть $amount';
   }
 
   @override
@@ -4311,7 +4311,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get analyticsByTrip => 'За поїздкою';
 
   @override
-  String get analyticsYourSpending => 'Твої витрати';
+  String get analyticsYourSpending => 'Ваші витрати';
 
   @override
   String get analyticsActiveArchived => 'Активні та архівні поїздки';
@@ -4329,10 +4329,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get analyticsYouPaid => 'Ви платите';
 
   @override
-  String get analyticsYouGetBack => 'Тобі повернуть';
+  String get analyticsYouGetBack => 'Вам повернуть';
 
   @override
-  String get analyticsYouOwe => 'Твій борг';
+  String get analyticsYouOwe => 'Ваш борг';
 
   @override
   String get analyticsPaidForOthers => 'Ви заплатили за інших';
@@ -4509,7 +4509,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get expenseAdjustmentsHint => 'Додайте або відніміть для кожної людини. Решта ділиться порівну.';
 
   @override
-  String get expenseAdjustmentsMustFit => 'Коригування не можуть перевищувати загальну суму, і ніхто не може винити менше за нуль.';
+  String get expenseAdjustmentsMustFit => 'Коригування не можуть перевищувати загальну суму, і ніхто не може бути винен менше за нуль.';
 
   @override
   String get expenseItemsLabel => 'Позиції';
@@ -4724,22 +4724,22 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settleAddedAllMyExpenses => 'Усі мої витрати додано';
 
   @override
-  String get settleToYou => 'Тобі';
+  String get settleToYou => 'Вам';
 
   @override
-  String get settleYouPaySection => 'Ти платиш';
+  String get settleYouPaySection => 'Ви платите';
 
   @override
   String get settleBetweenOthers => 'Між іншими';
 
   @override
-  String get settlePaysYou => 'платить тобі';
+  String get settlePaysYou => 'платить вам';
 
   @override
-  String get settleYouPayRow => 'ти платиш';
+  String get settleYouPayRow => 'ви платите';
 
   @override
-  String get settleRequestShort => 'Запросити';
+  String get settleRequestShort => 'Запит';
 
   @override
   String get settleRecordShort => 'Оплачено';
@@ -4823,7 +4823,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get expenseTypeCustom => 'Свій тип…';
 
   @override
-  String get expenseTypeCustomHint => 'Твій тип';
+  String get expenseTypeCustomHint => 'Ваш тип';
 
   @override
   String get expenseTypeHotel => 'Готель';
@@ -5078,7 +5078,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get liveShareTitle => 'Поділитися моїм місцезнаходженням';
 
   @override
-  String get liveShareShort => 'Учасники подорожі бачать, де ти. Зупинити можна будь-коли.';
+  String get liveShareShort => 'Учасники подорожі бачать, де ви. Зупинити можна будь-коли.';
 
   @override
   String liveVisibleTo(int count, String trip) {
@@ -5098,7 +5098,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String liveSharingUntil(String time) {
-    return 'Ділишся до $time, потім усе зупиниться саме.';
+    return 'Ви ділитеся до $time, потім усе зупиниться саме.';
   }
 
   @override
@@ -5111,7 +5111,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get liveNotification => 'Ваше місцезнаходження передається учасникам вашої подорожі. Відкрийте Splyto, щоб припинити передачу даних.';
 
   @override
-  String get livePermissionError => 'Дозволь доступ до геолокації в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням.';
+  String get livePermissionError => 'Дозвольте доступ до геолокації в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням.';
 
   @override
   String get liveStartError => 'Не вдалося розпочати обмін даними. Перевірте доступ до даних про місцезнаходження, підключення до Інтернету, а також дату та час на вашому телефоні.';
@@ -5147,7 +5147,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get liveAccuracy => 'Точність';
 
   @override
-  String get liveUntil => 'Поділитися до';
+  String get liveUntil => 'Ви ділитеся до';
 
   @override
   String get liveOtherSession => 'Процес розпочато в іншому сеансі. Ви можете зупинити його тут.';
@@ -5288,7 +5288,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get accountDeleteTitle => 'Видалити обліковий запис';
 
   @override
-  String get accountDeleteIntro => 'Підтвердь видалення через електронну пошту. Після підтвердження його неможливо скасувати.';
+  String get accountDeleteIntro => 'Підтвердьте видалення через електронну пошту. Після підтвердження його неможливо скасувати.';
 
   @override
   String get accountDeleteConsequences => 'Видалення є остаточним. Ваш профіль анонімізується, а доступ до облікового запису скасовується. Записи про спільні поїздки та витрати зберігаються для інших учасників.';
@@ -5309,10 +5309,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get accountDeleteReasonComplicated => 'Щоб щось зробити, потрібно докласти занадто багато зусиль';
 
   @override
-  String get accountDeleteReasonTechnical => 'Я зіткнувся з помилками або технічними проблемами';
+  String get accountDeleteReasonTechnical => 'Виникають помилки або технічні проблеми';
 
   @override
-  String get accountDeleteReasonPrivacy => 'Я волів би видалити дані свого облікового запису';
+  String get accountDeleteReasonPrivacy => 'Хочу видалити дані свого облікового запису';
 
   @override
   String get accountDeleteReasonOther => 'Хочу видалити обліковий запис з іншої причини';
@@ -5332,7 +5332,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get accountDeleteSentHint => 'Твій обліковий запис залишається активним, доки ти не підтвердиш видалення.';
+  String get accountDeleteSentHint => 'Ваш обліковий запис залишається активним, доки ви не підтвердите видалення.';
 
   @override
   String get accountDeleteSending => 'Надсилання електронного листа з підтвердженням';
@@ -5741,25 +5741,25 @@ class AppLocalizationsUk extends AppLocalizations {
   String get expenseItemsAddFirst => 'Спершу додайте позиції, потім виберіть, хто що брав.';
 
   @override
-  String get quickSplitFromAction => 'З Quick split';
+  String get quickSplitFromAction => 'Зі швидкого поділу';
 
   @override
-  String get quickSplitFromTitle => 'Додати Quick split';
+  String get quickSplitFromTitle => 'Додати швидкий поділ';
 
   @override
-  String get quickSplitNoneLoaded => 'Не вдалося завантажити ваші швидкі розподіли. Спробуйте ще раз.';
+  String get quickSplitNoneLoaded => 'Не вдалося завантажити ваші швидкі поділи. Спробуйте ще раз.';
 
   @override
   String get quickSplitUnfitOnlyYou => 'У ньому лише ви';
 
   @override
   String quickSplitUnfitNoAccount(String name) {
-    return 'У $name немає облікового запису SPLYTO';
+    return 'У користувача $name немає облікового запису SPLYTO';
   }
 
   @override
   String quickSplitUnfitNotInTrip(String name) {
-    return '$name немає в цій поїздці';
+    return '$name не бере участі в цій поїздці';
   }
 
   @override
@@ -5767,10 +5767,10 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$name і ще $count немає в цій поїздці',
-      many: '$name і ще $count немає в цій поїздці',
-      few: '$name і ще $count немає в цій поїздці',
-      one: '$name і ще $count немає в цій поїздці',
+      other: '$name і ще $count не беруть участі в цій поїздці',
+      many: '$name і ще $count не беруть участі в цій поїздці',
+      few: '$name і ще $count не беруть участі в цій поїздці',
+      one: '$name і ще $count не беруть участі в цій поїздці',
     );
     return '$_temp0';
   }
@@ -5779,7 +5779,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get quickSplitUnfitOther => 'Не можна додати до цієї поїздки';
 
   @override
-  String get expenseSplitAmountFirst => 'Спершу введіть суму або виберіть «За позиціями».';
+  String get expenseSplitAmountFirst => 'Спершу введіть суму або виберіть «Позиції».';
 
   @override
   String get tripExportPdfAfterFinish => 'Експорт у PDF доступний після завершення подорожі.';
@@ -5854,19 +5854,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String activityEventTripGuestAdded(String name) {
-    return 'додав(ла) $name (без застосунку)';
+    return 'додав(-ла) $name (без застосунку)';
   }
 
   @override
-  String get activityEventTripGuestAddedNoName => 'додав(ла) людину без застосунку';
+  String get activityEventTripGuestAddedNoName => 'додав(-ла) людину без застосунку';
 
   @override
   String activityEventTripGuestRenamed(String previous, String name) {
-    return 'перейменував(ла) $previous на $name';
+    return 'перейменував(-ла) $previous на $name';
   }
 
   @override
-  String get activityEventTripGuestRenamedNoName => 'перейменував(ла) людину без застосунку';
+  String get activityEventTripGuestRenamedNoName => 'перейменував(-ла) людину без застосунку';
 
   @override
   String activityChangedParts(String parts) {

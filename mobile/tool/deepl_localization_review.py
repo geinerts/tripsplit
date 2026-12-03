@@ -20,6 +20,12 @@ from build_localization_review import CATALOGS, NAMES, ROOT, cell, flags
 OUTPUT = ROOT / 'output/localization-review/deepl'
 TARGETS = {code: code.upper() for code in NAMES if code != 'en'}
 TARGETS['pt'] = 'PT-PT'
+# Address form of each catalog (owner decision, 3 December 2026: informal in
+# de, pt and cs; formal in fr, ru and uk). DeepL has no formality option for
+# cs and uk, so those use its default.
+FORMALITY = {'de': 'prefer_less', 'es': 'prefer_less', 'it': 'prefer_less',
+             'pl': 'prefer_less', 'nl': 'prefer_less', 'pt': 'prefer_less',
+             'fr': 'prefer_more', 'ru': 'prefer_more'}
 KEYS = [
     'paymentShareDetailsConsent', 'confirmReceivedAction', 'summaryYouOwe',
     'workspacePaymentSToMarkAsSentToConfirmAsReceived', 'analyticsYouGetBack',
@@ -40,6 +46,12 @@ CONTEXT = (
     'voice and preserve the exact scope of every permission and negation.'
 )
 ARGUMENT = re.compile(r'\{\w+\}')
+GLOSSARY = ROOT / 'docs/mobile/localization-review/glossary.json'
+# English source forms sent as DeepL glossary entries for each glossary term.
+GLOSSARY_SOURCES = {'trip': ['trip'], 'expense': ['expense'],
+                    'settle': ['settlement'], 'balance': ['balance'],
+                    'quick_split': ['Quick split', 'quick split'],
+                    'receipt': ['receipt'], 'personal_expense': ['personal expense']}
 
 
 def xml_source(source):
@@ -84,22 +96,71 @@ class Client:
         self.base = ('https://api-free.deepl.com' if self.key.endswith(':fx')
                      else 'https://api.deepl.com')
 
-    def request(self, path, payload=None):
+    def request(self, path, payload=None, method=None):
         data = None if payload is None else json.dumps(payload).encode()
         if data is not None and len(data) > 128 * 1024:
             raise ValueError('Request exceeds DeepL payload limit.')
         headers = {'Authorization': 'DeepL-Auth-Key ' + self.key}
         if data is not None:
             headers['Content-Type'] = 'application/json'
-        request = urllib.request.Request(self.base + path, data=data, headers=headers)
+        request = urllib.request.Request(self.base + path, data=data, headers=headers,
+                                         method=method)
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
-                return json.load(response)
+                body = response.read()
+                return json.loads(body) if body else {}
         except urllib.error.HTTPError as error:
             # Never print response bodies, headers or request objects.
             raise RuntimeError(f'DeepL HTTP {error.code}; request not retried.') from None
         except (urllib.error.URLError, TimeoutError, OSError):
             raise RuntimeError('DeepL connection failed; request not retried.') from None
+
+
+def glossary_entries(locale):
+    terms = json.loads(GLOSSARY.read_text())['terms']
+    entries = {}
+    for term in terms:
+        target = term['preferred'].get(locale, '')
+        # Entries with alternatives ("a / b") stay out of the engine glossary.
+        if not target or '/' in target:
+            continue
+        for english in GLOSSARY_SOURCES.get(term['id'], []):
+            value = target[:1].upper() + target[1:] if english[:1].isupper() else target
+            entries[english] = value
+    return entries
+
+
+def glossary_id(client, locales, cache_path):
+    """Create (once) one multilingual DeepL glossary for all locales.
+
+    DeepL Free allows a single glossary, so every language pair goes into one
+    v3 glossary. It is reused while its entries are unchanged; an outdated
+    Splyto glossary is deleted first.
+    """
+    dictionaries = []
+    for locale in sorted(locales):
+        entries = glossary_entries(locale)
+        dictionaries.append({'source_lang': 'en',
+                             'target_lang': TARGETS[locale].split('-')[0].lower(),
+                             'entries': '\n'.join(f'{k}\t{v}' for k, v in sorted(entries.items())),
+                             'entries_format': 'tsv'})
+    digest = hashlib.sha256(json.dumps(dictionaries, ensure_ascii=False).encode()).hexdigest()[:16]
+    known = json.loads(cache_path.read_text()) if cache_path.exists() else {}
+    if known.get('digest') == digest:
+        return known['id']
+    for glossary in client.request('/v3/glossaries').get('glossaries', []):
+        if glossary['name'].startswith('splyto-'):
+            client.request('/v3/glossaries/' + glossary['glossary_id'], method='DELETE')
+    created = client.request('/v3/glossaries', {'name': f'splyto-{digest}',
+                                                'dictionaries': dictionaries})
+    save_json(cache_path, {'id': created['glossary_id'], 'digest': digest})
+    return created['glossary_id']
+
+
+def glossary_digest(locale):
+    entries = glossary_entries(locale)
+    tsv = '\n'.join(f'{k}\t{v}' for k, v in sorted(entries.items()))
+    return hashlib.sha256(tsv.encode()).hexdigest()[:16]
 
 
 def save_json(path, data):
@@ -113,11 +174,19 @@ def main():
     parser.add_argument('--translate', action='store_true')
     parser.add_argument('--locales', nargs='+', choices=list(TARGETS), default=list(TARGETS))
     parser.add_argument('--keys', nargs='+', default=KEYS)
+    parser.add_argument('--keys-file', type=Path,
+                        help='JSON list of keys; ICU plural/select keys are listed, not sent.')
+    parser.add_argument('--glossary', action='store_true',
+                        help='Use the Splyto term glossary (docs/mobile/localization-review/glossary.json).')
+    parser.add_argument('--name', default='comparison',
+                        help='Base name of the comparison JSON written under output/.')
     parser.add_argument('--all', action='store_true', help='Compare every simple message; list ICU messages for separate review.')
     parser.add_argument('--max-characters', type=int, default=30000,
                         help='Conservative per-run cap including XML markup.')
     args = parser.parse_args()
     source = json.loads((CATALOGS / 'app_en.arb').read_text())
+    if args.keys_file:
+        args.keys = json.loads(args.keys_file.read_text())
     keys = ([k for k in source if not k.startswith('@')] if args.all
             else list(dict.fromkeys(args.keys)))
     if any(k.startswith('@') or k not in source for k in keys):
@@ -128,13 +197,13 @@ def main():
         try:
             texts[key] = xml_source(source[key])
         except ValueError:
-            if not args.all:
+            if not (args.all or args.keys_file):
                 raise
             skipped.append(key)
     keys = list(texts)
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    if args.all:
-        save_json(OUTPUT / 'icu-review-keys.json', skipped)
+    if args.all or args.keys_file:
+        save_json(OUTPUT / f'{args.name}-icu-keys.json', skipped)
     cache_dir = OUTPUT / 'cache'
     cache_dir.mkdir(exist_ok=True)
     jobs = []
@@ -143,9 +212,12 @@ def main():
         catalog = json.loads((CATALOGS / f'app_{locale}.arb').read_text())
         pending = {}
         for key in keys:
-            fingerprint = hashlib.sha256(json.dumps(
-                [texts[key], TARGETS[locale], CONTEXT, 'xml-v2'], ensure_ascii=False
-            ).encode()).hexdigest()
+            parts = [texts[key], TARGETS[locale], CONTEXT, 'xml-v2']
+            if args.glossary:
+                parts.append('glossary:' + glossary_digest(locale))
+                if locale in FORMALITY:
+                    parts.append('formality:' + FORMALITY[locale])
+            fingerprint = hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode()).hexdigest()
             path = cache_dir / (fingerprint + '.json')
             row = {'locale': locale, 'key': key, 'source': source[key],
                    'current': catalog[key], 'status': 'candidate_not_reviewed',
@@ -166,6 +238,10 @@ def main():
                       'icu_keys_for_separate_review': skipped,
                       'maximum_source_characters_including_markup': estimate}), flush=True)
     if not args.translate:
+        # Dry run: still export the candidates already in the cache.
+        for row in rows:
+            row['flags'] = flags(row['source'], row.get('candidate', ''))
+        save_json(OUTPUT / f'{args.name}.json', rows)
         return
     if estimate > args.max_characters:
         raise ValueError('Estimated request exceeds the explicit character cap.')
@@ -179,13 +255,20 @@ def main():
     supported = {v['language'] for v in client.request('/v2/languages?type=target')}
     if any(TARGETS[locale] not in supported for locale, _ in jobs):
         raise ValueError('Requested language not supported by this DeepL account.')
+    glossary = (glossary_id(client, list(TARGETS), OUTPUT / 'glossaries.json')
+                if args.glossary and jobs else None)
     for locale, batch in jobs:
-        result = client.request('/v2/translate', {
+        payload = {
             'text': [item['text'] for item in batch], 'source_lang': 'EN',
             'target_lang': TARGETS[locale], 'context': CONTEXT,
             'tag_handling': 'xml', 'tag_handling_version': 'v2',
             'ignore_tags': ['x'], 'preserve_formatting': True,
-        })
+        }
+        if glossary:
+            payload['glossary_id'] = glossary
+            if locale in FORMALITY:
+                payload['formality'] = FORMALITY[locale]
+        result = client.request('/v2/translate', payload)
         translated = result.get('translations', [])
         if len(translated) != len(batch):
             raise ValueError('Unexpected translation count; stopping.')
@@ -198,7 +281,7 @@ def main():
         print(f'{locale}: {len(batch)} unique messages cached.', flush=True)
     for row in rows:
         row['flags'] = flags(row['source'], row['candidate'])
-    save_json(OUTPUT / 'comparison.json', rows)
+    save_json(OUTPUT / f'{args.name}.json', rows)
     for locale in dict.fromkeys(args.locales):
         lines = [f'# DeepL comparison — {NAMES[locale]}', '',
                  'Candidates only. No app catalog changes or linguistic approval.', '',

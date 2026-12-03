@@ -958,6 +958,9 @@
   "youShouldPay": "You should pay {amount}",
   "youShouldReceive": "You should receive {amount}",
   "yourShare": "Your share",
+  "@yourShare": {
+    "description": "Label for the user's own share of the spending. A noun phrase, not a sentence."
+  },
   "yourTrips": "Your trips",
   "homeYourActiveTrips": "Your active trips",
   "quickSplitsTitle": "Quick splits",
@@ -2130,6 +2133,9 @@
   "settlePreviewCaption": "Preview · finalised when the trip ends",
   "settleOpenPaymentCaption": "Open a payment to view details and available actions.",
   "settleStepReady": "Ready",
+  "@settleStepReady": {
+    "description": "Step 1 of 3 in the settle-up progress bar: every member has marked themselves ready. Shown as \"1 · Ready\". Not a loan or a status of money."
+  },
   "settleStepTripEnds": "Trip ends",
   "settleStepPay": "Pay",
   "settleEstimateBadge": "estimate",
@@ -2140,6 +2146,9 @@
   "settlePaysYou": "pays you",
   "settleYouPayRow": "you pay",
   "settleRequestShort": "Request",
+  "@settleRequestShort": {
+    "description": "Short chip button on a settle-up row: ask the other member to pay you (sends a payment request). A noun or verb is fine; not \"invite\"."
+  },
   "settleRecordShort": "I paid",
   "memberHistoryPayment": "Payment",
   "memberHistoryShare": "share",
@@ -2148,6 +2157,9 @@
   "memberPaymentsSent": "Sent",
   "memberPaymentsReceived": "Received",
   "expenseReceiptChip": "Receipt",
+  "@expenseReceiptChip": {
+    "description": "Short label on a button that opens the attached receipt photo. A noun (the paper receipt), not \"received\"."
+  },
   "expenseTypeRestaurant": "Restaurant",
   "expenseTypeCafe": "Café",
   "expenseTypeBar": "Bar",
@@ -2165,6 +2177,9 @@
   "expenseTypeTitleTransport": "Type of transport",
   "expenseTypeOptional": "optional",
   "expenseTypeNoneFood": "Just food",
+  "@expenseTypeNoneFood": {
+    "description": "Option in the food type picker meaning \"food, without a more specific type\"."
+  },
   "expenseTypeNoneTransport": "Just transport",
   "expenseTypeCustom": "Custom type…",
   "expenseTypeCustomHint": "Your type",
@@ -2387,6 +2402,9 @@
   "accountDeleteSentBody": "Confirmation link sent to {email}.",
   "accountDeleteSentHint": "Your account stays active until you confirm deletion.",
   "accountDeleteSending": "Sending confirmation email",
+  "@accountDeleteSending": {
+    "description": "Screen-reader label while the confirmation email is being sent. A progress message, not a command."
+  },
   "@accountDeleteSentBody": {
     "placeholders": {
       "email": {
@@ -2556,7 +2574,13 @@
   },
   "expenseItemsAddFirst": "Add items first, then pick who had what.",
   "quickSplitFromAction": "From a quick split",
+  "@quickSplitFromAction": {
+    "description": "Chip in the add-expense dialog of a trip. Opens a list of the user's quick splits so one can be copied into this trip as an expense."
+  },
   "quickSplitFromTitle": "Add a quick split",
+  "@quickSplitFromTitle": {
+    "description": "Title of the sheet that lists the user's quick splits to add one to the current trip."
+  },
   "quickSplitNoneLoaded": "Couldn't load your quick splits. Try again.",
   "quickSplitUnfitOnlyYou": "Only you are in it",
   "quickSplitUnfitNoAccount": "{name} has no SPLYTO account",
@@ -2588,6 +2612,9 @@
     }
   },
   "expenseSplitAmountFirst": "Enter the amount first, or choose By item.",
+  "@expenseSplitAmountFirst": {
+    "description": "Error in the split dialog when no amount has been entered. The option it names is the split method labelled by expenseItemsLabel (\"Items\"); translations quote that label."
+  },
   "tripExportPdfAfterFinish": "PDF export is available after you finish the trip.",
   "yearSummarySeasonNotice": "Your previous year’s summary is available from 1 January to 31 March.",
   "expenseItemsClearAll": "Clear all items",

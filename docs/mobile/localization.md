@@ -61,8 +61,21 @@ New `.lproj` files must be added to the `InfoPlist.strings` variant group in the
 or they are not copied into the app.
 
 Russian was added on 7 November 2026 and translated by AI in one pass, with currency
-names written by hand rather than generated from CLDR. It has not gone through the review
-ledger above, and neither has any other message added since the 2 November comparison.
+names written by hand rather than generated from CLDR.
+
+On 2 December 2026 the rows that had never been reviewed were reviewed: all of
+Russian and the 397 messages added since 2 November, in every language (7,317
+rows, 260 changed). Every row received a contextual AI review and structural
+checks. The DeepL Free account's lifetime quota of 1,000,000 characters is used
+up (HTTP 456), so on 3 December the simple rows were back-translated with Google
+Cloud Translation instead, which found 4 more errors. On 3 December the owner
+chose the informal "you" for German (*du*), Czech (*ty*) and Portuguese (*tu*);
+673 rows were rewritten and back-translated. French, Russian and Ukrainian use
+the formal form (37 informal Ukrainian rows were aligned). New strings must
+follow these forms. The ledger again
+has no pending or stale rows. See
+[the December review](localization-review/new-strings-review-2026-12-02.md) for
+the risks, the native-speaker questions and the follow-ups.
 
 ## Traceable AI review
 

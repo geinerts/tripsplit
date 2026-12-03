@@ -986,7 +986,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String notificationCommentMentionBody(Object name, Object note) {
-    return '$name mainitsi sinut kommentissa kohteeseen ”$note”.';
+    return '$name mainitsi sinut kommentissa kuluun ”$note”.';
   }
 
   @override
@@ -4543,7 +4543,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String expenseItemsCheck(String items, String extra, String total) {
-    return 'Tuotteet $items + verot tai tippi $extra = $total';
+    return 'Tuotteet $items + vero tai juomaraha $extra = $total';
   }
 
   @override
@@ -5208,7 +5208,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get activityEventTripFinished => 'päätti matkan';
 
   @override
-  String get activityEventTripSettled => 'Kaikki siirrot on vahvistettu, matka on maksettu';
+  String get activityEventTripSettled => 'Kaikki siirrot on vahvistettu, matkan maksut on selvitetty';
 
   @override
   String get activityEventSettlementMarkedSent => 'merkitsi siirron lähetetyksi';
@@ -5309,7 +5309,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get accountDeleteSentHint => 'Tilisi pysyy aktiivisena, kunnes vahvistat poistamisen.';
 
   @override
-  String get accountDeleteSending => 'Vahvistussähköpostin lähettäminen';
+  String get accountDeleteSending => 'Lähetetään vahvistussähköpostia';
 
   @override
   String get friendsShowMore => 'Näytä lisää';
@@ -5342,7 +5342,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tripReportYourBalance => 'Saldosi';
 
   @override
-  String get tripReportYourSettlements => 'Sinun tilityksesi';
+  String get tripReportYourSettlements => 'Maksujen selvitys';
 
   @override
   String tripReportYouPay(Object arg1) {
@@ -5489,7 +5489,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get yearSummaryTopCategory => 'Suurin luokka';
 
   @override
-  String get yearSummaryTopCompanion => 'Eniten matkoja kanssa';
+  String get yearSummaryTopCompanion => 'Eniten yhteisiä matkoja';
 
   @override
   String get yearSummaryPartial => 'Joitakin summia puuttuu, koska valuuttakurssia ei ollut saatavilla.';
@@ -5662,16 +5662,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get workspaceChooseCategory => 'Valitse luokka';
 
   @override
-  String get workspaceExpenseFilters => 'Menojen suodattimet';
+  String get workspaceExpenseFilters => 'Kulujen suodattimet';
 
   @override
   String get workspaceClearFilters => 'Tyhjennä suodattimet';
 
   @override
-  String get workspaceFiltersLoadedHint => 'Suodattimet koskevat ladattuja menoja. Lataa lisää, jotta myös vanhemmat menot tulevat mukaan.';
+  String get workspaceFiltersLoadedHint => 'Suodattimet koskevat ladattuja kuluja. Lataa lisää, jotta myös vanhemmat kulut tulevat mukaan.';
 
   @override
-  String get workspaceFiltersNoMatchesHint => 'Muuta tai tyhjennä suodattimet nähdäksesi kaikki ladatut menot.';
+  String get workspaceFiltersNoMatchesHint => 'Muuta tai tyhjennä suodattimet nähdäksesi kaikki ladatut kulut.';
 
   @override
   String get receiptAiFillAction => 'Täytä kuitista';
@@ -5680,16 +5680,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get receiptAiReading => 'Luetaan kuittia…';
 
   @override
-  String get receiptAiFailed => 'Kuittia ei voitu lukea. Voit lisätä rivit itse.';
+  String get receiptAiFailed => 'Kuittia ei voitu lukea. Voit lisätä tuotteet itse.';
 
   @override
   String get receiptAiNotReceipt => 'Tämä kuva ei näytä kuitilta.';
 
   @override
-  String get receiptAiNoItems => 'Kuitista ei löytynyt rivejä.';
+  String get receiptAiNoItems => 'Kuitista ei löytynyt tuotteita.';
 
   @override
-  String get receiptAiTotalsMismatch => 'Summat eivät täsmää, tarkista rivit.';
+  String get receiptAiTotalsMismatch => 'Summat eivät täsmää, tarkista tuotteet.';
 
   @override
   String get receiptAiCheckItems => 'Joitakin rivejä oli vaikea lukea, tarkista ne.';
@@ -5698,19 +5698,19 @@ class AppLocalizationsFi extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Luetaanko kuitti tekoälyllä?';
 
   @override
-  String get receiptAiNoticeBody => 'Kuitin kuva lähetetään OpenAI:lle rivien lukemista varten. Vain kuva lähetetään, ei nimeäsi, sähköpostiasi tai matkaasi. Tarkistat kaiken ennen tallentamista. Lisää tietosuojakäytännössä.';
+  String get receiptAiNoticeBody => 'Kuitin kuva lähetetään OpenAI:lle tuotteiden lukemista varten. Vain kuva lähetetään, ei nimeäsi, sähköpostiasi tai matkaasi. Tarkistat kaiken ennen tallentamista. Lisää tietosuojakäytännössä.';
 
   @override
   String get receiptAiNoticeContinue => 'Jatka';
 
   @override
-  String get expenseItemsAddFirst => 'Lisää ensin rivit ja valitse sitten, kuka otti mitäkin.';
+  String get expenseItemsAddFirst => 'Lisää ensin tuotteet ja valitse sitten, kuka otti mitäkin.';
 
   @override
-  String get quickSplitFromAction => 'Quick splitistä';
+  String get quickSplitFromAction => 'Pikajaosta';
 
   @override
-  String get quickSplitFromTitle => 'Lisää Quick split';
+  String get quickSplitFromTitle => 'Lisää pikajako';
 
   @override
   String get quickSplitNoneLoaded => 'Pikajakoja ei voitu ladata. Yritä uudelleen.';
@@ -5743,7 +5743,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get quickSplitUnfitOther => 'Ei voi lisätä tälle matkalle';
 
   @override
-  String get expenseSplitAmountFirst => 'Syötä ensin summa tai valitse Riveittäin.';
+  String get expenseSplitAmountFirst => 'Syötä ensin summa tai valitse ”Tuotteet”.';
 
   @override
   String get tripExportPdfAfterFinish => 'PDF-vienti on käytettävissä, kun olet päättänyt matkan.';
@@ -5752,7 +5752,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get yearSummarySeasonNotice => 'Edellisen vuoden yhteenveto on saatavilla 1. tammikuuta–31. maaliskuuta.';
 
   @override
-  String get expenseItemsClearAll => 'Poista kaikki rivit';
+  String get expenseItemsClearAll => 'Poista kaikki tuotteet';
 
   @override
   String get receiptRetakePhoto => 'Ota uudelleen';

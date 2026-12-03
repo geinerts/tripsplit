@@ -30,9 +30,9 @@ class AppLocalizationsLv extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count braucieni',
-      one: '$count brauciens',
-      zero: '$count braucienu',
+      other: '$count ceļojumi',
+      one: '$count ceļojums',
+      zero: '$count ceļojumu',
     );
     return '$_temp0';
   }
@@ -905,7 +905,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String notificationHeadlineInvited(String trip) {
-    return 'Ielūgums uz $trip';
+    return 'Ielūgums uz ceļojumu $trip';
   }
 
   @override
@@ -1853,7 +1853,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get quickSplitAddPersonTitle => 'Pievienot cilvēku';
 
   @override
-  String get quickSplitNameHint => 'Vārds (app nav vajadzīga)';
+  String get quickSplitNameHint => 'Vārds (lietotne nav vajadzīga)';
 
   @override
   String get quickSplitFriendsFailed => 'Neizdevās ielādēt draugus. Vārdu vari pievienot.';
@@ -2906,7 +2906,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get shellFailedToOpenTrip => 'Neizdevās atvērt ceļojumu.';
 
   @override
-  String get pushExpenseNotFound => 'Šī izdevuma tripā vairs nav.';
+  String get pushExpenseNotFound => 'Šī izdevuma ceļojumā vairs nav.';
 
   @override
   String get shellYesterday => 'Vakar';
@@ -4039,7 +4039,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get quickStartInviteBody => 'Uzaicini draugus kopīgā ceļojumā vai sāc personīgo ceļojumu patstāvīgi.';
 
   @override
-  String get quickStartExpenseTitle => 'Tēriņi dažādās valūtās';
+  String get quickStartExpenseTitle => 'Izdevumi dažādās valūtās';
 
   @override
   String get quickStartExpenseBody => 'Norādi, kurš maksāja un kā dalīt. Citas valūtas tiek konvertētas pēc pirkuma dienas kursa, pat ja pievieno vēlāk.';
@@ -4054,7 +4054,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get quickStartAnalyticsTitle => 'Budžets un tēriņi';
 
   @override
-  String get quickStartAnalyticsBody => 'Iestati budžetu sev vai grupai un redzi tēriņus pa kategorijām, ceļojumiem un dienām.';
+  String get quickStartAnalyticsBody => 'Iestati budžetu ceļojumam vai grupai un redzi tēriņus pa kategorijām, ceļojumiem un dienām.';
 
   @override
   String get quickStartMapTitle => 'Saglabā savas vietas';
@@ -5066,16 +5066,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get liveShareTitle => 'Kopīgot manu lokāciju';
 
   @override
-  String get liveShareShort => 'Tripa dalībnieki redz, kur tu esi. Vari apturēt jebkurā brīdī.';
+  String get liveShareShort => 'Ceļojuma dalībnieki redz, kur tu esi. Vari apturēt jebkurā brīdī.';
 
   @override
   String liveVisibleTo(int count, String trip) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Redz $count dalībnieki tripā $trip',
-      one: 'Redz $count dalībnieks tripā $trip',
-      zero: 'Redz $count dalībnieki tripā $trip',
+      other: 'Redz $count dalībnieki ceļojumā $trip',
+      one: 'Redz $count dalībnieks ceļojumā $trip',
+      zero: 'Redz $count dalībnieku ceļojumā $trip',
     );
     return '$_temp0';
   }
@@ -5085,7 +5085,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String liveSharingUntil(String time) {
-    return 'Kopīgo līdz $time, tad apstāsies pats.';
+    return 'Kopīgošana līdz $time, tad tā beigsies automātiski.';
   }
 
   @override
@@ -5449,7 +5449,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String tripReportEmailGreeting(Object arg1) {
-    return 'Sveiks, $arg1!';
+    return 'Sveiki, $arg1!';
   }
 
   @override
@@ -5532,9 +5532,9 @@ class AppLocalizationsLv extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'braucieni',
-      one: 'brauciens',
-      zero: 'braucienu',
+      other: 'ceļojumi',
+      one: 'ceļojums',
+      zero: 'ceļojumu',
     );
     return '$_temp0';
   }
@@ -5600,7 +5600,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get profilePushCommentsTitle => 'Komentāri un pieminējumi';
 
   @override
-  String get profilePushCommentsSubtitle => 'Jauni komentāri pie taviem tēriņiem un tavi pieminējumi';
+  String get profilePushCommentsSubtitle => 'Jauni komentāri pie taviem izdevumiem un tavi pieminējumi';
 
   @override
   String get profilePushTripInvitesTitle => 'Ceļojumu ielūgumi un dalībnieki';
@@ -5697,7 +5697,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get receiptAiReading => 'Lasa čeku…';
 
   @override
-  String get receiptAiFailed => 'Neizdevās nolasīt čeku. Pozīcijas vari ievadīt pats.';
+  String get receiptAiFailed => 'Neizdevās nolasīt čeku. Pozīcijas vari ievadīt ar roku.';
 
   @override
   String get receiptAiNotReceipt => 'Šis foto neizskatās pēc čeka.';
@@ -5715,7 +5715,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Nolasīt čeku ar AI?';
 
   @override
-  String get receiptAiNoticeBody => 'Čeka foto tiek nosūtīts OpenAI, lai nolasītu pozīcijas. Tiek sūtīts tikai foto, ne tavs vārds, e-pasts vai ceļojums. Pirms saglabāšanas visu pārbaudi pats. Vairāk privātuma politikā.';
+  String get receiptAiNoticeBody => 'Čeka foto tiek nosūtīts OpenAI, lai nolasītu pozīcijas. Tiek sūtīts tikai foto, ne tavs vārds, e-pasts vai ceļojums. Pirms saglabāšanas tu visu pārbaudi. Vairāk privātuma politikā.';
 
   @override
   String get receiptAiNoticeContinue => 'Turpināt';
@@ -5724,20 +5724,20 @@ class AppLocalizationsLv extends AppLocalizations {
   String get expenseItemsAddFirst => 'Vispirms pievieno pozīcijas, tad izvēlies, kurš ko ņēma.';
 
   @override
-  String get quickSplitFromAction => 'No Quick split';
+  String get quickSplitFromAction => 'No ātrās dalīšanas';
 
   @override
-  String get quickSplitFromTitle => 'Pievienot Quick split';
+  String get quickSplitFromTitle => 'Pievienot ātro dalīšanu';
 
   @override
-  String get quickSplitNoneLoaded => 'Neizdevās ielādēt tavus quick split. Mēģini vēlreiz.';
+  String get quickSplitNoneLoaded => 'Neizdevās ielādēt tavas ātrās dalīšanas. Mēģini vēlreiz.';
 
   @override
   String get quickSplitUnfitOnlyYou => 'Tajā esi tikai tu';
 
   @override
   String quickSplitUnfitNoAccount(String name) {
-    return '$name nav SPLYTO konta';
+    return 'Lietotājam $name nav SPLYTO konta';
   }
 
   @override
@@ -5761,7 +5761,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get quickSplitUnfitOther => 'Nevar pievienot šim ceļojumam';
 
   @override
-  String get expenseSplitAmountFirst => 'Vispirms ievadi summu vai izvēlies \"Pa pozīcijām\".';
+  String get expenseSplitAmountFirst => 'Vispirms ievadi summu vai izvēlies “Pozīcijas”.';
 
   @override
   String get tripExportPdfAfterFinish => 'PDF eksportēšana būs pieejama pēc ceļojuma pabeigšanas.';
@@ -5816,14 +5816,14 @@ class AppLocalizationsLv extends AppLocalizations {
   String get analyticsNoType => 'Bez tipa';
 
   @override
-  String get memberStillToSettle => 'Vēl jānokārto';
+  String get memberStillToSettle => 'Vēl jānorēķinās';
 
   @override
   String get memberSettlePaysYou => 'Maksā tev';
 
   @override
   String memberSettlePaysName(String name) {
-    return 'Maksā $name';
+    return 'Jāmaksā: $name';
   }
 
   @override
@@ -5831,7 +5831,7 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String memberSettleReceivesFromName(String name) {
-    return 'Saņem no $name';
+    return 'Saņem no: $name';
   }
 
   @override

@@ -4543,7 +4543,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String expenseItemsCheck(String items, String extra, String total) {
-    return 'Varer $items + avgift eller tips $extra = $total';
+    return 'Varer $items + skatt eller tips $extra = $total';
   }
 
   @override
@@ -5309,7 +5309,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get accountDeleteSentHint => 'Kontoen din forblir aktiv til du bekrefter slettingen.';
 
   @override
-  String get accountDeleteSending => 'Sende bekreftelses-e-post';
+  String get accountDeleteSending => 'Sender bekreftelses-e-post';
 
   @override
   String get friendsShowMore => 'Vis flere';
@@ -5645,7 +5645,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get expenseSplitAdjustmentHint => 'Likt, med pluss eller minus per person';
 
   @override
-  String get expenseSplitItemsHint => 'Hver person betaler for sine egne poster';
+  String get expenseSplitItemsHint => 'Hver person betaler for sine egne varer';
 
   @override
   String get tripsSearchFriends => 'Søk etter venner';
@@ -5707,10 +5707,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get expenseItemsAddFirst => 'Legg til varer først, og velg så hvem som hadde hva.';
 
   @override
-  String get quickSplitFromAction => 'Fra et Quick split';
+  String get quickSplitFromAction => 'Fra en hurtigdeling';
 
   @override
-  String get quickSplitFromTitle => 'Legg til et Quick split';
+  String get quickSplitFromTitle => 'Legg til en hurtigdeling';
 
   @override
   String get quickSplitNoneLoaded => 'Kunne ikke laste inn hurtigdelingene dine. Prøv igjen.';
@@ -5743,7 +5743,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get quickSplitUnfitOther => 'Kan ikke legges til denne turen';
 
   @override
-  String get expenseSplitAmountFirst => 'Skriv inn beløpet først, eller velg Per vare.';
+  String get expenseSplitAmountFirst => 'Skriv inn beløpet først, eller velg «Varer».';
 
   @override
   String get tripExportPdfAfterFinish => 'PDF-eksport er tilgjengelig når du har avsluttet reisen.';
@@ -5752,7 +5752,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get yearSummarySeasonNotice => 'Oppsummeringen av fjoråret er tilgjengelig fra 1. januar til 31. mars.';
 
   @override
-  String get expenseItemsClearAll => 'Slett alle poster';
+  String get expenseItemsClearAll => 'Slett alle varer';
 
   @override
   String get receiptRetakePhoto => 'Ta på nytt';

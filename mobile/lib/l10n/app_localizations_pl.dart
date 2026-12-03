@@ -909,7 +909,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String notificationHeadlineInvited(String trip) {
-    return 'Zaproszenie do $trip';
+    return 'Zaproszenie do podróży $trip';
   }
 
   @override
@@ -5085,10 +5085,10 @@ class AppLocalizationsPl extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Widoczne dla $count uczestników $trip',
-      many: 'Widoczne dla $count uczestników $trip',
-      few: 'Widoczne dla $count uczestników $trip',
-      one: 'Widoczne dla 1 uczestnika $trip',
+      other: 'Widoczne dla $count uczestników podróży $trip',
+      many: 'Widoczne dla $count uczestników podróży $trip',
+      few: 'Widoczne dla $count uczestników podróży $trip',
+      one: 'Widoczne dla 1 uczestnika podróży $trip',
     );
     return '$_temp0';
   }
@@ -5309,10 +5309,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get accountDeleteReasonComplicated => 'Załatwienie spraw wymaga zbyt dużego wysiłku';
 
   @override
-  String get accountDeleteReasonTechnical => 'Napotkałem błędy lub problemy techniczne';
+  String get accountDeleteReasonTechnical => 'Pojawiają się błędy lub problemy techniczne';
 
   @override
-  String get accountDeleteReasonPrivacy => 'Wolałbym usunąć dane mojego konta';
+  String get accountDeleteReasonPrivacy => 'Wolę usunąć dane mojego konta';
 
   @override
   String get accountDeleteReasonOther => 'Chcę usunąć konto z innego powodu';
@@ -5359,7 +5359,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get tripReportExpenses => 'Wydatki';
 
   @override
-  String get tripReportYouPaid => 'Zapłacono przez Ciebie';
+  String get tripReportYouPaid => 'Zapłaciłeś(-aś)';
 
   @override
   String get tripReportYourShare => 'Twój udział';
@@ -5741,10 +5741,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get expenseItemsAddFirst => 'Najpierw dodaj pozycje, potem wybierz, kto co miał.';
 
   @override
-  String get quickSplitFromAction => 'Z Quick split';
+  String get quickSplitFromAction => 'Z szybkiego podziału';
 
   @override
-  String get quickSplitFromTitle => 'Dodaj Quick split';
+  String get quickSplitFromTitle => 'Dodaj szybki podział';
 
   @override
   String get quickSplitNoneLoaded => 'Nie udało się wczytać Twoich szybkich podziałów. Spróbuj ponownie.';
@@ -5779,7 +5779,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get quickSplitUnfitOther => 'Nie można dodać do tej podróży';
 
   @override
-  String get expenseSplitAmountFirst => 'Najpierw wpisz kwotę albo wybierz Według pozycji.';
+  String get expenseSplitAmountFirst => 'Najpierw wpisz kwotę albo wybierz „Pozycje”.';
 
   @override
   String get tripExportPdfAfterFinish => 'Eksport do PDF jest dostępny po zakończeniu podróży.';

@@ -1810,7 +1810,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get yourShare => 'tu parte';
+  String get yourShare => 'Tu parte';
 
   @override
   String get yourTrips => 'Tus viajes';
@@ -4517,7 +4517,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get expenseItemsPeople => 'Personas';
 
   @override
-  String get expenseItemsEntered => 'Introducido del ticket';
+  String get expenseItemsEntered => 'Introducido desde el recibo';
 
   @override
   String expenseItemsEnteredOf(String entered, String total) {
@@ -4548,12 +4548,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String expenseItemsMissing(String amount) {
-    return 'Faltan $amount para el total del ticket';
+    return 'Faltan $amount para el total del recibo';
   }
 
   @override
   String expenseItemsOver(String amount) {
-    return '$amount más que el total del ticket';
+    return '$amount más que el total del recibo';
   }
 
   @override
@@ -4712,7 +4712,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settleYouPaySection => 'Tú pagas';
 
   @override
-  String get settleBetweenOthers => 'Entre otros';
+  String get settleBetweenOthers => 'Entre los demás';
 
   @override
   String get settlePaysYou => 'te paga';
@@ -4745,7 +4745,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get memberPaymentsReceived => 'Recibido';
 
   @override
-  String get expenseReceiptChip => 'Ticket';
+  String get expenseReceiptChip => 'Recibo';
 
   @override
   String get expenseTypeRestaurant => 'Restaurante';
@@ -5707,10 +5707,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get expenseItemsAddFirst => 'Primero añade artículos y luego elige quién tomó qué.';
 
   @override
-  String get quickSplitFromAction => 'Desde un Quick split';
+  String get quickSplitFromAction => 'Desde una división rápida';
 
   @override
-  String get quickSplitFromTitle => 'Añadir un Quick split';
+  String get quickSplitFromTitle => 'Añadir una división rápida';
 
   @override
   String get quickSplitNoneLoaded => 'No se pudieron cargar tus divisiones rápidas. Inténtalo de nuevo.';
@@ -5743,7 +5743,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quickSplitUnfitOther => 'No se puede añadir a este viaje';
 
   @override
-  String get expenseSplitAmountFirst => 'Introduce primero el importe o elige Por artículos.';
+  String get expenseSplitAmountFirst => 'Introduce primero el importe o elige «Artículos».';
 
   @override
   String get tripExportPdfAfterFinish => 'La exportación a PDF estará disponible cuando finalices el viaje.';

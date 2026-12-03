@@ -3249,7 +3249,7 @@ abstract class AppLocalizations {
   /// **'You should receive {amount}'**
   String youShouldReceive(Object amount);
 
-  /// No description provided for @yourShare.
+  /// Label for the user's own share of the spending. A noun phrase, not a sentence.
   ///
   /// In en, this message translates to:
   /// **'Your share'**
@@ -8595,7 +8595,7 @@ abstract class AppLocalizations {
   /// **'Open a payment to view details and available actions.'**
   String get settleOpenPaymentCaption;
 
-  /// No description provided for @settleStepReady.
+  /// Step 1 of 3 in the settle-up progress bar: every member has marked themselves ready. Shown as "1 · Ready". Not a loan or a status of money.
   ///
   /// In en, this message translates to:
   /// **'Ready'**
@@ -8655,7 +8655,7 @@ abstract class AppLocalizations {
   /// **'you pay'**
   String get settleYouPayRow;
 
-  /// No description provided for @settleRequestShort.
+  /// Short chip button on a settle-up row: ask the other member to pay you (sends a payment request). A noun or verb is fine; not "invite".
   ///
   /// In en, this message translates to:
   /// **'Request'**
@@ -8703,7 +8703,7 @@ abstract class AppLocalizations {
   /// **'Received'**
   String get memberPaymentsReceived;
 
-  /// No description provided for @expenseReceiptChip.
+  /// Short label on a button that opens the attached receipt photo. A noun (the paper receipt), not "received".
   ///
   /// In en, this message translates to:
   /// **'Receipt'**
@@ -8805,7 +8805,7 @@ abstract class AppLocalizations {
   /// **'optional'**
   String get expenseTypeOptional;
 
-  /// No description provided for @expenseTypeNoneFood.
+  /// Option in the food type picker meaning "food, without a more specific type".
   ///
   /// In en, this message translates to:
   /// **'Just food'**
@@ -9747,7 +9747,7 @@ abstract class AppLocalizations {
   /// **'Your account stays active until you confirm deletion.'**
   String get accountDeleteSentHint;
 
-  /// No description provided for @accountDeleteSending.
+  /// Screen-reader label while the confirmation email is being sent. A progress message, not a command.
   ///
   /// In en, this message translates to:
   /// **'Sending confirmation email'**
@@ -10431,13 +10431,13 @@ abstract class AppLocalizations {
   /// **'Add items first, then pick who had what.'**
   String get expenseItemsAddFirst;
 
-  /// No description provided for @quickSplitFromAction.
+  /// Chip in the add-expense dialog of a trip. Opens a list of the user's quick splits so one can be copied into this trip as an expense.
   ///
   /// In en, this message translates to:
   /// **'From a quick split'**
   String get quickSplitFromAction;
 
-  /// No description provided for @quickSplitFromTitle.
+  /// Title of the sheet that lists the user's quick splits to add one to the current trip.
   ///
   /// In en, this message translates to:
   /// **'Add a quick split'**
@@ -10479,7 +10479,7 @@ abstract class AppLocalizations {
   /// **'Can\'t be added to this trip'**
   String get quickSplitUnfitOther;
 
-  /// No description provided for @expenseSplitAmountFirst.
+  /// Error in the split dialog when no amount has been entered. The option it names is the split method labelled by expenseItemsLabel ("Items"); translations quote that label.
   ///
   /// In en, this message translates to:
   /// **'Enter the amount first, or choose By item.'**
