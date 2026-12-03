@@ -53,7 +53,7 @@ function admin_user_search(PDO $pdo, array $query, string $now): array
     }
     $signIn = (string) ($query['sign_in'] ?? '');
     if ($signIn === 'email') {
-        $conditions[] = "(u.password_hash IS NOT NULL AND u.password_hash <> '')";
+        $conditions[] = admin_email_sign_in_condition_sql($pdo, $hasIdentities);
     } elseif (in_array($signIn, ['apple', 'google'], true)) {
         $conditions[] = $hasIdentities
             ? 'EXISTS (SELECT 1 FROM ' . table_name('user_identities') . ' i WHERE i.user_id = u.id AND i.provider = ?)'
@@ -119,6 +119,25 @@ function admin_has_password_login_sql(PDO $pdo): string
         return "{$legacy} AS has_password_login";
     }
     return "CASE WHEN has_password = 1 THEN 1 WHEN has_password = 0 THEN 0 ELSE {$legacy} END AS has_password_login";
+}
+
+/**
+ * WHERE condition for the sign_in=email filter on users aliased as `u`. Same rule
+ * as the email badge in admin_users_with_account_signals(): has_password = 1, or a
+ * legacy row (has_password NULL, or no such column) with a stored hash and no
+ * Apple/Google identity linked.
+ */
+function admin_email_sign_in_condition_sql(PDO $pdo, bool $hasIdentities): string
+{
+    $legacy = "(u.password_hash IS NOT NULL AND u.password_hash <> ''"
+        . ($hasIdentities
+            ? ' AND NOT EXISTS (SELECT 1 FROM ' . table_name('user_identities') . ' i WHERE i.user_id = u.id)'
+            : '')
+        . ')';
+    if (!users_password_capability_available($pdo)) {
+        return $legacy;
+    }
+    return "(u.has_password = 1 OR (u.has_password IS NULL AND {$legacy}))";
 }
 
 /**
