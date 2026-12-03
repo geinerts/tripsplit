@@ -307146,17 +307146,35 @@
     "key": "homeYourShareAllTrips",
     "source": "Your share across all trips",
     "before": "Твоя частка в усіх подорожах",
-    "translation": "Твоя частка в усіх подорожах",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
+    "translation": "Ваша частка в усіх подорожах",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "homeYourShareAllTrips",
+        "source": "Your share across all trips",
+        "before": "Твоя частка в усіх подорожах",
+        "translation": "Твоя частка в усіх подорожах",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "established_ui_terminology_retained",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "uk:homeAllTime": {
     "locale": "uk",
@@ -312871,19 +312889,37 @@
     "locale": "uk",
     "key": "pickMembersGenerateTurn",
     "source": "Pick members and generate a turn.",
-    "before": "Підібрати учасників і створити свою чергу.",
-    "translation": "Обери учасників і визнач наступну людину жеребкуванням.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "before": "Обери учасників і визнач наступну людину жеребкуванням.",
+    "translation": "Оберіть учасників і визначте наступну людину жеребкуванням.",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "pickMembersGenerateTurn",
+        "source": "Pick members and generate a turn.",
+        "before": "Підібрати учасників і створити свою чергу.",
+        "translation": "Обери учасників і визнач наступну людину жеребкуванням.",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
+      }
+    ]
   },
   "uk:pickedCycleCompleted": {
     "locale": "uk",
@@ -314691,37 +314727,53 @@
     "locale": "uk",
     "key": "summaryYouAreOwed",
     "source": "They owe you",
-    "before": "Тексти пісень, а це означає: Вони owe ви",
-    "translation": "Тобі винні",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "before": "Тобі винні",
+    "translation": "Вам винні",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "summaryYouAreOwed",
+        "source": "They owe you",
+        "before": "Тексти пісень, а це означає: Вони owe ви",
+        "translation": "Тобі винні",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
+      }
+    ]
   },
   "uk:summaryYouOwe": {
     "locale": "uk",
     "key": "summaryYouOwe",
     "source": "You owe",
     "before": "Твій борг",
-    "translation": "Твій борг",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "translation": "Ваш борг",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification.",
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
     "previous_reviews": [
       {
         "locale": "uk",
@@ -314742,6 +314794,24 @@
         "comparison_engine": "DeepL API",
         "comparison_candidate": "Ви зобов’язані",
         "comparison_fingerprint": "c57dae4a76e3205e221161aa223b9ce89b3f08baef9ea2d0488dcff674ff65fe"
+      },
+      {
+        "locale": "uk",
+        "key": "summaryYouOwe",
+        "source": "You owe",
+        "before": "Твій борг",
+        "translation": "Твій борг",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
       }
     ]
   },
@@ -315637,19 +315707,37 @@
     "locale": "uk",
     "key": "youSettledForExpense",
     "source": "You settled for this expense.",
-    "before": "Ви опинилися за цей рахунок.",
-    "translation": "Ти вже розрахувався за свою частку цієї витрати.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "before": "Ти вже розрахувався за свою частку цієї витрати.",
+    "translation": "Ви вже розрахувалися за свою частку цієї витрати.",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "youSettledForExpense",
+        "source": "You settled for this expense.",
+        "before": "Ви опинилися за цей рахунок.",
+        "translation": "Ти вже розрахувався за свою частку цієї витрати.",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
+      }
+    ]
   },
   "uk:youShouldPay": {
     "locale": "uk",
@@ -318587,17 +318675,35 @@
     "key": "copyAction",
     "source": "Copy",
     "before": "Зареєструватися",
-    "translation": "Зареєструватися",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
+    "translation": "Копіювати",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026). Also fixed: the Copy button said \"Зареєструватися\" (= Sign up).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "copyAction",
+        "source": "Copy",
+        "before": "Зареєструватися",
+        "translation": "Зареєструватися",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "established_ui_terminology_retained",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "uk:currencyNameEur": {
     "locale": "uk",
@@ -324391,19 +324497,37 @@
     "locale": "uk",
     "key": "paymentCancelRecordText",
     "source": "Cancel the {arg1} payment mark to {arg2}?",
-    "before": "Скасувати позначку {arg1} для оплати {arg2}?",
-    "translation": "Скасувати запис твого платежу на суму {arg1} для {arg2}?",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "before": "Скасувати запис твого платежу на суму {arg1} для {arg2}?",
+    "translation": "Скасувати запис вашого платежу на суму {arg1} для {arg2}?",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "paymentCancelRecordText",
+        "source": "Cancel the {arg1} payment mark to {arg2}?",
+        "before": "Скасувати позначку {arg1} для оплати {arg2}?",
+        "translation": "Скасувати запис твого платежу на суму {arg1} для {arg2}?",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
+      }
+    ]
   },
   "uk:paymentRecordCancelled": {
     "locale": "uk",
@@ -324736,19 +324860,37 @@
     "locale": "uk",
     "key": "paymentRequestMarkPaidConfirmText",
     "source": "Confirm only after you have paid {arg1} to {arg2} outside Splyto.",
-    "before": "Підтверджуй лише після сплати {arg1} користувачу {arg2} поза Splyto.",
-    "translation": "Підтверджуй лише після того, як сплатиш суму {arg1} користувачу {arg2} поза межами Splyto.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "before": "Підтверджуй лише після того, як сплатиш суму {arg1} користувачу {arg2} поза межами Splyto.",
+    "translation": "Підтверджуйте лише після того, як сплатите суму {arg1} користувачу {arg2} поза межами Splyto.",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "paymentRequestMarkPaidConfirmText",
+        "source": "Confirm only after you have paid {arg1} to {arg2} outside Splyto.",
+        "before": "Підтверджуй лише після сплати {arg1} користувачу {arg2} поза Splyto.",
+        "translation": "Підтверджуй лише після того, як сплатиш суму {arg1} користувачу {arg2} поза межами Splyto.",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
+      }
+    ]
   },
   "uk:paymentRequestMarkedPaid": {
     "locale": "uk",
@@ -325661,53 +325803,107 @@
     "locale": "uk",
     "key": "workspaceBalanceEven",
     "source": "Your balance is even",
-    "before": "Ваш баланс навіть",
-    "translation": "Твій баланс вирівняно",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "before": "Твій баланс вирівняно",
+    "translation": "Ваш баланс вирівняно",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "workspaceBalanceEven",
+        "source": "Your balance is even",
+        "before": "Ваш баланс навіть",
+        "translation": "Твій баланс вирівняно",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
+      }
+    ]
   },
   "uk:workspaceBalanceOwe": {
     "locale": "uk",
     "key": "workspaceBalanceOwe",
     "source": "You owe {amount}",
     "before": "Ти винен {amount}",
-    "translation": "Ти винен {amount}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
+    "translation": "Ви винні {amount}",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026). Also fixed: \"винен\" was masculine only; \"Ви винні\" is neutral.",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "workspaceBalanceOwe",
+        "source": "You owe {amount}",
+        "before": "Ти винен {amount}",
+        "translation": "Ти винен {amount}",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "established_ui_terminology_retained",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "uk:workspaceBalanceReceive": {
     "locale": "uk",
     "key": "workspaceBalanceReceive",
     "source": "You get back {amount}",
     "before": "Тобі повернуть {amount}",
-    "translation": "Тобі повернуть {amount}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
+    "translation": "Вам повернуть {amount}",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "workspaceBalanceReceive",
+        "source": "You get back {amount}",
+        "before": "Тобі повернуть {amount}",
+        "translation": "Тобі повернуть {amount}",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "established_ui_terminology_retained",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "uk:workspaceMemberCount": {
     "locale": "uk",
@@ -326707,17 +326903,35 @@
     "key": "analyticsYourSpending",
     "source": "Your spending",
     "before": "Твої витрати",
-    "translation": "Твої витрати",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
+    "translation": "Ваші витрати",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "analyticsYourSpending",
+        "source": "Your spending",
+        "before": "Твої витрати",
+        "translation": "Твої витрати",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "established_ui_terminology_retained",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "uk:analyticsActiveArchived": {
     "locale": "uk",
@@ -326809,18 +327023,16 @@
     "key": "analyticsYouGetBack",
     "source": "You get back",
     "before": "Тобі повернуть",
-    "translation": "Тобі повернуть",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "translation": "Вам повернуть",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification.",
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
     "previous_reviews": [
       {
         "locale": "uk",
@@ -326841,6 +327053,24 @@
         "comparison_engine": "DeepL API",
         "comparison_candidate": "Ви отримуєте у відповідь",
         "comparison_fingerprint": "e1c3a1ee27d40aff3fd03b29d8f1fb9ab24614c25a1c385cd36b452efcd9484d"
+      },
+      {
+        "locale": "uk",
+        "key": "analyticsYouGetBack",
+        "source": "You get back",
+        "before": "Тобі повернуть",
+        "translation": "Тобі повернуть",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
       }
     ]
   },
@@ -326849,18 +327079,16 @@
     "key": "analyticsYouOwe",
     "source": "You owe",
     "before": "Твій борг",
-    "translation": "Твій борг",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "translation": "Ваш борг",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification.",
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
     "previous_reviews": [
       {
         "locale": "uk",
@@ -326881,6 +327109,24 @@
         "comparison_engine": "DeepL API",
         "comparison_candidate": "Ви зобов’язані",
         "comparison_fingerprint": "c57dae4a76e3205e221161aa223b9ce89b3f08baef9ea2d0488dcff674ff65fe"
+      },
+      {
+        "locale": "uk",
+        "key": "analyticsYouOwe",
+        "source": "You owe",
+        "before": "Твій борг",
+        "translation": "Твій борг",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
       }
     ]
   },
@@ -329143,18 +329389,16 @@
     "key": "livePermissionError",
     "source": "Enable location access in your phone settings to share your location.",
     "before": "Дозволь доступ до геолокації в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням.",
-    "translation": "Дозволь доступ до геолокації в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
+    "translation": "Дозвольте доступ до геолокації в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням.",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification.",
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
     "previous_reviews": [
       {
         "locale": "uk",
@@ -329191,6 +329435,24 @@
         "comparison_engine": "DeepL API",
         "comparison_candidate": "Увімкніть доступ до місцезнаходження в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням.",
         "comparison_fingerprint": "283d8b54298353b200c96abc95ffb35658d37ddc8c51694ef218d414bd97e6bc"
+      },
+      {
+        "locale": "uk",
+        "key": "livePermissionError",
+        "source": "Enable location access in your phone settings to share your location.",
+        "before": "Дозволь доступ до геолокації в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням.",
+        "translation": "Дозволь доступ до геолокації в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням.",
+        "status": "ai_reviewed",
+        "date": "2026-11-02",
+        "method": "contextual_ai_review",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording",
+          "individual AI check of meaning / terminology or ICU grammar"
+        ],
+        "note": "Contextual AI wording/grammar review; not native-speaker certification."
       }
     ]
   },
@@ -329391,18 +329653,36 @@
     "locale": "uk",
     "key": "liveUntil",
     "source": "Sharing until",
-    "before": "Відтінки до",
-    "translation": "Поділитися до",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "before": "Поділитися до",
+    "translation": "Ви ділитеся до",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+      "Splyto glossary terms (glossary.json)",
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026). Also fixed: \"Поділитися до\" read as a \"Share until\" button; the label states that sharing is on until the time shown.",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "liveUntil",
+        "source": "Sharing until",
+        "before": "Відтінки до",
+        "translation": "Поділитися до",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "uk:liveOtherSession": {
     "locale": "uk",
@@ -336186,17 +336466,16 @@
     "key": "accountDeleteIntro",
     "source": "Confirm deletion by email. Once confirmed, it cannot be undone.",
     "before": "Підтвердь видалення через електронну пошту. Після підтвердження його неможливо скасувати.",
-    "translation": "Підтвердь видалення через електронну пошту. Після підтвердження його неможливо скасувати.",
-    "date": "2026-12-02",
+    "translation": "Підтвердьте видалення через електронну пошту. Після підтвердження його неможливо скасувати.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
     "previous_reviews": [
       {
         "locale": "uk",
@@ -336210,6 +336489,23 @@
           "placeholder preservation"
         ],
         "note": "Shortened at user request. AI reviewed; not native-speaker certification."
+      },
+      {
+        "locale": "uk",
+        "key": "accountDeleteIntro",
+        "source": "Confirm deletion by email. Once confirmed, it cannot be undone.",
+        "before": "Підтвердь видалення через електронну пошту. Після підтвердження його неможливо скасувати.",
+        "translation": "Підтвердь видалення через електронну пошту. Після підтвердження його неможливо скасувати.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
       }
     ]
   },
@@ -336645,17 +336941,16 @@
     "key": "accountDeleteSentHint",
     "source": "Your account stays active until you confirm deletion.",
     "before": "Твій обліковий запис залишається активним, доки ти не підтвердиш видалення.",
-    "translation": "Твій обліковий запис залишається активним, доки ти не підтвердиш видалення.",
-    "date": "2026-12-02",
+    "translation": "Ваш обліковий запис залишається активним, доки ви не підтвердите видалення.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read.",
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
     "previous_reviews": [
       {
         "locale": "uk",
@@ -336669,6 +336964,23 @@
           "placeholder preservation"
         ],
         "note": "Shortened at user request. AI reviewed; not native-speaker certification."
+      },
+      {
+        "locale": "uk",
+        "key": "accountDeleteSentHint",
+        "source": "Your account stays active until you confirm deletion.",
+        "before": "Твій обліковий запис залишається активним, доки ти не підтвердиш видалення.",
+        "translation": "Твій обліковий запис залишається активним, доки ти не підтвердиш видалення.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
       }
     ]
   },
@@ -447033,17 +447345,35 @@
     "key": "notificationHeadlineSentYou",
     "source": "{name} sent you {amount}",
     "before": "{name} надсилає тобі {amount}",
-    "translation": "{name} надсилає тобі {amount}",
-    "date": "2026-12-02",
+    "translation": "{name} надсилає вам {amount}",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "notificationHeadlineSentYou",
+        "source": "{name} sent you {amount}",
+        "before": "{name} надсилає тобі {amount}",
+        "translation": "{name} надсилає тобі {amount}",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:notificationHeadlineFriendRequest": {
     "locale": "uk",
@@ -447067,34 +447397,70 @@
     "key": "notificationHeadlineFriendAccepted",
     "source": "{name} is now your friend",
     "before": "{name} тепер твій друг",
-    "translation": "{name} тепер твій друг",
-    "date": "2026-12-02",
+    "translation": "{name} тепер ваш друг",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "notificationHeadlineFriendAccepted",
+        "source": "{name} is now your friend",
+        "before": "{name} тепер твій друг",
+        "translation": "{name} тепер твій друг",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:notificationHeadlineMentioned": {
     "locale": "uk",
     "key": "notificationHeadlineMentioned",
     "source": "{name} mentioned you",
     "before": "{name} згадує тебе",
-    "translation": "{name} згадує тебе",
-    "date": "2026-12-02",
+    "translation": "{name} згадує вас",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "notificationHeadlineMentioned",
+        "source": "{name} mentioned you",
+        "before": "{name} згадує тебе",
+        "translation": "{name} згадує тебе",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:notificationHeadlineCommented": {
     "locale": "uk",
@@ -447288,17 +447654,35 @@
     "key": "notificationTripStartsTomorrowBodyGeneric",
     "source": "Your trip starts tomorrow.",
     "before": "Твоя подорож починається завтра.",
-    "translation": "Твоя подорож починається завтра.",
-    "date": "2026-12-02",
+    "translation": "Ваша подорож починається завтра.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "notificationTripStartsTomorrowBodyGeneric",
+        "source": "Your trip starts tomorrow.",
+        "before": "Твоя подорож починається завтра.",
+        "translation": "Твоя подорож починається завтра.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:notificationQuickSplitAddedTitle": {
     "locale": "uk",
@@ -447322,51 +447706,105 @@
     "key": "notificationQuickSplitAddedBodyWithNote",
     "source": "{name} added you to a quick split: {note}",
     "before": "{name} додає тебе до швидкого поділу: {note}",
-    "translation": "{name} додає тебе до швидкого поділу: {note}",
-    "date": "2026-12-02",
+    "translation": "{name} додає вас до швидкого поділу: {note}",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "notificationQuickSplitAddedBodyWithNote",
+        "source": "{name} added you to a quick split: {note}",
+        "before": "{name} додає тебе до швидкого поділу: {note}",
+        "translation": "{name} додає тебе до швидкого поділу: {note}",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:notificationQuickSplitAddedBodyWithAmount": {
     "locale": "uk",
     "key": "notificationQuickSplitAddedBodyWithAmount",
     "source": "{name} added you to a quick split of {amount}",
     "before": "{name} додає тебе до швидкого поділу на {amount}",
-    "translation": "{name} додає тебе до швидкого поділу на {amount}",
-    "date": "2026-12-02",
+    "translation": "{name} додає вас до швидкого поділу на {amount}",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "notificationQuickSplitAddedBodyWithAmount",
+        "source": "{name} added you to a quick split of {amount}",
+        "before": "{name} додає тебе до швидкого поділу на {amount}",
+        "translation": "{name} додає тебе до швидкого поділу на {amount}",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:notificationQuickSplitAddedBodyGeneric": {
     "locale": "uk",
     "key": "notificationQuickSplitAddedBodyGeneric",
     "source": "You were added to a quick split.",
     "before": "Тебе додано до швидкого поділу.",
-    "translation": "Тебе додано до швидкого поділу.",
-    "date": "2026-12-02",
+    "translation": "Вас додано до швидкого поділу.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "notificationQuickSplitAddedBodyGeneric",
+        "source": "You were added to a quick split.",
+        "before": "Тебе додано до швидкого поділу.",
+        "translation": "Тебе додано до швидкого поділу.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:homeYourActiveTrips": {
     "locale": "uk",
@@ -447407,17 +447845,35 @@
     "key": "homeYourQuickSplits",
     "source": "Your quick splits",
     "before": "Твої швидкі поділи",
-    "translation": "Твої швидкі поділи",
-    "date": "2026-12-02",
+    "translation": "Ваші швидкі поділи",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "homeYourQuickSplits",
+        "source": "Your quick splits",
+        "before": "Твої швидкі поділи",
+        "translation": "Твої швидкі поділи",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:quickSplitLabel": {
     "locale": "uk",
@@ -447577,17 +448033,35 @@
     "key": "quickSplitNeedTwoPeople",
     "source": "Add at least one more person.",
     "before": "Додай ще хоча б одну людину.",
-    "translation": "Додай ще хоча б одну людину.",
-    "date": "2026-12-02",
+    "translation": "Додайте ще хоча б одну людину.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "quickSplitNeedTwoPeople",
+        "source": "Add at least one more person.",
+        "before": "Додай ще хоча б одну людину.",
+        "translation": "Додай ще хоча б одну людину.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:quickSplitShareResult": {
     "locale": "uk",
@@ -447815,17 +448289,35 @@
     "key": "quickSplitYourPart",
     "source": "your part {amount}",
     "before": "твоя частка {amount}",
-    "translation": "твоя частка {amount}",
-    "date": "2026-12-02",
+    "translation": "ваша частка {amount}",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "quickSplitYourPart",
+        "source": "your part {amount}",
+        "before": "твоя частка {amount}",
+        "translation": "твоя частка {amount}",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:quickSplitAddToTrip": {
     "locale": "uk",
@@ -447883,17 +448375,35 @@
     "key": "quickSplitNoActiveTrip",
     "source": "You have no active trip.",
     "before": "У тебе немає активної подорожі.",
-    "translation": "У тебе немає активної подорожі.",
-    "date": "2026-12-02",
+    "translation": "У вас немає активної подорожі.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "quickSplitNoActiveTrip",
+        "source": "You have no active trip.",
+        "before": "У тебе немає активної подорожі.",
+        "translation": "У тебе немає активної подорожі.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:quickSplitStillListed": {
     "locale": "uk",
@@ -447968,17 +448478,35 @@
     "key": "quickSplitsEmpty",
     "source": "Quick splits you're in show up here.",
     "before": "Тут з'являться швидкі поділи, у яких ти є.",
-    "translation": "Тут з'являться швидкі поділи, у яких ти є.",
-    "date": "2026-12-02",
+    "translation": "Тут з'являться швидкі поділи, у яких ви берете участь.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "quickSplitsEmpty",
+        "source": "Quick splits you're in show up here.",
+        "before": "Тут з'являться швидкі поділи, у яких ти є.",
+        "translation": "Тут з'являться швидкі поділи, у яких ти є.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:quickSplitsLoadFailed": {
     "locale": "uk",
@@ -448869,34 +449397,70 @@
     "key": "settleToYou",
     "source": "To you",
     "before": "Тобі",
-    "translation": "Тобі",
-    "date": "2026-12-02",
+    "translation": "Вам",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "settleToYou",
+        "source": "To you",
+        "before": "Тобі",
+        "translation": "Тобі",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:settleYouPaySection": {
     "locale": "uk",
     "key": "settleYouPaySection",
     "source": "You pay",
     "before": "Ти платиш",
-    "translation": "Ти платиш",
-    "date": "2026-12-02",
+    "translation": "Ви платите",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "settleYouPaySection",
+        "source": "You pay",
+        "before": "Ти платиш",
+        "translation": "Ти платиш",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:settleBetweenOthers": {
     "locale": "uk",
@@ -448920,34 +449484,70 @@
     "key": "settlePaysYou",
     "source": "pays you",
     "before": "платить тобі",
-    "translation": "платить тобі",
-    "date": "2026-12-02",
+    "translation": "платить вам",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "settlePaysYou",
+        "source": "pays you",
+        "before": "платить тобі",
+        "translation": "платить тобі",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:settleYouPayRow": {
     "locale": "uk",
     "key": "settleYouPayRow",
     "source": "you pay",
     "before": "ти платиш",
-    "translation": "ти платиш",
-    "date": "2026-12-02",
+    "translation": "ви платите",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "settleYouPayRow",
+        "source": "you pay",
+        "before": "ти платиш",
+        "translation": "ти платиш",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:settleRequestShort": {
     "locale": "uk",
@@ -449448,17 +450048,35 @@
     "key": "expenseTypeCustomHint",
     "source": "Your type",
     "before": "Твій тип",
-    "translation": "Твій тип",
-    "date": "2026-12-02",
+    "translation": "Ваш тип",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "expenseTypeCustomHint",
+        "source": "Your type",
+        "before": "Твій тип",
+        "translation": "Твій тип",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:expenseTypeHotel": {
     "locale": "uk",
@@ -449652,17 +450270,35 @@
     "key": "liveShareShort",
     "source": "Your trip members see where you are. Stop anytime.",
     "before": "Учасники подорожі бачать, де ти. Зупинити можна будь-коли.",
-    "translation": "Учасники подорожі бачать, де ти. Зупинити можна будь-коли.",
-    "date": "2026-12-02",
+    "translation": "Учасники подорожі бачать, де ви. Зупинити можна будь-коли.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "liveShareShort",
+        "source": "Your trip members see where you are. Stop anytime.",
+        "before": "Учасники подорожі бачать, де ти. Зупинити можна будь-коли.",
+        "translation": "Учасники подорожі бачать, де ти. Зупинити можна будь-коли.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:liveVisibleTo": {
     "locale": "uk",
@@ -449703,17 +450339,35 @@
     "key": "liveSharingUntil",
     "source": "Sharing until {time}, then it stops on its own.",
     "before": "Ділишся до {time}, потім усе зупиниться саме.",
-    "translation": "Ділишся до {time}, потім усе зупиниться саме.",
-    "date": "2026-12-02",
+    "translation": "Ви ділитеся до {time}, потім усе зупиниться саме.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
       "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "Google Cloud Translation back-translation of the new wording, compared with the English source"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "liveSharingUntil",
+        "source": "Sharing until {time}, then it stops on its own.",
+        "before": "Ділишся до {time}, потім усе зупиниться саме.",
+        "translation": "Ділишся до {time}, потім усе зупиниться саме.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "uk:activityEventTripSettled": {
     "locale": "uk",

@@ -1,9 +1,9 @@
 # Address form changes, 3 December 2026
 
 Generated from `reviews.json`. The owner chose the informal "you" for German,
-Czech and Portuguese. Rows marked ✎ also fix a meaning or grammar error; the
-reason column says which. Every row was back-translated with Google Cloud
-Translation and screened as described in
+Czech and Portuguese, and the formal "ви" for Ukrainian. Rows marked ✎ also
+fix a meaning or grammar error; the note column says which. Every row was
+back-translated with Google Cloud Translation and screened as described in
 [new-strings-review-2026-12-02.md](new-strings-review-2026-12-02.md).
 
 ## German (de) — 137 rows
@@ -693,3 +693,45 @@ Translation and screened as described in
 | `youShouldReceive` | You should receive {amount} | Deve receber {amount} | Deves receber {amount} |  |
 | `yourShare` | Your share | A sua parte | A tua parte |  |
 | `yourTrips` | Your trips | As suas viagens | As tuas viagens |  |
+
+## Ukrainian (uk), formal — 37 rows
+
+| Key | English | Before | After | Note |
+| --- | --- | --- | --- | --- |
+| `accountDeleteIntro` | Confirm deletion by email. Once confirmed, it cannot be undone. | Підтвердь видалення через електронну пошту. Після підтвердження його неможливо скасувати. | Підтвердьте видалення через електронну пошту. Після підтвердження його неможливо скасувати. |  |
+| `accountDeleteSentHint` | Your account stays active until you confirm deletion. | Твій обліковий запис залишається активним, доки ти не підтвердиш видалення. | Ваш обліковий запис залишається активним, доки ви не підтвердите видалення. |  |
+| `analyticsYouGetBack` | You get back | Тобі повернуть | Вам повернуть |  |
+| `analyticsYouOwe` | You owe | Твій борг | Ваш борг |  |
+| `analyticsYourSpending` | Your spending | Твої витрати | Ваші витрати |  |
+| ✎ `copyAction` | Copy | Зареєструватися | Копіювати | the Copy button said "Зареєструватися" (= Sign up). |
+| `expenseTypeCustomHint` | Your type | Твій тип | Ваш тип |  |
+| `homeYourQuickSplits` | Your quick splits | Твої швидкі поділи | Ваші швидкі поділи |  |
+| `homeYourShareAllTrips` | Your share across all trips | Твоя частка в усіх подорожах | Ваша частка в усіх подорожах |  |
+| `livePermissionError` | Enable location access in your phone settings to share your location. | Дозволь доступ до геолокації в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням. | Дозвольте доступ до геолокації в налаштуваннях телефону, щоб ділитися своїм місцезнаходженням. |  |
+| `liveShareShort` | Your trip members see where you are. Stop anytime. | Учасники подорожі бачать, де ти. Зупинити можна будь-коли. | Учасники подорожі бачать, де ви. Зупинити можна будь-коли. |  |
+| `liveSharingUntil` | Sharing until {time}, then it stops on its own. | Ділишся до {time}, потім усе зупиниться саме. | Ви ділитеся до {time}, потім усе зупиниться саме. |  |
+| ✎ `liveUntil` | Sharing until | Поділитися до | Ви ділитеся до | "Поділитися до" read as a "Share until" button; the label states that sharing is on until the time shown. |
+| `notificationHeadlineFriendAccepted` | {name} is now your friend | {name} тепер твій друг | {name} тепер ваш друг |  |
+| `notificationHeadlineMentioned` | {name} mentioned you | {name} згадує тебе | {name} згадує вас |  |
+| `notificationHeadlineSentYou` | {name} sent you {amount} | {name} надсилає тобі {amount} | {name} надсилає вам {amount} |  |
+| `notificationQuickSplitAddedBodyGeneric` | You were added to a quick split. | Тебе додано до швидкого поділу. | Вас додано до швидкого поділу. |  |
+| `notificationQuickSplitAddedBodyWithAmount` | {name} added you to a quick split of {amount} | {name} додає тебе до швидкого поділу на {amount} | {name} додає вас до швидкого поділу на {amount} |  |
+| `notificationQuickSplitAddedBodyWithNote` | {name} added you to a quick split: {note} | {name} додає тебе до швидкого поділу: {note} | {name} додає вас до швидкого поділу: {note} |  |
+| `notificationTripStartsTomorrowBodyGeneric` | Your trip starts tomorrow. | Твоя подорож починається завтра. | Ваша подорож починається завтра. |  |
+| `paymentCancelRecordText` | Cancel the {arg1} payment mark to {arg2}? | Скасувати запис твого платежу на суму {arg1} для {arg2}? | Скасувати запис вашого платежу на суму {arg1} для {arg2}? |  |
+| `paymentRequestMarkPaidConfirmText` | Confirm only after you have paid {arg1} to {arg2} outside Splyto. | Підтверджуй лише після того, як сплатиш суму {arg1} користувачу {arg2} поза межами Splyto. | Підтверджуйте лише після того, як сплатите суму {arg1} користувачу {arg2} поза межами Splyto. |  |
+| `pickMembersGenerateTurn` | Pick members and generate a turn. | Обери учасників і визнач наступну людину жеребкуванням. | Оберіть учасників і визначте наступну людину жеребкуванням. |  |
+| `quickSplitNeedTwoPeople` | Add at least one more person. | Додай ще хоча б одну людину. | Додайте ще хоча б одну людину. |  |
+| `quickSplitNoActiveTrip` | You have no active trip. | У тебе немає активної подорожі. | У вас немає активної подорожі. |  |
+| `quickSplitYourPart` | your part {amount} | твоя частка {amount} | ваша частка {amount} |  |
+| `quickSplitsEmpty` | Quick splits you're in show up here. | Тут з'являться швидкі поділи, у яких ти є. | Тут з'являться швидкі поділи, у яких ви берете участь. |  |
+| `settlePaysYou` | pays you | платить тобі | платить вам |  |
+| `settleToYou` | To you | Тобі | Вам |  |
+| `settleYouPayRow` | you pay | ти платиш | ви платите |  |
+| `settleYouPaySection` | You pay | Ти платиш | Ви платите |  |
+| `summaryYouAreOwed` | They owe you | Тобі винні | Вам винні |  |
+| `summaryYouOwe` | You owe | Твій борг | Ваш борг |  |
+| `workspaceBalanceEven` | Your balance is even | Твій баланс вирівняно | Ваш баланс вирівняно |  |
+| ✎ `workspaceBalanceOwe` | You owe {amount} | Ти винен {amount} | Ви винні {amount} | "винен" was masculine only; "Ви винні" is neutral. |
+| `workspaceBalanceReceive` | You get back {amount} | Тобі повернуть {amount} | Вам повернуть {amount} |  |
+| `youSettledForExpense` | You settled for this expense. | Ти вже розрахувався за свою частку цієї витрати. | Ви вже розрахувалися за свою частку цієї витрати. |  |

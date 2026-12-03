@@ -34,8 +34,8 @@ Every changed row, with its reason, is listed in
 - **Address form.** On 3 December the owner chose the informal "you" for
   German (*du*), Portuguese (*tu*) and Czech (*ty*); 673 rows in those three
   whole catalogs were rewritten (see "Address form" below). French stays *vous*
-  and Russian *вы*. **Ukrainian is still mixed** (about 29 informal rows against
-  127 formal) and was not part of the decision. Czech past tense is gendered in
+  and Russian *вы*; the owner then chose the formal *ви* for Ukrainian, and its
+  37 informal rows were aligned. Czech past tense is gendered in
   the 2nd person singular, so a few rows now use the catalog's existing "(a)"
   style (for example "Zaplatil(a) jsi"); most were rephrased to avoid it.
 - **Names after prepositions.** Slavic languages and Latvian cannot decline a
@@ -129,6 +129,7 @@ left in English ("Quick split") and now use the glossary term, and
 | Czech | 302 | buttons and titles use the infinitive ("Zkusit znovu", "Vybrat datum"), as the catalog's other buttons do; group strings stay plural ("Najděte se navzájem", "oba připojíte"); email greeting "Dobrý den" → "Ahoj" |
 | Portuguese | 234 | pt-PT *tu* forms (*Toca*, *Introduz*, *Tenta*); buttons in the infinitive |
 | German | 137 | lowercase *du/dein*; buttons in the infinitive ("Erneut versuchen") |
+| Ukrainian | 37 | informal *ти* rows aligned to the formal *ви* of the rest of the catalog |
 
 Every rewritten row is listed in
 [address-form-2026-12-03-changes.md](address-form-2026-12-03-changes.md).
@@ -149,6 +150,9 @@ Meaning errors fixed in the same rows:
   `authIntroSettleFast` / `quickStartSettleTitle` (*vyrovnat se* also reads as
   "cope"), `memberSettlePaysYou` (*platí* also means "applies"),
   `profileLeaveStoreRating` (= rating of the shop);
+- uk `copyAction`: the Copy button said "Зареєструватися" (= Sign up);
+  `liveUntil` "Поділитися до" read as a button; `workspaceBalanceOwe`
+  "винен" was masculine only;
 - pt `workspaceYouShouldPay` "pagar a {arg1}" (= pay to the amount),
   `youShouldPay` stray full stop, `workspaceYouAreCurrentlySettledInThisTrip`
   "inscrito" (= registered), `analyticsLargestShares` "As minhas" (= my),
@@ -203,9 +207,8 @@ language. This is a false positive: the plural label intentionally does not show
 1. If wanted, add Google forward candidates for the 12 languages DeepL did not
    reach. The Google key is in the ignored `.env.google-translate.local`;
    the Google Cloud project is on a free trial (no upgrade).
-2. Ukrainian address form is still mixed (about 29 informal rows); align it to
-   the formal *ви* if the owner agrees. iOS permission texts and emails were
-   outside this pass and may still use the formal form in de, pt and cs.
+2. iOS permission texts and emails were outside this pass and may still use
+   the old address form in de, pt, cs and uk.
 3. Pick one word per concept where the catalog mixes two: pl wycieczka/podróż,
    da/nb tur/rejse, cs výlet/cesta, uk поїздка/подорож, it scontrino/ricevuta,
    fi ystävä/kaveri, fr "l'app"/"l'appli"; pl capitalisation of Ty/ty.
@@ -231,7 +234,8 @@ language. This is a false positive: the plural label intentionally does not show
 - `export_push_locales.py`: regenerated; push catalogs changed for cs, fi, fr, ru
   and uk, trip report catalog for lv; on 3 December push catalogs for cs, de and
   pt and the trip report catalog for cs, and after the owner decisions the trip report
-  catalogs for fi, it and pl (`your_personal` restored by hand each time).
+  catalogs for fi, it and pl, and the uk push catalog (`your_personal` restored
+  by hand each time).
   **Not deployed.**
 - `flutter analyze --no-pub` (3.50.1): 0 errors, 0 warnings; 153 info notices,
   all existing deprecations (for example `GlobalMaterialLocalizations` →
