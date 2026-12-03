@@ -9,7 +9,7 @@ class AppLocalizationsCs extends AppLocalizations {
   AppLocalizationsCs([String locale = 'cs']) : super(locale);
 
   @override
-  String get homeFirstTrip => 'Váš první výlet';
+  String get homeFirstTrip => 'Tvůj první výlet';
 
   @override
   String get homeYourShareAllTrips => 'Tvůj podíl na všech cestách';
@@ -67,19 +67,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get homeNoArchivedTrips => 'Žádné archivované cesty';
 
   @override
-  String get homeLoadingTrips => 'Načítání vašich výletů';
+  String get homeLoadingTrips => 'Načítání tvých výletů';
 
   @override
-  String get homeLoadErrorTitle => 'Nelze načíst vaše výlety';
+  String get homeLoadErrorTitle => 'Nelze načíst tvoje výlety';
 
   @override
-  String get homeLoadErrorBody => 'Zkuste to prosím za chvíli znovu.';
+  String get homeLoadErrorBody => 'Zkus to prosím za chvíli znovu.';
 
   @override
-  String get homeOfflineTitle => 'Jste offline';
+  String get homeOfflineTitle => 'Jsi offline';
 
   @override
-  String get homeOfflineNoData => 'Vaše cesty na tomto zařízení zatím nejsou k dispozici.';
+  String get homeOfflineNoData => 'Tvoje cesty zatím na tomto zařízení nejsou k dispozici.';
 
   @override
   String get homeOfflineCached => 'Offline. Zobrazení uložených výletů.';
@@ -96,10 +96,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get paymentShareDetailsScope => 'Pouze po dobu, kdy tato žádost čeká na platbu. Zrušením žádosti se přístup ukončí.';
 
   @override
-  String get paymentDetailsUnavailable => 'Údaje o platbě nejsou k dispozici. Připojte se k internetu a zkontrolujte, zda je žádost stále otevřená.';
+  String get paymentDetailsUnavailable => 'Údaje o platbě nejsou k dispozici. Připoj se k internetu a zkontroluj, zda je žádost stále otevřená.';
 
   @override
-  String get paymentDetailsRetry => 'Zkuste to znovu';
+  String get paymentDetailsRetry => 'Zkusit znovu';
 
   @override
   String get tripModeSolo => 'Jen já';
@@ -155,7 +155,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get addMembersAction => 'Přidat členy';
 
   @override
-  String get addTripMembersTitle => 'Pozvěte účastníky cesty';
+  String get addTripMembersTitle => 'Pozvat účastníky cesty';
 
   @override
   String addedMembersCount(num count) {
@@ -179,16 +179,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripInvitationsPending => 'Čekáme na odpověď';
 
   @override
-  String get tripInvitationsRetry => 'Pozvánky nejsou k dispozici. Zkuste to znovu';
+  String get tripInvitationsRetry => 'Pozvánky nejsou k dispozici. Zkusit znovu';
 
   @override
   String get tripInvitationRevoke => 'Zrušit pozvánku';
 
   @override
-  String get tripInvitationRevokeFailed => 'Pozvánku se nepodařilo zrušit. Zkuste to znovu.';
+  String get tripInvitationRevokeFailed => 'Pozvánku se nepodařilo zrušit. Zkus to znovu.';
 
   @override
-  String get tripInvitationBody => 'Byli jste pozváni na výlet. Otevřete pozvánku a odpovězte.';
+  String get tripInvitationBody => 'Máš pozvánku na výlet. Otevři ji a odpověz.';
 
   @override
   String get allCaughtUp => 'Vše je aktuální';
@@ -221,10 +221,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get archivedStatus => 'Archivováno';
 
   @override
-  String get authSubtitleLogin => 'Rozdělte si cestovní výdaje s přáteli';
+  String get authSubtitleLogin => 'Rozděl si cestovní výdaje s přáteli';
 
   @override
-  String get authSubtitleRegister => 'Vytvořte si účet a začněte sdílet náklady na cesty';
+  String get authSubtitleRegister => 'Vytvoř si účet a začni sdílet náklady na cesty';
 
   @override
   String breakdownConfirmedCount(Object count) {
@@ -250,16 +250,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get cancelAction => 'Zrušit';
 
   @override
-  String get changeEmailWithPasswordHelper => 'Zadejte své heslo pro změnu e-mailové adresy.';
+  String get changeEmailWithPasswordHelper => 'Zadej své heslo pro změnu e-mailové adresy.';
 
   @override
-  String get chooseReceiptFile => 'Vyberte soubor s potvrzením';
+  String get chooseReceiptFile => 'Vybrat soubor s potvrzením';
 
   @override
-  String get completeAccountSetupDescription => 'Zadejte svou e-mailovou adresu a heslo, abyste dokončili registraci účtu.';
+  String get completeAccountSetupDescription => 'Zadej svou e-mailovou adresu a heslo a dokonči tak nastavení účtu.';
 
   @override
-  String get completeAccountSetupTitle => 'Dokončete nastavení účtu';
+  String get completeAccountSetupTitle => 'Dokončit nastavení účtu';
 
   @override
   String get confirmReceivedAction => 'Potvrdit přijetí';
@@ -280,7 +280,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get createAction => 'Vytvořit';
 
   @override
-  String get createFirstTripHint => 'Vytvořte si svůj první výlet a začněte.';
+  String get createFirstTripHint => 'Vytvoř si svůj první výlet a začni.';
 
   @override
   String get createNewTripTitle => 'Vytvořit nový výlet';
@@ -289,7 +289,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get createTripAction => 'Vytvořit výlet';
 
   @override
-  String get createTripFirst => 'Nejprve vytvořte výlet.';
+  String get createTripFirst => 'Nejdřív vytvoř výlet.';
 
   @override
   String createdByLine(Object creator, Object date) {
@@ -361,10 +361,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get emailRequired => 'E-mailová adresa je povinná.';
 
   @override
-  String get enterValidExactAmounts => 'Zadejte platné a přesné částky pro všechny účastníky.';
+  String get enterValidExactAmounts => 'Zadej platné a přesné částky pro všechny účastníky.';
 
   @override
-  String get enterValidPercentages => 'Zadejte platné procentní podíly pro všechny účastníky.';
+  String get enterValidPercentages => 'Zadej platné procentní podíly pro všechny účastníky.';
 
   @override
   String get equalSplitLabel => 'Rovnoměrné rozdělení';
@@ -461,13 +461,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get filterSettlementByMemberSubtitle => 'Filtrování vyúčtování podle účastníků';
 
   @override
-  String get finishSoloTripConfirmationText => 'Chcete tuto cestu dokončit a přesunout do archivu? Vaše výdaje zůstanou k nahlédnutí.';
+  String get finishSoloTripConfirmationText => 'Chceš tuto cestu dokončit a přesunout do archivu? Tvoje výdaje zůstanou k nahlédnutí.';
 
   @override
   String get soloTripArchived => 'Cesta byla dokončena a archivována.';
 
   @override
-  String get finishTripSyncPending => 'Před dokončením této cesty synchronizujte své čekající změny.';
+  String get finishTripSyncPending => 'Před dokončením této cesty synchronizuj své čekající změny.';
 
   @override
   String get finishTripAction => 'Dokončit výlet';
@@ -476,7 +476,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get finishTripConfirmationText => 'Dokončit tuto cestu a zahájit vyúčtování?';
 
   @override
-  String get finishTripStartSettlementsAction => 'Dokončete a zahajte vyúčtování';
+  String get finishTripStartSettlementsAction => 'Dokončit a zahájit vyúčtování';
 
   @override
   String get finishTripTitle => 'Dokončit výlet';
@@ -487,7 +487,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get forgotPassword => 'Zapomněli jste heslo?';
+  String get forgotPassword => 'Zapomenuté heslo?';
 
   @override
   String get profileSetPassword => 'Nastavit heslo';
@@ -502,16 +502,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get passwordEmailBackToProfile => 'Zpět na profil';
 
   @override
-  String get forgotPasswordSubtitle => 'Zadejte svůj e-mail a my vám zašleme odkaz pro obnovení hesla.';
+  String get forgotPasswordSubtitle => 'Zadej svůj e-mail a my ti pošleme odkaz pro obnovení hesla.';
 
   @override
-  String get forgotPasswordSuccessMessage => 'Pokud existuje účet s touto e-mailovou adresou, zaslali jsme vám odkaz pro obnovení hesla.';
+  String get forgotPasswordSuccessMessage => 'Pokud existuje účet s touto e-mailovou adresou, poslali jsme ti odkaz pro obnovení hesla.';
 
   @override
-  String get passwordResetSentTitle => 'Zkontrolujte doručenou poštu';
+  String get passwordResetSentTitle => 'Zkontroluj doručenou poštu';
 
   @override
-  String get passwordResetSentHint => 'Odkaz platí 1 hodinu. Pokud e-mail nevidíte, zkontrolujte složku spam.';
+  String get passwordResetSentHint => 'Odkaz platí 1 hodinu. Pokud e-mail nevidíš, zkontroluj složku spam.';
 
   @override
   String get forgotPasswordTitle => 'Obnovit heslo';
@@ -539,7 +539,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get generateTurnAction => 'Vylosovat další osobu';
 
   @override
-  String get hasAccountQuestion => 'Už máte účet?';
+  String get hasAccountQuestion => 'Už máš účet?';
 
   @override
   String helloUser(Object name) {
@@ -571,7 +571,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get languageSystemSubtitle => 'Použít jazyk zařízení';
 
   @override
-  String get leaveEmptyKeepPasswordHelper => 'Nechte pole prázdné, chcete-li zachovat stávající heslo.';
+  String get leaveEmptyKeepPasswordHelper => 'Nech pole prázdné, chceš-li zachovat stávající heslo.';
 
   @override
   String get logInButton => 'Přihlásit se';
@@ -592,7 +592,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get markSettlementSentConfirmTitle => 'Označit převod jako odeslaný?';
 
   @override
-  String get markSettlementSentConfirmText => 'Tuto funkci použijte až poté, co jste platbu skutečně odeslali. Příjemce bude vyzván k potvrzení.';
+  String get markSettlementSentConfirmText => 'Použij to až poté, co platbu skutečně odešleš. Příjemce bude vyzván k potvrzení.';
 
   @override
   String get settlementCancelSentAction => 'Označit jako neodeslané';
@@ -619,10 +619,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settlementMarkedNotReceived => 'Označeno jako nepřijaté.';
 
   @override
-  String get confirmSettlementReceivedConfirmTitle => 'Potvrzujete přijetí?';
+  String get confirmSettlementReceivedConfirmTitle => 'Potvrdit přijetí?';
 
   @override
-  String get confirmSettlementReceivedConfirmText => 'Potvrďte až poté, co se peníze objeví na vašem účtu. Tímto krokem může být vypořádání dokončeno.';
+  String get confirmSettlementReceivedConfirmText => 'Potvrď až poté, co se peníze objeví na tvém účtu. Tímto krokem může být vypořádání dokončeno.';
 
   @override
   String get memberSummariesSubtitle => 'Aktuální stav zůstatku pro obě strany.';
@@ -659,7 +659,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get myImpactTitle => 'Můj dopad';
 
   @override
-  String get firstNameHint => 'Vaše křestní jméno';
+  String get firstNameHint => 'Tvoje křestní jméno';
 
   @override
   String get firstNameLabel => 'Jméno';
@@ -674,10 +674,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get fullNameLabel => 'Celé jméno';
 
   @override
-  String get fullNameValidation => 'Zadejte jméno a příjmení (minimálně 2 znaky v každém poli).';
+  String get fullNameValidation => 'Zadej jméno a příjmení (minimálně 2 znaky v každém poli).';
 
   @override
-  String get lastNameHint => 'Vaše příjmení';
+  String get lastNameHint => 'Tvoje příjmení';
 
   @override
   String get lastNameLabel => 'Jméno';
@@ -686,7 +686,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get lastNameLengthValidation => 'Příjmení musí mít 2–64 znaků.';
 
   @override
-  String get nameHint => 'Vaše jméno';
+  String get nameHint => 'Tvoje jméno';
 
   @override
   String get nameLabel => 'Název';
@@ -725,7 +725,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get newPasswordLabel => 'Nové heslo';
 
   @override
-  String get nicknameHint => 'Jak vás uvidí vaši přátelé';
+  String get nicknameHint => 'Jak tě uvidí tví přátelé';
 
   @override
   String get nicknameLabel => 'Přezdívka';
@@ -734,7 +734,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get nicknameLengthValidation => 'Přezdívka musí mít alespoň 2 znaky.';
 
   @override
-  String get noAccountQuestion => 'Ještě nemáte účet?';
+  String get noAccountQuestion => 'Ještě nemáš účet?';
 
   @override
   String get noBalancesYet => 'Zatím žádné zůstatky.';
@@ -925,45 +925,45 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationFriendInviteBody(Object name) {
-    return '$name vám poslal pozvánku k přátelství.';
+    return '$name ti poslal pozvánku k přátelství.';
   }
 
   @override
-  String get notificationFriendInviteBodyGeneric => 'Obdrželi jste pozvánku k přátelství.';
+  String get notificationFriendInviteBodyGeneric => 'Máš novou pozvánku k přátelství.';
 
   @override
   String get notificationFriendInviteAcceptedTitle => 'Pozvánka přijata';
 
   @override
   String notificationFriendInviteAcceptedBody(Object name) {
-    return '$name přijal/a vaši pozvánku k přátelství.';
+    return '$name přijal/a tvoji pozvánku k přátelství.';
   }
 
   @override
-  String get notificationFriendInviteAcceptedBodyGeneric => 'Vaše pozvánka pro přítele byla přijata.';
+  String get notificationFriendInviteAcceptedBodyGeneric => 'Tvoje pozvánka pro přítele byla přijata.';
 
   @override
   String get notificationFriendInviteRejectedTitle => 'Pozvánka odmítnuta';
 
   @override
   String notificationFriendInviteRejectedBody(Object name) {
-    return '$name odmítl/a vaši pozvánku k přátelství.';
+    return '$name odmítl/a tvoji pozvánku k přátelství.';
   }
 
   @override
-  String get notificationFriendInviteRejectedBodyGeneric => 'Vaše pozvánka pro přítele byla odmítnuta.';
+  String get notificationFriendInviteRejectedBodyGeneric => 'Tvoje pozvánka pro přítele byla odmítnuta.';
 
   @override
   String get notificationTripAddedTitle => 'Přidáno k výletu';
 
   @override
   String notificationTripAddedBody(Object name, Object trip) {
-    return '$name vás přidal do výletu „$trip“.';
+    return '$name tě přidal do výletu „$trip“.';
   }
 
   @override
   String notificationTripAddedBodyNoActor(Object trip) {
-    return 'Byl/a jste přidán/a do výletu „$trip“.';
+    return 'Přidali tě do výletu „$trip“.';
   }
 
   @override
@@ -986,16 +986,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get notificationExpenseAddedBodyGeneric => 'Byla přidána nová výdajová položka.';
 
   @override
-  String get notificationCommentMentionTitle => 'Někdo vás zmínil v komentáři';
+  String get notificationCommentMentionTitle => 'Někdo tě zmínil v komentáři';
 
   @override
   String notificationCommentMentionBody(Object name, Object note) {
-    return '$name vás zmínil(a) v komentáři k „$note“.';
+    return '$name tě zmínil(a) v komentáři k „$note“.';
   }
 
   @override
   String notificationCommentMentionBodyGeneric(Object name) {
-    return '$name vás zmínil(a) v komentáři.';
+    return '$name tě zmínil(a) v komentáři.';
   }
 
   @override
@@ -1040,11 +1040,11 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationTripReadyToSettleBody(Object trip) {
-    return 'Všichni členové jsou v „$trip“ označeni jako připravení. Můžete zahájit vyúčtování.';
+    return 'Všichni členové jsou v „$trip“ označeni jako připravení. Můžeš zahájit vyúčtování.';
   }
 
   @override
-  String get notificationTripReadyToSettleBodyGeneric => 'Všichni členové jsou připraveni. Můžete zahájit vyúčtování.';
+  String get notificationTripReadyToSettleBodyGeneric => 'Všichni členové jsou připraveni. Můžeš zahájit vyúčtování.';
 
   @override
   String get notificationSettlementReminderTitle => 'Upomínka k vyúčtování';
@@ -1060,29 +1060,29 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get notificationSettlementReminderBodyGeneric => 'Obdrželi jste upomínku k vyúčtování.';
+  String get notificationSettlementReminderBodyGeneric => 'Máš upomínku k vyúčtování.';
 
   @override
   String get notificationPaymentReminderTitle => 'Upomínka k platbě';
 
   @override
   String notificationPaymentReminderBody(Object amount, Object target, Object trip) {
-    return 'Připomenutí: v položce „$trip“ prosím označte částku $amount jako odeslanou na $target.';
+    return 'Připomenutí: v „$trip“ prosím označ částku $amount jako odeslanou pro $target.';
   }
 
   @override
-  String get notificationPaymentReminderBodyGeneric => 'Připomenutí: označte prosím platbu jako odeslanou.';
+  String get notificationPaymentReminderBodyGeneric => 'Připomenutí: označ prosím platbu jako odeslanou.';
 
   @override
   String get notificationConfirmationReminderTitle => 'Připomenutí potvrzení';
 
   @override
   String notificationConfirmationReminderBody(Object amount, Object payer, Object trip) {
-    return 'Připomenutí: potvrďte prosím přijetí částky $amount od $payer v rámci „$trip“.';
+    return 'Připomenutí: potvrď prosím přijetí částky $amount od $payer v rámci „$trip“.';
   }
 
   @override
-  String get notificationConfirmationReminderBodyGeneric => 'Připomenutí: potvrďte prosím přijetí platby.';
+  String get notificationConfirmationReminderBodyGeneric => 'Připomenutí: potvrď prosím přijetí platby.';
 
   @override
   String get notificationTripStartsTomorrowTitle => 'Výlet začíná zítra';
@@ -1116,7 +1116,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationSettlementSentBody(Object amount, Object name) {
-    return '$name označil částku $amount jako odeslanou vám.';
+    return '$name označil částku $amount jako odeslanou tobě.';
   }
 
   @override
@@ -1127,7 +1127,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationSettlementConfirmedBody(Object amount, Object name) {
-    return '$name potvrdil, že od vás obdržel částku $amount.';
+    return '$name potvrdil, že od tebe obdržel částku $amount.';
   }
 
   @override
@@ -1204,7 +1204,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get passwordLabel => 'Heslo';
 
   @override
-  String get passwordComplexityHelper => 'Použijte alespoň 1 velké písmeno, 1 číslici a 1 symbol.';
+  String get passwordComplexityHelper => 'Použij alespoň 1 velké písmeno, 1 číslici a 1 symbol.';
 
   @override
   String get passwordComplexityValidation => 'Heslo musí obsahovat 1 velké písmeno, 1 číslici a 1 symbol.';
@@ -1247,7 +1247,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get percentagesLabel => 'Procenta';
 
   @override
-  String get pickAtLeastOneParticipant => 'Vyberte alespoň jednoho účastníka.';
+  String get pickAtLeastOneParticipant => 'Vyber alespoň jednoho účastníka.';
 
   @override
   String get pickMembersGenerateTurn => 'Vyber účastníky a vylosuj další osobu.';
@@ -1275,10 +1275,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get uploadAvatarAction => 'Nahrát avatar';
 
   @override
-  String get takePhotoAction => 'Vyfoť to.';
+  String get takePhotoAction => 'Vyfotit';
 
   @override
-  String get chooseFromLibraryAction => 'Vyberte z knihovny';
+  String get chooseFromLibraryAction => 'Vybrat z knihovny';
 
   @override
   String get removeAvatarAction => 'Odstranit avatar';
@@ -1362,16 +1362,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get removeCurrentReceipt => 'Odstranit aktuální potvrzení';
 
   @override
-  String get repeatNewPasswordLabel => 'Zadejte nové heslo znovu';
+  String get repeatNewPasswordLabel => 'Nové heslo znovu';
 
   @override
-  String get repeatPasswordLabel => 'Zadejte heslo znovu';
+  String get repeatPasswordLabel => 'Heslo znovu';
 
   @override
-  String get requestFailedTryAgain => 'Žádost se nezdařila. Zkuste to znovu.';
+  String get requestFailedTryAgain => 'Žádost se nezdařila. Zkus to znovu.';
 
   @override
-  String get retryAction => 'Zkuste to znovu';
+  String get retryAction => 'Zkusit znovu';
 
   @override
   String get rowsLabel => 'Řádky';
@@ -1392,7 +1392,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get sendResetLinkButton => 'Odeslat odkaz pro resetování';
 
   @override
-  String get searchUsersHint => 'Vyhledávejte osoby podle jména nebo e-mailu';
+  String get searchUsersHint => 'Hledat lidi podle jména nebo e-mailu';
 
   @override
   String get selectedPeopleLabel => 'Vybrané osoby';
@@ -1404,7 +1404,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get savingButton => 'Ukládání...';
 
   @override
-  String get selectAtLeastTwoMembers => 'Vyberte alespoň dva členy.';
+  String get selectAtLeastTwoMembers => 'Vyber alespoň dva členy.';
 
   @override
   String get selectMembersHint => 'Vybrat členy';
@@ -1472,10 +1472,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settlementOverviewArchivedSubtitle => 'Cesta archivována. Všechny vyúčtování dokončeny.';
 
   @override
-  String get settlementOverviewInProgressSubtitle => 'Sledujte potvrzení o vypořádání.';
+  String get settlementOverviewInProgressSubtitle => 'Sleduj potvrzení o vypořádání.';
 
   @override
-  String get settlementOverviewPreviewSubtitle => 'Zobrazte náhled převodů po skončení cesty.';
+  String get settlementOverviewPreviewSubtitle => 'Náhled převodů po skončení cesty.';
 
   @override
   String get settlementPreview => 'Náhled vyúčtování';
@@ -1530,16 +1530,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get splitBreakdownTitle => 'Rozpis rozdělení';
 
   @override
-  String get splitHintEqual => 'Rozdělte částku rovným dílem mezi vybrané účastníky.';
+  String get splitHintEqual => 'Rozděl částku rovným dílem mezi vybrané účastníky.';
 
   @override
-  String get splitHintExact => 'Zadejte přesnou částku pro každého účastníka. Součet se musí shodovat s celkovou částkou.';
+  String get splitHintExact => 'Zadej přesnou částku pro každého účastníka. Součet se musí shodovat s celkovou částkou.';
 
   @override
-  String get splitHintPercent => 'Zadejte procentuální podíl pro každého účastníka. Součet musí činit 100 %.';
+  String get splitHintPercent => 'Zadej procentuální podíl pro každého účastníka. Součet musí činit 100 %.';
 
   @override
-  String get splitHintShares => 'Zadejte počet sdílených jednotek (1, 2, 3...). Náklady se rozdělí proporcionálně.';
+  String get splitHintShares => 'Zadej počet sdílených jednotek (1, 2, 3...). Náklady se rozdělí proporcionálně.';
 
   @override
   String get splitLabel => 'Rozdělit';
@@ -1632,7 +1632,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get syncingStatus => 'Synchronizace';
 
   @override
-  String get tapToViewDetails => 'Klepnutím zobrazíte podrobnosti';
+  String get tapToViewDetails => 'Klepnutím zobrazíš podrobnosti';
 
   @override
   String get themeModeDark => 'Tmavý';
@@ -1647,7 +1647,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get themeModeSystem => 'Systém';
 
   @override
-  String get themeModeSystemSubtitle => 'Používejte vzhled zařízení';
+  String get themeModeSystemSubtitle => 'Používat vzhled zařízení';
 
   @override
   String toDirection(Object name) {
@@ -1684,7 +1684,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripFinished => 'Cesta skončila.';
 
   @override
-  String get tripFinishedCompleteSettlements => 'Cesta je ukončena. Proveďte vyúčtování.';
+  String get tripFinishedCompleteSettlements => 'Cesta je ukončena. Proveď vyúčtování.';
 
   @override
   String get tripFinishedSettlementStarted => 'Cesta skončila. Zahájeno vyúčtování.';
@@ -1801,7 +1801,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get whyPaymentExistsTitle => 'Proč tato platba existuje';
 
   @override
-  String get youLabel => 'Vy';
+  String get youLabel => 'Ty';
 
   @override
   String get youSettledForExpense => 'Svůj podíl na tomto výdaji už máš vyrovnaný.';
@@ -1813,17 +1813,17 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String youShouldReceive(Object amount) {
-    return 'Měli byste dostávat $amount';
+    return 'Máš dostat $amount';
   }
 
   @override
   String get yourShare => 'Tvůj podíl';
 
   @override
-  String get yourTrips => 'Vaše výlety';
+  String get yourTrips => 'Tvoje výlety';
 
   @override
-  String get homeYourActiveTrips => 'Vaše aktivní výlety';
+  String get homeYourActiveTrips => 'Tvoje aktivní výlety';
 
   @override
   String get quickSplitsTitle => 'Rychlá rozdělení';
@@ -1956,28 +1956,28 @@ class AppLocalizationsCs extends AppLocalizations {
   String get scanReceiptAction => 'Naskenovat účtenku';
 
   @override
-  String get homeYourArchivedTrips => 'Vaše archivované výlety';
+  String get homeYourArchivedTrips => 'Tvoje archivované výlety';
 
   @override
-  String get authIntroSplitSmarter => 'Dělejte si účty chytřeji.';
+  String get authIntroSplitSmarter => 'Rozděluj chytřeji.';
 
   @override
-  String get authIntroTravelFree => 'Cestujte svobodně.';
+  String get authIntroTravelFree => 'Cestuj svobodně.';
 
   @override
-  String get authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo => 'Sledujte sdílené náklady v různých měnách a vyúčtujte je okamžitě – žádné trapné dlužní úpisy.';
+  String get authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo => 'Sleduj sdílené náklady v různých měnách a vyrovnej účty okamžitě – žádné trapné dlužní úpisy.';
 
   @override
-  String get authIntroPlanTogether => 'Plánujte společně.';
+  String get authIntroPlanTogether => 'Plánuj společně.';
 
   @override
-  String get authIntroPayClearly => 'Platby provádějte jasně.';
+  String get authIntroPayClearly => 'Plať přehledně.';
 
   @override
-  String get authIntroCreateTripsSecondsAddFriendsKeepEveryExpense => 'Vytvářejte výlety během několika sekund, přidávejte přátele a zajistěte, aby všechny výdaje byly pro všechny transparentní.';
+  String get authIntroCreateTripsSecondsAddFriendsKeepEveryExpense => 'Vytvářej výlety během několika sekund, přidávej přátele a měj všechny výdaje přehledné pro všechny.';
 
   @override
-  String get authIntroSettleFast => 'Vyřizujte věci rychle.';
+  String get authIntroSettleFast => 'Vyrovnej účty rychle.';
 
   @override
   String get authIntroStayFriends => 'Zůstaňme přáteli.';
@@ -1986,16 +1986,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get authIntroFromSharedDinnersFullTripsSplytoKeepsBalances => 'Od společných večeří až po celé výlety – Splyto zajišťuje spravedlivé vyúčtování bez stresu.';
 
   @override
-  String get authIntroAppleSignFailedPleaseTryAgain => 'Přihlášení přes Apple se nezdařilo. Zkuste to prosím znovu.';
+  String get authIntroAppleSignFailedPleaseTryAgain => 'Přihlášení přes Apple se nezdařilo. Zkus to prosím znovu.';
 
   @override
-  String get authIntroGoogleSignFailedPleaseTryAgain => 'Přihlášení přes Google se nezdařilo. Zkuste to prosím znovu.';
+  String get authIntroGoogleSignFailedPleaseTryAgain => 'Přihlášení přes Google se nezdařilo. Zkus to prosím znovu.';
 
   @override
-  String get authIntroCreateAccount => 'Vytvořte si účet.';
+  String get authIntroCreateAccount => 'Vytvoř si účet.';
 
   @override
-  String get authIntroChooseSign => 'Vyberte si, jak se chcete zaregistrovat.';
+  String get authIntroChooseSign => 'Vyber si, jak se chceš zaregistrovat.';
 
   @override
   String get authIntroContinueGoogle => 'Pokračovat s Google';
@@ -2016,13 +2016,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get authIntroGetStarted => 'Začínáme';
 
   @override
-  String get authIntroAlreadyHaveAccount => 'Už máte účet? ';
+  String get authIntroAlreadyHaveAccount => 'Už máš účet? ';
 
   @override
   String get authIntroSignIn => 'Přihlásit se';
 
   @override
-  String get authIntroSignUpWithEmail => 'Zaregistrujte se pomocí e-mailu';
+  String get authIntroSignUpWithEmail => 'Zaregistrovat se e-mailem';
 
   @override
   String get authIntroOr => 'NEBO';
@@ -2046,7 +2046,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get authSendLink => 'Odeslat odkaz';
 
   @override
-  String get authEmailNotVerifiedEnterEmailRequestVerificationLink => 'E-mailová adresa není ověřena. Zadejte svou e-mailovou adresu a vyžádejte si ověřovací odkaz.';
+  String get authEmailNotVerifiedEnterEmailRequestVerificationLink => 'E-mailová adresa není ověřena. Zadej svou e-mailovou adresu a vyžádej si ověřovací odkaz.';
 
   @override
   String get authEmailNotVerified => 'E-mail nebyl ověřen';
@@ -2057,16 +2057,16 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get authVerificationLinkSentCheckEmail => 'Ověřovací odkaz byl odeslán. Zkontrolujte si e-mail.';
+  String get authVerificationLinkSentCheckEmail => 'Ověřovací odkaz byl odeslán. Zkontroluj si e-mail.';
 
   @override
-  String get authCouldNotSendVerificationLinkPleaseTryAgain => 'Nepodařilo se odeslat ověřovací odkaz. Zkuste to prosím znovu.';
+  String get authCouldNotSendVerificationLinkPleaseTryAgain => 'Nepodařilo se odeslat ověřovací odkaz. Zkus to prosím znovu.';
 
   @override
-  String get authVerificationEmailSentPleaseVerifyEmailBeforeLogging => 'Byl odeslán ověřovací e-mail. Před přihlášením si prosím ověřte svou e-mailovou adresu.';
+  String get authVerificationEmailSentPleaseVerifyEmailBeforeLogging => 'Byl odeslán ověřovací e-mail. Před přihlášením si prosím ověř svou e-mailovou adresu.';
 
   @override
-  String get authVerifyEmail => 'Ověřte svou e-mailovou adresu';
+  String get authVerifyEmail => 'Ověř svou e-mailovou adresu';
 
   @override
   String get authEmailLabel => 'E-mail:';
@@ -2090,7 +2090,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileEmailSendVerification => 'Odeslat odkaz';
 
   @override
-  String get profileEmailVerificationSent => 'Ověřovací e-mail byl odeslán. Zkontrolujte doručenou poštu.';
+  String get profileEmailVerificationSent => 'Ověřovací e-mail byl odeslán. Zkontroluj doručenou poštu.';
 
   @override
   String get profileAccountSectionTitle => 'ÚČET';
@@ -2132,16 +2132,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileSupportSectionHeading => 'PODPORA';
 
   @override
-  String get profileContactUs => 'Kontaktujte nás';
+  String get profileContactUs => 'Kontaktuj nás';
 
   @override
   String get profileReportBugSuggestion => 'Nahlásit chybu / Návrh';
 
   @override
-  String get profileRateSplyto => 'Ohodnoťte Splyto';
+  String get profileRateSplyto => 'Ohodnotit Splyto';
 
   @override
-  String get profileLeaveStoreRating => 'Zanechte hodnocení obchodu';
+  String get profileLeaveStoreRating => 'Ohodnotit v obchodě s aplikacemi';
 
   @override
   String get profileSecuritySectionHeading => 'BEZPEČNOST';
@@ -2156,7 +2156,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileChangePassword => 'Změnit heslo';
 
   @override
-  String get profileUpdateAccountPassword => 'Aktualizujte heslo k účtu';
+  String get profileUpdateAccountPassword => 'Aktualizovat heslo k účtu';
 
   @override
   String get profileDangerZoneSectionHeading => 'NEBEZPEČNÁ ZÓNA';
@@ -2225,7 +2225,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileRemoveImage => 'Odstranit obrázek';
 
   @override
-  String get profileAddDetailsAttachScreenshotBeforeSending => 'Před odesláním doplňte podrobnosti nebo přiložte snímek obrazovky';
+  String get profileAddDetailsAttachScreenshotBeforeSending => 'Před odesláním doplň podrobnosti nebo přilož snímek obrazovky';
 
   @override
   String get profileCouldNotOpenWebsite => 'Nelze otevřít webovou stránku.';
@@ -2234,28 +2234,28 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileOpenWebsiteQuestion => 'Otevřít webovou stránku?';
 
   @override
-  String get profileOpenPortfolioAction => 'Otevřete portfolio.egm.lv';
+  String get profileOpenPortfolioAction => 'Otevřít portfolio.egm.lv';
 
   @override
-  String get profileImageFormatNotSupportedDevicePleaseChooseJpg => 'Tento formát obrázku není na tomto zařízení podporován. Vyberte prosím formát JPG nebo PNG.';
+  String get profileImageFormatNotSupportedDevicePleaseChooseJpg => 'Tento formát obrázku není na tomto zařízení podporován. Vyber prosím formát JPG nebo PNG.';
 
   @override
-  String get profileEditSetValidEmailEditProfileChangingPassword => 'Ke změně hesla je nutná platná e-mailová adresa účtu. Pokud vám e-mailová adresa chybí nebo je nesprávná, obraťte se na podporu.';
+  String get profileEditSetValidEmailEditProfileChangingPassword => 'Ke změně hesla je nutná platná e-mailová adresa účtu. Pokud ti e-mailová adresa chybí nebo je nesprávná, obrať se na podporu.';
 
   @override
-  String get profileEditDeletionLinkSentEmail => 'Odkaz pro smazání byl zaslán na váš e-mail.';
+  String get profileEditDeletionLinkSentEmail => 'Odkaz pro smazání byl zaslán na tvůj e-mail.';
 
   @override
-  String get profileEditCouldNotSendDeletionLinkTryAgain => 'Nepodařilo se odeslat odkaz pro smazání. Zkuste to prosím znovu.';
+  String get profileEditCouldNotSendDeletionLinkTryAgain => 'Nepodařilo se odeslat odkaz pro smazání. Zkus to prosím znovu.';
 
   @override
-  String get profileEditEnterCurrentPasswordChangeEmail => 'Pro změnu e-mailové adresy zadejte aktuální heslo.';
+  String get profileEditEnterCurrentPasswordChangeEmail => 'Pro změnu e-mailové adresy zadej aktuální heslo.';
 
   @override
-  String get profileEditVerificationWasSentNewEmailSecurityNoticeWas => 'Ověřovací e-mail byl odeslán na novou e-mailovou adresu. Bezpečnostní upozornění bylo odesláno na vaši aktuální e-mailovou adresu.';
+  String get profileEditVerificationWasSentNewEmailSecurityNoticeWas => 'Ověřovací e-mail byl odeslán na novou e-mailovou adresu. Bezpečnostní upozornění bylo odesláno na tvou aktuální e-mailovou adresu.';
 
   @override
-  String get profileEditOverviewCurrency => 'Vaše měna';
+  String get profileEditOverviewCurrency => 'Tvoje měna';
 
   @override
   String get profileEditPaymentMethod => 'Způsob platby';
@@ -2264,7 +2264,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileEditBankTransferRevolutPaypalMe => 'Bankovní převod, Revolut, PayPal.me';
 
   @override
-  String get profileEditEnterPasswordOptionalGoogleApple => 'Zadejte své heslo (volitelné pro Google/Apple)';
+  String get profileEditEnterPasswordOptionalGoogleApple => 'Zadej své heslo (volitelné pro Google/Apple)';
 
   @override
   String get profileEditSendDeletionLinkEmail => 'Odeslat odkaz na smazání na e-mail';
@@ -2273,7 +2273,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileEditBackProfile => 'Zpět na profil';
 
   @override
-  String get profileEditSetValidEmailProfileChangingPassword => 'Před změnou hesla zadejte do profilu platnou e-mailovou adresu.';
+  String get profileEditSetValidEmailProfileChangingPassword => 'Před změnou hesla zadej do profilu platnou e-mailovou adresu.';
 
   @override
   String get profileEditPasswordUpdated => 'Heslo bylo aktualizováno.';
@@ -2296,13 +2296,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileEditNoCurrenciesFound => 'Nebyly nalezeny žádné měny';
 
   @override
-  String get profileEditOverviewTotalsConvertedCurrency => 'Váš podíl na úvodní stránce se sečte i v této měně a nové cesty v ní začínají.';
+  String get profileEditOverviewTotalsConvertedCurrency => 'Tvůj podíl na úvodní stránce se sečte i v této měně a nové cesty v ní začínají.';
 
   @override
   String get profileEditPaymentInfoUpdated => 'Informace o platbách byly aktualizovány.';
 
   @override
-  String get profileEditCouldNotSavePaymentInfoTryAgain => 'Nepodařilo se uložit platební údaje. Zkuste to prosím znovu.';
+  String get profileEditCouldNotSavePaymentInfoTryAgain => 'Nepodařilo se uložit platební údaje. Zkus to prosím znovu.';
 
   @override
   String get profileEditCurrentPassword => 'Aktuální heslo';
@@ -2320,10 +2320,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileEditPaypalMeLink => 'odkaz paypal.me';
 
   @override
-  String get profileEditChoosePaymentMethod => 'Vyberte způsob platby';
+  String get profileEditChoosePaymentMethod => 'Vyber způsob platby';
 
   @override
-  String get profileEditTapChange => 'Klepnutím změňte';
+  String get profileEditTapChange => 'Klepnutím změníš';
 
   @override
   String get profileEditUkTransfersSortCode6DigitsNumber8 => 'U převodů ve Velké Británii musí mít kód banky 6 číslic a číslo účtu 8 číslic.';
@@ -2353,7 +2353,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileEdit8Digits => '8 číslic';
 
   @override
-  String get profileEditUkDomesticTransfersSortCodeNumber => 'Pro vnitrostátní převody ve Velké Británii použijte kód banky (sort code) + číslo účtu.';
+  String get profileEditUkDomesticTransfersSortCodeNumber => 'Pro vnitrostátní převody ve Velké Británii použij kód banky (sort code) + číslo účtu.';
 
   @override
   String get profileEditExampleLv80bank0000435195001 => 'Příklad: LV80BANK0000435195001';
@@ -2401,13 +2401,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileEditRevolutMe => 'Revolut.me';
 
   @override
-  String get imageCropperAdjustAvatar => 'Upravte avatar';
+  String get imageCropperAdjustAvatar => 'Upravit avatar';
 
   @override
-  String get imageCropperAdjustTripImage => 'Upravte obrázek výletu';
+  String get imageCropperAdjustTripImage => 'Upravit obrázek výletu';
 
   @override
-  String get receiptCropHint => 'Přetáhněte okraje tak, aby byla v rámečku celá účtenka.';
+  String get receiptCropHint => 'Přetáhni okraje tak, aby byla v rámečku celá účtenka.';
 
   @override
   String get imageCropRotate => 'Otočit fotku';
@@ -2425,16 +2425,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get imageCropZoomOut => 'Oddálit';
 
   @override
-  String get imageCropZoomOnly => 'Z této fotky se uložila jen oříznutá verze, takže ji můžete pouze přiblížit.';
+  String get imageCropZoomOnly => 'Z této fotky se uložila jen oříznutá verze, takže ji můžeš pouze přiblížit.';
 
   @override
   String get imageCropLoadFailed => 'Tuto fotku se nepodařilo otevřít.';
 
   @override
-  String get imageCropSaveFailed => 'Nové oříznutí se nepodařilo uložit. Zkuste to znovu.';
+  String get imageCropSaveFailed => 'Nové oříznutí se nepodařilo uložit. Zkus to znovu.';
 
   @override
-  String get imageCropChanged => 'Tato fotka se mezitím změnila. Zavřete tuto obrazovku a otevřete ji znovu.';
+  String get imageCropChanged => 'Tato fotka se mezitím změnila. Zavři tuto obrazovku a otevři ji znovu.';
 
   @override
   String get copyAction => 'Kopírovat';
@@ -2833,7 +2833,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get expenseCategoryOther => 'Ostatní';
 
   @override
-  String get shellTripAlreadyInListOpened => 'Výlet již máte ve svém seznamu. Otevřeli jsme jej za vás.';
+  String get shellTripAlreadyInListOpened => 'Výlet už máš ve svém seznamu. Otevřeli jsme ho za tebe.';
 
   @override
   String get shellJoinedTripFromInviteLink => 'Připojil se k výletu přes pozvánkový odkaz.';
@@ -2913,12 +2913,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String shellInviteAlreadyMemberOpenTripNow(Object inviterName, Object tripName) {
-    return 'Již jste členem výletu „$tripName“. Chcete tento výlet otevřít nyní?\n\nPozval vás: $inviterName';
+    return 'Už jsi členem výletu „$tripName“. Chceš tento výlet otevřít nyní?\n\nPozval tě: $inviterName';
   }
 
   @override
   String shellInviteJoinTripQuestion(Object inviterName, Object tripName) {
-    return 'Chcete se připojit k výletu „$tripName“?\n\nPozval vás: $inviterName';
+    return 'Chceš se připojit k výletu „$tripName“?\n\nPozval tě: $inviterName';
   }
 
   @override
@@ -2938,7 +2938,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get tripsJoinTripViaInvite => 'Připojte se k výletu na základě pozvánky';
+  String get tripsJoinTripViaInvite => 'Připojit se k výletu přes pozvánku';
 
   @override
   String get tripsTotalTrips => 'Celkový počet výletů';
@@ -2979,7 +2979,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripsFrom => 'Od';
 
   @override
-  String get tripsSelectDate => 'Vyberte datum';
+  String get tripsSelectDate => 'Vybrat datum';
 
   @override
   String get tripsTo => 'K';
@@ -2988,7 +2988,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripsMainCurrency => 'Hlavní měna';
 
   @override
-  String get tripsSelectStartDate => 'Vyberte, kdy cesta začíná.';
+  String get tripsSelectStartDate => 'Vyber, kdy cesta začíná.';
 
   @override
   String get tripsEndDateOptional => 'Nepovinné';
@@ -3000,10 +3000,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripsTripEndDateMustBeOnOrAfterStartDate => 'Datum ukončení cesty musí být stejné jako datum zahájení nebo pozdější.';
 
   @override
-  String get tripsTripPeriodFormatIsInvalidPleasePickDatesAgain => 'Formát období cesty je neplatný. Zvolte prosím data znovu.';
+  String get tripsTripPeriodFormatIsInvalidPleasePickDatesAgain => 'Formát období cesty je neplatný. Zvol prosím data znovu.';
 
   @override
-  String get tripsYouAreAlreadyAMemberOfThisTrip => 'Již jste členem této cesty.';
+  String get tripsYouAreAlreadyAMemberOfThisTrip => 'Už jsi členem této cesty.';
 
   @override
   String get tripsJoinedTripSuccessfully => 'Účast na výletu byla úspěšně potvrzena.';
@@ -3015,13 +3015,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripsJoinTrip => 'Připojit se k výletu';
 
   @override
-  String get tripsPasteInviteLinkOrInviteToken => 'Vložte odkaz na pozvánku nebo token pozvánky.';
+  String get tripsPasteInviteLinkOrInviteToken => 'Vlož odkaz na pozvánku nebo token pozvánky.';
 
   @override
   String get tripsHttpsInviteNorthSeaAbc123def4 => 'https://.../?invite=north-sea-abc123def4';
 
   @override
-  String get tripsEnterAValidInviteLinkOrToken => 'Zadejte platný pozvánkový odkaz nebo token.';
+  String get tripsEnterAValidInviteLinkOrToken => 'Zadej platný odkaz na pozvánku nebo token.';
 
   @override
   String get tripsClipboardIsEmpty => 'Schránka je prázdná.';
@@ -3051,7 +3051,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceInviteLinkUnavailable => 'Odkaz pro pozvání není k dispozici.';
 
   @override
-  String get workspaceCopyInviteLink => 'Zkopírujte odkaz na pozvánku';
+  String get workspaceCopyInviteLink => 'Kopírovat odkaz na pozvánku';
 
   @override
   String get workspaceInviteLinkCopied => 'Odkaz na pozvánku zkopírován.';
@@ -3062,7 +3062,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get workspaceNoFriendsAvailableAddFriendsFirst => 'Žádní přátelé k dispozici. Nejprve si přidejte přátele.';
+  String get workspaceNoFriendsAvailableAddFriendsFirst => 'Žádní přátelé k dispozici. Nejdřív si přidej přátele.';
 
   @override
   String get workspaceSettle => 'Vypořádání';
@@ -3106,7 +3106,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceReadyToSettle => 'Připraveni k vypořádání';
 
   @override
-  String get workspaceAllMembersAreReadyYouCanStartSettlements => 'Všichni členové jsou připraveni. Můžete zahájit vyúčtování.';
+  String get workspaceAllMembersAreReadyYouCanStartSettlements => 'Všichni členové jsou připraveni. Můžeš zahájit vyúčtování.';
 
   @override
   String get workspaceWaitingForEveryoneToMarkReady => 'Čeká se, až všichni označí, že jsou připraveni.';
@@ -3115,7 +3115,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceIMReady => 'Jsem připraven';
 
   @override
-  String get workspaceConfirmThatYouAddedAllYourExpenses => 'Ověřte, zda jste zadali všechny své výdaje.';
+  String get workspaceConfirmThatYouAddedAllYourExpenses => 'Ověř, že máš zadané všechny své výdaje.';
 
   @override
   String get workspaceFinishButtonUnlocksOnceEveryoneMarksReady => 'Tlačítko „Dokončit“ se odemkne, jakmile všichni označí, že jsou připraveni.';
@@ -3147,7 +3147,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceAllMembersMustMarkReadyBeforeStartingSettlements => 'Všichni členové musí před zahájením vyúčtování označit, že jsou připraveni.';
 
   @override
-  String get workspaceYouMarkedYourselfReadyToSettle => 'Označili jste se jako připraveni k vypořádání.';
+  String get workspaceYouMarkedYourselfReadyToSettle => 'Označil(a) ses jako připraven(a) k vypořádání.';
 
   @override
   String get workspaceReadyToSettleMarkRemoved => 'Označení „Připraveno k vypořádání“ bylo odstraněno.';
@@ -3192,10 +3192,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceApartmentRentParkingEtc => 'Nájem bytu, parkování atd.';
 
   @override
-  String get workspaceEnterACustomCategory => 'Zadejte vlastní kategorii.';
+  String get workspaceEnterACustomCategory => 'Zadej vlastní kategorii.';
 
   @override
-  String get workspacePickAnExpenseCategory => 'Vyberte kategorii výdajů.';
+  String get workspacePickAnExpenseCategory => 'Vyber kategorii výdajů.';
 
   @override
   String get workspaceCategoryMustBeAtLeast2Characters => 'Kategorie musí mít alespoň 2 znaky.';
@@ -3310,7 +3310,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceLoadingMoreExpenses => 'Načítání dalších výdajů...';
 
   @override
-  String get workspaceScrollDownToLoadMore => 'Přejděte dolů a načtěte další informace';
+  String get workspaceScrollDownToLoadMore => 'Posuň se dolů a načti další';
 
   @override
   String get workspaceTripFinished => 'Cesta skončila';
@@ -3319,7 +3319,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceSettlementsAreUnlockedForThisTrip => 'Pro tuto cestu jsou odemčeny vyúčtování.';
 
   @override
-  String get workspaceFinishTripToStartSettlements => 'Dokončete výlet, abyste mohli zahájit vyúčtování.';
+  String get workspaceFinishTripToStartSettlements => 'Dokonči výlet a zahaj vyúčtování.';
 
   @override
   String workspaceMarkedTransferAsSent(Object arg1) {
@@ -3357,13 +3357,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceQuickPay => 'Rychlá platba';
 
   @override
-  String get workspacePayWithRevolut => 'Plaťte přes Revolut';
+  String get workspacePayWithRevolut => 'Zaplatit přes Revolut';
 
   @override
-  String get workspacePayWithPaypal => 'Plaťte přes PayPal';
+  String get workspacePayWithPaypal => 'Zaplatit přes PayPal';
 
   @override
-  String get workspacePayWithWise => 'Plaťte přes Wise';
+  String get workspacePayWithWise => 'Zaplatit přes Wise';
 
   @override
   String get workspaceTransferIsConfirmed => 'Převod je potvrzen.';
@@ -3384,7 +3384,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceRemind => 'Připomenutí';
 
   @override
-  String get workspaceYourPosition => 'Vaše pozice';
+  String get workspaceYourPosition => 'Tvoje pozice';
 
   @override
   String get workspaceRecentActivity => 'Nedávná aktivita';
@@ -3393,10 +3393,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceNoRecentActivityYet => 'Zatím žádná nedávná aktivita.';
 
   @override
-  String get workspaceAddAtLeastOneMemberToStartSplittingExpenses => 'Přidejte alespoň jednoho člena, abyste mohli začít rozdělovat výdaje.';
+  String get workspaceAddAtLeastOneMemberToStartSplittingExpenses => 'Přidej alespoň jednoho člena a začni rozdělovat výdaje.';
 
   @override
-  String get workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses => 'Po přidání všech výdajů se označte jako připravený k vyúčtování.';
+  String get workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses => 'Po přidání všech výdajů se označ jako připraven(a) k vyúčtování.';
 
   @override
   String workspaceWaitingForMemberSToMarkReady(Object arg1) {
@@ -3404,7 +3404,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get workspaceAllMembersAreReadyYouCanFinishTheTripAnd => 'Všichni členové jsou připraveni. Můžete výlet ukončit a zahájit vyúčtování.';
+  String get workspaceAllMembersAreReadyYouCanFinishTheTripAnd => 'Všichni členové jsou připraveni. Můžeš výlet ukončit a zahájit vyúčtování.';
 
   @override
   String get workspaceAllMembersAreReadyWaitingForTheTripOwnerTo => 'Všichni členové jsou připraveni. Čeká se na organizátora cesty, aby zahájil vyúčtování.';
@@ -3422,16 +3422,16 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String workspaceYouShouldReceive(Object arg1) {
-    return 'Měli byste obdržet $arg1.';
+    return 'Máš dostat $arg1.';
   }
 
   @override
   String workspaceYouShouldPay(Object arg1) {
-    return 'Měli byste zaplatit $arg1.';
+    return 'Máš zaplatit $arg1.';
   }
 
   @override
-  String get workspaceYouAreCurrentlySettledInThisTrip => 'V současné době jste zařazeni do této cesty.';
+  String get workspaceYouAreCurrentlySettledInThisTrip => 'V této cestě máš momentálně vše vyrovnáno.';
 
   @override
   String get workspaceUnknownTime => 'Neznámý čas';
@@ -3462,7 +3462,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String friendsWillBeRemovedFromYourFriendsListYouCanAdd(Object arg1) {
-    return '$arg1 bude odstraněn z vašeho seznamu přátel. Později jej můžete přidat znovu.';
+    return '$arg1 bude odstraněn z tvého seznamu přátel. Později ho můžeš přidat znovu.';
   }
 
   @override
@@ -3547,7 +3547,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get friendsNoFriendsYet => 'Zatím žádní přátelé';
 
   @override
-  String get friendsScrollDownToLoadMoreFriends => 'Přejděte dolů a načtěte další přátele.';
+  String get friendsScrollDownToLoadMoreFriends => 'Posuň se dolů a načti další přátele.';
 
   @override
   String get friendsUser => 'Uživatel';
@@ -3556,28 +3556,28 @@ class AppLocalizationsCs extends AppLocalizations {
   String get friendsSearchUsers => 'Vyhledávání uživatelů';
 
   @override
-  String get friendsFindByNameOrEmailAndSendInvite => 'Vyhledejte podle jména nebo e-mailu a odešlete pozvánku';
+  String get friendsFindByNameOrEmailAndSendInvite => 'Vyhledej podle jména nebo e-mailu a pošli pozvánku';
 
   @override
-  String get friendsScanQr => 'Naskenujte QR kód';
+  String get friendsScanQr => 'Naskenovat QR kód';
 
   @override
-  String get friendsScanAnotherUserToAddFriend => 'Naskenujte jiného uživatele a přidejte si ho jako přítele';
+  String get friendsScanAnotherUserToAddFriend => 'Naskenuj jiného uživatele a přidej si ho jako přítele';
 
   @override
   String get friendsMyQr => 'Můj QR';
 
   @override
-  String get friendsShowOrShareYourQrCode => 'Zobrazte nebo sdílejte svůj QR kód';
+  String get friendsShowOrShareYourQrCode => 'Zobraz nebo sdílej svůj QR kód';
 
   @override
-  String get friendsScanFriendQrTitle => 'Naskenujte QR kód přítele';
+  String get friendsScanFriendQrTitle => 'Naskenovat QR kód přítele';
 
   @override
-  String get friendsPlaceFriendQrInsideFrame => 'Umístěte QR kód přítele do rámečku';
+  String get friendsPlaceFriendQrInsideFrame => 'Umísti QR kód přítele do rámečku';
 
   @override
-  String get friendsHoldFriendQrInsideFrame => 'Držte QR kód uvnitř rámečku';
+  String get friendsHoldFriendQrInsideFrame => 'Drž QR kód uvnitř rámečku';
 
   @override
   String friendsConfirmAddFriendTitle(Object arg1) {
@@ -3586,7 +3586,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String friendsConfirmSendFriendInviteText(Object arg1) {
-    return '$arg1 obdrží vaši žádost o přátelství.';
+    return '$arg1 obdrží tvoji žádost o přátelství.';
   }
 
   @override
@@ -3598,10 +3598,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get friendsMyFriendQrTitle => 'My Friend QR';
 
   @override
-  String get friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode => 'Naskenujte tento QR kód nebo sdílejte odkaz, abyste mě přidali na Splyto.';
+  String get friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode => 'Naskenuj tento QR kód nebo sdílej odkaz a přidej si mě na Splyto.';
 
   @override
-  String get friendsAddMeOnTripSplitFriends => 'Přidejte si mě na Splyto.';
+  String get friendsAddMeOnTripSplitFriends => 'Přidej si mě na Splyto.';
 
   @override
   String get friendsTripSplitFriendCode => 'Odkaz na přítele ve Splyto';
@@ -3613,10 +3613,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get friendsQrCodeIsNotAValidFriendCode => 'QR kód není platným kódem pro přidání do seznamu přátel.';
 
   @override
-  String get friendsYouCannotAddYourself => 'Nemůžete přidat sami sebe.';
+  String get friendsYouCannotAddYourself => 'Sebe si přidat nemůžeš.';
 
   @override
-  String get friendsThisUserIsAlreadyInYourFriendsList => 'Tento uživatel je již ve vašem seznamu přátel.';
+  String get friendsThisUserIsAlreadyInYourFriendsList => 'Tento uživatel už je ve tvém seznamu přátel.';
 
   @override
   String get friendsInviteToThisUserIsAlreadySent => 'Pozvánka tomuto uživateli již byla odeslána.';
@@ -3628,7 +3628,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get friendsFailedToProcessFriendQr => 'Zpracování QR kódu přítele se nezdařilo.';
 
   @override
-  String get friendsCouldNotLoadYourUserProfile => 'Nepodařilo se načíst váš uživatelský profil.';
+  String get friendsCouldNotLoadYourUserProfile => 'Nepodařilo se načíst tvůj uživatelský profil.';
 
   @override
   String get friendsMyProfile => 'Můj profil';
@@ -3668,7 +3668,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get analyticsOther => 'Ostatní';
 
   @override
-  String get analyticsSelectATripForAnalytics => 'Vyberte výlet pro analýzu';
+  String get analyticsSelectATripForAnalytics => 'Vyber výlet pro analýzu';
 
   @override
   String analyticsMembers(Object arg1, Object arg2, Object arg3, Object arg4) {
@@ -3715,7 +3715,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get analyticsNoDates => 'Žádná data';
 
   @override
-  String get friendsSearchFailedTryAgain => 'Vyhledávání se nezdařilo. Zkuste to znovu.';
+  String get friendsSearchFailedTryAgain => 'Vyhledávání se nezdařilo. Zkus to znovu.';
 
   @override
   String get friendsFailedToSendInvite => 'Odeslání pozvánky se nezdařilo.';
@@ -3727,7 +3727,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get friendsSearchByNameOrEmail => 'Vyhledávání podle jména nebo e-mailu';
 
   @override
-  String get friendsTypeAtLeast2CharactersToSearch => 'Pro vyhledávání zadejte alespoň 2 znaky.';
+  String get friendsTypeAtLeast2CharactersToSearch => 'Pro vyhledávání zadej alespoň 2 znaky.';
 
   @override
   String get friendsNoUsersFound => 'Nebyli nalezeni žádní uživatelé';
@@ -3783,12 +3783,12 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String paymentRequestSheetBody(Object arg1) {
-    return 'Požádejte $arg1, aby zaplatil částku, kterou vám v současné době dluží.';
+    return 'Požádej $arg1, aby zaplatil částku, kterou ti v současné době dluží.';
   }
 
   @override
   String paymentRecordSheetBody(Object arg1) {
-    return 'Tuto funkci použijte poté, co jste zaplatili $arg1 mimo Splyto. Ten potvrdí její přijetí.';
+    return 'Použij to po platbě pro $arg1 mimo Splyto. Příjemce pak potvrdí její přijetí.';
   }
 
   @override
@@ -3812,11 +3812,11 @@ class AppLocalizationsCs extends AppLocalizations {
   String get paymentRecordedWaiting => 'Platba zaznamenána. Čeká se na potvrzení.';
 
   @override
-  String get paymentConfirmTitle => 'Potvrďte platbu';
+  String get paymentConfirmTitle => 'Potvrdit platbu';
 
   @override
   String paymentConfirmText(Object arg1, Object arg2) {
-    return 'Potvrďte, že jste obdrželi $arg1 od $arg2.';
+    return 'Potvrď přijetí částky $arg1 od $arg2.';
   }
 
   @override
@@ -3893,7 +3893,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String paymentRequestReviewBody(Object arg1, Object arg2) {
-    return '$arg1 vás požádal o $arg2. Proveďte platbu mimo Splyto a poté ji označte jako zaplacenou.';
+    return '$arg1 tě požádal o $arg2. Zaplať mimo Splyto a pak platbu označ jako zaplacenou.';
   }
 
   @override
@@ -3912,7 +3912,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String paymentRequestCancelText(Object arg1, Object arg2) {
-    return 'Chcete zrušit svou žádost $arg1 adresovanou $arg2?';
+    return 'Chceš zrušit svou žádost $arg1 adresovanou $arg2?';
   }
 
   @override
@@ -3930,7 +3930,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get paymentRequestDeclined => 'Žádost o platbu byla zamítnuta.';
 
   @override
-  String get paymentPendingBeforeFinish => 'Vyřešte otevřené platební žádosti a nepotvrzené platby před konečným vyúčtováním.';
+  String get paymentPendingBeforeFinish => 'Před konečným vyúčtováním vyřeš otevřené žádosti o platbu a nepotvrzené platby.';
 
   @override
   String get paymentFinishBlockedByPending => 'Dokončení se odemkne až po vyřešení žádostí o platbu a nepotvrzených plateb.';
@@ -3940,22 +3940,22 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationPaymentRequestedBody(Object arg1, Object arg2) {
-    return '$arg1 vás požádal o $arg2.';
+    return '$arg1 tě požádal o $arg2.';
   }
 
   @override
-  String get notificationPaymentRequestedBodyGeneric => 'Obdrželi jste žádost o platbu.';
+  String get notificationPaymentRequestedBodyGeneric => 'Máš novou žádost o platbu.';
 
   @override
   String get notificationPaymentRequestSentTitle => 'Požadovaná platba odeslána';
 
   @override
   String notificationPaymentRequestSentBody(Object arg1, Object arg2) {
-    return '$arg1 označil vaši žádost o platbu $arg2 jako uhrazenou.';
+    return '$arg1 označil tvoji žádost o platbu $arg2 jako uhrazenou.';
   }
 
   @override
-  String get notificationPaymentRequestSentBodyGeneric => 'Vaše žádost o platbu byla označena jako uhrazená.';
+  String get notificationPaymentRequestSentBodyGeneric => 'Tvoje žádost o platbu byla označena jako uhrazená.';
 
   @override
   String get notificationPaymentRequestCancelledTitle => 'Žádost o platbu byla zrušena';
@@ -3973,33 +3973,33 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationPaymentRequestDeclinedBody(Object arg1, Object arg2) {
-    return '$arg1 odmítl vaši žádost o platbu $arg2.';
+    return '$arg1 odmítl tvoji žádost o platbu $arg2.';
   }
 
   @override
-  String get notificationPaymentRequestDeclinedBodyGeneric => 'Vaše žádost o platbu byla zamítnuta.';
+  String get notificationPaymentRequestDeclinedBodyGeneric => 'Tvoje žádost o platbu byla zamítnuta.';
 
   @override
   String get notificationPaymentSentTitle => 'Platba označena jako odeslaná';
 
   @override
   String notificationPaymentSentBody(Object arg1, Object arg2) {
-    return '$arg1 označil $arg2 jako zaplacené vám.';
+    return '$arg1 označil $arg2 jako zaplacené tobě.';
   }
 
   @override
-  String get notificationPaymentSentBodyGeneric => 'Byla vám označena platba jako odeslaná.';
+  String get notificationPaymentSentBodyGeneric => 'Platba pro tebe byla označena jako odeslaná.';
 
   @override
   String get notificationPaymentConfirmedTitle => 'Platba potvrzena';
 
   @override
   String notificationPaymentConfirmedBody(Object arg1, Object arg2) {
-    return '$arg1 potvrdil, že od vás obdržel $arg2.';
+    return '$arg1 potvrdil, že od tebe obdržel $arg2.';
   }
 
   @override
-  String get notificationPaymentConfirmedBodyGeneric => 'Vaše platba byla potvrzena.';
+  String get notificationPaymentConfirmedBodyGeneric => 'Tvoje platba byla potvrzena.';
 
   @override
   String get notificationPaymentCancelledTitle => 'Platba zrušena';
@@ -4030,43 +4030,43 @@ class AppLocalizationsCs extends AppLocalizations {
   String get quickStartCreateTitle => 'Sami nebo s přáteli';
 
   @override
-  String get quickStartCreateBody => 'Vytvořte výlet pro sebe nebo skupinu. Přidejte přátele odkazem nebo QR kódem a pozvěte je.';
+  String get quickStartCreateBody => 'Vytvoř výlet pro sebe nebo skupinu. Přidej přátele odkazem nebo QR kódem a pozvi je.';
 
   @override
-  String get quickStartInviteTitle => 'Cestujte společně nebo sami';
+  String get quickStartInviteTitle => 'Cestuj s ostatními nebo samostatně';
 
   @override
-  String get quickStartInviteBody => 'Pozvěte přátele, aby se k vaší cestě připojili, nebo si sami založte vlastní cestu.';
+  String get quickStartInviteBody => 'Pozvi přátele, aby se k tvé cestě připojili, nebo si založ vlastní osobní cestu.';
 
   @override
   String get quickStartExpenseTitle => 'Výdaje v mnoha měnách';
 
   @override
-  String get quickStartExpenseBody => 'Zvolte, kdo platil a jak se má částka rozdělit. Jiné měny se převádějí podle kurzu z data nákupu, i když je přidáte později.';
+  String get quickStartExpenseBody => 'Zvol, kdo platil a jak se má částka rozdělit. Jiné měny se převádějí podle kurzu z data nákupu, i když je přidáš později.';
 
   @override
-  String get quickStartSettleTitle => 'Vyrovnejte se snadno';
+  String get quickStartSettleTitle => 'Vyrovnej účty snadno';
 
   @override
-  String get quickStartSettleBody => 'Podívejte se, kdo komu dluží, zaplaťte, jak vám vyhovuje, a potvrďte to v aplikaci.';
+  String get quickStartSettleBody => 'Podívej se, kdo komu dluží, zaplať, jak ti vyhovuje, a potvrď to v aplikaci.';
 
   @override
   String get quickStartAnalyticsTitle => 'Rozpočet a výdaje';
 
   @override
-  String get quickStartAnalyticsBody => 'Nastavte rozpočet pro výlet nebo skupinu a sledujte výdaje podle kategorií, výletů a dnů.';
+  String get quickStartAnalyticsBody => 'Nastav rozpočet pro výlet nebo skupinu a sleduj výdaje podle kategorií, výletů a dnů.';
 
   @override
-  String get quickStartMapTitle => 'Uložte si svá místa';
+  String get quickStartMapTitle => 'Ulož si svá místa';
 
   @override
-  String get quickStartMapBody => 'Přidejte navštívená města na svou soukromou cestovní mapu. Vidíte ji jen vy.';
+  String get quickStartMapBody => 'Přidej navštívená města na svou soukromou cestovní mapu. Vidíš ji jen ty.';
 
   @override
   String get quickStartLiveTitle => 'Najděte se navzájem';
 
   @override
-  String get quickStartLiveBody => 'Na skupinových výletech sdílejte svou polohu živě po zvolenou dobu. Vidí ji členové výletu a můžete ji kdykoli ukončit.';
+  String get quickStartLiveBody => 'Na skupinových výletech sdílej svou polohu živě po zvolenou dobu. Vidí ji členové výletu a můžeš ji kdykoli ukončit.';
 
   @override
   String get quickStartNext => 'Další';
@@ -4087,7 +4087,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get quickStartClose => 'Zavřít Rychlý start';
 
   @override
-  String get quickStartSubtitle => 'Podívejte se, jak fungují výlety a výdaje';
+  String get quickStartSubtitle => 'Podívej se, jak fungují výlety a výdaje';
 
   @override
   String quickStartStep(int step, int total) {
@@ -4128,19 +4128,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get workspaceClearSearch => 'Čisté vyhledávání';
 
   @override
-  String get workspaceSearchLoadedHint => 'Vyhledávání zahrnuje načtené výdaje. Načtěte další, chcete-li zahrnout starší výdaje.';
+  String get workspaceSearchLoadedHint => 'Vyhledávání zahrnuje načtené výdaje. Načti další, chceš-li zahrnout starší výdaje.';
 
   @override
   String get workspaceNoExpenseMatches => 'Žádné odpovídající výdaje';
 
   @override
-  String get workspaceNoExpenseMatchesBody => 'Zkuste jiné vyhledávání nebo vymažte vyhledávání, abyste viděli všechny načtené výdaje.';
+  String get workspaceNoExpenseMatchesBody => 'Zkus jiné vyhledávání nebo ho vymaž a uvidíš všechny načtené výdaje.';
 
   @override
-  String get workspaceEmptyPersonalExpenses => 'Přidejte svůj první výdaj a začněte sledovat své výdaje.';
+  String get workspaceEmptyPersonalExpenses => 'Přidej svůj první výdaj a začni sledovat své výdaje.';
 
   @override
-  String get workspaceEmptyGroupExpenses => 'Přidejte svůj první sdílený výdaj, abyste viděli podíl každého účastníka.';
+  String get workspaceEmptyGroupExpenses => 'Přidej svůj první sdílený výdaj a uvidíš podíl každého účastníka.';
 
   @override
   String get workspaceLoadMoreExpenses => 'Načíst další výdaje';
@@ -4186,17 +4186,17 @@ class AppLocalizationsCs extends AppLocalizations {
   String get expenseReceiptUploadOnSave => 'Účtenka se nahraje při uložení.';
 
   @override
-  String get expenseCommentsLoadFailed => 'Nepodařilo se načíst komentáře. Zkuste to znovu.';
+  String get expenseCommentsLoadFailed => 'Nepodařilo se načíst komentáře. Zkus to znovu.';
 
   @override
   String get expenseReplyAction => 'Odpovědět';
 
   @override
-  String get expenseReplyHint => 'Napište odpověď…';
+  String get expenseReplyHint => 'Napiš odpověď…';
 
   @override
   String expenseReplyTo(String name) {
-    return 'Odpovězte $name';
+    return 'Odpověď pro $name';
   }
 
   @override
@@ -4222,7 +4222,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get settlementEmptyActive => 'Před zahájením konečného vyúčtování označte všechny účastníky jako připravené.';
+  String get settlementEmptyActive => 'Před zahájením konečného vyúčtování označ všechny účastníky jako připravené.';
 
   @override
   String get settlementEmptyClosed => 'U této cesty nejsou uvedeny žádné převody.';
@@ -4253,7 +4253,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get activityMember => 'Účastník cesty';
 
   @override
-  String get friendsEmptyBody => 'Vyhledejte přítele podle jména nebo e-mailu, případně použijte QR kód.';
+  String get friendsEmptyBody => 'Vyhledej přítele podle jména nebo e-mailu, případně použij QR kód.';
 
   @override
   String get friendsDeclineAction => 'Odmítnout';
@@ -4337,7 +4337,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get analyticsParticipants => 'Účastníci';
 
   @override
-  String get analyticsYourCategories => 'Vaše výdaje podle kategorií';
+  String get analyticsYourCategories => 'Tvoje výdaje podle kategorií';
 
   @override
   String get analyticsTripTotalByCategory => 'Celkem za výlet podle kategorií';
@@ -4349,19 +4349,19 @@ class AppLocalizationsCs extends AppLocalizations {
   String get analyticsLargestExpenses => 'Největší výdaje';
 
   @override
-  String get analyticsSpendingByTrip => 'Vaše výdaje podle cesty';
+  String get analyticsSpendingByTrip => 'Tvoje výdaje podle cesty';
 
   @override
   String get analyticsEmptyTitle => 'Zatím žádné výdaje';
 
   @override
-  String get analyticsEmptyBody => 'Vaše výdaje se zde zobrazí, jakmile k cestě přidáte výdaje.';
+  String get analyticsEmptyBody => 'Tvoje výdaje se zde zobrazí, jakmile k cestě přidáš výdaje.';
 
   @override
-  String get analyticsPeriodEmptyBody => 'Pro tento pohled nejsou žádné výdaje. Zkuste jiný výlet nebo období.';
+  String get analyticsPeriodEmptyBody => 'Pro tento pohled nejsou žádné výdaje. Zkus jiný výlet nebo období.';
 
   @override
-  String get analyticsLoadFailed => 'Nepodařilo se načíst kompletní přehled výdajů. Zkuste to prosím znovu.';
+  String get analyticsLoadFailed => 'Nepodařilo se načíst kompletní přehled výdajů. Zkus to prosím znovu.';
 
   @override
   String get analyticsLastLoaded => 'Zobrazuje se poslední úspěšně načtená zpráva.';
@@ -4388,61 +4388,61 @@ class AppLocalizationsCs extends AppLocalizations {
   String get deleteTripAction => 'Odstranit výlet';
 
   @override
-  String get inviteTripMembersAction => 'Pozvěte členy';
+  String get inviteTripMembersAction => 'Pozvat členy';
 
   @override
   String get tripCoverPhoto => 'Úvodní fotografie';
 
   @override
-  String get tripInviteLaterHint => 'Lidi můžete pozvat až po vytvoření výletu.';
+  String get tripInviteLaterHint => 'Lidi můžeš pozvat až po vytvoření výletu.';
 
   @override
-  String get inviteClipboardFailed => 'Nelze získat přístup ke schránce. Zkuste to znovu.';
+  String get inviteClipboardFailed => 'Nelze získat přístup ke schránce. Zkus to znovu.';
 
   @override
   String get friendInviteToTrip => 'Pozvat na výlet';
 
   @override
-  String get friendChooseTrip => 'Vyberte výlet';
+  String get friendChooseTrip => 'Vyber výlet';
 
   @override
-  String get friendNoInvitableTrips => 'Žádné dostupné výlety. Můžete pozvat přátele do aktivních skupinových výletů, které spravujete, pokud již nejsou členy nebo nemají pozvánku v čekání.';
+  String get friendNoInvitableTrips => 'Žádné dostupné výlety. Přátele můžeš pozvat do aktivních skupinových výletů, které spravuješ, pokud už nejsou členy nebo nemají pozvánku v čekání.';
 
   @override
   String get friendTripInviteSent => 'Pozvánka odeslána.';
 
   @override
-  String get friendTripUnavailable => 'Tento výlet již není pro tuto akci k dispozici. Obnovte stránku a zkuste to znovu.';
+  String get friendTripUnavailable => 'Tento výlet už pro tuto akci není k dispozici. Obnov stránku a zkus to znovu.';
 
   @override
-  String get friendTripActionFailed => 'Tuto akci nebylo možné dokončit. Zkuste to znovu.';
+  String get friendTripActionFailed => 'Tuto akci nebylo možné dokončit. Zkus to znovu.';
 
   @override
-  String get profileContactDescription => 'Máte problém, návrh nebo dotaz ohledně Splyto? Napište nám e-mail – rádi vám pomůžeme.';
+  String get profileContactDescription => 'Máš problém, návrh nebo dotaz ohledně Splyto? Napiš nám e-mail – rádi ti pomůžeme.';
 
   @override
-  String get profileContactEmailAction => 'Napište e-mail';
+  String get profileContactEmailAction => 'Napsat e-mail';
 
   @override
-  String get profileContactEmailUnavailable => 'Nepodařilo se otevřít e-mailovou aplikaci. Zkopírujte adresu a napište nám ze své e-mailové aplikace.';
+  String get profileContactEmailUnavailable => 'Nepodařilo se otevřít e-mailovou aplikaci. Zkopíruj adresu a napiš nám ze své e-mailové aplikace.';
 
   @override
   String get profilePrivacyPolicy => 'Zásady ochrany osobních údajů';
 
   @override
-  String get privacyLoadFailed => 'Nepodařilo se načíst zásady ochrany osobních údajů. Zkuste to prosím znovu.';
+  String get privacyLoadFailed => 'Nepodařilo se načíst zásady ochrany osobních údajů. Zkus to prosím znovu.';
 
   @override
   String get addReceiptAction => 'Přidat účtenku';
 
   @override
-  String get receiptPickFailed => 'Nepodařilo se načíst účtenku. Zkuste to prosím znovu.';
+  String get receiptPickFailed => 'Nepodařilo se načíst účtenku. Zkus to prosím znovu.';
 
   @override
   String get receiptPdfUnreadable => 'Tento PDF se nepodařilo otevřít. Může být poškozený nebo chráněný heslem.';
 
   @override
-  String get receiptPdfTooLarge => 'Tento PDF je příliš velký. Vyberte soubor menší než 20 MB.';
+  String get receiptPdfTooLarge => 'Tento PDF je příliš velký. Vyber soubor menší než 20 MB.';
 
   @override
   String receiptPdfPagesAdded(int added, int total) {
@@ -4450,10 +4450,10 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get appUpdateRequiredTitle => 'Aktualizujte Splyto';
+  String get appUpdateRequiredTitle => 'Aktualizuj Splyto';
 
   @override
-  String get appUpdateRequiredBody => 'Tato verze Splyto již není podporována. Aktualizujte aplikaci, abyste ji mohli dál používat. Vaše cesty a výdaje jsou v bezpečí.';
+  String get appUpdateRequiredBody => 'Tato verze Splyto již není podporována. Pro další používání aplikaci aktualizuj. Tvoje cesty a výdaje jsou v bezpečí.';
 
   @override
   String get appUpdateRecommendedBody => 'Je k dispozici nová verze Splyto.';
@@ -4468,13 +4468,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get appUpdateLaterAction => 'Později';
 
   @override
-  String get receiptPhotoAccessDenied => 'V nastaveních povolte aplikaci Splyto přístup k fotoaparátu nebo knihovně fotografií a zkuste to znovu.';
+  String get receiptPhotoAccessDenied => 'V nastaveních povol aplikaci Splyto přístup k fotoaparátu nebo knihovně fotografií a zkus to znovu.';
 
   @override
   String get receiptPhotoLabel => 'Fotografie účtenky';
 
   @override
-  String get replaceReceiptAction => 'Nahraďte potvrzení';
+  String get replaceReceiptAction => 'Nahradit potvrzení';
 
   @override
   String get removeReceiptAction => 'Odstranit potvrzení';
@@ -4486,7 +4486,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get expenseSplitBetween => 'Rozdělení mezi';
 
   @override
-  String get expenseEditParticipants => 'Vyberte účastníky';
+  String get expenseEditParticipants => 'Vyber účastníky';
 
   @override
   String get expenseCustomSplit => 'Vlastní rozdělení';
@@ -4498,7 +4498,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get expenseAdjustmentFieldLabel => '+ nebo −';
 
   @override
-  String get expenseAdjustmentsHint => 'Každé osobě přičtěte nebo odečtěte. Zbytek se rozdělí rovným dílem.';
+  String get expenseAdjustmentsHint => 'Každé osobě přičti nebo odečti. Zbytek se rozdělí rovným dílem.';
 
   @override
   String get expenseAdjustmentsMustFit => 'Úpravy nesmí překročit celkovou částku a nikdo nesmí dlužit méně než nula.';
@@ -4624,7 +4624,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripGuestNameLabel => 'Jméno';
 
   @override
-  String get tripGuestAddHint => 'Tato osoba aplikaci nepotřebuje. Vy zadáváte, co zaplatila, a označujete její platby.';
+  String get tripGuestAddHint => 'Tato osoba aplikaci nepotřebuje. Ty zadáváš, co zaplatila, a označuješ její platby.';
 
   @override
   String get tripGuestBadge => 'Bez aplikace';
@@ -4668,13 +4668,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get homeNoTripInvitations => 'Žádné nevyřízené pozvánky na výlet';
 
   @override
-  String get homeInvitationsLoadFailed => 'Nepodařilo se načíst pozvánky. Zkuste to prosím znovu.';
+  String get homeInvitationsLoadFailed => 'Nepodařilo se načíst pozvánky. Zkus to prosím znovu.';
 
   @override
-  String get homeInvitationResponseFailed => 'Nebylo možné odpovědět na pozvánku. Zkuste to prosím znovu.';
+  String get homeInvitationResponseFailed => 'Nebylo možné odpovědět na pozvánku. Zkus to prosím znovu.';
 
   @override
-  String get homeTripShareFailed => 'Cestu se nepodařilo sdílet. Zkuste to prosím znovu.';
+  String get homeTripShareFailed => 'Cestu se nepodařilo sdílet. Zkus to prosím znovu.';
 
   @override
   String get settleStillToReceive => 'Zbývá obdržet';
@@ -4689,7 +4689,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settleOutstandingCaption => 'Čeká se na platbu nebo potvrzení.';
 
   @override
-  String get settleWaitingForYou => 'Čekáme, až označíte, že jste připraveni.';
+  String get settleWaitingForYou => 'Čekáme, až se označíš jako připraven(a).';
 
   @override
   String get settleWhoPaysWhom => 'Kdo komu platí';
@@ -4698,7 +4698,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get settlePreviewCaption => 'Náhled · dokončeno po skončení cesty';
 
   @override
-  String get settleOpenPaymentCaption => 'Otevřete platbu, abyste si prohlédli podrobnosti a dostupné akce.';
+  String get settleOpenPaymentCaption => 'Otevři platbu a uvidíš podrobnosti a dostupné akce.';
 
   @override
   String get settleStepReady => 'Připraveni';
@@ -4853,7 +4853,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get tripBudgetEnable => 'Stanovte rozpočet';
+  String get tripBudgetEnable => 'Nastavit rozpočet';
 
   @override
   String get tripBudgetSoloHint => 'Volitelný cíl výdajů pro tuto cestu.';
@@ -4865,7 +4865,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripBudgetAmount => 'Výše rozpočtu';
 
   @override
-  String get tripBudgetInvalid => 'Zadejte částku od 0,01 do 999999999,99 s maximálně dvěma desetinnými místy.';
+  String get tripBudgetInvalid => 'Zadej částku od 0,01 do 999999999,99 s maximálně dvěma desetinnými místy.';
 
   @override
   String get tripBudgetTitle => 'Rozpočet cesty';
@@ -4889,7 +4889,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get travelMapTitle => 'Moje cestovní mapa';
 
   @override
-  String get travelMapSubtitle => 'Navštívená místa, jen pro vás.';
+  String get travelMapSubtitle => 'Navštívená místa, jen pro tebe.';
 
   @override
   String get travelMapHere => 'Už jsem tu byl';
@@ -4907,16 +4907,16 @@ class AppLocalizationsCs extends AppLocalizations {
   String get travelMapSearchHint => 'Například Lisabon, Portugalsko';
 
   @override
-  String get travelMapEmpty => 'Vaše další vzpomínka začíná právě zde';
+  String get travelMapEmpty => 'Tvoje další vzpomínka začíná právě zde';
 
   @override
-  String get travelMapEmptyBody => 'Přidejte město, které jste navštívili, nebo se přihlaste tam, kde právě jste.';
+  String get travelMapEmptyBody => 'Přidej navštívené město nebo se přihlas tam, kde právě jsi.';
 
   @override
   String get travelMapConfirm => 'Uložit tuto návštěvu?';
 
   @override
-  String get travelMapConfirmBody => 'Před uložením do své soukromé mapy zkontrolujte město a datum.';
+  String get travelMapConfirmBody => 'Před uložením do své soukromé mapy zkontroluj město a datum.';
 
   @override
   String get travelMapDate => 'Datum návštěvy';
@@ -4931,22 +4931,22 @@ class AppLocalizationsCs extends AppLocalizations {
   String get travelMapClose => 'Zavřít';
 
   @override
-  String get travelMapNoResults => 'Nebylo nalezeno žádné město. Zkuste do vyhledávání přidat zemi.';
+  String get travelMapNoResults => 'Nebylo nalezeno žádné město. Zkus do vyhledávání přidat zemi.';
 
   @override
-  String get travelMapLookupError => 'Město nebylo nalezeno. Zkontrolujte připojení nebo místo přidejte ručně.';
+  String get travelMapLookupError => 'Město nebylo nalezeno. Zkontroluj připojení nebo místo přidej ručně.';
 
   @override
-  String get travelMapDenied => 'Přístup k poloze je vypnutý. Město můžete i nadále přidat ručně.';
+  String get travelMapDenied => 'Přístup k poloze je vypnutý. Město můžeš i nadále přidat ručně.';
 
   @override
-  String get travelMapDisabled => 'Zapněte služby určování polohy nebo ručně přidejte město.';
+  String get travelMapDisabled => 'Zapni služby určování polohy nebo ručně přidej město.';
 
   @override
-  String get travelMapError => 'Nepodařilo se načíst vaši cestovní mapu. Zkuste to prosím znovu.';
+  String get travelMapError => 'Nepodařilo se načíst tvoji cestovní mapu. Zkus to prosím znovu.';
 
   @override
-  String get travelMapSaveError => 'Návštěvu se nepodařilo uložit. Zkuste to prosím znovu.';
+  String get travelMapSaveError => 'Návštěvu se nepodařilo uložit. Zkus to prosím znovu.';
 
   @override
   String get travelMapUnavailable => 'Cestovní mapa vyžaduje aktualizaci serveru.';
@@ -4955,25 +4955,25 @@ class AppLocalizationsCs extends AppLocalizations {
   String get travelMapOffline => 'Offline · zobrazení uložených míst';
 
   @override
-  String get travelMapRetry => 'Zkuste to znovu';
+  String get travelMapRetry => 'Zkusit znovu';
 
   @override
   String get travelMapDelete => 'Odstranit návštěvu';
 
   @override
-  String get travelMapDeleteConfirm => 'Chcete tuto návštěvu odstranit ze své soukromé mapy?';
+  String get travelMapDeleteConfirm => 'Chceš tuto návštěvu odstranit ze své soukromé mapy?';
 
   @override
   String get travelMapFit => 'Zobrazit všechna místa';
 
   @override
-  String get travelMapSaved => 'Navštivte uložené';
+  String get travelMapSaved => 'Návštěva uložena';
 
   @override
   String get travelMapVisited => 'Navštívené';
 
   @override
-  String get travelMapLimit => 'Vaše mapa dosáhla 1 000 návštěv. Před přidáním další návštěvy odstraňte starou.';
+  String get travelMapLimit => 'Tvoje mapa dosáhla 1 000 návštěv. Před přidáním další návštěvy odstraň starou.';
 
   @override
   String travelMapCounts(int countries, int cities) {
@@ -5019,22 +5019,22 @@ class AppLocalizationsCs extends AppLocalizations {
   String get travelFromTrip => 'Z výletu';
 
   @override
-  String get travelChooseTrip => 'Vyberte výlet';
+  String get travelChooseTrip => 'Vyber výlet';
 
   @override
-  String get travelNoTrips => 'Zatím nejsou k dispozici žádné výlety. Místo můžete přidat ručně.';
+  String get travelNoTrips => 'Zatím nejsou k dispozici žádné výlety. Místo můžeš přidat ručně.';
 
   @override
   String get travelAddToMap => 'Přidat na mou mapu';
 
   @override
-  String get travelTripConfirm => 'Ukládejte pouze místa, která jste skutečně navštívili. Tím na své mapě vytvoříte soukromou vzpomínku.';
+  String get travelTripConfirm => 'Ukládej pouze skutečně navštívená místa. Tím na své mapě vytvoříš soukromou vzpomínku.';
 
   @override
   String get travelVisitTitle => 'Název (volitelné)';
 
   @override
-  String get travelAddPhoto => 'Přidejte fotografii';
+  String get travelAddPhoto => 'Přidat fotografii';
 
   @override
   String get travelChangePhoto => 'Změnit fotografii';
@@ -5043,7 +5043,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get travelRemovePhoto => 'Odstranit fotografii';
 
   @override
-  String get travelPhotoError => 'Tuto fotografii se nepodařilo připravit. Vyberte prosím jinou.';
+  String get travelPhotoError => 'Tuto fotografii se nepodařilo připravit. Vyber prosím jinou.';
 
   @override
   String get travelEditVisit => 'Upravit návštěvu';
@@ -5058,7 +5058,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get travelNextVisit => 'Příští návštěva';
 
   @override
-  String get travelDuplicate => 'Tato návštěva je již na vaší mapě.';
+  String get travelDuplicate => 'Tato návštěva je již na tvé mapě.';
 
   @override
   String get liveMapTitle => 'Mapa v reálném čase';
@@ -5097,25 +5097,25 @@ class AppLocalizationsCs extends AppLocalizations {
   String get liveStop => 'Zastavit sdílení';
 
   @override
-  String get liveNotification => 'Vaše poloha je sdílená s účastníky vaší cesty. Chcete-li sdílení zastavit, otevřete aplikaci Splyto.';
+  String get liveNotification => 'Tvoje poloha je sdílená s účastníky tvé cesty. Chceš-li sdílení zastavit, otevři aplikaci Splyto.';
 
   @override
   String get livePermissionError => 'Povol přístup k poloze v nastavení telefonu, abys mohl(a) sdílet svou polohu.';
 
   @override
-  String get liveStartError => 'Sdílení se nepodařilo spustit. Zkontrolujte přístup k poloze, připojení k internetu a datum a čas ve vašem telefonu.';
+  String get liveStartError => 'Sdílení se nepodařilo spustit. Zkontroluj přístup k poloze, připojení k internetu a datum a čas v telefonu.';
 
   @override
-  String get liveStopPending => 'Aktualizace byly zastaveny. Čeká se na připojení k internetu, aby byla odstraněna vaše poslední poloha; bez aktualizací zmizí z mapy do 2 minut.';
+  String get liveStopPending => 'Aktualizace byly zastaveny. Čeká se na připojení k internetu, aby byla odstraněna tvoje poslední poloha; bez aktualizací zmizí z mapy do 2 minut.';
 
   @override
   String get liveSharing => 'sdílí polohu';
 
   @override
-  String get liveUnavailable => 'Tato živá mapa není k dispozici. Vraťte se k výletu a obnovte stránku.';
+  String get liveUnavailable => 'Tato živá mapa není k dispozici. Vrať se k výletu a obnov stránku.';
 
   @override
-  String get liveMapLoadError => 'Mapu se nepodařilo načíst. Zkontrolujte připojení a mapu znovu otevřete.';
+  String get liveMapLoadError => 'Mapu se nepodařilo načíst. Zkontroluj připojení a mapu znovu otevři.';
 
   @override
   String get liveLoadError => 'Nepodařilo se aktualizovat polohy. Zobrazují se pouze nejnovější aktualizace.';
@@ -5139,13 +5139,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get liveUntil => 'Sdílení do';
 
   @override
-  String get liveOtherSession => 'Spuštěno v jiné relaci. Zde jej můžete zastavit.';
+  String get liveOtherSession => 'Spuštěno v jiné relaci. Zde ho můžeš zastavit.';
 
   @override
-  String get liveUpdatesPaused => 'Aktualizace pozastaveny. Zkontrolujte přístup k poloze a připojení k internetu.';
+  String get liveUpdatesPaused => 'Aktualizace pozastaveny. Zkontroluj přístup k poloze a připojení k internetu.';
 
   @override
-  String get livePrivateUntilShared => 'Vaše poloha zůstává soukromá, dokud se nerozhodnete ji sdílet.';
+  String get livePrivateUntilShared => 'Tvoje poloha zůstává soukromá, dokud se nerozhodneš ji sdílet.';
 
   @override
   String get activityEventExpenseCreated => 'přidal(a) výdaj';
@@ -5280,7 +5280,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get accountDeleteIntro => 'Potvrď smazání e-mailem. Po potvrzení ho nelze vrátit zpět.';
 
   @override
-  String get accountDeleteConsequences => 'Vymazání je trvalé. Váš profil je anonymizován a přístup k účtu je zrušen. Sdílené záznamy o cestách a výdajích jsou uchovávány pro ostatní členy.';
+  String get accountDeleteConsequences => 'Vymazání je trvalé. Tvůj profil je anonymizován a přístup k účtu je zrušen. Sdílené záznamy o cestách a výdajích jsou uchovávány pro ostatní členy.';
 
   @override
   String get accountDeleteReasonsTitle => 'Co jsme mohli udělat lépe?';
@@ -5310,10 +5310,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get accountDeleteEmailStep => 'Dalším krokem je potvrzení e-mailem.';
 
   @override
-  String get accountDeletePasswordHint => 'Zadejte své aktuální heslo ke Splyto a požádejte o potvrzovací e-mail. Váš účet je stále aktivní.';
+  String get accountDeletePasswordHint => 'Zadej své aktuální heslo ke Splyto a požádej o potvrzovací e-mail. Tvůj účet je stále aktivní.';
 
   @override
-  String get accountDeleteInboxTitle => 'Ještě jeden poslední krok ve vaší doručené poště';
+  String get accountDeleteInboxTitle => 'Ještě jeden poslední krok ve tvé doručené poště';
 
   @override
   String accountDeleteSentBody(String email) {
@@ -5348,25 +5348,25 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripReportExpenses => 'Výdaje';
 
   @override
-  String get tripReportYouPaid => 'Zaplatili jste';
+  String get tripReportYouPaid => 'Zaplatil(a) jsi';
 
   @override
-  String get tripReportYourShare => 'Váš podíl';
+  String get tripReportYourShare => 'Tvůj podíl';
 
   @override
-  String get tripReportYourBalance => 'Váš zůstatek';
+  String get tripReportYourBalance => 'Tvůj zůstatek';
 
   @override
-  String get tripReportYourSettlements => 'Vaše vyrovnání';
+  String get tripReportYourSettlements => 'Tvoje vyrovnání';
 
   @override
   String tripReportYouPay(Object arg1) {
-    return 'Platíte: $arg1';
+    return 'Platíš: $arg1';
   }
 
   @override
   String tripReportPaysYou(Object arg1) {
-    return '$arg1 platí vám';
+    return '$arg1 ti platí';
   }
 
   @override
@@ -5382,7 +5382,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripReportStatusConfirmed => 'Potvrzeno';
 
   @override
-  String get tripReportNoSettlements => 'Nemáte co vyrovnávat.';
+  String get tripReportNoSettlements => 'Nemáš co vyrovnávat.';
 
   @override
   String get tripReportByCategory => 'Výdaje podle kategorií';
@@ -5443,30 +5443,30 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String tripReportEmailSubject(Object arg1) {
-    return 'Vaše zpráva z cesty: $arg1';
+    return 'Tvoje zpráva z cesty: $arg1';
   }
 
   @override
-  String get tripReportEmailTitle => 'Vaše zpráva z cesty je připravena';
+  String get tripReportEmailTitle => 'Tvoje zpráva z cesty je připravena';
 
   @override
   String tripReportEmailGreeting(Object arg1) {
-    return 'Dobrý den, $arg1,';
+    return 'Ahoj $arg1,';
   }
 
   @override
   String tripReportEmailBody(Object arg1) {
-    return 'Cesta $arg1 je dokončena. Zprávu najdete v příloze jako PDF.';
+    return 'Cesta $arg1 je dokončena. Zprávu najdeš v příloze jako PDF.';
   }
 
   @override
-  String get tripReportEmailOptOut => 'Tyto e-maily můžete vypnout v Profilu v části Oznámení.';
+  String get tripReportEmailOptOut => 'Tyto e-maily můžeš vypnout v Profilu v části Oznámení.';
 
   @override
   String get tripReportEmailSetting => 'Zpráva z cesty e-mailem';
 
   @override
-  String get tripReportEmailSettingSubtitle => 'Po dokončení cesty dostanete souhrn v PDF.';
+  String get tripReportEmailSettingSubtitle => 'Po dokončení cesty dostaneš souhrn v PDF.';
 
   @override
   String get tripExportAction => 'Exportovat podrobnosti cesty';
@@ -5478,13 +5478,13 @@ class AppLocalizationsCs extends AppLocalizations {
   String get tripExportCsv => 'Tabulka (CSV)';
 
   @override
-  String get tripExportFailed => 'Export se nepodařilo vytvořit. Zkuste to znovu.';
+  String get tripExportFailed => 'Export se nepodařilo vytvořit. Zkus to znovu.';
 
   @override
-  String get yearSummaryTitle => 'Váš rok na cestách';
+  String get yearSummaryTitle => 'Tvůj rok na cestách';
 
   @override
-  String get yearSummarySubtitle => 'Vaše cesty, místa a výdaje za rok.';
+  String get yearSummarySubtitle => 'Tvoje cesty, místa a výdaje za rok.';
 
   @override
   String yearSummaryEmpty(Object arg1) {
@@ -5492,10 +5492,10 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get yearSummaryLoadFailed => 'Váš rok na cestách se nepodařilo načíst.';
+  String get yearSummaryLoadFailed => 'Tvůj rok na cestách se nepodařilo načíst.';
 
   @override
-  String get yearSummarySpending => 'Vaše výdaje';
+  String get yearSummarySpending => 'Tvoje výdaje';
 
   @override
   String get yearSummaryBiggestTrip => 'Největší cesta';
@@ -5586,7 +5586,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get yearSummaryShareAction => 'Sdílet můj rok';
 
   @override
-  String get notificationCommentAddedTitle => 'Nový komentář k vašemu výdaji';
+  String get notificationCommentAddedTitle => 'Nový komentář k tvému výdaji';
 
   @override
   String notificationCommentAddedBody(Object name, Object note) {
@@ -5595,14 +5595,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String notificationCommentAddedBodyGeneric(Object name) {
-    return '$name okomentoval(a) váš výdaj.';
+    return '$name okomentoval(a) tvůj výdaj.';
   }
 
   @override
   String get profilePushCommentsTitle => 'Komentáře a zmínky';
 
   @override
-  String get profilePushCommentsSubtitle => 'Nové komentáře k vašim výdajům a zmínky o vás';
+  String get profilePushCommentsSubtitle => 'Nové komentáře k tvým výdajům a zmínky o tobě';
 
   @override
   String get profilePushTripInvitesTitle => 'Pozvánky a členové výletu';
@@ -5620,7 +5620,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profilePushPaymentRequestsTitle => 'Žádosti o platbu';
 
   @override
-  String get profilePushPaymentRequestsSubtitle => 'Žádosti pro vás, odmítnuté nebo zrušené';
+  String get profilePushPaymentRequestsSubtitle => 'Žádosti pro tebe, odmítnuté nebo zrušené';
 
   @override
   String get profilePushPaymentsTitle => 'Platby';
@@ -5652,7 +5652,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get expenseSplitMethodTitle => 'Způsob rozdělení';
 
   @override
-  String get expenseSplitExactHint => 'Zadejte, kolik platí každý';
+  String get expenseSplitExactHint => 'Zadej, kolik platí každý';
 
   @override
   String get expenseSplitPercentHint => 'Každý platí určité procento';
@@ -5821,7 +5821,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get memberStillToSettle => 'Zbývá vyrovnat';
 
   @override
-  String get memberSettlePaysYou => 'Platí vám';
+  String get memberSettlePaysYou => 'Zaplatí ti';
 
   @override
   String memberSettlePaysName(String name) {
@@ -5829,7 +5829,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get memberSettleReceivesFromYou => 'Dostane od vás';
+  String get memberSettleReceivesFromYou => 'Dostane od tebe';
 
   @override
   String memberSettleReceivesFromName(String name) {

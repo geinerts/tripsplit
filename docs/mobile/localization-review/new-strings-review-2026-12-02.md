@@ -31,10 +31,13 @@ Every changed row, with its reason, is listed in
   no errors found).
 - **This is not native-speaker proofreading.** `ai_reviewed` means a contextual
   AI read-through against the English source and the screen usage.
-- **Address form is mixed** in the already reviewed catalogs for German,
-  Portuguese, Czech and Ukrainian (both formal and informal "you"). New strings
-  follow the majority form of their screen; the catalogs were not flipped.
-  French was aligned to *vous* (134 vous vs 2 tu before) and Russian to *вы*.
+- **Address form.** On 3 December the owner chose the informal "you" for
+  German (*du*), Portuguese (*tu*) and Czech (*ty*); 673 rows in those three
+  whole catalogs were rewritten (see "Address form" below). French stays *vous*
+  and Russian *вы*. **Ukrainian is still mixed** (about 29 informal rows against
+  127 formal) and was not part of the decision. Czech past tense is gendered in
+  the 2nd person singular, so a few rows now use the catalog's existing "(a)"
+  style (for example "Zaplatil(a) jsi"); most were rephrased to avoid it.
 - **Names after prepositions.** Slavic languages and Latvian cannot decline a
   name inserted at run time. Where a name or trip name follows a preposition,
   an appositive noun now carries the case (for example lv "Maksā dalībniekam
@@ -76,7 +79,14 @@ Every changed row, with its reason, is listed in
    it with Google. All 380 forms were read for meaning and number agreement; none
    needed a change (it "rimasti" counts units of an item; cs "Uvidí" is shown
    before sharing starts).
-7. **Applying.** `mobile/tool/apply_localization_review.py` (new) applies one
+7. **Address form (3 December).** The formal rows in de, cs and pt were found
+   with per-language patterns (*Sie/Ihr*; *vy/váš*, verbs ending in *-te*,
+   *jste/byste*; *você/seu/sua*, formal imperatives such as *Toque/Introduza*),
+   rewritten by hand, back-translated with Google (673 rows, about 35,000
+   characters) and screened as in step 5. After the change the same patterns
+   find no 2nd-person formal rows; the remaining matches are 3rd person ("it",
+   "they", "the trip is").
+8. **Applying.** `mobile/tool/apply_localization_review.py` (new) applies one
    decision file. It rewrites only the changed value lines in the ARB files,
    writes one ledger record per row in scope, keeps the earlier record under
    `previous_reviews`, and adds `@key` descriptions to `app_en.arb`.
@@ -111,6 +121,38 @@ report shows 0 pending and 0 stale rows in every language.
 In every language, `quickSplitFromAction` and `quickSplitFromTitle` had been
 left in English ("Quick split") and now use the glossary term, and
 `expenseSplitAmountFirst` names the real option label (`expenseItemsLabel`).
+
+## Address form (3 December)
+
+| Language | Rows rewritten | Notes |
+| --- | ---: | --- |
+| Czech | 302 | buttons and titles use the infinitive ("Zkusit znovu", "Vybrat datum"), as the catalog's other buttons do; group strings stay plural ("Najděte se navzájem", "oba připojíte"); email greeting "Dobrý den" → "Ahoj" |
+| Portuguese | 234 | pt-PT *tu* forms (*Toca*, *Introduz*, *Tenta*); buttons in the infinitive |
+| German | 137 | lowercase *du/dein*; buttons in the infinitive ("Erneut versuchen") |
+
+Every rewritten row is listed in
+[address-form-2026-12-03-changes.md](address-form-2026-12-03-changes.md).
+
+The trip report key `your_personal`, which no ARB key feeds, was changed by
+hand in `trip_report_locales/cs.json` ("Tvoje osobní výdaje"); de and pt were
+already informal there.
+
+Meaning errors fixed in the same rows:
+
+- de `workspaceYouAreCurrentlySettledInThisTrip` "angemeldet" (= registered),
+  `friendsPlaceFriendQrInsideFrame` "einfügen" (= paste),
+  `workspaceSearchLoadedHint` "hochgeladene" (= uploaded), `quickStartSubtitle`
+  "Spesen" (= business expenses), `youShouldReceive` word order;
+- cs `workspaceYouAreCurrentlySettledInThisTrip` "zařazeni" (= assigned),
+  `travelMapSaved` "Navštivte uložené" (an order: "visit the saved ones"),
+  `notificationPaymentReminderBody` "v položce" (= in the item),
+  `authIntroSettleFast` / `quickStartSettleTitle` (*vyrovnat se* also reads as
+  "cope"), `memberSettlePaysYou` (*platí* also means "applies"),
+  `profileLeaveStoreRating` (= rating of the shop);
+- pt `workspaceYouShouldPay` "pagar a {arg1}" (= pay to the amount),
+  `youShouldPay` stray full stop, `workspaceYouAreCurrentlySettledInThisTrip`
+  "inscrito" (= registered), `analyticsLargestShares` "As minhas" (= my),
+  `shellTripAlreadyInListOpened` "Abrimos-a".
 
 ## Needs a native speaker's decision
 
@@ -156,7 +198,9 @@ language. This is a false positive: the plural label intentionally does not show
 1. If wanted, add Google forward candidates for the 12 languages DeepL did not
    reach. The Google key is in the ignored `.env.google-translate.local`;
    the Google Cloud project is on a free trial (no upgrade).
-2. Unify the address form in de, pt, cs and uk (owner decision first).
+2. Ukrainian address form is still mixed (about 29 informal rows); align it to
+   the formal *ви* if the owner agrees. iOS permission texts and emails were
+   outside this pass and may still use the formal form in de, pt and cs.
 3. Pick one word per concept where the catalog mixes two: pl wycieczka/podróż,
    da/nb tur/rejse, cs výlet/cesta, uk поїздка/подорож, it scontrino/ricevuta,
    fi ystävä/kaveri, fr "l'app"/"l'appli"; pl capitalisation of Ty/ty.
@@ -176,7 +220,9 @@ language. This is a false positive: the plural label intentionally does not show
 - `build_localization_review.py`: 0 pending, 0 stale in all 15 tables.
 - `flutter gen-l10n` (Flutter 3.50.1): regenerated.
 - `export_push_locales.py`: regenerated; push catalogs changed for cs, fi, fr, ru
-  and uk, trip report catalog for lv. **Not deployed.**
+  and uk, trip report catalog for lv; on 3 December push catalogs for cs, de and
+  pt and the trip report catalog for cs (`your_personal` restored by hand each
+  time). **Not deployed.**
 - `flutter analyze --no-pub` (3.50.1): 0 errors, 0 warnings; 153 info notices,
   all existing deprecations (for example `GlobalMaterialLocalizations` →
   `material_ui`, postponed).
