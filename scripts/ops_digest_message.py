@@ -43,6 +43,44 @@ RAM_WARN = 85
 TLS_WARN_DAYS = 14
 APT_STALE_HOURS = 48
 APT_KEY_WARN_DAYS = 60
+TELEGRAM_LIMIT = 4096
+MAX_UPDATE_GROUPS = 12
+MAX_OTHER_NAMES = 6
+
+# Pending updates in plain Latvian. The first matching pattern wins, so narrower ones come
+# first. Each entry: package name pattern, what it is, what installing it means for the
+# server ('' = nothing to do), and whether its version number tells the reader anything.
+PACKAGE_GROUPS = [
+    (r'^linux-(image|generic|virtual|headers|modules|tools|cloud-tools|kvm|signed|hwe)',
+     'Linux kodols', 'darbosies tikai pēc servera restarta (reboot)', False),
+    (r'^(linux-firmware|intel-microcode|amd64-microcode)$',
+     'Procesora un aparatūras programmatūra', 'darbosies pēc servera restarta (reboot)', False),
+    (r'^(mysql-|libmysqlclient)', 'MySQL datubāze',
+     'uzliekot datubāze pati pārstartējas, lietotne dažas sekundes neatbild', True),
+    (r'^(php|libphp)', 'PHP (lietotnes API kods)', 'uzliekot PHP pats pārstartējas', True),
+    (r'^(nginx|libnginx)', 'nginx tīmekļa serveris', 'uzliekot pats pārstartējas', True),
+    (r'^(openssl|libssl)', 'OpenSSL šifrēšana (HTTPS)',
+     'pēc tam jāpārstartē nginx, PHP un MySQL vai viss serveris', False),
+    (r'^(libc6|libc-bin|libc-dev-bin|locales)$', 'glibc pamata bibliotēka',
+     'drošāk pēc tam restartēt serveri', False),
+    (r'^(systemd|libsystemd|libudev|udev|libpam-systemd|libnss-systemd)', 'systemd sistēmas pārvaldnieks',
+     'drošāk pēc tam restartēt serveri', False),
+    (r'^(openssh-|ssh$)', 'SSH pieeja serverim', 'atvērtais SSH savienojums nepazūd', False),
+    (r'^sudo$', 'sudo (admina tiesības)', '', False),
+    (r'^fail2ban', 'fail2ban (uzbrucēju bloķēšana)', '', False),
+    (r'^(certbot|python3-certbot|python3-acme)', 'Certbot (HTTPS sertifikātu atjaunošana)', '', False),
+    (r'^(python3|libpython3)', 'Python (servera skripti)', '', False),
+    (r'^(curl|libcurl)', 'curl (tīkla pieprasījumi)', '', False),
+    (r'^ca-certificates$', 'Uzticamo sertifikātu saraksts', '', False),
+    (r'^(git|git-man)$', 'Git (koda izvietošana)', '', False),
+    (r'^(apt|apt-utils|libapt-pkg.*|unattended-upgrades|ubuntu-pro-client.*|ubuntu-advantage-tools)$',
+     'Atjauninājumu rīki (apt)', '', False),
+    (r'^tzdata', 'Laika joslu dati', '', False),
+]
+OTHER_GROUP = 'Citas sistēmas pakotnes'
+
+APT_LINE = re.compile(r'^(?P<name>[^/\s]+)/(?P<source>\S+)\s+(?P<new>\S+)'
+                      r'(?:\s+\S+)?(?:\s+\[upgradable from: (?P<old>[^\]]+)\])?')
 
 
 def ago(seconds):
@@ -226,6 +264,104 @@ def apt_key_days_left(now, files=None):
     return soonest
 
 
+def parse_apt_list(lines):
+    """Pending updates from `apt list --upgradable` lines: dicts with name, security, old
+    and new version. Lines that are not package lines are skipped."""
+    updates = []
+    for line in lines:
+        match = APT_LINE.match(line.strip())
+        if not match:
+            continue
+        updates.append({
+            'name': match.group('name'),
+            'security': '-security' in match.group('source'),
+            'new': match.group('new'),
+            'old': match.group('old') or '',
+        })
+    return updates
+
+
+def package_group(name):
+    """(friendly name, what installing it means, show version) for a package name."""
+    for pattern, title, effect, show_version in PACKAGE_GROUPS:
+        if re.match(pattern, name):
+            return title, effect, show_version
+    return OTHER_GROUP, '', False
+
+
+def upstream_version(version):
+    """8.4.7 from 8.4.7-1ubuntu24.04 or 1:8.4.7-1: the release number without the
+    epoch and the distribution's packaging revision."""
+    version = re.sub(r'^\d+:', '', version)
+    return version.rsplit('-', 1)[0] if '-' in version else version
+
+
+def describe_updates(updates):
+    """One plain-Latvian line per kind of software, security fixes first."""
+    groups = {}
+    for update in updates:
+        title, effect, show_version = package_group(update['name'])
+        group = groups.setdefault(title, {'effect': effect, 'show_version': show_version,
+                                          'security': False, 'names': [], 'versions': set()})
+        group['security'] = group['security'] or update['security']
+        group['names'].append(update['name'])
+        old, new = upstream_version(update['old']), upstream_version(update['new'])
+        if old and old != new:
+            group['versions'].add((old, new))
+
+    def sort_key(item):
+        title, group = item
+        return (not group['security'], title == OTHER_GROUP, title)
+
+    lines = []
+    ordered = sorted(groups.items(), key=sort_key)
+    for title, group in ordered[:MAX_UPDATE_GROUPS]:
+        version = ''
+        if group['show_version'] and len(group['versions']) == 1:
+            old, new = next(iter(group['versions']))
+            version = f'{old} → {new}'
+        if group['security']:
+            kind = 'drošības labojums'
+        elif version:
+            kind = 'jauna versija'
+        else:
+            kind = 'kļūdu labojumi'
+        if version:
+            kind += f' {version}'
+        if title == OTHER_GROUP:
+            names = sorted(group['names'])
+            shown = ', '.join(names[:MAX_OTHER_NAMES])
+            if len(names) > MAX_OTHER_NAMES:
+                shown += f' un vēl {len(names) - MAX_OTHER_NAMES}'
+            text = f'{title} ({len(names)}: {shown}): {kind}'
+        else:
+            text = f'{title}: {kind}'
+        if group['effect']:
+            text += f" — {group['effect']}"
+        lines.append(('🔒 ' if group['security'] else '• ') + text)
+    if len(ordered) > MAX_UPDATE_GROUPS:
+        lines.append(f'• un vēl {len(ordered) - MAX_UPDATE_GROUPS} grupas → apt list --upgradable')
+    return lines
+
+
+def security_titles(updates):
+    """Friendly names of the software with pending security fixes, in a stable order."""
+    titles = []
+    for update in updates:
+        title = package_group(update['name'])[0]
+        if update['security'] and title not in titles:
+            titles.append(title)
+    return sorted(titles, key=lambda t: (t == OTHER_GROUP, t))
+
+
+def reboot_packages(path='/var/run/reboot-required.pkgs'):
+    """Packages that asked for the restart, or [] when the file is missing."""
+    try:
+        return [line.strip() for line in Path(path).read_text(errors='replace').splitlines() if line.strip()]
+    except OSError:
+        return []
+
+
 def ram_percent():
     try:
         info = {}
@@ -238,10 +374,12 @@ def ram_percent():
 
 
 def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent, ram, load,
-                  apt_age=None, upgrade_errors=0, apt_key=None):
+                  apt_age=None, upgrade_errors=0, apt_key=None, updates=None, reboot_pkgs=None):
     """values: measured by the shell script (strings). apt_age: seconds since apt last
     refreshed its lists (None = unknown); upgrade_errors: unattended-upgrades errors in 24 h;
-    apt_key: (keyring file, days left) for the repository key that expires first."""
+    apt_key: (keyring file, days left) for the repository key that expires first;
+    updates: parse_apt_list() of the pending updates (None = only the counts in values are
+    known); reboot_pkgs: packages that asked for a restart."""
     issues = []
 
     api_ok = values.get('api_unknown') == '404' and values.get('api_me') == '401'
@@ -280,15 +418,28 @@ def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent,
     if tls_days is not None and tls_days < TLS_WARN_DAYS:
         issues.append(f'TLS sertifikāts beidzas pēc {tls_days} d → sudo certbot renew')
 
-    security_updates = int(values.get('security_updates') or 0)
-    total_updates = int(values.get('total_updates') or 0)
+    if updates is None:
+        security_updates = int(values.get('security_updates') or 0)
+        total_updates = int(values.get('total_updates') or 0)
+    else:
+        security_updates = sum(1 for update in updates if update['security'])
+        total_updates = len(updates)
     reboot = values.get('reboot_required') == 'yes'
     if security_updates > 0:
         noun = 'drošības atjauninājums nav uzlikts' if security_updates % 10 == 1 and security_updates % 100 != 11 \
             else 'drošības atjauninājumi nav uzlikti'
-        issues.append(f'{security_updates} {noun} → sudo apt-get upgrade')
+        what = f" ({', '.join(security_titles(updates))})" if updates else ''
+        # apt, not apt-get: a new kernel comes as a new package, which apt-get upgrade keeps back.
+        issues.append(f'{security_updates} {noun}{what} → sudo apt upgrade')
     if reboot:
-        issues.append('Serverim vajag restartu → klusā brīdī sudo reboot, pēc tam pārbaudi lapu')
+        why = []
+        for name in reboot_pkgs or []:
+            title = package_group(name)[0]
+            label = name if title == OTHER_GROUP else title
+            if label not in why:
+                why.append(label)
+        why_text = f" ({', '.join(why[:4])}{' u.c.' if len(why) > 4 else ''})" if why else ''
+        issues.append(f'Serverim vajag restartu{why_text} → klusā brīdī sudo reboot, pēc tam pārbaudi lapu')
 
     apt_stale = apt_age is None or apt_age > APT_STALE_HOURS * 3600
     if apt_age is None:
@@ -350,6 +501,8 @@ def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent,
     if apt_age is not None:
         text += f' · pārbaudīts pirms {ago(apt_age)}' + (' ⚠️' if apt_stale else '')
     lines.append(text)
+    if updates:
+        lines.extend(describe_updates(updates))
     if values.get('ai_scans', '') != '':
         cost = int(values.get('ai_cost_microusd') or 0) / 1_000_000
         text = f"AI čeki: {values['ai_scans']} · ${cost:.2f}".replace('.', ',')
@@ -361,12 +514,17 @@ def build_message(now, values, jobs, tls_days, bans, rate_limited, disk_percent,
         lines.append('')
         lines.append('Jārīkojas:')
         lines.extend(f'• {issue}' for issue in issues)
-    return '\n'.join(lines)
+    message = '\n'.join(lines)
+    if len(message) > TELEGRAM_LIMIT:
+        message = message[:TELEGRAM_LIMIT - 1] + '…'
+    return message
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--value', action='append', default=[], metavar='KEY=VALUE')
+    parser.add_argument('--update', action='append', default=None, metavar='APT_LINE',
+                        help='one line of apt list --upgradable; pass --update= once when none')
     parser.add_argument('--status-dir', default=os.environ.get('TRIP_OPS_STATUS_DIR', '/var/lib/splyto/status'))
     args = parser.parse_args()
     values = dict(item.split('=', 1) for item in args.value if '=' in item)
@@ -377,6 +535,7 @@ def main():
         now, values, read_jobs(args.status_dir, now), tls_days_left(now), fail2ban_bans(now),
         nginx_status_count(now), 100 * usage.used / usage.total, ram_percent(), load,
         apt_list_age(now), unattended_upgrade_errors(now), apt_key_days_left(now),
+        None if args.update is None else parse_apt_list(args.update), reboot_packages(),
     ))
 
 
