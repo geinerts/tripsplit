@@ -52,6 +52,14 @@ are supplied by the map provider/offline map dataset independently of the app's
 message catalogs. Native OS permission descriptions have separate iOS/Android
 resource localization and are not generated from ARB files.
 
+iOS permission texts (camera, photos, location, media picker) are English in
+`mobile/ios/Runner/Info.plist` and translated in `mobile/ios/Runner/<lang>.lproj/InfoPlist.strings`
+for the 14 app languages that are also iOS system languages. Latvian has no file on purpose
+(owner decision, 2 December 2026): iOS is not offered in Latvian, so Latvian users see the
+English texts. When a permission text changes in `Info.plist`, update every `InfoPlist.strings`.
+New `.lproj` files must be added to the `InfoPlist.strings` variant group in the Xcode project,
+or they are not copied into the app.
+
 Russian was added on 7 November 2026 and translated by AI in one pass, with currency
 names written by hand rather than generated from CLDR.
 

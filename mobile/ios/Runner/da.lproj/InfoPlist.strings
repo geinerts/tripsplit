@@ -1,0 +1,6 @@
+/* iOS permission texts. English source: Runner/Info.plist. Latvian has no file on purpose (owner decision 2026-12-02). */
+"NSCameraUsageDescription" = "Splyto bruger kameraet, når du tager et profilbillede, fotograferer en kvittering eller scanner en vens QR-kode.";
+"NSPhotoLibraryUsageDescription" = "Splyto skal have adgang til dine fotos, så du kan vedhæfte kvitteringer, rejsebilleder og profilbilleder.";
+"NSLocationWhenInUseUsageDescription" = "Splyto bruger din placering til at foreslå en besøgt by eller, kun hvis du vælger det, til at dele din live-placering med din rejsegruppe i en begrænset periode.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Splyto bruger din placering, mens du bruger appen, og i baggrunden kun, mens deling af live-placering, som du selv har startet, er slået til.";
+"NSAppleMusicUsageDescription" = "Splyto bruger medievælgeren, så du kan vælge filer, der skal uploades.";
