@@ -31,6 +31,7 @@ import '../../../subscriptions/presentation/widgets/premium_status_tile.dart';
 import '../../domain/entities/notification_preferences.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/account_deletion_page.dart';
+import '../widgets/profile_avatar_button.dart';
 import 'forgot_password_page.dart';
 
 part 'profile_page_actions.dart';
@@ -99,6 +100,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   bool _isLoading = true;
   bool _isSubmitting = false;
+  bool _isUploadingAvatar = false;
   bool _isEditMode = false;
   String? _errorText;
   String? _editErrorText;

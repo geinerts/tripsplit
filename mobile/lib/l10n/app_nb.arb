@@ -577,6 +577,7 @@
   "profileEmailVerificationSent": "E-post for bekreftelse er sendt. Sjekk innboksen din.",
   "profileAccountSectionTitle": "KONTO",
   "profileChangePhoto": "Endre profilbilde",
+  "profileUploadingPhoto": "Laster opp bilde…",
   "profileAppearance": "Utseende",
   "profileLanguage": "Språk",
   "profileAppBanners": "Bannere i appen",

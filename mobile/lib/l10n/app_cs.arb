@@ -577,6 +577,7 @@
   "profileEmailVerificationSent": "Ověřovací e-mail byl odeslán. Zkontroluj doručenou poštu.",
   "profileAccountSectionTitle": "ÚČET",
   "profileChangePhoto": "Změnit profilovou fotku",
+  "profileUploadingPhoto": "Nahrávání fotky…",
   "profileAppearance": "Vzhled",
   "profileLanguage": "Jazyk",
   "profileAppBanners": "Bannery v aplikaci",

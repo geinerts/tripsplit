@@ -577,6 +577,7 @@
   "profileEmailVerificationSent": "Verifieringsmejl skickat. Kolla din inkorg.",
   "profileAccountSectionTitle": "KONTO",
   "profileChangePhoto": "Ändra profilbild",
+  "profileUploadingPhoto": "Laddar upp bilden…",
   "profileAppearance": "Utseende",
   "profileLanguage": "Språk",
   "profileAppBanners": "Banners i appen",

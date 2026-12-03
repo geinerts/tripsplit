@@ -577,6 +577,7 @@
   "profileEmailVerificationSent": "Wysłano e-mail weryfikacyjny. Sprawdź skrzynkę odbiorczą.",
   "profileAccountSectionTitle": "KONTO",
   "profileChangePhoto": "Zmień zdjęcie profilowe",
+  "profileUploadingPhoto": "Przesyłanie zdjęcia…",
   "profileAppearance": "Wygląd",
   "profileLanguage": "Język",
   "profileAppBanners": "Banery w aplikacji",

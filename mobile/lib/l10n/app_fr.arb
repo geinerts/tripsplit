@@ -577,6 +577,7 @@
   "profileEmailVerificationSent": "E-mail de vérification envoyé. Consultez votre boîte de réception.",
   "profileAccountSectionTitle": "COMPTE",
   "profileChangePhoto": "Modifier la photo de profil",
+  "profileUploadingPhoto": "Envoi de la photo…",
   "profileAppearance": "Présentation",
   "profileLanguage": "Langue",
   "profileAppBanners": "Bannières dans l’application",

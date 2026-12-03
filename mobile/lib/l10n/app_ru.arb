@@ -577,6 +577,7 @@
   "profileEmailVerificationSent": "Письмо для подтверждения отправлено. Проверьте почту.",
   "profileAccountSectionTitle": "АККАУНТ",
   "profileChangePhoto": "Изменить фото профиля",
+  "profileUploadingPhoto": "Загружаем фото…",
   "profileAppearance": "Оформление",
   "profileLanguage": "Язык",
   "profileAppBanners": "Баннеры в приложении",

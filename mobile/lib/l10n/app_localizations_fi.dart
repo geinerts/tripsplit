@@ -1441,6 +1441,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get profileChangePhoto => 'Vaihda profiilikuva';
 
   @override
+  String get profileUploadingPhoto => 'Ladataan kuvaa…';
+
+  @override
   String get profileAppearance => 'Ulkoasu';
 
   @override

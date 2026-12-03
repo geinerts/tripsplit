@@ -1448,6 +1448,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get profileChangePhoto => 'Změnit profilovou fotku';
 
   @override
+  String get profileUploadingPhoto => 'Nahrávání fotky…';
+
+  @override
   String get profileAppearance => 'Vzhled';
 
   @override

@@ -577,6 +577,7 @@
   "profileEmailVerificationSent": "Vahvistusviesti lähetetty. Tarkista saapuneet viestit.",
   "profileAccountSectionTitle": "TILI",
   "profileChangePhoto": "Vaihda profiilikuva",
+  "profileUploadingPhoto": "Ladataan kuvaa…",
   "profileAppearance": "Ulkoasu",
   "profileLanguage": "Kieli",
   "profileAppBanners": "Sovelluksen sisäiset bannerit",

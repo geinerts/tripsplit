@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -18,6 +20,7 @@ import 'package:tripsplit/features/auth/domain/entities/auth_user.dart';
 import 'package:tripsplit/features/auth/domain/entities/notification_preferences.dart';
 import 'package:tripsplit/features/auth/presentation/controllers/auth_controller.dart';
 import 'package:tripsplit/features/auth/presentation/pages/profile_page.dart';
+import 'package:tripsplit/features/auth/presentation/widgets/profile_avatar_button.dart';
 import 'package:tripsplit/l10n/app_localizations.dart';
 import 'package:tripsplit/core/ui/splyto_illustration.dart';
 
@@ -69,8 +72,17 @@ class _Auth implements AuthController {
   NotificationPreferences get notificationPreferences => prefs;
   @override
   Future<NotificationPreferences> loadNotificationPreferences() async => prefs;
+  Uint8List? avatarBytes;
+  Completer<AuthUser>? removeAvatarPending;
+  int removeAvatarCalls = 0;
   @override
-  Uint8List? avatarBytesFor(AuthUser? user) => null;
+  Uint8List? avatarBytesFor(AuthUser? user) => avatarBytes;
+  @override
+  Future<AuthUser?> removeAvatar() {
+    removeAvatarCalls++;
+    return removeAvatarPending?.future ?? Future.value(user);
+  }
+
   @override
   String? avatarUrlFor(AuthUser? user, {bool preferThumb = false}) => null;
   @override
@@ -156,9 +168,8 @@ Future<void> _mount(
             child: AppLocaleScope(
               controller: language,
               child: MediaQuery(
-                data: MediaQuery.of(
-                  context,
-                ).copyWith(textScaler: TextScaler.linear(scale)),
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: TextScaler.linear(scale)),
                 child: child!,
               ),
             ),
@@ -215,6 +226,26 @@ Future<void> _capture(WidgetTester tester, GlobalKey key, String name) async {
     await file.writeAsBytes(bytes!.buffer.asUint8List());
     image.dispose();
   });
+}
+
+// A 1×1 PNG, so the profile has a photo that can be removed.
+const _pngPixel =
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
+
+Finder _avatarSpinner() => find.descendant(
+  of: find.byType(ProfileAvatarButton),
+  matching: find.byType(CircularProgressIndicator),
+);
+
+/// Opens the photo menu and picks "Remove", leaving the request open.
+Future<void> _startAvatarRemoval(WidgetTester tester, _Auth auth) async {
+  final t = _t(tester);
+  await tester.tap(find.byType(ProfileAvatarButton));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(t.removeAvatarAction));
+  // The spinner never settles, so pump past the sheet's closing animation.
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
 }
 
 void main() {
@@ -288,6 +319,74 @@ void main() {
       });
     }
   }
+  testWidgets(
+    'avatar shows a spinner and ignores taps while the photo request runs',
+    (tester) async {
+      final pending = Completer<AuthUser>();
+      final auth = _Auth()
+        ..avatarBytes = base64Decode(_pngPixel)
+        ..removeAvatarPending = pending;
+      await _mount(tester, auth);
+      final t = _t(tester);
+      expect(_avatarSpinner(), findsNothing);
+      expect(find.bySemanticsLabel(t.profileChangePhoto), findsOneWidget);
+
+      await _startAvatarRemoval(tester, auth);
+      expect(auth.removeAvatarCalls, 1);
+      expect(_avatarSpinner(), findsOneWidget);
+      expect(find.bySemanticsLabel(t.profileUploadingPhoto), findsOneWidget);
+
+      // A tap during the request opens neither the photo menu nor the edit page.
+      await tester.tap(find.byType(ProfileAvatarButton));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text(t.takePhotoAction), findsNothing);
+      expect(find.text(t.profileEditPaymentMethod), findsNothing);
+      expect(auth.removeAvatarCalls, 1);
+      expect(_avatarSpinner(), findsOneWidget);
+
+      auth.avatarBytes = null;
+      pending.complete(auth.user);
+      await tester.pumpAndSettle();
+      expect(_avatarSpinner(), findsNothing);
+      expect(find.text(t.avatarRemovedMessage), findsOneWidget);
+      // Without a photo the initials join the label.
+      expect(
+        find.bySemanticsLabel(
+          RegExp('^${RegExp.escape(t.profileChangePhoto)}'),
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'avatar spinner goes away and the error shows when the request fails',
+    (tester) async {
+      final pending = Completer<AuthUser>();
+      final auth = _Auth()
+        ..avatarBytes = base64Decode(_pngPixel)
+        ..removeAvatarPending = pending;
+      await _mount(tester, auth);
+      final t = _t(tester);
+
+      await _startAvatarRemoval(tester, auth);
+      expect(_avatarSpinner(), findsOneWidget);
+
+      pending.completeError(const ApiException('Photo server unavailable'));
+      await tester.pumpAndSettle();
+      expect(_avatarSpinner(), findsNothing);
+      expect(find.text('Photo server unavailable'), findsOneWidget);
+      expect(find.text(t.avatarRemovedMessage), findsNothing);
+
+      // The avatar accepts taps again.
+      await tester.tap(find.byType(ProfileAvatarButton));
+      await tester.pumpAndSettle();
+      expect(find.text(t.takePhotoAction), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
   testWidgets('main level keeps rare and dangerous actions one level deeper', (
     tester,
   ) async {
@@ -700,9 +799,8 @@ void main() {
     await _tap(tester, _t(tester).profileLanguage);
     await _tap(tester, 'Latviešu');
     expect(
-      Localizations.localeOf(
-        tester.element(find.byType(ProfilePage)),
-      ).languageCode,
+      Localizations.localeOf(tester.element(find.byType(ProfilePage)))
+          .languageCode,
       'lv',
     );
   });

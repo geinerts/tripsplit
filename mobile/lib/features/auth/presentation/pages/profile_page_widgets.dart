@@ -400,87 +400,43 @@ extension _ProfilePageWidgets on _ProfilePageState {
     required String avatarLetter,
     required String? avatarUrl,
   }) {
-    final colorScheme = Theme.of(context).colorScheme;
-    return Semantics(
-      label: context.l10n.profileChangePhoto,
-      button: true,
-      child: GestureDetector(
-        onTap: _isSubmitting || _isLoading ? null : _onAvatarTapped,
-        behavior: HitTestBehavior.opaque,
-        child: SizedBox(
-          width: 62,
-          height: 62,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: colorScheme.primaryContainer,
-                ),
-                alignment: Alignment.center,
-                child: _avatarBytes != null && _avatarBytes!.isNotEmpty
-                    ? ClipOval(
-                        child: Image.memory(
-                          _avatarBytes!,
-                          width: 56,
-                          height: 56,
-                          fit: BoxFit.cover,
-                          gaplessPlayback: true,
-                        ),
-                      )
-                    : (avatarUrl != null
-                          ? ClipOval(
-                              child: Image.network(
-                                avatarUrl,
-                                width: 56,
-                                height: 56,
-                                fit: BoxFit.cover,
-                                filterQuality: FilterQuality.low,
-                                gaplessPlayback: true,
-                                cacheWidth:
-                                    (56 *
-                                            MediaQuery.devicePixelRatioOf(
-                                              context,
-                                            ))
-                                        .round(),
-                                cacheHeight:
-                                    (56 *
-                                            MediaQuery.devicePixelRatioOf(
-                                              context,
-                                            ))
-                                        .round(),
-                                errorBuilder: (context, error, stackTrace) =>
-                                    _profileAvatarLetter(avatarLetter),
-                              ),
-                            )
-                          : _profileAvatarLetter(avatarLetter)),
-              ),
-              Positioned(
-                right: 0,
-                bottom: 0,
-                child: Container(
-                  width: 24,
-                  height: 24,
-                  decoration: BoxDecoration(
-                    color: colorScheme.surface,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppDesign.cardStroke(context)),
-                  ),
-                  alignment: Alignment.center,
-                  child: Icon(
-                    Icons.photo_camera_rounded,
-                    size: 14,
-                    color: colorScheme.onSurface,
-                  ),
-                ),
-              ),
-            ],
-          ),
+    const size = ProfileAvatarButton.photoSize;
+    final Widget photo;
+    if (_avatarBytes != null && _avatarBytes!.isNotEmpty) {
+      photo = ClipOval(
+        child: Image.memory(
+          _avatarBytes!,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          gaplessPlayback: true,
         ),
-      ),
+      );
+    } else if (avatarUrl != null) {
+      final cacheSize = (size * MediaQuery.devicePixelRatioOf(context)).round();
+      photo = ClipOval(
+        child: Image.network(
+          avatarUrl,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          filterQuality: FilterQuality.low,
+          gaplessPlayback: true,
+          cacheWidth: cacheSize,
+          cacheHeight: cacheSize,
+          errorBuilder: (context, error, stackTrace) =>
+              _profileAvatarLetter(avatarLetter),
+        ),
+      );
+    } else {
+      photo = _profileAvatarLetter(avatarLetter);
+    }
+    return ProfileAvatarButton(
+      photo: photo,
+      semanticLabel: context.l10n.profileChangePhoto,
+      uploadingLabel: context.l10n.profileUploadingPhoto,
+      isUploading: _isUploadingAvatar,
+      onTap: _isSubmitting || _isLoading ? null : _onAvatarTapped,
     );
   }
 
