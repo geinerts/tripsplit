@@ -3055,7 +3055,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get activityMember => 'Účastník cesty';
 
   @override
-  String get friendsEmptyBody => 'Vyhledej přítele podle jména nebo e-mailu, případně použij QR kód.';
+  String get friendsEmptyBody => 'Přidej přátele pomocí QR kódu nebo jim pošli svůj odkaz.';
 
   @override
   String get friendsDeclineAction => 'Odmítnout';

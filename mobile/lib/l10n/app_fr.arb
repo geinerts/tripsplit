@@ -1150,7 +1150,7 @@
   "settlementMemberNotReady": "Pas encore prêt",
   "activityLoadFailed": "Impossible d’actualiser l’activité. Les entrées visibles peuvent être obsolètes.",
   "activityMember": "Membre du voyage",
-  "friendsEmptyBody": "Recherchez un ami par son nom ou son e-mail, ou utilisez un code QR.",
+  "friendsEmptyBody": "Ajoutez des amis avec un code QR ou en partageant votre lien d’ami.",
   "friendsDeclineAction": "Refuser",
   "friendsLoading": "Chargement des amis",
   "memberActivityScope": "Sur la base des dépenses saisies ; cela peut ne pas couvrir l’intégralité du voyage.",

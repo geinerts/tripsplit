@@ -1150,7 +1150,7 @@
   "settlementMemberNotReady": "Inte redo",
   "activityLoadFailed": "Det gick inte att uppdatera aktiviteten. Eventuella synliga poster kan vara inaktuella.",
   "activityMember": "Resedeltagare",
-  "friendsEmptyBody": "Hitta en vän via namn eller e-post, eller använd en QR-kod.",
+  "friendsEmptyBody": "Lägg till vänner med en QR-kod eller genom att dela din vänlänk.",
   "friendsDeclineAction": "Avvisa",
   "friendsLoading": "Laddar vänner",
   "memberActivityScope": "Baserat på inlagda utgifter; detta täcker eventuellt inte hela resan.",

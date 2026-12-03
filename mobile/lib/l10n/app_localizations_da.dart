@@ -3048,7 +3048,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get activityMember => 'Rejsedeltager';
 
   @override
-  String get friendsEmptyBody => 'Find en ven ved navn eller e-mail, eller brug en QR-kode.';
+  String get friendsEmptyBody => 'Tilføj venner med en QR-kode eller ved at dele dit vennelink.';
 
   @override
   String get friendsDeclineAction => 'Afvis';

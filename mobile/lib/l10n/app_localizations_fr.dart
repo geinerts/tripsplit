@@ -3048,7 +3048,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get activityMember => 'Membre du voyage';
 
   @override
-  String get friendsEmptyBody => 'Recherchez un ami par son nom ou son e-mail, ou utilisez un code QR.';
+  String get friendsEmptyBody => 'Ajoutez des amis avec un code QR ou en partageant votre lien d’ami.';
 
   @override
   String get friendsDeclineAction => 'Refuser';

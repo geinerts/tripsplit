@@ -3048,7 +3048,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get activityMember => 'Reisdeelnemer';
 
   @override
-  String get friendsEmptyBody => 'Zoek een vriend op naam of e-mailadres, of gebruik een QR-code.';
+  String get friendsEmptyBody => 'Voeg vrienden toe met een QR-code of deel je vriendenlink.';
 
   @override
   String get friendsDeclineAction => 'Weigeren';

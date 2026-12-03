@@ -1150,7 +1150,7 @@
   "settlementMemberNotReady": "Není připraveno",
   "activityLoadFailed": "Nelze aktualizovat aktivitu. Veškeré zobrazené záznamy mohou být zastaralé.",
   "activityMember": "Účastník cesty",
-  "friendsEmptyBody": "Vyhledej přítele podle jména nebo e-mailu, případně použij QR kód.",
+  "friendsEmptyBody": "Přidej přátele pomocí QR kódu nebo jim pošli svůj odkaz.",
   "friendsDeclineAction": "Odmítnout",
   "friendsLoading": "Načítání přátel",
   "memberActivityScope": "Na základě zadaných výdajů; nemusí to pokrývat celou cestu.",

@@ -3048,7 +3048,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get activityMember => 'Matkan osallistuja';
 
   @override
-  String get friendsEmptyBody => 'Etsi ystävä nimen tai sähköpostiosoitteen perusteella tai käytä QR-koodia.';
+  String get friendsEmptyBody => 'Lisää ystäviä QR-koodilla tai jakamalla ystävälinkkisi.';
 
   @override
   String get friendsDeclineAction => 'Hylkää';

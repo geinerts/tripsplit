@@ -1150,7 +1150,7 @@
   "settlementMemberNotReady": "Nie gotowy",
   "activityLoadFailed": "Nie udało się odświeżyć aktywności. Wszelkie widoczne wpisy mogą być nieaktualne.",
   "activityMember": "Uczestnik wycieczki",
-  "friendsEmptyBody": "Znajdź znajomego po imieniu lub adresie e-mail albo skorzystaj z kodu QR.",
+  "friendsEmptyBody": "Dodaj znajomych za pomocą kodu QR lub wyślij im swój link.",
   "friendsDeclineAction": "Odrzuć",
   "friendsLoading": "Ładowanie znajomych",
   "memberActivityScope": "Na podstawie wprowadzonych wydatków; kwota ta może nie obejmować całej podróży.",
