@@ -303,41 +303,17 @@ abstract class AppLocalizations {
   /// **'Refresh plan status'**
   String get premiumRefreshStatus;
 
-  /// No description provided for @accountSectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Account'**
-  String get accountSectionTitle;
-
   /// No description provided for @activeStatus.
   ///
   /// In en, this message translates to:
   /// **'Active'**
   String get activeStatus;
 
-  /// No description provided for @activeTripPlural.
-  ///
-  /// In en, this message translates to:
-  /// **'active trips'**
-  String get activeTripPlural;
-
-  /// No description provided for @activeTripSingle.
-  ///
-  /// In en, this message translates to:
-  /// **'active trip'**
-  String get activeTripSingle;
-
   /// No description provided for @activeTrips.
   ///
   /// In en, this message translates to:
   /// **'Active trips'**
   String get activeTrips;
-
-  /// No description provided for @activitiesComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Activities section coming soon.'**
-  String get activitiesComingSoon;
 
   /// No description provided for @addAction.
   ///
@@ -356,18 +332,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add expenses'**
   String get addExpensesAction;
-
-  /// No description provided for @addMembersAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Add members'**
-  String get addMembersAction;
-
-  /// No description provided for @addTripMembersTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite trip members'**
-  String get addTripMembersTitle;
 
   /// No description provided for @addedMembersCount.
   ///
@@ -417,41 +381,17 @@ abstract class AppLocalizations {
   /// **'You have been invited to a trip. Open the invitation to respond.'**
   String get tripInvitationBody;
 
-  /// No description provided for @allCaughtUp.
-  ///
-  /// In en, this message translates to:
-  /// **'All caught up'**
-  String get allCaughtUp;
-
   /// No description provided for @allFilter.
   ///
   /// In en, this message translates to:
   /// **'All'**
   String get allFilter;
 
-  /// No description provided for @allMembersLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'All members'**
-  String get allMembersLabel;
-
-  /// No description provided for @allPaymentsConfirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'All payments are confirmed.'**
-  String get allPaymentsConfirmed;
-
   /// No description provided for @allTrips.
   ///
   /// In en, this message translates to:
   /// **'All trips'**
   String get allTrips;
-
-  /// No description provided for @amountHint.
-  ///
-  /// In en, this message translates to:
-  /// **'12.50'**
-  String get amountHint;
 
   /// No description provided for @amountLabel.
   ///
@@ -489,41 +429,11 @@ abstract class AppLocalizations {
   /// **'Create account and start splitting trips'**
   String get authSubtitleRegister;
 
-  /// No description provided for @breakdownConfirmedCount.
-  ///
-  /// In en, this message translates to:
-  /// **'confirmed: {count}'**
-  String breakdownConfirmedCount(Object count);
-
-  /// No description provided for @breakdownPendingCount.
-  ///
-  /// In en, this message translates to:
-  /// **'pending: {count}'**
-  String breakdownPendingCount(Object count);
-
-  /// No description provided for @breakdownSentCount.
-  ///
-  /// In en, this message translates to:
-  /// **'sent: {count}'**
-  String breakdownSentCount(Object count);
-
-  /// No description provided for @breakdownSuggestedCount.
-  ///
-  /// In en, this message translates to:
-  /// **'suggested: {count}'**
-  String breakdownSuggestedCount(Object count);
-
   /// No description provided for @cancelAction.
   ///
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancelAction;
-
-  /// No description provided for @changeEmailWithPasswordHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your password to change email.'**
-  String get changeEmailWithPasswordHelper;
 
   /// No description provided for @chooseReceiptFile.
   ///
@@ -561,12 +471,6 @@ abstract class AppLocalizations {
   /// **'Confirmed as received.'**
   String get confirmedAsReceived;
 
-  /// No description provided for @confirmedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirmed'**
-  String get confirmedLabel;
-
   /// No description provided for @couldNotOpenReceiptLink.
   ///
   /// In en, this message translates to:
@@ -578,12 +482,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create'**
   String get createAction;
-
-  /// No description provided for @createFirstTripHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Create your first trip to get started.'**
-  String get createFirstTripHint;
 
   /// No description provided for @createNewTripTitle.
   ///
@@ -597,41 +495,17 @@ abstract class AppLocalizations {
   /// **'Create trip'**
   String get createTripAction;
 
-  /// No description provided for @createTripFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a trip first.'**
-  String get createTripFirst;
-
   /// No description provided for @createdByLine.
   ///
   /// In en, this message translates to:
   /// **'{date}  -  Created by {creator}'**
   String createdByLine(Object creator, Object date);
 
-  /// No description provided for @creatorMustFinishTripFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip creator must finish the trip to start settlement confirmation.'**
-  String get creatorMustFinishTripFirst;
-
-  /// No description provided for @currentEmailLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Current email: {email}'**
-  String currentEmailLabel(Object email);
-
   /// No description provided for @currentReceiptAttached.
   ///
   /// In en, this message translates to:
   /// **'Current receipt is attached.'**
   String get currentReceiptAttached;
-
-  /// No description provided for @dateFormatHint.
-  ///
-  /// In en, this message translates to:
-  /// **'YYYY-MM-DD'**
-  String get dateFormatHint;
 
   /// No description provided for @dateLabel.
   ///
@@ -680,12 +554,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This will update balances for everyone in the trip.'**
   String get editExpenseConfirmText;
-
-  /// No description provided for @directlyExplainedByExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Directly explained by expenses: {amount}'**
-  String directlyExplainedByExpenses(Object amount);
 
   /// No description provided for @doneStatus.
   ///
@@ -747,12 +615,6 @@ abstract class AppLocalizations {
   /// **'Equal split'**
   String get equalSplitLabel;
 
-  /// No description provided for @exactAmountWithValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Exact: {value}'**
-  String exactAmountWithValue(Object value);
-
   /// No description provided for @exactAmountsLabel.
   ///
   /// In en, this message translates to:
@@ -771,41 +633,11 @@ abstract class AppLocalizations {
   /// **'Expense added.'**
   String get expenseAdded;
 
-  /// No description provided for @expenseBreakdownSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How this member is affected by each expense.'**
-  String get expenseBreakdownSubtitle;
-
-  /// No description provided for @expenseBreakdownTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense breakdown'**
-  String get expenseBreakdownTitle;
-
   /// No description provided for @expenseDeleted.
   ///
   /// In en, this message translates to:
   /// **'Expense deleted.'**
   String get expenseDeleted;
-
-  /// No description provided for @expenseIdDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense #{id}  -  {date}'**
-  String expenseIdDate(Object date, Object id);
-
-  /// No description provided for @expenseImpactLine.
-  ///
-  /// In en, this message translates to:
-  /// **'{date}  -  Paid {paid}  -  Owes {owes}'**
-  String expenseImpactLine(Object date, Object owes, Object paid);
-
-  /// No description provided for @expenseReactionsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reactions'**
-  String get expenseReactionsTitle;
 
   /// No description provided for @expenseCommentsTitle.
   ///
@@ -855,12 +687,6 @@ abstract class AppLocalizations {
   /// **'Expense updated.'**
   String get expenseUpdated;
 
-  /// No description provided for @expenseWithId.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense #{id}'**
-  String expenseWithId(Object id);
-
   /// No description provided for @expensesCount.
   ///
   /// In en, this message translates to:
@@ -878,18 +704,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to create trip.'**
   String get failedToCreateTrip;
-
-  /// No description provided for @failedToLoadUsersDirectory.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load users directory.'**
-  String get failedToLoadUsersDirectory;
-
-  /// No description provided for @filterSettlementByMemberSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Filter settlements by member'**
-  String get filterSettlementByMemberSubtitle;
 
   /// No description provided for @finishSoloTripConfirmationText.
   ///
@@ -933,12 +747,6 @@ abstract class AppLocalizations {
   /// **'Finish trip'**
   String get finishTripTitle;
 
-  /// No description provided for @forParticipants.
-  ///
-  /// In en, this message translates to:
-  /// **'For: {participants}'**
-  String forParticipants(Object participants);
-
   /// No description provided for @forgotPassword.
   ///
   /// In en, this message translates to:
@@ -969,12 +777,6 @@ abstract class AppLocalizations {
   /// **'Back to profile'**
   String get passwordEmailBackToProfile;
 
-  /// No description provided for @forgotPasswordSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your email and we will send a password reset link.'**
-  String get forgotPasswordSubtitle;
-
   /// No description provided for @forgotPasswordSuccessMessage.
   ///
   /// In en, this message translates to:
@@ -999,36 +801,6 @@ abstract class AppLocalizations {
   /// **'Reset password'**
   String get forgotPasswordTitle;
 
-  /// No description provided for @friendsProgressSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Each member and their confirmation state.'**
-  String get friendsProgressSubtitle;
-
-  /// No description provided for @friendsProgressTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Friends progress'**
-  String get friendsProgressTitle;
-
-  /// No description provided for @friendsSectionComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Friends section coming soon.'**
-  String get friendsSectionComingSoon;
-
-  /// No description provided for @fromDirection.
-  ///
-  /// In en, this message translates to:
-  /// **'From {name}'**
-  String fromDirection(Object name);
-
-  /// No description provided for @fromToLine.
-  ///
-  /// In en, this message translates to:
-  /// **'{from} to {to}'**
-  String fromToLine(Object from, Object to);
-
   /// No description provided for @generateTurnAction.
   ///
   /// In en, this message translates to:
@@ -1040,12 +812,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Already have an account?'**
   String get hasAccountQuestion;
-
-  /// No description provided for @helloUser.
-  ///
-  /// In en, this message translates to:
-  /// **'Hi, {name}!'**
-  String helloUser(Object name);
 
   /// No description provided for @iSentAction.
   ///
@@ -1071,18 +837,6 @@ abstract class AppLocalizations {
   /// **'English'**
   String get languageEnglish;
 
-  /// No description provided for @languageLatvian.
-  ///
-  /// In en, this message translates to:
-  /// **'Latvian'**
-  String get languageLatvian;
-
-  /// No description provided for @languageSpanish.
-  ///
-  /// In en, this message translates to:
-  /// **'Spanish'**
-  String get languageSpanish;
-
   /// No description provided for @languageSystem.
   ///
   /// In en, this message translates to:
@@ -1094,12 +848,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use device language'**
   String get languageSystemSubtitle;
-
-  /// No description provided for @leaveEmptyKeepPasswordHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave empty to keep current password.'**
-  String get leaveEmptyKeepPasswordHelper;
 
   /// No description provided for @logInButton.
   ///
@@ -1203,42 +951,6 @@ abstract class AppLocalizations {
   /// **'Confirm only after the money is visible in your account. This action may complete the settlement.'**
   String get confirmSettlementReceivedConfirmText;
 
-  /// No description provided for @memberSummariesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Current balance state for both sides.'**
-  String get memberSummariesSubtitle;
-
-  /// No description provided for @memberSummariesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Member summaries'**
-  String get memberSummariesTitle;
-
-  /// No description provided for @memberToPaySummary.
-  ///
-  /// In en, this message translates to:
-  /// **'To pay {total}  -  confirmed {confirmed}  -  waiting {waiting}'**
-  String memberToPaySummary(Object confirmed, Object total, Object waiting);
-
-  /// No description provided for @membersImpactSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Estimated payment impact per member.'**
-  String get membersImpactSubtitle;
-
-  /// No description provided for @membersImpactTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Members impact'**
-  String get membersImpactTitle;
-
-  /// No description provided for @membersIncludedInExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'Members included'**
-  String get membersIncludedInExpense;
-
   /// No description provided for @membersLabel.
   ///
   /// In en, this message translates to:
@@ -1250,36 +962,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{count} more'**
   String moreCount(Object count);
-
-  /// No description provided for @myFilter.
-  ///
-  /// In en, this message translates to:
-  /// **'My'**
-  String get myFilter;
-
-  /// No description provided for @myImpactTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'My impact'**
-  String get myImpactTitle;
-
-  /// No description provided for @firstNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your first name'**
-  String get firstNameHint;
-
-  /// No description provided for @firstNameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'First name'**
-  String get firstNameLabel;
-
-  /// No description provided for @firstNameLengthValidation.
-  ///
-  /// In en, this message translates to:
-  /// **'First name must be 2-64 characters.'**
-  String get firstNameLengthValidation;
 
   /// No description provided for @fullNameHint.
   ///
@@ -1299,53 +981,11 @@ abstract class AppLocalizations {
   /// **'Enter first and last name (at least 2 characters each).'**
   String get fullNameValidation;
 
-  /// No description provided for @lastNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your last name'**
-  String get lastNameHint;
-
-  /// No description provided for @lastNameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Last name'**
-  String get lastNameLabel;
-
-  /// No description provided for @lastNameLengthValidation.
-  ///
-  /// In en, this message translates to:
-  /// **'Last name must be 2-64 characters.'**
-  String get lastNameLengthValidation;
-
-  /// No description provided for @nameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your name'**
-  String get nameHint;
-
-  /// No description provided for @nameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get nameLabel;
-
-  /// No description provided for @nameLengthValidation.
-  ///
-  /// In en, this message translates to:
-  /// **'Name must be at least 2 characters.'**
-  String get nameLengthValidation;
-
   /// No description provided for @navActivities.
   ///
   /// In en, this message translates to:
   /// **'Analytics'**
   String get navActivities;
-
-  /// No description provided for @navAddTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Add trip'**
-  String get navAddTrip;
 
   /// No description provided for @navBalances.
   ///
@@ -1377,41 +1017,11 @@ abstract class AppLocalizations {
   /// **'Profile'**
   String get navProfile;
 
-  /// No description provided for @navRandom.
-  ///
-  /// In en, this message translates to:
-  /// **'Random'**
-  String get navRandom;
-
-  /// No description provided for @netLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Net'**
-  String get netLabel;
-
   /// No description provided for @newPasswordLabel.
   ///
   /// In en, this message translates to:
   /// **'New password'**
   String get newPasswordLabel;
-
-  /// No description provided for @nicknameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'How friends will see you'**
-  String get nicknameHint;
-
-  /// No description provided for @nicknameLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Nickname'**
-  String get nicknameLabel;
-
-  /// No description provided for @nicknameLengthValidation.
-  ///
-  /// In en, this message translates to:
-  /// **'Nickname must be at least 2 characters.'**
-  String get nicknameLengthValidation;
 
   /// No description provided for @noAccountQuestion.
   ///
@@ -1431,35 +1041,11 @@ abstract class AppLocalizations {
   /// **'No changes to save.'**
   String get noChangesToSave;
 
-  /// No description provided for @noDirectExpenseLink.
-  ///
-  /// In en, this message translates to:
-  /// **'No direct single-expense link found. This settlement is calculated from full trip balance.'**
-  String get noDirectExpenseLink;
-
-  /// No description provided for @noExpenseImpactForMember.
-  ///
-  /// In en, this message translates to:
-  /// **'No expense impact for this member.'**
-  String get noExpenseImpactForMember;
-
-  /// No description provided for @noExpensesByUserYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No expenses for {name} yet.'**
-  String noExpensesByUserYet(Object name);
-
   /// No description provided for @noExpensesYet.
   ///
   /// In en, this message translates to:
   /// **'No expenses yet.'**
   String get noExpensesYet;
-
-  /// No description provided for @noExtraUsersToAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'No extra users to add.'**
-  String get noExtraUsersToAdd;
 
   /// No description provided for @noInternetDeleteQueued.
   ///
@@ -1479,29 +1065,11 @@ abstract class AppLocalizations {
   /// **'No internet. Update queued.'**
   String get noInternetUpdateQueued;
 
-  /// No description provided for @noMatchingRows.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching rows.'**
-  String get noMatchingRows;
-
-  /// No description provided for @noMembersFound.
-  ///
-  /// In en, this message translates to:
-  /// **'No members found.'**
-  String get noMembersFound;
-
   /// No description provided for @noNewMembersAdded.
   ///
   /// In en, this message translates to:
   /// **'These people are already members or have pending invitations.'**
   String get noNewMembersAdded;
-
-  /// No description provided for @noNotePlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'No note'**
-  String get noNotePlaceholder;
 
   /// No description provided for @notificationsToday.
   ///
@@ -1557,47 +1125,11 @@ abstract class AppLocalizations {
   /// **'No notifications yet.'**
   String get noNotificationsYet;
 
-  /// No description provided for @noParticipantData.
-  ///
-  /// In en, this message translates to:
-  /// **'No participant data.'**
-  String get noParticipantData;
-
-  /// No description provided for @noParticipantsSelected.
-  ///
-  /// In en, this message translates to:
-  /// **'No participants selected.'**
-  String get noParticipantsSelected;
-
-  /// No description provided for @noPaymentRowsInTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'No payment rows in this trip.'**
-  String get noPaymentRowsInTrip;
-
-  /// No description provided for @noPaymentsNeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'No payments needed.'**
-  String get noPaymentsNeeded;
-
   /// No description provided for @noPicksYet.
   ///
   /// In en, this message translates to:
   /// **'No picks yet.'**
   String get noPicksYet;
-
-  /// No description provided for @noSettlementActivityForMember.
-  ///
-  /// In en, this message translates to:
-  /// **'No settlement activity for this member.'**
-  String get noSettlementActivityForMember;
-
-  /// No description provided for @noSettlementRowsYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No settlement rows yet.'**
-  String get noSettlementRowsYet;
 
   /// No description provided for @noSettlements.
   ///
@@ -1605,47 +1137,17 @@ abstract class AppLocalizations {
   /// **'No settlements'**
   String get noSettlements;
 
-  /// No description provided for @noTransferNeededForFilter.
-  ///
-  /// In en, this message translates to:
-  /// **'No transfer needed for selected filter.'**
-  String get noTransferNeededForFilter;
-
-  /// No description provided for @noTransferRowsToShow.
-  ///
-  /// In en, this message translates to:
-  /// **'No transfer rows to show.'**
-  String get noTransferRowsToShow;
-
   /// No description provided for @noTripDataLoaded.
   ///
   /// In en, this message translates to:
   /// **'No trip data loaded.'**
   String get noTripDataLoaded;
 
-  /// No description provided for @noTripsYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No trips yet.'**
-  String get noTripsYet;
-
-  /// No description provided for @noUsersFoundYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No users found yet.'**
-  String get noUsersFoundYet;
-
   /// No description provided for @notSetValue.
   ///
   /// In en, this message translates to:
   /// **'Not set'**
   String get notSetValue;
-
-  /// No description provided for @notYetConfirmedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Not yet confirmed'**
-  String get notYetConfirmedTitle;
 
   /// No description provided for @noteHint.
   ///
@@ -1778,24 +1280,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your friend invite was accepted.'**
   String get notificationFriendInviteAcceptedBodyGeneric;
-
-  /// No description provided for @notificationFriendInviteRejectedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite declined'**
-  String get notificationFriendInviteRejectedTitle;
-
-  /// No description provided for @notificationFriendInviteRejectedBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} declined your friend invite.'**
-  String notificationFriendInviteRejectedBody(Object name);
-
-  /// No description provided for @notificationFriendInviteRejectedBodyGeneric.
-  ///
-  /// In en, this message translates to:
-  /// **'Your friend invite was declined.'**
-  String get notificationFriendInviteRejectedBodyGeneric;
 
   /// No description provided for @notificationTripAddedTitle.
   ///
@@ -2091,12 +1575,6 @@ abstract class AppLocalizations {
   /// **'{count} waiting to sync'**
   String syncChangesWaiting(Object count);
 
-  /// No description provided for @syncFailedTapToRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync failed, tap to retry'**
-  String get syncFailedTapToRetry;
-
   /// No description provided for @offlineQueueStatus.
   ///
   /// In en, this message translates to:
@@ -2133,24 +1611,6 @@ abstract class AppLocalizations {
   /// **'Open receipt'**
   String get openReceiptAction;
 
-  /// No description provided for @openSettlements.
-  ///
-  /// In en, this message translates to:
-  /// **'Open settlements'**
-  String get openSettlements;
-
-  /// No description provided for @overviewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Overview'**
-  String get overviewTitle;
-
-  /// No description provided for @owesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Owes'**
-  String get owesLabel;
-
   /// No description provided for @paidByLabel.
   ///
   /// In en, this message translates to:
@@ -2163,35 +1623,11 @@ abstract class AppLocalizations {
   /// **'Paid'**
   String get paidLabel;
 
-  /// No description provided for @paidOwesLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid {paid}  -  Owes {owes}'**
-  String paidOwesLine(Object owes, Object paid);
-
-  /// No description provided for @participantsEmptyMeansAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Participants (empty = all members)'**
-  String get participantsEmptyMeansAll;
-
-  /// No description provided for @participantsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Participants'**
-  String get participantsTitle;
-
   /// No description provided for @passwordLabel.
   ///
   /// In en, this message translates to:
   /// **'Password'**
   String get passwordLabel;
-
-  /// No description provided for @passwordComplexityHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Use at least 1 uppercase letter, 1 number and 1 symbol.'**
-  String get passwordComplexityHelper;
 
   /// No description provided for @passwordComplexityValidation.
   ///
@@ -2211,12 +1647,6 @@ abstract class AppLocalizations {
   /// **'Password must be at least 6 characters.'**
   String get passwordMinLengthShort;
 
-  /// No description provided for @passwordResetComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Password reset coming soon.'**
-  String get passwordResetComingSoon;
-
   /// No description provided for @passwordsDoNotMatch.
   ///
   /// In en, this message translates to:
@@ -2229,35 +1659,11 @@ abstract class AppLocalizations {
   /// **'{name} (payer)'**
   String payerName(Object name);
 
-  /// No description provided for @pendingLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Pending'**
-  String get pendingLabel;
-
-  /// No description provided for @pendingPaymentsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Payments still waiting for full confirmation.'**
-  String get pendingPaymentsSubtitle;
-
   /// No description provided for @percentLabel.
   ///
   /// In en, this message translates to:
   /// **'Percent'**
   String get percentLabel;
-
-  /// No description provided for @percentSplitMustBe100.
-  ///
-  /// In en, this message translates to:
-  /// **'Percent split must sum to exactly 100%.'**
-  String get percentSplitMustBe100;
-
-  /// No description provided for @percentWithValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{value}'**
-  String percentWithValue(Object value);
 
   /// No description provided for @percentagesLabel.
   ///
@@ -2306,12 +1712,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile updated.'**
   String get profileUpdated;
-
-  /// No description provided for @uploadAvatarAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload avatar'**
-  String get uploadAvatarAction;
 
   /// No description provided for @takePhotoAction.
   ///
@@ -2409,12 +1809,6 @@ abstract class AppLocalizations {
   /// **'Queued changes ({count})'**
   String queuedChangesTitle(Object count);
 
-  /// No description provided for @queuedCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Queued ({count})'**
-  String queuedCountLabel(Object count);
-
   /// No description provided for @randomCycleDrawLeft.
   ///
   /// In en, this message translates to:
@@ -2433,35 +1827,11 @@ abstract class AppLocalizations {
   /// **'Receipt link is invalid.'**
   String get receiptLinkInvalid;
 
-  /// No description provided for @receiptOptionalLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Receipt (optional)'**
-  String get receiptOptionalLabel;
-
   /// No description provided for @recentPicksTitle.
   ///
   /// In en, this message translates to:
   /// **'Recent picks'**
   String get recentPicksTitle;
-
-  /// No description provided for @reloadProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'Reload profile'**
-  String get reloadProfile;
-
-  /// No description provided for @rememberMe.
-  ///
-  /// In en, this message translates to:
-  /// **'Remember me'**
-  String get rememberMe;
-
-  /// No description provided for @removeCurrentReceipt.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove current receipt'**
-  String get removeCurrentReceipt;
 
   /// No description provided for @repeatNewPasswordLabel.
   ///
@@ -2487,12 +1857,6 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retryAction;
 
-  /// No description provided for @rowsLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Rows'**
-  String get rowsLabel;
-
   /// No description provided for @backToLoginAction.
   ///
   /// In en, this message translates to:
@@ -2511,35 +1875,17 @@ abstract class AppLocalizations {
   /// **'Save credentials'**
   String get saveCredentialsButton;
 
-  /// No description provided for @saveProfileButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Save profile'**
-  String get saveProfileButton;
-
   /// No description provided for @sendResetLinkButton.
   ///
   /// In en, this message translates to:
   /// **'Send reset link'**
   String get sendResetLinkButton;
 
-  /// No description provided for @searchUsersHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search people by name or email'**
-  String get searchUsersHint;
-
   /// No description provided for @selectedPeopleLabel.
   ///
   /// In en, this message translates to:
   /// **'Selected people'**
   String get selectedPeopleLabel;
-
-  /// No description provided for @noSearchMatches.
-  ///
-  /// In en, this message translates to:
-  /// **'No matching users found.'**
-  String get noSearchMatches;
 
   /// No description provided for @savingButton.
   ///
@@ -2553,41 +1899,17 @@ abstract class AppLocalizations {
   /// **'Select at least two members.'**
   String get selectAtLeastTwoMembers;
 
-  /// No description provided for @selectMembersHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Select members'**
-  String get selectMembersHint;
-
-  /// No description provided for @selectedFileLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected: {name}'**
-  String selectedFileLabel(Object name);
-
   /// No description provided for @selectedLabel.
   ///
   /// In en, this message translates to:
   /// **'Selected'**
   String get selectedLabel;
 
-  /// No description provided for @selectedUserFallback.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected user'**
-  String get selectedUserFallback;
-
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:
   /// **'Settings'**
   String get settings;
-
-  /// No description provided for @settleUpAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Settle up'**
-  String get settleUpAction;
 
   /// No description provided for @settledLabel.
   ///
@@ -2601,125 +1923,11 @@ abstract class AppLocalizations {
   /// **'Settled'**
   String get settledStatus;
 
-  /// No description provided for @settlementActivitySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Transfers linked to this member.'**
-  String get settlementActivitySubtitle;
-
-  /// No description provided for @settlementActivityTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement activity'**
-  String get settlementActivityTitle;
-
-  /// No description provided for @settlementCompletedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement completed'**
-  String get settlementCompletedTitle;
-
-  /// No description provided for @settlementConfirmedProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'{confirmed}/{total} confirmed'**
-  String settlementConfirmedProgress(Object confirmed, Object total);
-
-  /// No description provided for @settlementCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} settlements'**
-  String settlementCountLabel(Object count);
-
-  /// No description provided for @settlementImpactTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement impact'**
-  String get settlementImpactTitle;
-
-  /// No description provided for @settlementImpactWithFilter.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement impact: {name}'**
-  String settlementImpactWithFilter(Object name);
-
-  /// No description provided for @settlementInProgress.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement in progress'**
-  String get settlementInProgress;
-
-  /// No description provided for @settlementInProgressTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement in progress'**
-  String get settlementInProgressTitle;
-
-  /// No description provided for @settlementLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement'**
-  String get settlementLabel;
-
-  /// No description provided for @settlementOverviewArchivedSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip archived. All settlements completed.'**
-  String get settlementOverviewArchivedSubtitle;
-
-  /// No description provided for @settlementOverviewInProgressSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Track settlement confirmations.'**
-  String get settlementOverviewInProgressSubtitle;
-
-  /// No description provided for @settlementOverviewPreviewSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview transfers for when trip finishes.'**
-  String get settlementOverviewPreviewSubtitle;
-
-  /// No description provided for @settlementPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement preview'**
-  String get settlementPreview;
-
-  /// No description provided for @settlementPreviewTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement preview'**
-  String get settlementPreviewTitle;
-
-  /// No description provided for @settlementProgressTripArchived.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip archived'**
-  String get settlementProgressTripArchived;
-
-  /// No description provided for @settlementWithId.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement #{id}'**
-  String settlementWithId(Object id);
-
   /// No description provided for @settlements.
   ///
   /// In en, this message translates to:
   /// **'Settlements'**
   String get settlements;
-
-  /// No description provided for @settlementsAlreadyCompletedSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlements already completed.'**
-  String get settlementsAlreadyCompletedSubtitle;
-
-  /// No description provided for @settlementsDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlements done'**
-  String get settlementsDone;
 
   /// No description provided for @settlingStatus.
   ///
@@ -2739,35 +1947,11 @@ abstract class AppLocalizations {
   /// **'Shares'**
   String get sharesLabel;
 
-  /// No description provided for @sharesMustBePositiveIntegers.
-  ///
-  /// In en, this message translates to:
-  /// **'Shares must be positive whole numbers.'**
-  String get sharesMustBePositiveIntegers;
-
-  /// No description provided for @sharesWithValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Shares: {value}'**
-  String sharesWithValue(Object value);
-
-  /// No description provided for @showActiveTrips.
-  ///
-  /// In en, this message translates to:
-  /// **'Show active trips'**
-  String get showActiveTrips;
-
   /// No description provided for @signUpButton.
   ///
   /// In en, this message translates to:
   /// **'Sign up'**
   String get signUpButton;
-
-  /// No description provided for @splitBreakdownSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How the expense is split'**
-  String get splitBreakdownSubtitle;
 
   /// No description provided for @splitBreakdownTitle.
   ///
@@ -2781,65 +1965,17 @@ abstract class AppLocalizations {
   /// **'Split equally between selected participants.'**
   String get splitHintEqual;
 
-  /// No description provided for @splitHintExact.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter exact amount for each participant. Sum must match total.'**
-  String get splitHintExact;
-
-  /// No description provided for @splitHintPercent.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter percentage for each participant. Sum must be 100%.'**
-  String get splitHintPercent;
-
-  /// No description provided for @splitHintShares.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter share units (1, 2, 3...). Cost is split proportionally.'**
-  String get splitHintShares;
-
   /// No description provided for @splitLabel.
   ///
   /// In en, this message translates to:
   /// **'Split'**
   String get splitLabel;
 
-  /// No description provided for @splitLabelValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Split: {value}'**
-  String splitLabelValue(Object value);
-
-  /// No description provided for @splitModeEqual.
-  ///
-  /// In en, this message translates to:
-  /// **'Equal split ({target})'**
-  String splitModeEqual(Object target);
-
-  /// No description provided for @splitModeExact.
-  ///
-  /// In en, this message translates to:
-  /// **'Exact amounts ({target})'**
-  String splitModeExact(Object target);
-
   /// No description provided for @splitModeLabel.
   ///
   /// In en, this message translates to:
   /// **'Split mode'**
   String get splitModeLabel;
-
-  /// No description provided for @splitModePercent.
-  ///
-  /// In en, this message translates to:
-  /// **'Percentages ({target})'**
-  String splitModePercent(Object target);
-
-  /// No description provided for @splitModeShares.
-  ///
-  /// In en, this message translates to:
-  /// **'Shares ({target})'**
-  String splitModeShares(Object target);
 
   /// No description provided for @statusConfirmed.
   ///
@@ -2859,71 +1995,11 @@ abstract class AppLocalizations {
   /// **'Sent'**
   String get statusSent;
 
-  /// No description provided for @statusSuggested.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggested'**
-  String get statusSuggested;
-
-  /// No description provided for @statusWithValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Status: {status}'**
-  String statusWithValue(Object status);
-
-  /// No description provided for @suggestedTransferDirections.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggested transfer directions'**
-  String get suggestedTransferDirections;
-
-  /// No description provided for @suggestedTransferFromExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggested transfer from expense'**
-  String get suggestedTransferFromExpense;
-
   /// No description provided for @suggestedTransferRows.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, one{{count} suggested transfer row} other{{count} suggested transfer rows}}'**
   String suggestedTransferRows(num count);
-
-  /// No description provided for @suggestedTransfersSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Expected payer -> receiver rows.'**
-  String get suggestedTransfersSubtitle;
-
-  /// No description provided for @suggestedTransfersTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggested transfers'**
-  String get suggestedTransfersTitle;
-
-  /// No description provided for @summarySettledUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Settled up'**
-  String get summarySettledUp;
-
-  /// No description provided for @summaryYouAreOwed.
-  ///
-  /// In en, this message translates to:
-  /// **'They owe you'**
-  String get summaryYouAreOwed;
-
-  /// No description provided for @summaryYouOwe.
-  ///
-  /// In en, this message translates to:
-  /// **'You owe'**
-  String get summaryYouOwe;
-
-  /// No description provided for @syncAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync'**
-  String get syncAction;
 
   /// No description provided for @syncNowAction.
   ///
@@ -2937,23 +2013,11 @@ abstract class AppLocalizations {
   /// **'Syncing'**
   String get syncingStatus;
 
-  /// No description provided for @tapToViewDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to view details'**
-  String get tapToViewDetails;
-
   /// No description provided for @themeModeDark.
   ///
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeModeDark;
-
-  /// No description provided for @themeModeDarkSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Soft dark (not pure black)'**
-  String get themeModeDarkSubtitle;
 
   /// No description provided for @themeModeLight.
   ///
@@ -2972,12 +2036,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use device appearance'**
   String get themeModeSystemSubtitle;
-
-  /// No description provided for @toDirection.
-  ///
-  /// In en, this message translates to:
-  /// **'To {name}'**
-  String toDirection(Object name);
 
   /// No description provided for @totalLabel.
   ///
@@ -3069,23 +2127,11 @@ abstract class AppLocalizations {
   /// **'Trip name must be at least 2 characters.'**
   String get tripNameLengthValidation;
 
-  /// No description provided for @tripSnapshotTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip snapshot'**
-  String get tripSnapshotTitle;
-
   /// No description provided for @tripTitleShort.
   ///
   /// In en, this message translates to:
   /// **'Trip'**
   String get tripTitleShort;
-
-  /// No description provided for @tripStatusWithValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip status: {status}'**
-  String tripStatusWithValue(Object status);
 
   /// No description provided for @tripWithId.
   ///
@@ -3129,23 +2175,11 @@ abstract class AppLocalizations {
   /// **'Unexpected error updating profile'**
   String get unexpectedErrorUpdatingProfile;
 
-  /// No description provided for @unknownError.
-  ///
-  /// In en, this message translates to:
-  /// **'Unknown error'**
-  String get unknownError;
-
   /// No description provided for @unknownLabel.
   ///
   /// In en, this message translates to:
   /// **'Unknown'**
   String get unknownLabel;
-
-  /// No description provided for @unreadLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Unread'**
-  String get unreadLabel;
 
   /// No description provided for @unreadUpdates.
   ///
@@ -3159,95 +2193,17 @@ abstract class AppLocalizations {
   /// **'Missing trip route argument.'**
   String get missingTripRouteArgument;
 
-  /// No description provided for @userIdLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'User ID: {id}'**
-  String userIdLabel(Object id);
-
-  /// No description provided for @userPaidOwesNetLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid {paid}  -  Owes {owes}  -  Net {net}'**
-  String userPaidOwesNetLine(Object net, Object owes, Object paid);
-
   /// No description provided for @userWithId.
   ///
   /// In en, this message translates to:
   /// **'User {id}'**
   String userWithId(Object id);
 
-  /// No description provided for @valueLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Value'**
-  String get valueLabel;
-
-  /// No description provided for @viewAllTrips.
-  ///
-  /// In en, this message translates to:
-  /// **'View all trips'**
-  String get viewAllTrips;
-
-  /// No description provided for @viewByPersonTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'View by person'**
-  String get viewByPersonTitle;
-
-  /// No description provided for @whoOwesWhatSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Who paid and who owes.'**
-  String get whoOwesWhatSubtitle;
-
-  /// No description provided for @whoOwesWhatTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Who owes what'**
-  String get whoOwesWhatTitle;
-
-  /// No description provided for @whoOwesWhatWithFilter.
-  ///
-  /// In en, this message translates to:
-  /// **'Who owes what: {name}'**
-  String whoOwesWhatWithFilter(Object name);
-
-  /// No description provided for @whyPaymentExistsSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense rows contributing to this transfer.'**
-  String get whyPaymentExistsSubtitle;
-
-  /// No description provided for @whyPaymentExistsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Why this payment exists'**
-  String get whyPaymentExistsTitle;
-
   /// No description provided for @youLabel.
   ///
   /// In en, this message translates to:
   /// **'You'**
   String get youLabel;
-
-  /// No description provided for @youSettledForExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'You settled for this expense.'**
-  String get youSettledForExpense;
-
-  /// No description provided for @youShouldPay.
-  ///
-  /// In en, this message translates to:
-  /// **'You should pay {amount}'**
-  String youShouldPay(Object amount);
-
-  /// No description provided for @youShouldReceive.
-  ///
-  /// In en, this message translates to:
-  /// **'You should receive {amount}'**
-  String youShouldReceive(Object amount);
 
   /// Label for the user's own share of the spending. A noun phrase, not a sentence.
   ///
@@ -3435,18 +2391,6 @@ abstract class AppLocalizations {
   /// **'Becomes a trip expense'**
   String get quickSplitAddToTripHint;
 
-  /// No description provided for @quickSplitAddToTripOnlyPayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Only the person who paid can add it to a trip.'**
-  String get quickSplitAddToTripOnlyPayer;
-
-  /// No description provided for @quickSplitNoActiveTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'You have no active trip.'**
-  String get quickSplitNoActiveTrip;
-
   /// No description provided for @quickSplitStillListed.
   ///
   /// In en, this message translates to:
@@ -3501,71 +2445,11 @@ abstract class AppLocalizations {
   /// **'Scan or pick a receipt'**
   String get receiptButtonTooltip;
 
-  /// No description provided for @scanReceiptAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan receipt'**
-  String get scanReceiptAction;
-
   /// No description provided for @homeYourArchivedTrips.
   ///
   /// In en, this message translates to:
   /// **'Your archived trips'**
   String get homeYourArchivedTrips;
-
-  /// No description provided for @authIntroSplitSmarter.
-  ///
-  /// In en, this message translates to:
-  /// **'Split smarter.'**
-  String get authIntroSplitSmarter;
-
-  /// No description provided for @authIntroTravelFree.
-  ///
-  /// In en, this message translates to:
-  /// **'Travel free.'**
-  String get authIntroTravelFree;
-
-  /// No description provided for @authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo.
-  ///
-  /// In en, this message translates to:
-  /// **'Track shared costs across currencies and settle up instantly - no awkward IOUs.'**
-  String get authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo;
-
-  /// No description provided for @authIntroPlanTogether.
-  ///
-  /// In en, this message translates to:
-  /// **'Plan together.'**
-  String get authIntroPlanTogether;
-
-  /// No description provided for @authIntroPayClearly.
-  ///
-  /// In en, this message translates to:
-  /// **'Pay clearly.'**
-  String get authIntroPayClearly;
-
-  /// No description provided for @authIntroCreateTripsSecondsAddFriendsKeepEveryExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'Create trips in seconds, add friends, and keep every expense transparent for everyone.'**
-  String get authIntroCreateTripsSecondsAddFriendsKeepEveryExpense;
-
-  /// No description provided for @authIntroSettleFast.
-  ///
-  /// In en, this message translates to:
-  /// **'Settle fast.'**
-  String get authIntroSettleFast;
-
-  /// No description provided for @authIntroStayFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'Stay friends.'**
-  String get authIntroStayFriends;
-
-  /// No description provided for @authIntroFromSharedDinnersFullTripsSplytoKeepsBalances.
-  ///
-  /// In en, this message translates to:
-  /// **'From shared dinners to full trips, Splyto keeps balances fair and stress-free.'**
-  String get authIntroFromSharedDinnersFullTripsSplytoKeepsBalances;
 
   /// No description provided for @authIntroAppleSignFailedPleaseTryAgain.
   ///
@@ -3585,12 +2469,6 @@ abstract class AppLocalizations {
   /// **'Create your account.'**
   String get authIntroCreateAccount;
 
-  /// No description provided for @authIntroChooseSign.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how you want to sign up.'**
-  String get authIntroChooseSign;
-
   /// No description provided for @authIntroContinueGoogle.
   ///
   /// In en, this message translates to:
@@ -3602,30 +2480,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue with Apple'**
   String get authIntroContinueApple;
-
-  /// No description provided for @authIntroBack.
-  ///
-  /// In en, this message translates to:
-  /// **'Back'**
-  String get authIntroBack;
-
-  /// No description provided for @authIntroSplitSettled.
-  ///
-  /// In en, this message translates to:
-  /// **'Split settled'**
-  String get authIntroSplitSettled;
-
-  /// No description provided for @authIntroParis3Friends.
-  ///
-  /// In en, this message translates to:
-  /// **'Paris · 3 friends'**
-  String get authIntroParis3Friends;
-
-  /// No description provided for @authIntroGetStarted.
-  ///
-  /// In en, this message translates to:
-  /// **'Get started'**
-  String get authIntroGetStarted;
 
   /// No description provided for @authIntroAlreadyHaveAccount.
   ///
@@ -3783,12 +2637,6 @@ abstract class AppLocalizations {
   /// **'ACCOUNT'**
   String get profileAccountSectionTitle;
 
-  /// No description provided for @profileAccountSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Account settings'**
-  String get profileAccountSettings;
-
   /// No description provided for @profileChangePhoto.
   ///
   /// In en, this message translates to:
@@ -3801,29 +2649,11 @@ abstract class AppLocalizations {
   /// **'Appearance'**
   String get profileAppearance;
 
-  /// No description provided for @profileThemeDisplayMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Theme & display mode'**
-  String get profileThemeDisplayMode;
-
   /// No description provided for @profileLanguage.
   ///
   /// In en, this message translates to:
   /// **'Language'**
   String get profileLanguage;
-
-  /// No description provided for @profileDisplayLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'Display language'**
-  String get profileDisplayLanguage;
-
-  /// No description provided for @profileNotificationsSectionHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'NOTIFICATIONS'**
-  String get profileNotificationsSectionHeading;
 
   /// No description provided for @profileAppBanners.
   ///
@@ -3849,41 +2679,17 @@ abstract class AppLocalizations {
   /// **'Phone notifications for expenses, friends, trips and settlements'**
   String get profilePhoneNotificationsExpensesFriendsTripsSettlements;
 
-  /// No description provided for @profileSupportSectionHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'SUPPORT'**
-  String get profileSupportSectionHeading;
-
   /// No description provided for @profileContactUs.
   ///
   /// In en, this message translates to:
   /// **'Contact us'**
   String get profileContactUs;
 
-  /// No description provided for @profileReportBugSuggestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Report bug / Suggestion'**
-  String get profileReportBugSuggestion;
-
   /// No description provided for @profileRateSplyto.
   ///
   /// In en, this message translates to:
   /// **'Rate Splyto'**
   String get profileRateSplyto;
-
-  /// No description provided for @profileLeaveStoreRating.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave a store rating'**
-  String get profileLeaveStoreRating;
-
-  /// No description provided for @profileSecuritySectionHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'SECURITY'**
-  String get profileSecuritySectionHeading;
 
   /// No description provided for @profileAccountAndSecurity.
   ///
@@ -3902,30 +2708,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change password'**
   String get profileChangePassword;
-
-  /// No description provided for @profileUpdateAccountPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Update account password'**
-  String get profileUpdateAccountPassword;
-
-  /// No description provided for @profileDangerZoneSectionHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'DANGER ZONE'**
-  String get profileDangerZoneSectionHeading;
-
-  /// No description provided for @profileManageAccountAccess.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage account access'**
-  String get profileManageAccountAccess;
-
-  /// No description provided for @profileMadeWithLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Made with'**
-  String get profileMadeWithLabel;
 
   /// No description provided for @profileStoreRatingActionWillConnectedNextStep.
   ///
@@ -3969,12 +2751,6 @@ abstract class AppLocalizations {
   /// **'Expense updates'**
   String get profileExpenseUpdates;
 
-  /// No description provided for @profileExpenseAddedBannersInsideApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense added banners inside app'**
-  String get profileExpenseAddedBannersInsideApp;
-
   /// No description provided for @profileExpenseAddedNotificationsPhone.
   ///
   /// In en, this message translates to:
@@ -3986,12 +2762,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Friend invites'**
   String get profileFriendInvites;
-
-  /// No description provided for @profileFriendInvitesBannersInsideApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Friend request and response banners inside app'**
-  String get profileFriendInvitesBannersInsideApp;
 
   /// No description provided for @profileFriendRequestResponseNotifications.
   ///
@@ -4005,35 +2775,11 @@ abstract class AppLocalizations {
   /// **'Trip updates'**
   String get profileTripUpdates;
 
-  /// No description provided for @profileTripUpdatesBannersInsideApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip lifecycle and member status banners inside app'**
-  String get profileTripUpdatesBannersInsideApp;
-
-  /// No description provided for @profileTripLifecycleMemberStatusChanges.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip lifecycle and member status changes'**
-  String get profileTripLifecycleMemberStatusChanges;
-
   /// No description provided for @profileSettlementUpdates.
   ///
   /// In en, this message translates to:
   /// **'Settlement updates'**
   String get profileSettlementUpdates;
-
-  /// No description provided for @profileSettlementUpdatesBannersInsideApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Marked sent and confirmed payment banners inside app'**
-  String get profileSettlementUpdatesBannersInsideApp;
-
-  /// No description provided for @profileMarkedSentConfirmedPaymentUpdates.
-  ///
-  /// In en, this message translates to:
-  /// **'Marked sent and confirmed payment updates'**
-  String get profileMarkedSentConfirmedPaymentUpdates;
 
   /// No description provided for @profileRemoveImage.
   ///
@@ -4041,65 +2787,17 @@ abstract class AppLocalizations {
   /// **'Remove image'**
   String get profileRemoveImage;
 
-  /// No description provided for @profileAddDetailsAttachScreenshotBeforeSending.
-  ///
-  /// In en, this message translates to:
-  /// **'Add details or attach screenshot before sending'**
-  String get profileAddDetailsAttachScreenshotBeforeSending;
-
-  /// No description provided for @profileCouldNotOpenWebsite.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not open website.'**
-  String get profileCouldNotOpenWebsite;
-
-  /// No description provided for @profileOpenWebsiteQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Open website?'**
-  String get profileOpenWebsiteQuestion;
-
-  /// No description provided for @profileOpenPortfolioAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Open portfolio.egm.lv'**
-  String get profileOpenPortfolioAction;
-
-  /// No description provided for @profileImageFormatNotSupportedDevicePleaseChooseJpg.
-  ///
-  /// In en, this message translates to:
-  /// **'This image format is not supported on this device. Please choose JPG or PNG.'**
-  String get profileImageFormatNotSupportedDevicePleaseChooseJpg;
-
   /// No description provided for @profileEditSetValidEmailEditProfileChangingPassword.
   ///
   /// In en, this message translates to:
   /// **'A valid account email is required to change your password. Contact support if your email is missing or incorrect.'**
   String get profileEditSetValidEmailEditProfileChangingPassword;
 
-  /// No description provided for @profileEditDeletionLinkSentEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Deletion link sent to your email.'**
-  String get profileEditDeletionLinkSentEmail;
-
   /// No description provided for @profileEditCouldNotSendDeletionLinkTryAgain.
   ///
   /// In en, this message translates to:
   /// **'Could not send deletion link. Please try again.'**
   String get profileEditCouldNotSendDeletionLinkTryAgain;
-
-  /// No description provided for @profileEditEnterCurrentPasswordChangeEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter current password to change email.'**
-  String get profileEditEnterCurrentPasswordChangeEmail;
-
-  /// No description provided for @profileEditVerificationWasSentNewEmailSecurityNoticeWas.
-  ///
-  /// In en, this message translates to:
-  /// **'Verification was sent to the new email. Security notice was sent to your current email.'**
-  String get profileEditVerificationWasSentNewEmailSecurityNoticeWas;
 
   /// No description provided for @profileEditOverviewCurrency.
   ///
@@ -4119,29 +2817,11 @@ abstract class AppLocalizations {
   /// **'Bank transfer, Revolut, PayPal.me'**
   String get profileEditBankTransferRevolutPaypalMe;
 
-  /// No description provided for @profileEditEnterPasswordOptionalGoogleApple.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter your password (optional for Google/Apple)'**
-  String get profileEditEnterPasswordOptionalGoogleApple;
-
-  /// No description provided for @profileEditSendDeletionLinkEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Send deletion link to email'**
-  String get profileEditSendDeletionLinkEmail;
-
   /// No description provided for @profileEditBackProfile.
   ///
   /// In en, this message translates to:
   /// **'Back to profile'**
   String get profileEditBackProfile;
-
-  /// No description provided for @profileEditSetValidEmailProfileChangingPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Set a valid email in profile before changing password.'**
-  String get profileEditSetValidEmailProfileChangingPassword;
 
   /// No description provided for @profileEditPasswordUpdated.
   ///
@@ -4160,12 +2840,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Account: {email}'**
   String profileEditEmail(Object email);
-
-  /// No description provided for @profileEditPrimary.
-  ///
-  /// In en, this message translates to:
-  /// **'Primary'**
-  String get profileEditPrimary;
 
   /// No description provided for @profileEditSearchCurrency.
   ///
@@ -4232,12 +2906,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose payment method'**
   String get profileEditChoosePaymentMethod;
-
-  /// No description provided for @profileEditTapChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to change'**
-  String get profileEditTapChange;
 
   /// No description provided for @profileEditUkTransfersSortCode6DigitsNumber8.
   ///
@@ -4400,12 +3068,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Adjust trip image'**
   String get imageCropperAdjustTripImage;
-
-  /// No description provided for @receiptCropHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Drag the edges to frame the whole receipt.'**
-  String get receiptCropHint;
 
   /// No description provided for @imageCropRotate.
   ///
@@ -5307,12 +3969,6 @@ abstract class AppLocalizations {
   /// **'Only active trips can be deleted.'**
   String get shellOnlyActiveTripsCanDelete;
 
-  /// No description provided for @shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete \"{tripLabel}\"? This is allowed only before any expenses are added.'**
-  String shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded(Object tripLabel);
-
   /// No description provided for @shellTripDeleted.
   ///
   /// In en, this message translates to:
@@ -5348,12 +4004,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark all as read'**
   String get shellMarkAllAsReadAction;
-
-  /// No description provided for @shellNewSection.
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get shellNewSection;
 
   /// No description provided for @shellEarlierSection.
   ///
@@ -5415,18 +4065,6 @@ abstract class AppLocalizations {
   /// **'Do you want to join trip \"{tripName}\"?\n\nInvited by: {inviterName}'**
   String shellInviteJoinTripQuestion(Object inviterName, Object tripName);
 
-  /// No description provided for @tripsSelectedImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected image: {arg1}'**
-  String tripsSelectedImage(Object arg1);
-
-  /// No description provided for @tripsTripImageAlreadySet.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip image already set.'**
-  String get tripsTripImageAlreadySet;
-
   /// No description provided for @tripsTripCreatedButImageUploadFailed.
   ///
   /// In en, this message translates to:
@@ -5439,60 +4077,6 @@ abstract class AppLocalizations {
   /// **'Trip created, but image upload failed: {arg1}'**
   String tripsTripCreatedButImageUploadFailedWithReason(Object arg1);
 
-  /// No description provided for @tripsJoinTripViaInvite.
-  ///
-  /// In en, this message translates to:
-  /// **'Join trip via invite'**
-  String get tripsJoinTripViaInvite;
-
-  /// No description provided for @tripsTotalTrips.
-  ///
-  /// In en, this message translates to:
-  /// **'Total trips'**
-  String get tripsTotalTrips;
-
-  /// No description provided for @tripsTotalSpent.
-  ///
-  /// In en, this message translates to:
-  /// **'Total spent'**
-  String get tripsTotalSpent;
-
-  /// No description provided for @tripsMixedCurrencies.
-  ///
-  /// In en, this message translates to:
-  /// **'Mixed currencies'**
-  String get tripsMixedCurrencies;
-
-  /// No description provided for @tripsShowActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Show active'**
-  String get tripsShowActive;
-
-  /// No description provided for @tripsSeeAll.
-  ///
-  /// In en, this message translates to:
-  /// **'See all'**
-  String get tripsSeeAll;
-
-  /// No description provided for @tripsGridView.
-  ///
-  /// In en, this message translates to:
-  /// **'Grid view'**
-  String get tripsGridView;
-
-  /// No description provided for @tripsListView.
-  ///
-  /// In en, this message translates to:
-  /// **'List view'**
-  String get tripsListView;
-
-  /// No description provided for @tripsAddNewTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Add new trip'**
-  String get tripsAddNewTrip;
-
   /// No description provided for @tripsLoadMore.
   ///
   /// In en, this message translates to:
@@ -5504,12 +4088,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete \"{arg1}\"? This is allowed only before any expenses are added.'**
   String tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded(Object arg1);
-
-  /// No description provided for @tripsTripDates.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip dates'**
-  String get tripsTripDates;
 
   /// No description provided for @tripsFrom.
   ///
@@ -5553,78 +4131,6 @@ abstract class AppLocalizations {
   /// **'Remove end date'**
   String get tripsClearEndDate;
 
-  /// No description provided for @tripsTripEndDateMustBeOnOrAfterStartDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip end date must be on or after start date.'**
-  String get tripsTripEndDateMustBeOnOrAfterStartDate;
-
-  /// No description provided for @tripsTripPeriodFormatIsInvalidPleasePickDatesAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip period format is invalid. Please pick dates again.'**
-  String get tripsTripPeriodFormatIsInvalidPleasePickDatesAgain;
-
-  /// No description provided for @tripsYouAreAlreadyAMemberOfThisTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'You are already a member of this trip.'**
-  String get tripsYouAreAlreadyAMemberOfThisTrip;
-
-  /// No description provided for @tripsJoinedTripSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Joined trip successfully.'**
-  String get tripsJoinedTripSuccessfully;
-
-  /// No description provided for @tripsFailedToJoinTripFromInvite.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to join trip from invite.'**
-  String get tripsFailedToJoinTripFromInvite;
-
-  /// No description provided for @tripsJoinTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Join trip'**
-  String get tripsJoinTrip;
-
-  /// No description provided for @tripsPasteInviteLinkOrInviteToken.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste invite link or invite token.'**
-  String get tripsPasteInviteLinkOrInviteToken;
-
-  /// No description provided for @tripsHttpsInviteNorthSeaAbc123def4.
-  ///
-  /// In en, this message translates to:
-  /// **'https://.../?invite=north-sea-abc123def4'**
-  String get tripsHttpsInviteNorthSeaAbc123def4;
-
-  /// No description provided for @tripsEnterAValidInviteLinkOrToken.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a valid invite link or token.'**
-  String get tripsEnterAValidInviteLinkOrToken;
-
-  /// No description provided for @tripsClipboardIsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Clipboard is empty.'**
-  String get tripsClipboardIsEmpty;
-
-  /// No description provided for @tripsPaste.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste'**
-  String get tripsPaste;
-
-  /// No description provided for @tripsJoin.
-  ///
-  /// In en, this message translates to:
-  /// **'Join'**
-  String get tripsJoin;
-
   /// No description provided for @workspaceTripMembers.
   ///
   /// In en, this message translates to:
@@ -5636,48 +4142,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to load friends.'**
   String get workspaceFailedToLoadFriends;
-
-  /// No description provided for @workspaceFailedToGenerateInviteLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to generate invite link.'**
-  String get workspaceFailedToGenerateInviteLink;
-
-  /// No description provided for @workspaceInviteLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite link'**
-  String get workspaceInviteLink;
-
-  /// No description provided for @workspaceGeneratingInviteLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Generating invite link...'**
-  String get workspaceGeneratingInviteLink;
-
-  /// No description provided for @workspaceInviteLinkUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite link unavailable.'**
-  String get workspaceInviteLinkUnavailable;
-
-  /// No description provided for @workspaceCopyInviteLink.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy invite link'**
-  String get workspaceCopyInviteLink;
-
-  /// No description provided for @workspaceInviteLinkCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite link copied.'**
-  String get workspaceInviteLinkCopied;
-
-  /// No description provided for @workspaceExpiresUtc.
-  ///
-  /// In en, this message translates to:
-  /// **'Expires: {arg1} UTC'**
-  String workspaceExpiresUtc(Object arg1);
 
   /// No description provided for @workspaceNoFriendsAvailableAddFriendsFirst.
   ///
@@ -5697,65 +4161,11 @@ abstract class AppLocalizations {
   /// **'Owes to the group'**
   String get workspaceOwesToTheGroup;
 
-  /// No description provided for @workspaceGetsBackFromGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'Gets back from group'**
-  String get workspaceGetsBackFromGroup;
-
-  /// No description provided for @workspaceShowingTop4ByBalanceDifference.
-  ///
-  /// In en, this message translates to:
-  /// **'Showing top 4 by balance difference.'**
-  String get workspaceShowingTop4ByBalanceDifference;
-
   /// No description provided for @workspaceOpenFlow.
   ///
   /// In en, this message translates to:
   /// **'Details'**
   String get workspaceOpenFlow;
-
-  /// No description provided for @workspaceFriend.
-  ///
-  /// In en, this message translates to:
-  /// **'Friend'**
-  String get workspaceFriend;
-
-  /// No description provided for @workspaceSettlementTransfer.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement transfer'**
-  String get workspaceSettlementTransfer;
-
-  /// No description provided for @workspaceCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Completed'**
-  String get workspaceCompleted;
-
-  /// No description provided for @workspaceWaitingForConfirmation.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for confirmation'**
-  String get workspaceWaitingForConfirmation;
-
-  /// No description provided for @workspaceWaitingForPayment.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for payment'**
-  String get workspaceWaitingForPayment;
-
-  /// No description provided for @workspaceActionNeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'Action needed'**
-  String get workspaceActionNeeded;
-
-  /// No description provided for @workspacePaymentSToMarkAsSentToConfirmAsReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} payment(s) to mark as sent, {arg2} to confirm as received.'**
-  String workspacePaymentSToMarkAsSentToConfirmAsReceived(Object arg1, Object arg2);
 
   /// No description provided for @workspaceReadyToSettle.
   ///
@@ -5763,35 +4173,11 @@ abstract class AppLocalizations {
   /// **'Ready to settle'**
   String get workspaceReadyToSettle;
 
-  /// No description provided for @workspaceAllMembersAreReadyYouCanStartSettlements.
-  ///
-  /// In en, this message translates to:
-  /// **'All members are ready. You can start settlements.'**
-  String get workspaceAllMembersAreReadyYouCanStartSettlements;
-
-  /// No description provided for @workspaceWaitingForEveryoneToMarkReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for everyone to mark ready.'**
-  String get workspaceWaitingForEveryoneToMarkReady;
-
   /// No description provided for @workspaceIMReady.
   ///
   /// In en, this message translates to:
   /// **'I\'m ready'**
   String get workspaceIMReady;
-
-  /// No description provided for @workspaceConfirmThatYouAddedAllYourExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm that you added all your expenses.'**
-  String get workspaceConfirmThatYouAddedAllYourExpenses;
-
-  /// No description provided for @workspaceFinishButtonUnlocksOnceEveryoneMarksReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish button unlocks once everyone marks ready.'**
-  String get workspaceFinishButtonUnlocksOnceEveryoneMarksReady;
 
   /// No description provided for @workspaceGetsBackFromTheGroup.
   ///
@@ -5804,36 +4190,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settled with the group'**
   String get workspaceSettledWithTheGroup;
-
-  /// No description provided for @workspaceTotalPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Paid'**
-  String get workspaceTotalPaid;
-
-  /// No description provided for @workspaceTotalOwes.
-  ///
-  /// In en, this message translates to:
-  /// **'Total Owes'**
-  String get workspaceTotalOwes;
-
-  /// No description provided for @workspaceTransactionHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Transaction history'**
-  String get workspaceTransactionHistory;
-
-  /// No description provided for @workspaceNoTransactionsYetForThisMember.
-  ///
-  /// In en, this message translates to:
-  /// **'No transactions yet for this member.'**
-  String get workspaceNoTransactionsYetForThisMember;
-
-  /// No description provided for @workspaceSettlements.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlements: {arg1}'**
-  String workspaceSettlements(Object arg1);
 
   /// No description provided for @workspaceAllMembersMustMarkReadyBeforeStartingSettlements.
   ///
@@ -5859,12 +4215,6 @@ abstract class AppLocalizations {
   /// **'Reminder sent.'**
   String get workspaceReminderSent;
 
-  /// No description provided for @workspaceInviteLinkOrAddFromFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite link or add from friends'**
-  String get workspaceInviteLinkOrAddFromFriends;
-
   /// No description provided for @workspaceOnlyTripCreatorCanEditThisTrip.
   ///
   /// In en, this message translates to:
@@ -5882,12 +4232,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to update trip.'**
   String get workspaceFailedToUpdateTrip;
-
-  /// No description provided for @workspaceNoMembersSelectedYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No members selected yet.'**
-  String get workspaceNoMembersSelectedYet;
 
   /// No description provided for @workspaceNoInternetExpenseSavedWithoutReceiptImage.
   ///
@@ -5918,12 +4262,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Custom category'**
   String get workspaceCustomCategory;
-
-  /// No description provided for @workspaceCategoryName.
-  ///
-  /// In en, this message translates to:
-  /// **'Category name'**
-  String get workspaceCategoryName;
 
   /// No description provided for @workspaceApartmentRentParkingEtc.
   ///
@@ -5966,48 +4304,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shares must be greater than 0 for all participants.'**
   String get workspaceSharesMustBeGreaterThan0ForAllParticipants;
-
-  /// No description provided for @workspaceTotalAmount.
-  ///
-  /// In en, this message translates to:
-  /// **'Total amount'**
-  String get workspaceTotalAmount;
-
-  /// No description provided for @workspaceOriginal.
-  ///
-  /// In en, this message translates to:
-  /// **'Original'**
-  String get workspaceOriginal;
-
-  /// No description provided for @workspaceTotalCost.
-  ///
-  /// In en, this message translates to:
-  /// **'Total cost'**
-  String get workspaceTotalCost;
-
-  /// No description provided for @workspaceStarted.
-  ///
-  /// In en, this message translates to:
-  /// **'Started {arg1}'**
-  String workspaceStarted(Object arg1);
-
-  /// No description provided for @workspaceEnded.
-  ///
-  /// In en, this message translates to:
-  /// **'Ended {arg1}'**
-  String workspaceEnded(Object arg1);
-
-  /// No description provided for @workspaceArchivedTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Archived trip'**
-  String get workspaceArchivedTrip;
-
-  /// No description provided for @workspaceActiveTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Active trip'**
-  String get workspaceActiveTrip;
 
   /// No description provided for @workspaceMemberProfile.
   ///
@@ -6129,41 +4425,11 @@ abstract class AppLocalizations {
   /// **'No common trips found yet.'**
   String get workspaceNoCommonTripsFoundYet;
 
-  /// No description provided for @workspaceCouldNotLoadAllCommonTripsShowingCurrentOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load all common trips. Showing current one.'**
-  String get workspaceCouldNotLoadAllCommonTripsShowingCurrentOne;
-
-  /// No description provided for @workspaceMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'members'**
-  String get workspaceMembers;
-
-  /// No description provided for @workspaceExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense'**
-  String get workspaceExpense;
-
-  /// No description provided for @workspacePaid.
-  ///
-  /// In en, this message translates to:
-  /// **'paid'**
-  String get workspacePaid;
-
   /// No description provided for @workspaceLoadingMoreExpenses.
   ///
   /// In en, this message translates to:
   /// **'Loading more expenses...'**
   String get workspaceLoadingMoreExpenses;
-
-  /// No description provided for @workspaceScrollDownToLoadMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Scroll down to load more'**
-  String get workspaceScrollDownToLoadMore;
 
   /// No description provided for @workspaceTripFinished.
   ///
@@ -6279,101 +4545,11 @@ abstract class AppLocalizations {
   /// **'In progress'**
   String get workspaceInProgress;
 
-  /// No description provided for @workspaceTimeUnknown.
-  ///
-  /// In en, this message translates to:
-  /// **'Time unknown'**
-  String get workspaceTimeUnknown;
-
-  /// No description provided for @workspaceRemind.
-  ///
-  /// In en, this message translates to:
-  /// **'Remind'**
-  String get workspaceRemind;
-
-  /// No description provided for @workspaceYourPosition.
-  ///
-  /// In en, this message translates to:
-  /// **'Your position'**
-  String get workspaceYourPosition;
-
-  /// No description provided for @workspaceRecentActivity.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent activity'**
-  String get workspaceRecentActivity;
-
   /// No description provided for @workspaceNoRecentActivityYet.
   ///
   /// In en, this message translates to:
   /// **'No recent activity yet.'**
   String get workspaceNoRecentActivityYet;
-
-  /// No description provided for @workspaceAddAtLeastOneMemberToStartSplittingExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Add at least one member to start splitting expenses.'**
-  String get workspaceAddAtLeastOneMemberToStartSplittingExpenses;
-
-  /// No description provided for @workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark yourself ready to settle after adding all your expenses.'**
-  String get workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses;
-
-  /// No description provided for @workspaceWaitingForMemberSToMarkReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for {arg1} member(s) to mark ready.'**
-  String workspaceWaitingForMemberSToMarkReady(Object arg1);
-
-  /// No description provided for @workspaceAllMembersAreReadyYouCanFinishTheTripAnd.
-  ///
-  /// In en, this message translates to:
-  /// **'All members are ready. You can finish the trip and start settlements.'**
-  String get workspaceAllMembersAreReadyYouCanFinishTheTripAnd;
-
-  /// No description provided for @workspaceAllMembersAreReadyWaitingForTheTripOwnerTo.
-  ///
-  /// In en, this message translates to:
-  /// **'All members are ready. Waiting for the trip owner to start settlements.'**
-  String get workspaceAllMembersAreReadyWaitingForTheTripOwnerTo;
-
-  /// No description provided for @workspaceSettlementInProgressConfirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'Settlement in progress: {arg1}/{arg2} confirmed.'**
-  String workspaceSettlementInProgressConfirmed(Object arg1, Object arg2);
-
-  /// No description provided for @workspaceNoActionsPendingThisTripIsSettled.
-  ///
-  /// In en, this message translates to:
-  /// **'No actions pending. This trip is settled.'**
-  String get workspaceNoActionsPendingThisTripIsSettled;
-
-  /// No description provided for @workspaceNoActionsNeededRightNow.
-  ///
-  /// In en, this message translates to:
-  /// **'No actions needed right now.'**
-  String get workspaceNoActionsNeededRightNow;
-
-  /// No description provided for @workspaceYouShouldReceive.
-  ///
-  /// In en, this message translates to:
-  /// **'You should receive {arg1}.'**
-  String workspaceYouShouldReceive(Object arg1);
-
-  /// No description provided for @workspaceYouShouldPay.
-  ///
-  /// In en, this message translates to:
-  /// **'You should pay {arg1}.'**
-  String workspaceYouShouldPay(Object arg1);
-
-  /// No description provided for @workspaceYouAreCurrentlySettledInThisTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'You are currently settled in this trip.'**
-  String get workspaceYouAreCurrentlySettledInThisTrip;
 
   /// No description provided for @workspaceUnknownTime.
   ///
@@ -6465,59 +4641,17 @@ abstract class AppLocalizations {
   /// **'Could not load common trips right now.'**
   String get friendsCouldNotLoadCommonTripsRightNow;
 
-  /// No description provided for @friendsFinished.
-  ///
-  /// In en, this message translates to:
-  /// **'Finished'**
-  String get friendsFinished;
-
-  /// No description provided for @friendsTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip #{arg1}'**
-  String friendsTrip(Object arg1);
-
   /// No description provided for @friendsMembers.
   ///
   /// In en, this message translates to:
   /// **'{arg1} members'**
   String friendsMembers(Object arg1);
 
-  /// No description provided for @friendsNoDate.
-  ///
-  /// In en, this message translates to:
-  /// **'No date'**
-  String get friendsNoDate;
-
-  /// No description provided for @friendsIncomingRequests.
-  ///
-  /// In en, this message translates to:
-  /// **'INCOMING REQUESTS'**
-  String get friendsIncomingRequests;
-
-  /// No description provided for @friendsSentInvites.
-  ///
-  /// In en, this message translates to:
-  /// **'SENT INVITES'**
-  String get friendsSentInvites;
-
-  /// No description provided for @friendsMyFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'MY FRIENDS'**
-  String get friendsMyFriends;
-
   /// No description provided for @friendsRequests.
   ///
   /// In en, this message translates to:
   /// **'Requests'**
   String get friendsRequests;
-
-  /// No description provided for @friendsIncoming.
-  ///
-  /// In en, this message translates to:
-  /// **'Incoming'**
-  String get friendsIncoming;
 
   /// No description provided for @friendsIncomingRequestSubtitle.
   ///
@@ -6537,18 +4671,6 @@ abstract class AppLocalizations {
   /// **'No friend requests'**
   String get friendsNoPendingActivity;
 
-  /// No description provided for @friendsInviteSentTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite sent to {arg1}.'**
-  String friendsInviteSentTo(Object arg1);
-
-  /// No description provided for @friendsNoIncomingRequests.
-  ///
-  /// In en, this message translates to:
-  /// **'No incoming requests'**
-  String get friendsNoIncomingRequests;
-
   /// No description provided for @friendsDecline.
   ///
   /// In en, this message translates to:
@@ -6561,23 +4683,11 @@ abstract class AppLocalizations {
   /// **'Accept'**
   String get friendsAccept;
 
-  /// No description provided for @friendsNoSentInvites.
-  ///
-  /// In en, this message translates to:
-  /// **'No sent invites'**
-  String get friendsNoSentInvites;
-
   /// No description provided for @friendsNoFriendsYet.
   ///
   /// In en, this message translates to:
   /// **'No friends yet'**
   String get friendsNoFriendsYet;
-
-  /// No description provided for @friendsScrollDownToLoadMoreFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'Scroll down to load more friends.'**
-  String get friendsScrollDownToLoadMoreFriends;
 
   /// No description provided for @friendsUser.
   ///
@@ -6585,41 +4695,17 @@ abstract class AppLocalizations {
   /// **'User'**
   String get friendsUser;
 
-  /// No description provided for @friendsSearchUsers.
-  ///
-  /// In en, this message translates to:
-  /// **'Search users'**
-  String get friendsSearchUsers;
-
-  /// No description provided for @friendsFindByNameOrEmailAndSendInvite.
-  ///
-  /// In en, this message translates to:
-  /// **'Find by name or email and send invite'**
-  String get friendsFindByNameOrEmailAndSendInvite;
-
   /// No description provided for @friendsScanQr.
   ///
   /// In en, this message translates to:
   /// **'Scan QR'**
   String get friendsScanQr;
 
-  /// No description provided for @friendsScanAnotherUserToAddFriend.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan another user to add friend'**
-  String get friendsScanAnotherUserToAddFriend;
-
   /// No description provided for @friendsMyQr.
   ///
   /// In en, this message translates to:
   /// **'My QR'**
   String get friendsMyQr;
-
-  /// No description provided for @friendsShowOrShareYourQrCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Show or share your QR code'**
-  String get friendsShowOrShareYourQrCode;
 
   /// No description provided for @friendsScanFriendQrTitle.
   ///
@@ -6662,12 +4748,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My Friend QR'**
   String get friendsMyFriendQrTitle;
-
-  /// No description provided for @friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan this QR or share the link to add me on Splyto.'**
-  String get friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode;
 
   /// No description provided for @friendsAddMeOnTripSplitFriends.
   ///
@@ -6735,12 +4815,6 @@ abstract class AppLocalizations {
   /// **'My profile'**
   String get friendsMyProfile;
 
-  /// No description provided for @friendsUnexpectedErrorLoadingFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'Unexpected error loading friends.'**
-  String get friendsUnexpectedErrorLoadingFriends;
-
   /// No description provided for @friendsFriendAdded.
   ///
   /// In en, this message translates to:
@@ -6758,18 +4832,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Failed to update request.'**
   String get friendsFailedToUpdateRequest;
-
-  /// No description provided for @friendsCancelInvite.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel invite'**
-  String get friendsCancelInvite;
-
-  /// No description provided for @friendsCancelInviteTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel invite to {arg1}?'**
-  String friendsCancelInviteTo(Object arg1);
 
   /// No description provided for @friendsKeep.
   ///
@@ -6789,53 +4851,11 @@ abstract class AppLocalizations {
   /// **'Failed to cancel invite.'**
   String get friendsFailedToCancelInvite;
 
-  /// No description provided for @analyticsOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Other'**
-  String get analyticsOther;
-
-  /// No description provided for @analyticsSelectATripForAnalytics.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a trip for analytics'**
-  String get analyticsSelectATripForAnalytics;
-
-  /// No description provided for @analyticsMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} • {arg2} members • {arg3} • {arg4}'**
-  String analyticsMembers(Object arg1, Object arg2, Object arg3, Object arg4);
-
   /// No description provided for @analyticsDailySpending.
   ///
   /// In en, this message translates to:
   /// **'Daily spending'**
   String get analyticsDailySpending;
-
-  /// No description provided for @analyticsMyDaily.
-  ///
-  /// In en, this message translates to:
-  /// **'My daily'**
-  String get analyticsMyDaily;
-
-  /// No description provided for @analyticsGroupDaily.
-  ///
-  /// In en, this message translates to:
-  /// **'Group daily'**
-  String get analyticsGroupDaily;
-
-  /// No description provided for @analyticsByMember.
-  ///
-  /// In en, this message translates to:
-  /// **'By Member'**
-  String get analyticsByMember;
-
-  /// No description provided for @analyticsShowLess.
-  ///
-  /// In en, this message translates to:
-  /// **'Show less'**
-  String get analyticsShowLess;
 
   /// No description provided for @analyticsByCategory.
   ///
@@ -6843,101 +4863,17 @@ abstract class AppLocalizations {
   /// **'By Category'**
   String get analyticsByCategory;
 
-  /// No description provided for @analyticsQuickInsights.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick insights'**
-  String get analyticsQuickInsights;
-
-  /// No description provided for @analyticsBiggestExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'Biggest expense: {arg1} ({arg2})'**
-  String analyticsBiggestExpense(Object arg1, Object arg2);
-
-  /// No description provided for @analyticsTopSpender.
-  ///
-  /// In en, this message translates to:
-  /// **'Top spender: {arg1} ({arg2})'**
-  String analyticsTopSpender(Object arg1, Object arg2);
-
-  /// No description provided for @analyticsHighestGroupDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Highest group day: {arg1} ({arg2})'**
-  String analyticsHighestGroupDay(Object arg1, Object arg2);
-
-  /// No description provided for @analyticsNoDates.
-  ///
-  /// In en, this message translates to:
-  /// **'No dates'**
-  String get analyticsNoDates;
-
-  /// No description provided for @friendsSearchFailedTryAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Search failed. Try again.'**
-  String get friendsSearchFailedTryAgain;
-
-  /// No description provided for @friendsFailedToSendInvite.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to send invite.'**
-  String get friendsFailedToSendInvite;
-
   /// No description provided for @friendsAddFriend.
   ///
   /// In en, this message translates to:
   /// **'Add friend'**
   String get friendsAddFriend;
 
-  /// No description provided for @friendsSearchByNameOrEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Search by name or email'**
-  String get friendsSearchByNameOrEmail;
-
-  /// No description provided for @friendsTypeAtLeast2CharactersToSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Type at least 2 characters to search.'**
-  String get friendsTypeAtLeast2CharactersToSearch;
-
-  /// No description provided for @friendsNoUsersFound.
-  ///
-  /// In en, this message translates to:
-  /// **'No users found'**
-  String get friendsNoUsersFound;
-
   /// No description provided for @friendsInviteAction.
   ///
   /// In en, this message translates to:
   /// **'Invite'**
   String get friendsInviteAction;
-
-  /// No description provided for @workspacePaidForGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid for group'**
-  String get workspacePaidForGroup;
-
-  /// No description provided for @workspacePaidForGroupDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid for group • {arg1}'**
-  String workspacePaidForGroupDate(Object arg1);
-
-  /// No description provided for @workspaceShareOfExpense.
-  ///
-  /// In en, this message translates to:
-  /// **'Share of expense'**
-  String get workspaceShareOfExpense;
-
-  /// No description provided for @workspaceShareOfExpenseDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Share of expense • {arg1}'**
-  String workspaceShareOfExpenseDate(Object arg1);
 
   /// No description provided for @paymentHolderNameCopied.
   ///
@@ -7101,12 +5037,6 @@ abstract class AppLocalizations {
   /// **'Payment marked as not received.'**
   String get paymentMarkedNotReceived;
 
-  /// No description provided for @paymentActivityTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment activity'**
-  String get paymentActivityTitle;
-
   /// No description provided for @paymentOpenRequestsCount.
   ///
   /// In en, this message translates to:
@@ -7244,12 +5174,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resolve open payment requests and unconfirmed payments before final settlement.'**
   String get paymentPendingBeforeFinish;
-
-  /// No description provided for @paymentFinishBlockedByPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish unlocks after payment requests and unconfirmed payments are resolved.'**
-  String get paymentFinishBlockedByPending;
 
   /// No description provided for @notificationPaymentRequestedTitle.
   ///
@@ -7413,18 +5337,6 @@ abstract class AppLocalizations {
   /// **'Create a trip for yourself or a group. Add friends with a link or QR code and invite them in.'**
   String get quickStartCreateBody;
 
-  /// No description provided for @quickStartInviteTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Travel together or solo'**
-  String get quickStartInviteTitle;
-
-  /// No description provided for @quickStartInviteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Invite friends to share your trip, or start a personal trip on your own.'**
-  String get quickStartInviteBody;
-
   /// No description provided for @quickStartExpenseTitle.
   ///
   /// In en, this message translates to:
@@ -7515,18 +5427,6 @@ abstract class AppLocalizations {
   /// **'Sign up'**
   String get quickStartSignUpAction;
 
-  /// No description provided for @quickStartClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close Quick Start'**
-  String get quickStartClose;
-
-  /// No description provided for @quickStartSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'See how trips and expenses work'**
-  String get quickStartSubtitle;
-
   /// No description provided for @quickStartStep.
   ///
   /// In en, this message translates to:
@@ -7544,18 +5444,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total spent'**
   String get workspacePersonalTotal;
-
-  /// No description provided for @workspaceBalanceEven.
-  ///
-  /// In en, this message translates to:
-  /// **'Your balance is even'**
-  String get workspaceBalanceEven;
-
-  /// No description provided for @workspaceBalanceOwe.
-  ///
-  /// In en, this message translates to:
-  /// **'You owe {amount}'**
-  String workspaceBalanceOwe(String amount);
 
   /// No description provided for @workspaceBalanceReceive.
   ///
@@ -7635,12 +5523,6 @@ abstract class AppLocalizations {
   /// **'{count} comments'**
   String workspaceCommentCount(int count);
 
-  /// No description provided for @workspaceExpenseActions.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense actions'**
-  String get workspaceExpenseActions;
-
   /// No description provided for @workspaceLoadErrorTitle.
   ///
   /// In en, this message translates to:
@@ -7676,12 +5558,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expense details'**
   String get expenseDetailsTitle;
-
-  /// No description provided for @expenseQuickCategories.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick categories'**
-  String get expenseQuickCategories;
 
   /// No description provided for @expenseReceiptUploading.
   ///
@@ -7731,30 +5607,6 @@ abstract class AppLocalizations {
   /// **'Balances include confirmed payments.'**
   String get balanceAfterPayments;
 
-  /// No description provided for @balanceExpenseShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Expense share'**
-  String get balanceExpenseShare;
-
-  /// No description provided for @balanceHistoryScope.
-  ///
-  /// In en, this message translates to:
-  /// **'Loaded expenses and confirmed payments. This list may not include the entire trip history.'**
-  String get balanceHistoryScope;
-
-  /// No description provided for @balancePaymentTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment to {name}'**
-  String balancePaymentTo(String name);
-
-  /// No description provided for @balancePaymentFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'Payment from {name}'**
-  String balancePaymentFrom(String name);
-
   /// No description provided for @settlementEmptyActive.
   ///
   /// In en, this message translates to:
@@ -7791,12 +5643,6 @@ abstract class AppLocalizations {
   /// **'Not ready'**
   String get settlementMemberNotReady;
 
-  /// No description provided for @settlementSuggested.
-  ///
-  /// In en, this message translates to:
-  /// **'Suggested transfer'**
-  String get settlementSuggested;
-
   /// No description provided for @activityLoadFailed.
   ///
   /// In en, this message translates to:
@@ -7826,12 +5672,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading friends'**
   String get friendsLoading;
-
-  /// No description provided for @friendsCommonTripsCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared trips: {count}'**
-  String friendsCommonTripsCount(int count);
 
   /// No description provided for @memberActivityScope.
   ///
@@ -7916,12 +5756,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trips'**
   String get analyticsTrips;
-
-  /// No description provided for @analyticsAveragePerTrip.
-  ///
-  /// In en, this message translates to:
-  /// **'Average per trip'**
-  String get analyticsAveragePerTrip;
 
   /// No description provided for @analyticsPaidByMember.
   ///
@@ -8067,12 +5901,6 @@ abstract class AppLocalizations {
   /// **'You can invite people after creating the trip.'**
   String get tripInviteLaterHint;
 
-  /// No description provided for @inviteClipboardFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not access the clipboard. Try again.'**
-  String get inviteClipboardFailed;
-
   /// No description provided for @friendInviteToTrip.
   ///
   /// In en, this message translates to:
@@ -8132,12 +5960,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy policy'**
   String get profilePrivacyPolicy;
-
-  /// No description provided for @privacyLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not load the privacy policy. Please try again.'**
-  String get privacyLoadFailed;
 
   /// No description provided for @addReceiptAction.
   ///
@@ -8241,12 +6063,6 @@ abstract class AppLocalizations {
   /// **'Split between'**
   String get expenseSplitBetween;
 
-  /// No description provided for @expenseEditParticipants.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose participants'**
-  String get expenseEditParticipants;
-
   /// No description provided for @expenseCustomSplit.
   ///
   /// In en, this message translates to:
@@ -8306,12 +6122,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tax or tip'**
   String get expenseItemExtra;
-
-  /// No description provided for @expenseItemExtraHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared in proportion to each person\'s items.'**
-  String get expenseItemExtraHint;
 
   /// No description provided for @expenseItemsPeople.
   ///
@@ -8403,12 +6213,6 @@ abstract class AppLocalizations {
   /// **'Not assigned yet'**
   String get expenseItemsNotAssigned;
 
-  /// No description provided for @expenseItemsNextPerson.
-  ///
-  /// In en, this message translates to:
-  /// **'Next person'**
-  String get expenseItemsNextPerson;
-
   /// No description provided for @expenseItemsAllAssigned.
   ///
   /// In en, this message translates to:
@@ -8426,12 +6230,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared'**
   String get expenseItemShared;
-
-  /// No description provided for @expenseItemsInvalid.
-  ///
-  /// In en, this message translates to:
-  /// **'Each item needs a name, an amount and at least one person.'**
-  String get expenseItemsInvalid;
 
   /// No description provided for @expenseItemsTotal.
   ///
@@ -8558,42 +6356,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Still to pay'**
   String get settleStillToPay;
-
-  /// No description provided for @settleEstimateCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'Estimate based on current expenses. Amounts may change until the trip ends.'**
-  String get settleEstimateCaption;
-
-  /// No description provided for @settleOutstandingCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'Awaiting payment or confirmation.'**
-  String get settleOutstandingCaption;
-
-  /// No description provided for @settleWaitingForYou.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for you to mark ready.'**
-  String get settleWaitingForYou;
-
-  /// No description provided for @settleWhoPaysWhom.
-  ///
-  /// In en, this message translates to:
-  /// **'Who pays whom'**
-  String get settleWhoPaysWhom;
-
-  /// No description provided for @settlePreviewCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview · finalised when the trip ends'**
-  String get settlePreviewCaption;
-
-  /// No description provided for @settleOpenPaymentCaption.
-  ///
-  /// In en, this message translates to:
-  /// **'Open a payment to view details and available actions.'**
-  String get settleOpenPaymentCaption;
 
   /// Step 1 of 3 in the settle-up progress bar: every member has marked themselves ready. Shown as "1 · Ready". Not a loan or a status of money.
   ///
@@ -9129,12 +6891,6 @@ abstract class AppLocalizations {
   /// **'Visit saved'**
   String get travelMapSaved;
 
-  /// No description provided for @travelMapVisited.
-  ///
-  /// In en, this message translates to:
-  /// **'Visited'**
-  String get travelMapVisited;
-
   /// No description provided for @travelMapLimit.
   ///
   /// In en, this message translates to:
@@ -9639,12 +7395,6 @@ abstract class AppLocalizations {
   /// **'made a change'**
   String get activityEventUnknown;
 
-  /// No description provided for @privacyEnglishFallback.
-  ///
-  /// In en, this message translates to:
-  /// **'The privacy policy is currently available in English.'**
-  String get privacyEnglishFallback;
-
   /// No description provided for @activityRoleAdmin.
   ///
   /// In en, this message translates to:
@@ -9662,18 +7412,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm deletion by email. Once confirmed, it cannot be undone.'**
   String get accountDeleteIntro;
-
-  /// No description provided for @accountDeleteConsequences.
-  ///
-  /// In en, this message translates to:
-  /// **'Deletion is permanent. Your profile is anonymised and account access is removed. Shared trip and expense records are kept for other members.'**
-  String get accountDeleteConsequences;
-
-  /// No description provided for @accountDeleteReasonsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What could we have done better?'**
-  String get accountDeleteReasonsTitle;
 
   /// No description provided for @accountDeleteReasonsHint.
   ///
@@ -9717,12 +7455,6 @@ abstract class AppLocalizations {
   /// **'I’m leaving for a different reason'**
   String get accountDeleteReasonOther;
 
-  /// No description provided for @accountDeleteEmailStep.
-  ///
-  /// In en, this message translates to:
-  /// **'The next step is confirmation by email.'**
-  String get accountDeleteEmailStep;
-
   /// No description provided for @accountDeletePasswordHint.
   ///
   /// In en, this message translates to:
@@ -9752,12 +7484,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sending confirmation email'**
   String get accountDeleteSending;
-
-  /// No description provided for @friendsShowMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Show more'**
-  String get friendsShowMore;
 
   /// No description provided for @tripReportTitle.
   ///
@@ -10413,18 +8139,6 @@ abstract class AppLocalizations {
   /// **'Read the receipt with AI?'**
   String get receiptAiNoticeTitle;
 
-  /// Shown once per account before the first AI receipt reading.
-  ///
-  /// In en, this message translates to:
-  /// **'The receipt photo is sent to OpenAI to read the items. Only the photo is sent, not your name, email or trip. You check everything before saving. More in the Privacy Policy.'**
-  String get receiptAiNoticeBody;
-
-  /// No description provided for @receiptAiNoticeContinue.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue'**
-  String get receiptAiNoticeContinue;
-
   /// No description provided for @expenseItemsAddFirst.
   ///
   /// In en, this message translates to:
@@ -10509,12 +8223,6 @@ abstract class AppLocalizations {
   /// **'Retake'**
   String get receiptRetakePhoto;
 
-  /// No description provided for @receiptUsePhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'Use photo'**
-  String get receiptUsePhoto;
-
   /// Split method for an expense only the payer has; it is not in the trip total or debts.
   ///
   /// In en, this message translates to:
@@ -10568,12 +8276,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Personal {personal} · Total spent {total}'**
   String workspacePersonalSpentLine(String personal, String total);
-
-  /// Analytics line with the user's personal expenses, which are not in the group figures.
-  ///
-  /// In en, this message translates to:
-  /// **'Personal expenses {amount}'**
-  String analyticsPersonalLine(String amount);
 
   /// Analytics: the part of a category whose expenses have no type (subcategory).
   ///

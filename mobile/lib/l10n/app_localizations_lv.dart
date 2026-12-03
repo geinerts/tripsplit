@@ -125,22 +125,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get premiumRefreshStatus => 'Atjaunot plāna statusu';
 
   @override
-  String get accountSectionTitle => 'Konts';
-
-  @override
   String get activeStatus => 'Aktīvs';
 
   @override
-  String get activeTripPlural => 'aktīvi ceļojumi';
-
-  @override
-  String get activeTripSingle => 'aktīvs ceļojums';
-
-  @override
   String get activeTrips => 'Aktīvie ceļojumi';
-
-  @override
-  String get activitiesComingSoon => 'Aktivitāšu sadaļa drīzumā.';
 
   @override
   String get addAction => 'Pievienot';
@@ -150,12 +138,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get addExpensesAction => 'Pievienot izdevumus';
-
-  @override
-  String get addMembersAction => 'Pievienot dalībniekus';
-
-  @override
-  String get addTripMembersTitle => 'Uzaicināt ceļojuma dalībniekus';
 
   @override
   String addedMembersCount(num count) {
@@ -191,22 +173,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get tripInvitationBody => 'Tev ir ceļojuma uzaicinājums. Atver to, lai atbildētu.';
 
   @override
-  String get allCaughtUp => 'Viss apskatīts';
-
-  @override
   String get allFilter => 'Visi';
 
   @override
-  String get allMembersLabel => 'Visi dalībnieki';
-
-  @override
-  String get allPaymentsConfirmed => 'Visi maksājumi ir apstiprināti.';
-
-  @override
   String get allTrips => 'Visi ceļojumi';
-
-  @override
-  String get amountHint => '12.50';
 
   @override
   String get amountLabel => 'Summa';
@@ -227,30 +197,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get authSubtitleRegister => 'Izveido kontu un sāc dalīt ceļojuma izdevumus';
 
   @override
-  String breakdownConfirmedCount(Object count) {
-    return 'apstiprināti: $count';
-  }
-
-  @override
-  String breakdownPendingCount(Object count) {
-    return 'gaida: $count';
-  }
-
-  @override
-  String breakdownSentCount(Object count) {
-    return 'nosūtīti: $count';
-  }
-
-  @override
-  String breakdownSuggestedCount(Object count) {
-    return 'ieteikti: $count';
-  }
-
-  @override
   String get cancelAction => 'Atcelt';
-
-  @override
-  String get changeEmailWithPasswordHelper => 'Lai mainītu e-pastu, ievadi paroli.';
 
   @override
   String get chooseReceiptFile => 'Izvēlēties čeka failu';
@@ -271,16 +218,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get confirmedAsReceived => 'Apstiprināts kā saņemts.';
 
   @override
-  String get confirmedLabel => 'Apstiprināts';
-
-  @override
   String get couldNotOpenReceiptLink => 'Neizdevās atvērt čeka saiti.';
 
   @override
   String get createAction => 'Izveidot';
-
-  @override
-  String get createFirstTripHint => 'Izveido savu pirmo ceļojumu, lai sāktu.';
 
   @override
   String get createNewTripTitle => 'Izveidot jaunu ceļojumu';
@@ -289,26 +230,12 @@ class AppLocalizationsLv extends AppLocalizations {
   String get createTripAction => 'Izveidot ceļojumu';
 
   @override
-  String get createTripFirst => 'Vispirms izveido ceļojumu.';
-
-  @override
   String createdByLine(Object creator, Object date) {
     return '$date - Izveidoja $creator';
   }
 
   @override
-  String get creatorMustFinishTripFirst => 'Lai sāktu norēķinu apstiprināšanu, ceļojumu jāpabeidz izveidotājam.';
-
-  @override
-  String currentEmailLabel(Object email) {
-    return 'Pašreizējais e-pasts: $email';
-  }
-
-  @override
   String get currentReceiptAttached => 'Esošais čeks ir pievienots.';
-
-  @override
-  String get dateFormatHint => 'YYYY-MM-DD';
 
   @override
   String get dateLabel => 'Datums';
@@ -333,11 +260,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get editExpenseConfirmText => 'Tas atjauninās bilances visiem šī ceļojuma dalībniekiem.';
-
-  @override
-  String directlyExplainedByExpenses(Object amount) {
-    return 'Tieši izskaidrots ar izdevumiem: $amount';
-  }
 
   @override
   String get doneStatus => 'Pabeigts';
@@ -370,11 +292,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get equalSplitLabel => 'Vienāda sadale';
 
   @override
-  String exactAmountWithValue(Object value) {
-    return 'Precīzi: $value';
-  }
-
-  @override
   String get exactAmountsLabel => 'Precīzās summas';
 
   @override
@@ -386,26 +303,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get expenseAdded => 'Izdevums pievienots.';
 
   @override
-  String get expenseBreakdownSubtitle => 'Kā katrs izdevums ietekmē šo dalībnieku.';
-
-  @override
-  String get expenseBreakdownTitle => 'Izdevumu sadalījums';
-
-  @override
   String get expenseDeleted => 'Izdevums dzēsts.';
-
-  @override
-  String expenseIdDate(Object date, Object id) {
-    return 'Izdevums #$id - $date';
-  }
-
-  @override
-  String expenseImpactLine(Object date, Object owes, Object paid) {
-    return '$date - Samaksāts $paid - Jāmaksā $owes';
-  }
-
-  @override
-  String get expenseReactionsTitle => 'Reakcijas';
 
   @override
   String get expenseCommentsTitle => 'Komentāri';
@@ -432,11 +330,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get expenseUpdated => 'Izdevums atjaunināts.';
 
   @override
-  String expenseWithId(Object id) {
-    return 'Izdevums #$id';
-  }
-
-  @override
   String expensesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -453,12 +346,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get failedToCreateTrip => 'Neizdevās izveidot ceļojumu.';
-
-  @override
-  String get failedToLoadUsersDirectory => 'Neizdevās ielādēt lietotāju sarakstu.';
-
-  @override
-  String get filterSettlementByMemberSubtitle => 'Filtrēt norēķinus pēc dalībnieka';
 
   @override
   String get finishSoloTripConfirmationText => 'Noslēgt šo ceļojumu un pārvietot to uz arhīvu? Tavi izdevumi paliks pieejami apskatei.';
@@ -482,11 +369,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get finishTripTitle => 'Pabeigt ceļojumu';
 
   @override
-  String forParticipants(Object participants) {
-    return 'Dalībniekiem: $participants';
-  }
-
-  @override
   String get forgotPassword => 'Aizmirsi paroli?';
 
   @override
@@ -502,9 +384,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get passwordEmailBackToProfile => 'Atpakaļ uz profilu';
 
   @override
-  String get forgotPasswordSubtitle => 'Ievadi savu e-pastu, un mēs nosūtīsim paroles atiestatīšanas saiti.';
-
-  @override
   String get forgotPasswordSuccessMessage => 'Ja konts ar šo e-pastu eksistē, paroles atiestatīšanas saite ir nosūtīta.';
 
   @override
@@ -517,34 +396,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get forgotPasswordTitle => 'Atiestatīt paroli';
 
   @override
-  String get friendsProgressSubtitle => 'Katrs dalībnieks un viņa apstiprinājumu statuss.';
-
-  @override
-  String get friendsProgressTitle => 'Draugu progress';
-
-  @override
-  String get friendsSectionComingSoon => 'Draugu sadaļa drīzumā.';
-
-  @override
-  String fromDirection(Object name) {
-    return 'No $name';
-  }
-
-  @override
-  String fromToLine(Object from, Object to) {
-    return '$from -> $to';
-  }
-
-  @override
   String get generateTurnAction => 'Izlozēt nākamo dalībnieku';
 
   @override
   String get hasAccountQuestion => 'Jau ir konts?';
-
-  @override
-  String helloUser(Object name) {
-    return 'Sveiki, $name!';
-  }
 
   @override
   String get iSentAction => 'Es nosūtīju';
@@ -559,19 +414,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get languageEnglish => 'Angļu';
 
   @override
-  String get languageLatvian => 'Latviešu';
-
-  @override
-  String get languageSpanish => 'Spāņu';
-
-  @override
   String get languageSystem => 'Sistēma';
 
   @override
   String get languageSystemSubtitle => 'Izmantot ierīces valodu';
-
-  @override
-  String get leaveEmptyKeepPasswordHelper => 'Atstāj tukšu, lai parole paliktu nemainīta.';
 
   @override
   String get logInButton => 'Pieslēgties';
@@ -625,47 +471,12 @@ class AppLocalizationsLv extends AppLocalizations {
   String get confirmSettlementReceivedConfirmText => 'Apstiprini tikai tad, ja nauda ir redzama tavā kontā. Šī darbība var pabeigt norēķinu.';
 
   @override
-  String get memberSummariesSubtitle => 'Pašreizējais bilances stāvoklis abām pusēm.';
-
-  @override
-  String get memberSummariesTitle => 'Dalībnieku kopsavilkumi';
-
-  @override
-  String memberToPaySummary(Object confirmed, Object total, Object waiting) {
-    return 'Jāmaksā $total - apstiprināts $confirmed - gaida $waiting';
-  }
-
-  @override
-  String get membersImpactSubtitle => 'Aptuvenā maksājumu ietekme katram dalībniekam.';
-
-  @override
-  String get membersImpactTitle => 'Dalībnieku ietekme';
-
-  @override
-  String get membersIncludedInExpense => 'Izdevumā iekļautie dalībnieki';
-
-  @override
   String get membersLabel => 'Dalībnieki';
 
   @override
   String moreCount(Object count) {
     return '+vēl $count';
   }
-
-  @override
-  String get myFilter => 'Mani';
-
-  @override
-  String get myImpactTitle => 'Mana ietekme';
-
-  @override
-  String get firstNameHint => 'Tavs vārds';
-
-  @override
-  String get firstNameLabel => 'Vārds';
-
-  @override
-  String get firstNameLengthValidation => 'Vārdam jābūt 2-64 rakstzīmes garam.';
 
   @override
   String get fullNameHint => 'John Smith';
@@ -677,28 +488,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get fullNameValidation => 'Ievadi vārdu un uzvārdu (katram vismaz 2 rakstzīmes).';
 
   @override
-  String get lastNameHint => 'Tavs uzvārds';
-
-  @override
-  String get lastNameLabel => 'Uzvārds';
-
-  @override
-  String get lastNameLengthValidation => 'Uzvārdam jābūt 2-64 rakstzīmes garam.';
-
-  @override
-  String get nameHint => 'Tavs vārds';
-
-  @override
-  String get nameLabel => 'Vārds';
-
-  @override
-  String get nameLengthValidation => 'Vārdam jābūt vismaz 2 rakstzīmēm.';
-
-  @override
   String get navActivities => 'Analītika';
-
-  @override
-  String get navAddTrip => 'Pievienot';
 
   @override
   String get navBalances => 'Bilances';
@@ -716,22 +506,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get navProfile => 'Profils';
 
   @override
-  String get navRandom => 'Izloze';
-
-  @override
-  String get netLabel => 'Neto atlikums';
-
-  @override
   String get newPasswordLabel => 'Jaunā parole';
-
-  @override
-  String get nicknameHint => 'Kā tevi redzēs draugi';
-
-  @override
-  String get nicknameLabel => 'Segvārds';
-
-  @override
-  String get nicknameLengthValidation => 'Segvārdam jābūt vismaz 2 rakstzīmēm.';
 
   @override
   String get noAccountQuestion => 'Nav konta?';
@@ -743,21 +518,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get noChangesToSave => 'Nav izmaiņu, ko saglabāt.';
 
   @override
-  String get noDirectExpenseLink => 'Nav tiešas saites ar vienu izdevumu. Šis norēķins ir aprēķināts no kopējās ceļojuma bilances.';
-
-  @override
-  String get noExpenseImpactForMember => 'Šim dalībniekam nav izdevumu ietekmes.';
-
-  @override
-  String noExpensesByUserYet(Object name) {
-    return 'Lietotājam $name vēl nav izdevumu.';
-  }
-
-  @override
   String get noExpensesYet => 'Izdevumu vēl nav.';
-
-  @override
-  String get noExtraUsersToAdd => 'Nav papildu lietotāju, ko pievienot.';
 
   @override
   String get noInternetDeleteQueued => 'Nav interneta. Dzēšana ievietota rindā.';
@@ -769,16 +530,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get noInternetUpdateQueued => 'Nav interneta. Atjauninājums ievietots rindā.';
 
   @override
-  String get noMatchingRows => 'Nav atbilstošu rindu.';
-
-  @override
-  String get noMembersFound => 'Dalībnieki nav atrasti.';
-
-  @override
   String get noNewMembersAdded => 'Šie cilvēki jau ir dalībnieki vai gaida uzaicinājuma apstiprināšanu.';
-
-  @override
-  String get noNotePlaceholder => 'Nav piezīmes';
 
   @override
   String get notificationsToday => 'Šodien';
@@ -812,49 +564,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get noNotificationsYet => 'Paziņojumu vēl nav.';
 
   @override
-  String get noParticipantData => 'Nav dalībnieku datu.';
-
-  @override
-  String get noParticipantsSelected => 'Nav izvēlētu dalībnieku.';
-
-  @override
-  String get noPaymentRowsInTrip => 'Šajā ceļojumā nav maksājumu rindu.';
-
-  @override
-  String get noPaymentsNeeded => 'Maksājumi nav nepieciešami.';
-
-  @override
   String get noPicksYet => 'Izložu vēl nav.';
-
-  @override
-  String get noSettlementActivityForMember => 'Šim dalībniekam nav norēķinu aktivitātes.';
-
-  @override
-  String get noSettlementRowsYet => 'Norēķinu rindu vēl nav.';
 
   @override
   String get noSettlements => 'Nav norēķinu';
 
   @override
-  String get noTransferNeededForFilter => 'Izvēlētajam filtram pārskaitījumi nav nepieciešami.';
-
-  @override
-  String get noTransferRowsToShow => 'Nav pārskaitījumu rindu, ko rādīt.';
-
-  @override
   String get noTripDataLoaded => 'Ceļojuma dati nav ielādēti.';
 
   @override
-  String get noTripsYet => 'Ceļojumu vēl nav.';
-
-  @override
-  String get noUsersFoundYet => 'Lietotāji vēl nav atrasti.';
-
-  @override
   String get notSetValue => 'Nav iestatīts';
-
-  @override
-  String get notYetConfirmedTitle => 'Vēl nav apstiprināts';
 
   @override
   String get noteHint => 'Vakariņas, taksis, biļetes...';
@@ -941,17 +660,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get notificationFriendInviteAcceptedBodyGeneric => 'Tavs drauga uzaicinājums tika apstiprināts.';
-
-  @override
-  String get notificationFriendInviteRejectedTitle => 'Uzaicinājums noraidīts';
-
-  @override
-  String notificationFriendInviteRejectedBody(Object name) {
-    return '$name noraidīja tavu drauga uzaicinājumu.';
-  }
-
-  @override
-  String get notificationFriendInviteRejectedBodyGeneric => 'Tavs drauga uzaicinājums tika noraidīts.';
 
   @override
   String get notificationTripAddedTitle => 'Pievienots ceļojumam';
@@ -1154,9 +862,6 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get syncFailedTapToRetry => 'Sinhronizācija neizdevās, pieskaries lai mēģinātu vēlreiz';
-
-  @override
   String get offlineQueueStatus => 'Bezsaistes rinda';
 
   @override
@@ -1175,36 +880,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get openReceiptAction => 'Atvērt čeku';
 
   @override
-  String get openSettlements => 'Atvērt norēķinus';
-
-  @override
-  String get overviewTitle => 'Pārskats';
-
-  @override
-  String get owesLabel => 'Jāmaksā';
-
-  @override
   String get paidByLabel => 'Samaksāja';
 
   @override
   String get paidLabel => 'Samaksāts';
 
   @override
-  String paidOwesLine(Object owes, Object paid) {
-    return 'Samaksāts $paid - Jāmaksā $owes';
-  }
-
-  @override
-  String get participantsEmptyMeansAll => 'Dalībnieki (tukšs = visi dalībnieki)';
-
-  @override
-  String get participantsTitle => 'Dalībnieki';
-
-  @override
   String get passwordLabel => 'Parole';
-
-  @override
-  String get passwordComplexityHelper => 'Izmanto vismaz 1 lielo burtu, 1 ciparu un 1 simbolu.';
 
   @override
   String get passwordComplexityValidation => 'Parolei jāietver 1 lielais burts, 1 cipars un 1 simbols.';
@@ -1216,9 +898,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get passwordMinLengthShort => 'Parolei jābūt vismaz 6 rakstzīmēm.';
 
   @override
-  String get passwordResetComingSoon => 'Paroles atjaunošana drīzumā.';
-
-  @override
   String get passwordsDoNotMatch => 'Paroles nesakrīt.';
 
   @override
@@ -1227,21 +906,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get pendingLabel => 'Gaida';
-
-  @override
-  String get pendingPaymentsSubtitle => 'Maksājumi vēl gaida pilnu apstiprinājumu.';
-
-  @override
   String get percentLabel => 'Procenti';
-
-  @override
-  String get percentSplitMustBe100 => 'Procentu sadalei jābūt tieši 100%.';
-
-  @override
-  String percentWithValue(Object value) {
-    return '$value';
-  }
 
   @override
   String get percentagesLabel => 'Procenti';
@@ -1270,9 +935,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get profileUpdated => 'Profils atjaunināts.';
-
-  @override
-  String get uploadAvatarAction => 'Augšupielādēt avataru';
 
   @override
   String get takePhotoAction => 'Uzņemt bildi';
@@ -1331,11 +993,6 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String queuedCountLabel(Object count) {
-    return 'Rindā ($count)';
-  }
-
-  @override
   String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
     return 'Cikls $cycleNo, izloze $drawNo - atlikuši $remaining';
   }
@@ -1347,19 +1004,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get receiptLinkInvalid => 'Čeka saite nav derīga.';
 
   @override
-  String get receiptOptionalLabel => 'Čeks (neobligāti)';
-
-  @override
   String get recentPicksTitle => 'Pēdējās izlozes';
-
-  @override
-  String get reloadProfile => 'Pārlādēt profilu';
-
-  @override
-  String get rememberMe => 'Atcerēties mani';
-
-  @override
-  String get removeCurrentReceipt => 'Noņemt esošo čeku';
 
   @override
   String get repeatNewPasswordLabel => 'Atkārtot jauno paroli';
@@ -1374,9 +1019,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get retryAction => 'Mēģināt vēlreiz';
 
   @override
-  String get rowsLabel => 'Rindas';
-
-  @override
   String get backToLoginAction => 'Atpakaļ uz pieslēgšanos';
 
   @override
@@ -1386,19 +1028,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get saveCredentialsButton => 'Saglabāt piekļuves datus';
 
   @override
-  String get saveProfileButton => 'Saglabāt profilu';
-
-  @override
   String get sendResetLinkButton => 'Nosūtīt atiestatīšanas saiti';
 
   @override
-  String get searchUsersHint => 'Meklē cilvēkus pēc vārda vai e-pasta';
-
-  @override
   String get selectedPeopleLabel => 'Izvēlētie cilvēki';
-
-  @override
-  String get noSearchMatches => 'Atbilstoši lietotāji nav atrasti.';
 
   @override
   String get savingButton => 'Saglabā...';
@@ -1407,24 +1040,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get selectAtLeastTwoMembers => 'Izvēlies vismaz divus dalībniekus.';
 
   @override
-  String get selectMembersHint => 'Izvēlies dalībniekus';
-
-  @override
-  String selectedFileLabel(Object name) {
-    return 'Izvēlēts: $name';
-  }
-
-  @override
   String get selectedLabel => 'Izvēlēts';
 
   @override
-  String get selectedUserFallback => 'Izvēlētais lietotājs';
-
-  @override
   String get settings => 'Iestatījumi';
-
-  @override
-  String get settleUpAction => 'Norēķināties';
 
   @override
   String get settledLabel => 'Norēķināts';
@@ -1433,72 +1052,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get settledStatus => 'Norēķināts';
 
   @override
-  String get settlementActivitySubtitle => 'Pārskaitījumi, kas saistīti ar šo dalībnieku.';
-
-  @override
-  String get settlementActivityTitle => 'Norēķinu aktivitāte';
-
-  @override
-  String get settlementCompletedTitle => 'Norēķini pabeigti';
-
-  @override
-  String settlementConfirmedProgress(Object confirmed, Object total) {
-    return '$confirmed/$total apstiprināti';
-  }
-
-  @override
-  String settlementCountLabel(Object count) {
-    return 'Norēķini: $count';
-  }
-
-  @override
-  String get settlementImpactTitle => 'Norēķinu ietekme';
-
-  @override
-  String settlementImpactWithFilter(Object name) {
-    return 'Norēķinu ietekme: $name';
-  }
-
-  @override
-  String get settlementInProgress => 'Norēķini procesā';
-
-  @override
-  String get settlementInProgressTitle => 'Norēķini procesā';
-
-  @override
-  String get settlementLabel => 'Norēķins';
-
-  @override
-  String get settlementOverviewArchivedSubtitle => 'Ceļojums arhivēts. Visi norēķini pabeigti.';
-
-  @override
-  String get settlementOverviewInProgressSubtitle => 'Seko norēķinu apstiprinājumiem.';
-
-  @override
-  String get settlementOverviewPreviewSubtitle => 'Pārskaitījumu priekšskatījums pēc ceļojuma beigām.';
-
-  @override
-  String get settlementPreview => 'Norēķinu priekšskatījums';
-
-  @override
-  String get settlementPreviewTitle => 'Norēķinu priekšskatījums';
-
-  @override
-  String get settlementProgressTripArchived => 'Ceļojums arhivēts';
-
-  @override
-  String settlementWithId(Object id) {
-    return 'Norēķins #$id';
-  }
-
-  @override
   String get settlements => 'Norēķini';
-
-  @override
-  String get settlementsAlreadyCompletedSubtitle => 'Norēķini jau pabeigti.';
-
-  @override
-  String get settlementsDone => 'Norēķini pabeigti';
 
   @override
   String get settlingStatus => 'Norēķini';
@@ -1510,21 +1064,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get sharesLabel => 'Daļas';
 
   @override
-  String get sharesMustBePositiveIntegers => 'Daļu skaitam jābūt pozitīvam veselam skaitlim.';
-
-  @override
-  String sharesWithValue(Object value) {
-    return 'Daļas: $value';
-  }
-
-  @override
-  String get showActiveTrips => 'Rādīt aktīvos ceļojumus';
-
-  @override
   String get signUpButton => 'Reģistrēties';
-
-  @override
-  String get splitBreakdownSubtitle => 'Kā izdevums ir sadalīts';
 
   @override
   String get splitBreakdownTitle => 'Sadalījuma detalizācija';
@@ -1533,44 +1073,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get splitHintEqual => 'Vienādi sadalīt starp izvēlētajiem dalībniekiem.';
 
   @override
-  String get splitHintExact => 'Ievadi precīzu summu katram dalībniekam. Summai jāatbilst kopējai summai.';
-
-  @override
-  String get splitHintPercent => 'Ievadi procentus katram dalībniekam. Summai jābūt 100%.';
-
-  @override
-  String get splitHintShares => 'Ievadi daļu vienības (1, 2, 3...). Izmaksas tiek sadalītas proporcionāli.';
-
-  @override
   String get splitLabel => 'Sadalījums';
 
   @override
-  String splitLabelValue(Object value) {
-    return 'Sadalījums: $value';
-  }
-
-  @override
-  String splitModeEqual(Object target) {
-    return 'Vienāda sadale ($target)';
-  }
-
-  @override
-  String splitModeExact(Object target) {
-    return 'Precīzās summas ($target)';
-  }
-
-  @override
   String get splitModeLabel => 'Sadalīšanas režīms';
-
-  @override
-  String splitModePercent(Object target) {
-    return 'Procenti ($target)';
-  }
-
-  @override
-  String splitModeShares(Object target) {
-    return 'Daļas ($target)';
-  }
 
   @override
   String get statusConfirmed => 'Apstiprināts';
@@ -1580,20 +1086,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get statusSent => 'Nosūtīts';
-
-  @override
-  String get statusSuggested => 'Ieteikts';
-
-  @override
-  String statusWithValue(Object status) {
-    return 'Statuss: $status';
-  }
-
-  @override
-  String get suggestedTransferDirections => 'Ieteiktie maksājumu virzieni';
-
-  @override
-  String get suggestedTransferFromExpense => 'Ieteikts pārskaitījums no izdevuma';
 
   @override
   String suggestedTransferRows(num count) {
@@ -1608,37 +1100,13 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get suggestedTransfersSubtitle => 'Sagaidāmās maksātājs -> saņēmējs rindas.';
-
-  @override
-  String get suggestedTransfersTitle => 'Ieteiktie pārskaitījumi';
-
-  @override
-  String get summarySettledUp => 'Norēķināts';
-
-  @override
-  String get summaryYouAreOwed => 'Tev ir parādā';
-
-  @override
-  String get summaryYouOwe => 'Tev jāmaksā';
-
-  @override
-  String get syncAction => 'Sinhronizēt';
-
-  @override
   String get syncNowAction => 'Sinhronizēt tagad';
 
   @override
   String get syncingStatus => 'Sinhronizējas';
 
   @override
-  String get tapToViewDetails => 'Pieskaries, lai skatītu detaļas';
-
-  @override
   String get themeModeDark => 'Tumšs';
-
-  @override
-  String get themeModeDarkSubtitle => 'Maigi tumšs (ne pilnīgi melns)';
 
   @override
   String get themeModeLight => 'Gaišs';
@@ -1648,11 +1116,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get themeModeSystemSubtitle => 'Izmantot ierīces izskata režīmu';
-
-  @override
-  String toDirection(Object name) {
-    return 'Saņēmējs: $name';
-  }
 
   @override
   String get totalLabel => 'Kopā';
@@ -1702,15 +1165,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get tripNameLengthValidation => 'Ceļojuma nosaukumam jābūt vismaz 2 rakstzīmēm.';
 
   @override
-  String get tripSnapshotTitle => 'Ceļojuma kopsavilkums';
-
-  @override
   String get tripTitleShort => 'Ceļojums';
-
-  @override
-  String tripStatusWithValue(Object status) {
-    return 'Ceļojuma statuss: $status';
-  }
 
   @override
   String tripWithId(Object id) {
@@ -1736,13 +1191,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get unexpectedErrorUpdatingProfile => 'Neparedzēta kļūda, atjauninot profilu';
 
   @override
-  String get unknownError => 'Nezināma kļūda';
-
-  @override
   String get unknownLabel => 'Nezināms';
-
-  @override
-  String get unreadLabel => 'Nelasīts';
 
   @override
   String unreadUpdates(num count) {
@@ -1760,61 +1209,12 @@ class AppLocalizationsLv extends AppLocalizations {
   String get missingTripRouteArgument => 'Trūkst ceļojuma maršruta arguments.';
 
   @override
-  String userIdLabel(Object id) {
-    return 'Lietotāja ID: $id';
-  }
-
-  @override
-  String userPaidOwesNetLine(Object net, Object owes, Object paid) {
-    return 'Samaksāts $paid - Jāmaksā $owes - Neto $net';
-  }
-
-  @override
   String userWithId(Object id) {
     return 'Lietotājs $id';
   }
 
   @override
-  String get valueLabel => 'Vērtība';
-
-  @override
-  String get viewAllTrips => 'Skatīt visus ceļojumus';
-
-  @override
-  String get viewByPersonTitle => 'Skatīt pēc personas';
-
-  @override
-  String get whoOwesWhatSubtitle => 'Kas samaksāja un kam jāmaksā.';
-
-  @override
-  String get whoOwesWhatTitle => 'Kas kam ir parādā';
-
-  @override
-  String whoOwesWhatWithFilter(Object name) {
-    return 'Kas kam ir parādā: $name';
-  }
-
-  @override
-  String get whyPaymentExistsSubtitle => 'Izdevumu rindas, kas veido šo pārskaitījumu.';
-
-  @override
-  String get whyPaymentExistsTitle => 'Kāpēc šis maksājums pastāv';
-
-  @override
   String get youLabel => 'Tu';
-
-  @override
-  String get youSettledForExpense => 'Tu esi norēķinājies par savu daļu šajā izdevumā.';
-
-  @override
-  String youShouldPay(Object amount) {
-    return 'Tev jāmaksā $amount';
-  }
-
-  @override
-  String youShouldReceive(Object amount) {
-    return 'Tev jāsaņem $amount';
-  }
 
   @override
   String get yourShare => 'Tava daļa';
@@ -1920,12 +1320,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get quickSplitAddToTripHint => 'Kļūst par ceļojuma izdevumu';
 
   @override
-  String get quickSplitAddToTripOnlyPayer => 'Ceļojumam to var pievienot tikai tas, kurš maksāja.';
-
-  @override
-  String get quickSplitNoActiveTrip => 'Tev nav aktīva ceļojuma.';
-
-  @override
   String get quickSplitStillListed => 'Pievienots ceļojumam, bet vēl redzams ātrajās dalīšanās.';
 
   @override
@@ -1953,37 +1347,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get receiptButtonTooltip => 'Skenēt vai izvēlēties čeku';
 
   @override
-  String get scanReceiptAction => 'Skenēt čeku';
-
-  @override
   String get homeYourArchivedTrips => 'Tavi arhivētie ceļojumi';
-
-  @override
-  String get authIntroSplitSmarter => 'Dali gudrāk.';
-
-  @override
-  String get authIntroTravelFree => 'Ceļo brīvāk.';
-
-  @override
-  String get authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo => 'Seko kopīgajiem izdevumiem dažādās valūtās un norēķinies uzreiz - bez neērtiem parādiem.';
-
-  @override
-  String get authIntroPlanTogether => 'Plāno kopā.';
-
-  @override
-  String get authIntroPayClearly => 'Maksā skaidri.';
-
-  @override
-  String get authIntroCreateTripsSecondsAddFriendsKeepEveryExpense => 'Izveido ceļojumu sekundēs, pievieno draugus un padari katru izdevumu caurspīdīgu visiem.';
-
-  @override
-  String get authIntroSettleFast => 'Norēķinies ātri.';
-
-  @override
-  String get authIntroStayFriends => 'Paliec draugos.';
-
-  @override
-  String get authIntroFromSharedDinnersFullTripsSplytoKeepsBalances => 'No kopīgām vakariņām līdz pilniem ceļojumiem - Splyto palīdz saglabāt taisnīgus un vienkāršus norēķinus.';
 
   @override
   String get authIntroAppleSignFailedPleaseTryAgain => 'Apple pieslēgšanās neizdevās. Mēģini vēlreiz.';
@@ -1995,25 +1359,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get authIntroCreateAccount => 'Izveido savu kontu.';
 
   @override
-  String get authIntroChooseSign => 'Izvēlies, kā vēlies reģistrēties.';
-
-  @override
   String get authIntroContinueGoogle => 'Turpināt ar Google';
 
   @override
   String get authIntroContinueApple => 'Turpināt ar Apple';
-
-  @override
-  String get authIntroBack => 'Atpakaļ';
-
-  @override
-  String get authIntroSplitSettled => 'Norēķins pabeigts';
-
-  @override
-  String get authIntroParis3Friends => 'Parīze · 3 draugi';
-
-  @override
-  String get authIntroGetStarted => 'Sākt';
 
   @override
   String get authIntroAlreadyHaveAccount => 'Jau ir konts? ';
@@ -2096,25 +1445,13 @@ class AppLocalizationsLv extends AppLocalizations {
   String get profileAccountSectionTitle => 'KONTS';
 
   @override
-  String get profileAccountSettings => 'Konta iestatījumi';
-
-  @override
   String get profileChangePhoto => 'Mainīt profila attēlu';
 
   @override
   String get profileAppearance => 'Izskats';
 
   @override
-  String get profileThemeDisplayMode => 'Tēma un attēlošanas režīms';
-
-  @override
   String get profileLanguage => 'Valoda';
-
-  @override
-  String get profileDisplayLanguage => 'Lietotnes valoda';
-
-  @override
-  String get profileNotificationsSectionHeading => 'PAZIŅOJUMI';
 
   @override
   String get profileAppBanners => 'Baneri lietotnē';
@@ -2129,22 +1466,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get profilePhoneNotificationsExpensesFriendsTripsSettlements => 'Paziņojumi telefonā par tēriņiem, draugiem, ceļojumiem un norēķiniem';
 
   @override
-  String get profileSupportSectionHeading => 'ATBALSTS';
-
-  @override
   String get profileContactUs => 'Sazināties ar mums';
 
   @override
-  String get profileReportBugSuggestion => 'Ziņot par kļūdu / Ieteikums';
-
-  @override
   String get profileRateSplyto => 'Novērtēt Splyto';
-
-  @override
-  String get profileLeaveStoreRating => 'Atstāt vērtējumu veikalā';
-
-  @override
-  String get profileSecuritySectionHeading => 'DROŠĪBA';
 
   @override
   String get profileAccountAndSecurity => 'Konts un drošība';
@@ -2154,18 +1479,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get profileChangePassword => 'Mainīt paroli';
-
-  @override
-  String get profileUpdateAccountPassword => 'Atjaunināt konta paroli';
-
-  @override
-  String get profileDangerZoneSectionHeading => 'BĪSTAMĀ ZONA';
-
-  @override
-  String get profileManageAccountAccess => 'Pārvaldīt konta piekļuvi';
-
-  @override
-  String get profileMadeWithLabel => 'Veidots ar';
 
   @override
   String get profileStoreRatingActionWillConnectedNextStep => 'Vērtēšanas darbība veikalā tiks pieslēgta nākamajā solī.';
@@ -2189,16 +1502,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get profileExpenseUpdates => 'Tēriņu atjauninājumi';
 
   @override
-  String get profileExpenseAddedBannersInsideApp => 'Baneri lietotnē par pievienotiem tēriņiem';
-
-  @override
   String get profileExpenseAddedNotificationsPhone => 'Paziņojumi telefonā par pievienotiem tēriņiem';
 
   @override
   String get profileFriendInvites => 'Draugu uzaicinājumi';
-
-  @override
-  String get profileFriendInvitesBannersInsideApp => 'Baneri lietotnē par draugu pieprasījumiem un atbildēm';
 
   @override
   String get profileFriendRequestResponseNotifications => 'Paziņojumi par draugu pieprasījumiem un atbildēm';
@@ -2207,52 +1514,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get profileTripUpdates => 'Ceļojumu atjauninājumi';
 
   @override
-  String get profileTripUpdatesBannersInsideApp => 'Baneri lietotnē par ceļojuma statusu un dalībnieku izmaiņām';
-
-  @override
-  String get profileTripLifecycleMemberStatusChanges => 'Ceļojuma statusa un dalībnieku izmaiņas';
-
-  @override
   String get profileSettlementUpdates => 'Norēķinu atjauninājumi';
-
-  @override
-  String get profileSettlementUpdatesBannersInsideApp => 'Baneri lietotnē par atzīmētiem un apstiprinātiem maksājumiem';
-
-  @override
-  String get profileMarkedSentConfirmedPaymentUpdates => 'Atzīmēts kā nosūtīts un apstiprināts saņemts';
 
   @override
   String get profileRemoveImage => 'Noņemt attēlu';
 
   @override
-  String get profileAddDetailsAttachScreenshotBeforeSending => 'Pirms sūtīšanas pievieno aprakstu vai ekrānattēlu';
-
-  @override
-  String get profileCouldNotOpenWebsite => 'Neizdevās atvērt mājaslapu.';
-
-  @override
-  String get profileOpenWebsiteQuestion => 'Atvērt mājaslapu?';
-
-  @override
-  String get profileOpenPortfolioAction => 'Atvērt portfolio.egm.lv';
-
-  @override
-  String get profileImageFormatNotSupportedDevicePleaseChooseJpg => 'Šis attēla formāts šajā ierīcē netiek atbalstīts. Lūdzu, izvēlies JPG vai PNG.';
-
-  @override
   String get profileEditSetValidEmailEditProfileChangingPassword => 'Paroles maiņai nepieciešama derīga konta e-pasta adrese. Ja tās trūkst vai tā ir nepareiza, sazinies ar atbalstu.';
 
   @override
-  String get profileEditDeletionLinkSentEmail => 'Dzēšanas saite nosūtīta uz tavu e-pastu.';
-
-  @override
   String get profileEditCouldNotSendDeletionLinkTryAgain => 'Neizdevās nosūtīt dzēšanas saiti. Mēģini vēlreiz.';
-
-  @override
-  String get profileEditEnterCurrentPasswordChangeEmail => 'Lai mainītu e-pastu, ievadi pašreizējo paroli.';
-
-  @override
-  String get profileEditVerificationWasSentNewEmailSecurityNoticeWas => 'Verifikācijas saite nosūtīta uz jauno e-pastu. Drošības paziņojums nosūtīts uz pašreizējo e-pastu.';
 
   @override
   String get profileEditOverviewCurrency => 'Tava valūta';
@@ -2264,16 +1535,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get profileEditBankTransferRevolutPaypalMe => 'Bankas pārskaitījums, Revolut, PayPal.me';
 
   @override
-  String get profileEditEnterPasswordOptionalGoogleApple => 'Ievadi paroli (Google/Apple nav obligāti)';
-
-  @override
-  String get profileEditSendDeletionLinkEmail => 'Nosūtīt dzēšanas saiti uz e-pastu';
-
-  @override
   String get profileEditBackProfile => 'Atpakaļ uz profilu';
-
-  @override
-  String get profileEditSetValidEmailProfileChangingPassword => 'Pirms paroles maiņas iestati derīgu e-pastu profilā.';
 
   @override
   String get profileEditPasswordUpdated => 'Parole atjaunināta.';
@@ -2285,9 +1547,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String profileEditEmail(Object email) {
     return 'Konts: $email';
   }
-
-  @override
-  String get profileEditPrimary => 'Primārais';
 
   @override
   String get profileEditSearchCurrency => 'Meklēt valūtu';
@@ -2321,9 +1580,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get profileEditChoosePaymentMethod => 'Izvēlies maksājuma metodi';
-
-  @override
-  String get profileEditTapChange => 'Pieskaries, lai mainītu';
 
   @override
   String get profileEditUkTransfersSortCode6DigitsNumber8 => 'UK pārskaitījumiem sort code jābūt 6 cipariem un account number 8 cipariem.';
@@ -2405,9 +1661,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get imageCropperAdjustTripImage => 'Pielāgot ceļojuma attēlu';
-
-  @override
-  String get receiptCropHint => 'Pavelc malas, lai ietvertu visu čeku.';
 
   @override
   String get imageCropRotate => 'Pagriezt attēlu';
@@ -2860,11 +2113,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get shellOnlyActiveTripsCanDelete => 'Dzēst var tikai aktīvus ceļojumus.';
 
   @override
-  String shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded(Object tripLabel) {
-    return 'Dzēst \"$tripLabel\"? Tas ir atļauts tikai pirms ceļojumam pievienoti izdevumi.';
-  }
-
-  @override
   String get shellTripDeleted => 'Ceļojums izdzēsts.';
 
   @override
@@ -2883,9 +2131,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get shellMarkAllAsReadAction => 'Atzīmēt visu kā lasītu';
-
-  @override
-  String get shellNewSection => 'Jaunie';
 
   @override
   String get shellEarlierSection => 'Iepriekšējie';
@@ -2922,14 +2167,6 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String tripsSelectedImage(Object arg1) {
-    return 'Izvēlētais attēls: $arg1';
-  }
-
-  @override
-  String get tripsTripImageAlreadySet => 'Tripa attēls jau ir iestatīts.';
-
-  @override
   String get tripsTripCreatedButImageUploadFailed => 'Ceļojums izveidots, bet attēla augšupielāde neizdevās.';
 
   @override
@@ -2938,42 +2175,12 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get tripsJoinTripViaInvite => 'Pievienoties ceļojumam ar ielūgumu';
-
-  @override
-  String get tripsTotalTrips => 'Ceļojumi kopā';
-
-  @override
-  String get tripsTotalSpent => 'Kopā iztērēts';
-
-  @override
-  String get tripsMixedCurrencies => 'Jauktas valūtas';
-
-  @override
-  String get tripsShowActive => 'Rādīt aktīvos';
-
-  @override
-  String get tripsSeeAll => 'Skatīt visus';
-
-  @override
-  String get tripsGridView => 'Režģa skats';
-
-  @override
-  String get tripsListView => 'Saraksta skats';
-
-  @override
-  String get tripsAddNewTrip => 'Pievienot ceļojumu';
-
-  @override
   String get tripsLoadMore => 'Ielādēt vēl';
 
   @override
   String tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded(Object arg1) {
     return 'Dzēst \"$arg1\"? Tas ir atļauts tikai pirms ceļojumam pievienoti izdevumi.';
   }
-
-  @override
-  String get tripsTripDates => 'Ceļojuma datumi';
 
   @override
   String get tripsFrom => 'No';
@@ -2997,69 +2204,10 @@ class AppLocalizationsLv extends AppLocalizations {
   String get tripsClearEndDate => 'Noņemt beigu datumu';
 
   @override
-  String get tripsTripEndDateMustBeOnOrAfterStartDate => 'Ceļojuma beigu datumam jābūt vienādam vai vēlākam par sākuma datumu.';
-
-  @override
-  String get tripsTripPeriodFormatIsInvalidPleasePickDatesAgain => 'Ceļojuma perioda formāts nav derīgs. Izvēlies datumus vēlreiz.';
-
-  @override
-  String get tripsYouAreAlreadyAMemberOfThisTrip => 'Tu jau esi šī ceļojuma dalībnieks.';
-
-  @override
-  String get tripsJoinedTripSuccessfully => 'Veiksmīgi pievienojies ceļojumam.';
-
-  @override
-  String get tripsFailedToJoinTripFromInvite => 'Neizdevās pievienoties ceļojumam no ielūguma.';
-
-  @override
-  String get tripsJoinTrip => 'Pievienoties ceļojumam';
-
-  @override
-  String get tripsPasteInviteLinkOrInviteToken => 'Ielīmē ielūguma saiti vai ielūguma tokenu.';
-
-  @override
-  String get tripsHttpsInviteNorthSeaAbc123def4 => 'https://.../?invite=north-sea-abc123def4';
-
-  @override
-  String get tripsEnterAValidInviteLinkOrToken => 'Ievadi derīgu ielūguma saiti vai tokenu.';
-
-  @override
-  String get tripsClipboardIsEmpty => 'Starpliktuve ir tukša.';
-
-  @override
-  String get tripsPaste => 'Ielīmēt';
-
-  @override
-  String get tripsJoin => 'Pievienoties';
-
-  @override
   String get workspaceTripMembers => 'Ceļojuma dalībnieki';
 
   @override
   String get workspaceFailedToLoadFriends => 'Neizdevās ielādēt draugus.';
-
-  @override
-  String get workspaceFailedToGenerateInviteLink => 'Neizdevās izveidot ielūguma saiti.';
-
-  @override
-  String get workspaceInviteLink => 'Ielūguma saite';
-
-  @override
-  String get workspaceGeneratingInviteLink => 'Veido ielūguma saiti...';
-
-  @override
-  String get workspaceInviteLinkUnavailable => 'Ielūguma saite nav pieejama.';
-
-  @override
-  String get workspaceCopyInviteLink => 'Kopēt ielūguma saiti';
-
-  @override
-  String get workspaceInviteLinkCopied => 'Ielūguma saite nokopēta.';
-
-  @override
-  String workspaceExpiresUtc(Object arg1) {
-    return 'Derīga līdz: $arg1 UTC';
-  }
 
   @override
   String get workspaceNoFriendsAvailableAddFriendsFirst => 'Draugu saraksts ir tukšs. Vispirms pievieno draugus.';
@@ -3071,77 +2219,19 @@ class AppLocalizationsLv extends AppLocalizations {
   String get workspaceOwesToTheGroup => 'Parādā grupai';
 
   @override
-  String get workspaceGetsBackFromGroup => 'Jāsaņem nauda no grupas';
-
-  @override
-  String get workspaceShowingTop4ByBalanceDifference => 'Rādīti 4 dalībnieki ar lielāko atlikumu starpību.';
-
-  @override
   String get workspaceOpenFlow => 'Detaļas';
-
-  @override
-  String get workspaceFriend => 'Draugs';
-
-  @override
-  String get workspaceSettlementTransfer => 'Norēķina pārskaitījums';
-
-  @override
-  String get workspaceCompleted => 'Pabeigts';
-
-  @override
-  String get workspaceWaitingForConfirmation => 'Gaida apstiprinājumu';
-
-  @override
-  String get workspaceWaitingForPayment => 'Gaida maksājumu';
-
-  @override
-  String get workspaceActionNeeded => 'Nepieciešama darbība';
-
-  @override
-  String workspacePaymentSToMarkAsSentToConfirmAsReceived(Object arg1, Object arg2) {
-    return 'Maksājumi, kas jāatzīmē kā nosūtīti: $arg1; jāapstiprina kā saņemti: $arg2.';
-  }
 
   @override
   String get workspaceReadyToSettle => 'Gatavi norēķiniem';
 
   @override
-  String get workspaceAllMembersAreReadyYouCanStartSettlements => 'Visi dalībnieki gatavi. Var sākt norēķinus.';
-
-  @override
-  String get workspaceWaitingForEveryoneToMarkReady => 'Gaidām, kamēr visi atzīmē gatavību.';
-
-  @override
   String get workspaceIMReady => 'Esmu gatavs/-a';
-
-  @override
-  String get workspaceConfirmThatYouAddedAllYourExpenses => 'Apstiprini, ka visi tavi izdevumi ir pievienoti.';
-
-  @override
-  String get workspaceFinishButtonUnlocksOnceEveryoneMarksReady => 'Poga aktivizēsies, kad visi atzīmēs gatavību.';
 
   @override
   String get workspaceGetsBackFromTheGroup => 'Jāsaņem nauda no grupas';
 
   @override
   String get workspaceSettledWithTheGroup => 'Norēķināts ar grupu';
-
-  @override
-  String get workspaceTotalPaid => 'Kopā samaksāts';
-
-  @override
-  String get workspaceTotalOwes => 'Kopā parādā';
-
-  @override
-  String get workspaceTransactionHistory => 'Transakciju vēsture';
-
-  @override
-  String get workspaceNoTransactionsYetForThisMember => 'Šim dalībniekam vēl nav transakciju.';
-
-  @override
-  String workspaceSettlements(Object arg1) {
-    return 'Norēķini: $arg1';
-  }
 
   @override
   String get workspaceAllMembersMustMarkReadyBeforeStartingSettlements => 'Pirms norēķinu sākšanas visiem dalībniekiem jāatzīmē gatavība.';
@@ -3156,9 +2246,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get workspaceReminderSent => 'Atgādinājums nosūtīts.';
 
   @override
-  String get workspaceInviteLinkOrAddFromFriends => 'Ielūguma saite vai pievienošana no draugiem';
-
-  @override
   String get workspaceOnlyTripCreatorCanEditThisTrip => 'Šo ceļojumu drīkst labot tikai izveidotājs.';
 
   @override
@@ -3166,9 +2253,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get workspaceFailedToUpdateTrip => 'Neizdevās atjaunināt ceļojumu.';
-
-  @override
-  String get workspaceNoMembersSelectedYet => 'Neviens dalībnieks vēl nav izvēlēts.';
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Nav interneta. Izdevums tiks saglabāts bez čeka attēla.';
@@ -3184,9 +2268,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get workspaceCustomCategory => 'Sava kategorija';
-
-  @override
-  String get workspaceCategoryName => 'Kategorijas nosaukums';
 
   @override
   String get workspaceApartmentRentParkingEtc => 'Dzīvokļa īre, stāvvieta u.c.';
@@ -3208,31 +2289,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get workspaceSharesMustBeGreaterThan0ForAllParticipants => 'Katram dalībniekam daļu skaitam jābūt lielākam par 0.';
-
-  @override
-  String get workspaceTotalAmount => 'Kopējā summa';
-
-  @override
-  String get workspaceOriginal => 'Sākotnēji';
-
-  @override
-  String get workspaceTotalCost => 'Kopējās izmaksas';
-
-  @override
-  String workspaceStarted(Object arg1) {
-    return 'Sākts $arg1';
-  }
-
-  @override
-  String workspaceEnded(Object arg1) {
-    return 'Noslēgts $arg1';
-  }
-
-  @override
-  String get workspaceArchivedTrip => 'Arhivēts ceļojums';
-
-  @override
-  String get workspaceActiveTrip => 'Aktīvs ceļojums';
 
   @override
   String get workspaceMemberProfile => 'Dalībnieka profils';
@@ -3295,22 +2351,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get workspaceNoCommonTripsFoundYet => 'Kopīgi ceļojumi vēl nav atrasti.';
 
   @override
-  String get workspaceCouldNotLoadAllCommonTripsShowingCurrentOne => 'Neizdevās ielādēt visus kopīgos ceļojumus. Tiek rādīts pašreizējais ceļojums.';
-
-  @override
-  String get workspaceMembers => 'dalībnieki';
-
-  @override
-  String get workspaceExpense => 'Izdevums';
-
-  @override
-  String get workspacePaid => 'apmaksāja';
-
-  @override
   String get workspaceLoadingMoreExpenses => 'Ielādē vēl izdevumus...';
-
-  @override
-  String get workspaceScrollDownToLoadMore => 'Ritini uz leju, lai ielādētu vairāk';
 
   @override
   String get workspaceTripFinished => 'Trip pabeigts';
@@ -3378,60 +2419,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get workspaceInProgress => 'Procesā';
 
   @override
-  String get workspaceTimeUnknown => 'Laiks nav zināms';
-
-  @override
-  String get workspaceRemind => 'Atgādināt';
-
-  @override
-  String get workspaceYourPosition => 'Tava pozīcija';
-
-  @override
-  String get workspaceRecentActivity => 'Pēdējās aktivitātes';
-
-  @override
   String get workspaceNoRecentActivityYet => 'Pagaidām nav nesenu aktivitāšu.';
-
-  @override
-  String get workspaceAddAtLeastOneMemberToStartSplittingExpenses => 'Pievieno vismaz vienu dalībnieku, lai sāktu dalīt izdevumus.';
-
-  @override
-  String get workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses => 'Atzīmē sevi kā gatavu norēķiniem, kad esi pievienojis visus izdevumus.';
-
-  @override
-  String workspaceWaitingForMemberSToMarkReady(Object arg1) {
-    return 'Dalībnieki, kuri vēl nav atzīmējuši gatavību: $arg1.';
-  }
-
-  @override
-  String get workspaceAllMembersAreReadyYouCanFinishTheTripAnd => 'Visi dalībnieki ir gatavi. Vari pabeigt ceļojumu un sākt norēķinus.';
-
-  @override
-  String get workspaceAllMembersAreReadyWaitingForTheTripOwnerTo => 'Visi dalībnieki ir gatavi. Gaida, kad ceļojuma veidotājs sāks norēķinus.';
-
-  @override
-  String workspaceSettlementInProgressConfirmed(Object arg1, Object arg2) {
-    return 'Norēķini procesā: apstiprināti $arg1/$arg2.';
-  }
-
-  @override
-  String get workspaceNoActionsPendingThisTripIsSettled => 'Nav gaidošu darbību. Šis ceļojums ir noslēgts.';
-
-  @override
-  String get workspaceNoActionsNeededRightNow => 'Pašlaik darbības nav nepieciešamas.';
-
-  @override
-  String workspaceYouShouldReceive(Object arg1) {
-    return 'Tev jāsaņem $arg1.';
-  }
-
-  @override
-  String workspaceYouShouldPay(Object arg1) {
-    return 'Tev jāsamaksā $arg1.';
-  }
-
-  @override
-  String get workspaceYouAreCurrentlySettledInThisTrip => 'Šobrīd šajā ceļojumā esi norēķinājies.';
 
   @override
   String get workspaceUnknownTime => 'Nezināms laiks';
@@ -3487,35 +2475,12 @@ class AppLocalizationsLv extends AppLocalizations {
   String get friendsCouldNotLoadCommonTripsRightNow => 'Pašlaik neizdevās ielādēt kopīgos ceļojumus.';
 
   @override
-  String get friendsFinished => 'Pabeigts';
-
-  @override
-  String friendsTrip(Object arg1) {
-    return 'Trips #$arg1';
-  }
-
-  @override
   String friendsMembers(Object arg1) {
     return 'Dalībnieki: $arg1';
   }
 
   @override
-  String get friendsNoDate => 'Nav datuma';
-
-  @override
-  String get friendsIncomingRequests => 'SAŅEMTIE PIEPRASĪJUMI';
-
-  @override
-  String get friendsSentInvites => 'NOSŪTĪTIE UZAICINĀJUMI';
-
-  @override
-  String get friendsMyFriends => 'MANI DRAUGI';
-
-  @override
   String get friendsRequests => 'Pieprasījumi';
-
-  @override
-  String get friendsIncoming => 'Saņemtie';
 
   @override
   String get friendsIncomingRequestSubtitle => 'vēlas būt draugos';
@@ -3527,48 +2492,22 @@ class AppLocalizationsLv extends AppLocalizations {
   String get friendsNoPendingActivity => 'Nav draugu pieprasījumu';
 
   @override
-  String friendsInviteSentTo(Object arg1) {
-    return 'Uzaicinājums nosūtīts lietotājam $arg1.';
-  }
-
-  @override
-  String get friendsNoIncomingRequests => 'Nav saņemtu pieprasījumu';
-
-  @override
   String get friendsDecline => 'Noraidīt';
 
   @override
   String get friendsAccept => 'Apstiprināt';
 
   @override
-  String get friendsNoSentInvites => 'Nav nosūtītu uzaicinājumu';
-
-  @override
   String get friendsNoFriendsYet => 'Draugu vēl nav';
-
-  @override
-  String get friendsScrollDownToLoadMoreFriends => 'Ritini uz leju, lai ielādētu vēl draugus.';
 
   @override
   String get friendsUser => 'Lietotājs';
 
   @override
-  String get friendsSearchUsers => 'Meklēt lietotājus';
-
-  @override
-  String get friendsFindByNameOrEmailAndSendInvite => 'Meklē pēc vārda vai e-pasta un nosūti uzaicinājumu';
-
-  @override
   String get friendsScanQr => 'Skenēt QR';
 
   @override
-  String get friendsScanAnotherUserToAddFriend => 'Noskenē cita lietotāja QR, lai pievienotu draugu';
-
-  @override
   String get friendsMyQr => 'Mans QR';
-
-  @override
-  String get friendsShowOrShareYourQrCode => 'Parādi vai nošēro savu QR kodu';
 
   @override
   String get friendsScanFriendQrTitle => 'Skenēt drauga QR';
@@ -3596,9 +2535,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get friendsMyFriendQrTitle => 'Mans drauga QR';
-
-  @override
-  String get friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode => 'Noskenē šo QR vai nošēro saiti, lai mani pievienotu Splyto draugos.';
 
   @override
   String get friendsAddMeOnTripSplitFriends => 'Pievieno mani Splyto draugos.';
@@ -3634,9 +2570,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get friendsMyProfile => 'Mans profils';
 
   @override
-  String get friendsUnexpectedErrorLoadingFriends => 'Negaidīta kļūda ielādējot draugus.';
-
-  @override
   String get friendsFriendAdded => 'Draugs pievienots.';
 
   @override
@@ -3644,14 +2577,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get friendsFailedToUpdateRequest => 'Neizdevās atjaunināt pieprasījumu.';
-
-  @override
-  String get friendsCancelInvite => 'Atcelt uzaicinājumu';
-
-  @override
-  String friendsCancelInviteTo(Object arg1) {
-    return 'Atcelt uzaicinājumu lietotājam $arg1?';
-  }
 
   @override
   String get friendsKeep => 'Atstāt';
@@ -3665,91 +2590,16 @@ class AppLocalizationsLv extends AppLocalizations {
   String get friendsFailedToCancelInvite => 'Neizdevās atcelt uzaicinājumu.';
 
   @override
-  String get analyticsOther => 'Pārējās';
-
-  @override
-  String get analyticsSelectATripForAnalytics => 'Izvēlies ceļojumu analītikai';
-
-  @override
-  String analyticsMembers(Object arg1, Object arg2, Object arg3, Object arg4) {
-    return '$arg1 • Dalībnieki: $arg2 • $arg3 • $arg4';
-  }
-
-  @override
   String get analyticsDailySpending => 'Dienas tēriņi';
-
-  @override
-  String get analyticsMyDaily => 'Mani dienas izdevumi';
-
-  @override
-  String get analyticsGroupDaily => 'Grupas dienas izdevumi';
-
-  @override
-  String get analyticsByMember => 'Pēc dalībnieka';
-
-  @override
-  String get analyticsShowLess => 'Rādīt mazāk';
 
   @override
   String get analyticsByCategory => 'Pa kategorijām';
 
   @override
-  String get analyticsQuickInsights => 'Ātrie ieskati';
-
-  @override
-  String analyticsBiggestExpense(Object arg1, Object arg2) {
-    return 'Lielākā kategorija: $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsTopSpender(Object arg1, Object arg2) {
-    return 'Lielākais tērētājs: $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsHighestGroupDay(Object arg1, Object arg2) {
-    return 'Lielākais grupas tēriņš: $arg1 ($arg2)';
-  }
-
-  @override
-  String get analyticsNoDates => 'Nav datumu';
-
-  @override
-  String get friendsSearchFailedTryAgain => 'Meklēšana neizdevās. Mēģini vēlreiz.';
-
-  @override
-  String get friendsFailedToSendInvite => 'Neizdevās nosūtīt uzaicinājumu.';
-
-  @override
   String get friendsAddFriend => 'Pievienot draugu';
 
   @override
-  String get friendsSearchByNameOrEmail => 'Meklēt pēc vārda vai e-pasta';
-
-  @override
-  String get friendsTypeAtLeast2CharactersToSearch => 'Ievadi vismaz 2 simbolus, lai meklētu.';
-
-  @override
-  String get friendsNoUsersFound => 'Lietotāji nav atrasti';
-
-  @override
   String get friendsInviteAction => 'Uzaicināt';
-
-  @override
-  String get workspacePaidForGroup => 'Apmaksāts grupai';
-
-  @override
-  String workspacePaidForGroupDate(Object arg1) {
-    return 'Apmaksāts grupai • $arg1';
-  }
-
-  @override
-  String get workspaceShareOfExpense => 'Dalība izdevumā';
-
-  @override
-  String workspaceShareOfExpenseDate(Object arg1) {
-    return 'Dalība izdevumā • $arg1';
-  }
 
   @override
   String get paymentHolderNameCopied => 'Turētāja vārds nokopēts.';
@@ -3845,9 +2695,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get paymentMarkedNotReceived => 'Maksājums atzīmēts kā nesaņemts.';
 
   @override
-  String get paymentActivityTitle => 'Maksājumu aktivitāte';
-
-  @override
   String paymentOpenRequestsCount(Object arg1) {
     return 'Atvērti maksājumu pieprasījumi: $arg1';
   }
@@ -3931,9 +2778,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get paymentPendingBeforeFinish => 'Pirms gala norēķina atrisini atvērtos maksājumu pieprasījumus un neapstiprinātos maksājumus.';
-
-  @override
-  String get paymentFinishBlockedByPending => 'Ceļojumu varēs pabeigt, kad būs atrisināti maksājumu pieprasījumi un neapstiprinātie maksājumi.';
 
   @override
   String get notificationPaymentRequestedTitle => 'Pieprasīts maksājums';
@@ -4033,12 +2877,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get quickStartCreateBody => 'Izveido ceļojumu sev vai grupai. Pievieno draugus ar saiti vai QR kodu un uzaicini viņus.';
 
   @override
-  String get quickStartInviteTitle => 'Ceļo kopā vai vienatnē';
-
-  @override
-  String get quickStartInviteBody => 'Uzaicini draugus kopīgā ceļojumā vai sāc personīgo ceļojumu patstāvīgi.';
-
-  @override
   String get quickStartExpenseTitle => 'Izdevumi dažādās valūtās';
 
   @override
@@ -4084,12 +2922,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get quickStartSignUpAction => 'Reģistrēties';
 
   @override
-  String get quickStartClose => 'Aizvērt pamācību';
-
-  @override
-  String get quickStartSubtitle => 'Uzzini, kā lietot ceļojumus un izdevumus';
-
-  @override
   String quickStartStep(int step, int total) {
     return '$step. solis no $total';
   }
@@ -4099,14 +2931,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get workspacePersonalTotal => 'Kopā iztērēts';
-
-  @override
-  String get workspaceBalanceEven => 'Tavs atlikums ir izlīdzināts';
-
-  @override
-  String workspaceBalanceOwe(String amount) {
-    return 'Tev jāmaksā $amount';
-  }
 
   @override
   String workspaceBalanceReceive(String amount) {
@@ -4156,9 +2980,6 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get workspaceExpenseActions => 'Izdevuma darbības';
-
-  @override
   String get workspaceLoadErrorTitle => 'Ceļojumu neizdevās ielādēt';
 
   @override
@@ -4175,9 +2996,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get expenseDetailsTitle => 'Izdevuma detaļas';
-
-  @override
-  String get expenseQuickCategories => 'Ātrā kategoriju izvēle';
 
   @override
   String get expenseReceiptUploading => 'Augšupielādē čeku…';
@@ -4206,22 +3024,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get balanceAfterPayments => 'Bilancēs iekļauti apstiprinātie maksājumi.';
 
   @override
-  String get balanceExpenseShare => 'Izdevumu daļa';
-
-  @override
-  String get balanceHistoryScope => 'Ielādētie izdevumi un apstiprinātie maksājumi. Sarakstā var nebūt visa ceļojuma vēsture.';
-
-  @override
-  String balancePaymentTo(String name) {
-    return 'Maksājums saņēmējam $name';
-  }
-
-  @override
-  String balancePaymentFrom(String name) {
-    return 'Maksājums no $name';
-  }
-
-  @override
   String get settlementEmptyActive => 'Pirms noslēguma norēķiniem visiem jāatzīmē gatavība.';
 
   @override
@@ -4244,9 +3046,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get settlementMemberNotReady => 'Vēl nav gatavs';
 
   @override
-  String get settlementSuggested => 'Ieteiktais pārskaitījums';
-
-  @override
   String get activityLoadFailed => 'Aktivitāti neizdevās atjaunot. Redzamie ieraksti var būt novecojuši.';
 
   @override
@@ -4260,11 +3059,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get friendsLoading => 'Ielādē draugus';
-
-  @override
-  String friendsCommonTripsCount(int count) {
-    return 'Kopīgie ceļojumi: $count';
-  }
 
   @override
   String get memberActivityScope => 'Dati par ielādētajiem izdevumiem; tie var neaptvert visu ceļojumu.';
@@ -4311,9 +3105,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get analyticsTrips => 'Ceļojumi';
-
-  @override
-  String get analyticsAveragePerTrip => 'Vidēji ceļojumā';
 
   @override
   String get analyticsPaidByMember => 'Samaksāts pa dalībniekiem';
@@ -4397,9 +3188,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get tripInviteLaterHint => 'Dalībniekus vari uzaicināt pēc ceļojuma izveides.';
 
   @override
-  String get inviteClipboardFailed => 'Neizdevās piekļūt starpliktuvei. Mēģini vēlreiz.';
-
-  @override
   String get friendInviteToTrip => 'Uzaicināt ceļojumā';
 
   @override
@@ -4428,9 +3216,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get profilePrivacyPolicy => 'Privātuma politika';
-
-  @override
-  String get privacyLoadFailed => 'Neizdevās ielādēt privātuma politiku. Mēģiniet vēlreiz.';
 
   @override
   String get addReceiptAction => 'Pievienot čeku';
@@ -4486,9 +3271,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get expenseSplitBetween => 'Sadalīt starp';
 
   @override
-  String get expenseEditParticipants => 'Izvēlēties dalībniekus';
-
-  @override
   String get expenseCustomSplit => 'Pielāgots sadalījums';
 
   @override
@@ -4517,9 +3299,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get expenseItemExtra => 'Nodoklis vai dzeramnauda';
-
-  @override
-  String get expenseItemExtraHint => 'Sadalās proporcionāli katra cilvēka pozīcijām.';
 
   @override
   String get expenseItemsPeople => 'Cilvēki';
@@ -4590,9 +3369,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get expenseItemsNotAssigned => 'Vēl nav sadalīts';
 
   @override
-  String get expenseItemsNextPerson => 'Nākamais cilvēks';
-
-  @override
   String expenseItemsAllAssigned(String total) {
     return 'Visas pozīcijas sadalītas · $total';
   }
@@ -4602,9 +3378,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get expenseItemShared => 'Kopīgs';
-
-  @override
-  String get expenseItemsInvalid => 'Katrai pozīcijai vajag nosaukumu, summu un vismaz vienu cilvēku.';
 
   @override
   String expenseItemsTotal(String total) {
@@ -4680,24 +3453,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get settleStillToPay => 'Vēl jāsamaksā';
-
-  @override
-  String get settleEstimateCaption => 'Aprēķins pēc pašreizējiem izdevumiem. Summas līdz ceļojuma noslēgšanai var mainīties.';
-
-  @override
-  String get settleOutstandingCaption => 'Gaida pārskaitījumu vai saņemšanas apstiprinājumu.';
-
-  @override
-  String get settleWaitingForYou => 'Gaida tavu gatavības apstiprinājumu.';
-
-  @override
-  String get settleWhoPaysWhom => 'Kurš kam maksā';
-
-  @override
-  String get settlePreviewCaption => 'Priekšskatījums · gala summas pēc ceļojuma noslēgšanas';
-
-  @override
-  String get settleOpenPaymentCaption => 'Atver maksājumu, lai skatītu detaļas un pieejamās darbības.';
 
   @override
   String get settleStepReady => 'Gatavi';
@@ -4967,9 +3722,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get travelMapSaved => 'Apmeklējums saglabāts';
-
-  @override
-  String get travelMapVisited => 'Apmeklēts';
 
   @override
   String get travelMapLimit => 'Kartē sasniegti 1000 apmeklējumi. Pirms jauna pievienošanas noņem kādu vecāku apmeklējumu.';
@@ -5266,9 +4018,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get activityEventUnknown => 'veica izmaiņas';
 
   @override
-  String get privacyEnglishFallback => 'Privātuma politika pašlaik ir pieejama angļu valodā.';
-
-  @override
   String get activityRoleAdmin => 'Administrators';
 
   @override
@@ -5276,12 +4025,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get accountDeleteIntro => 'Dzēšanu apstiprināsi e-pastā. Pēc apstiprināšanas to nevar atsaukt.';
-
-  @override
-  String get accountDeleteConsequences => 'Dzēšana ir neatgriezeniska. Tavs profils tiks anonimizēts un piekļuve kontam pārtraukta. Kopīgo ceļojumu un izdevumu ieraksti saglabāsies pārējiem dalībniekiem.';
-
-  @override
-  String get accountDeleteReasonsTitle => 'Ko mēs varējām izdarīt labāk?';
 
   @override
   String get accountDeleteReasonsHint => 'Iemesls (nav obligāti)';
@@ -5305,9 +4048,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get accountDeleteReasonOther => 'Vēlos dzēst kontu cita iemesla dēļ';
 
   @override
-  String get accountDeleteEmailStep => 'Nākamajā solī dzēšanu apstiprināsi e-pastā.';
-
-  @override
   String get accountDeletePasswordHint => 'Ievadi pašreizējo Splyto paroli, lai saņemtu apstiprinājuma e-pastu. Tavs konts joprojām ir aktīvs.';
 
   @override
@@ -5323,9 +4063,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get accountDeleteSending => 'Sūta apstiprinājuma e-pastu';
-
-  @override
-  String get friendsShowMore => 'Rādīt vairāk';
 
   @override
   String get tripReportTitle => 'Ceļojuma atskaite';
@@ -5715,12 +4452,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Nolasīt čeku ar AI?';
 
   @override
-  String get receiptAiNoticeBody => 'Čeka foto tiek nosūtīts OpenAI, lai nolasītu pozīcijas. Tiek sūtīts tikai foto, ne tavs vārds, e-pasts vai ceļojums. Pirms saglabāšanas tu visu pārbaudi. Vairāk privātuma politikā.';
-
-  @override
-  String get receiptAiNoticeContinue => 'Turpināt';
-
-  @override
   String get expenseItemsAddFirst => 'Vispirms pievieno pozīcijas, tad izvēlies, kurš ko ņēma.';
 
   @override
@@ -5776,9 +4507,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get receiptRetakePhoto => 'Fotografēt vēlreiz';
 
   @override
-  String get receiptUsePhoto => 'Izmantot foto';
-
-  @override
   String get expenseSplitPersonal => 'Personīgs';
 
   @override
@@ -5805,11 +4533,6 @@ class AppLocalizationsLv extends AppLocalizations {
   @override
   String workspacePersonalSpentLine(String personal, String total) {
     return 'Personīgie $personal · Kopā iztērēts $total';
-  }
-
-  @override
-  String analyticsPersonalLine(String amount) {
-    return 'Personīgie izdevumi $amount';
   }
 
   @override

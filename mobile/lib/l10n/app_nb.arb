@@ -70,45 +70,10 @@
       "count": {}
     }
   },
-  "@breakdownConfirmedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownPendingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSentCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSuggestedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@createdByLine": {
     "placeholders": {
       "creator": {},
       "date": {}
-    }
-  },
-  "@currentEmailLabel": {
-    "placeholders": {
-      "email": {}
-    }
-  },
-  "@directlyExplainedByExpenses": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@exactAmountWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@exactSplitMustMatchTotal": {
@@ -116,65 +81,14 @@
       "amount": {}
     }
   },
-  "@expenseIdDate": {
-    "placeholders": {
-      "date": {},
-      "id": {}
-    }
-  },
-  "@expenseImpactLine": {
-    "placeholders": {
-      "date": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
-  "@expenseWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
   "@expensesCount": {
     "placeholders": {
       "count": {}
     }
   },
-  "@forParticipants": {
-    "placeholders": {
-      "participants": {}
-    }
-  },
-  "@fromDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@fromToLine": {
-    "placeholders": {
-      "from": {},
-      "to": {}
-    }
-  },
-  "@helloUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@memberToPaySummary": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {},
-      "waiting": {}
-    }
-  },
   "@moreCount": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@noExpensesByUserYet": {
-    "placeholders": {
-      "name": {}
     }
   },
   "@noteMustBeMaxChars": {
@@ -192,20 +106,9 @@
       "count": {}
     }
   },
-  "@paidOwesLine": {
-    "placeholders": {
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@payerName": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@percentWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@pickedCycleCompleted": {
@@ -238,11 +141,6 @@
       "count": {}
     }
   },
-  "@queuedCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@randomCycleDrawLeft": {
     "placeholders": {
       "cycleNo": {},
@@ -250,85 +148,14 @@
       "remaining": {}
     }
   },
-  "@selectedFileLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementConfirmedProgress": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {}
-    }
-  },
-  "@settlementCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@settlementImpactWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@sharesWithValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitLabelValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitModeEqual": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeExact": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModePercent": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeShares": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@statusWithValue": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "@suggestedTransferRows": {
     "placeholders": {
       "count": {}
     }
   },
-  "@toDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@tripCreated": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@tripStatusWithValue": {
-    "placeholders": {
-      "status": {}
     }
   },
   "@tripWithId": {
@@ -341,49 +168,16 @@
       "count": {}
     }
   },
-  "@userIdLabel": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@userPaidOwesNetLine": {
-    "placeholders": {
-      "net": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@userWithId": {
     "placeholders": {
       "id": {}
     }
   },
-  "@whoOwesWhatWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@youShouldPay": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@youShouldReceive": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "accountSectionTitle": "Konto",
   "activeStatus": "Aktiv",
-  "activeTripPlural": "aktive turer",
-  "activeTripSingle": "aktiv tur",
   "activeTrips": "Aktive turer",
-  "activitiesComingSoon": "Aktivitetsdelen kommer snart.",
   "addAction": "Legg til",
   "addExpenseTitle": "Legg til utgift",
   "addExpensesAction": "Legg til utgifter",
-  "addMembersAction": "Legg til medlemmer",
-  "addTripMembersTitle": "Inviter reisedeltakere",
   "addedMembersCount": "{count, plural, one{{count} invitasjon sendt} other{{count} invitasjoner sendt}}.",
   "tripInvitationDeclined": "Reiseinvitasjon avvist.",
   "tripInviteAction": "Inviter",
@@ -392,42 +186,27 @@
   "tripInvitationRevoke": "Avbryt invitasjon",
   "tripInvitationRevokeFailed": "Kunne ikke avbryte invitasjonen. Prøv på nytt.",
   "tripInvitationBody": "Du har blitt invitert til en tur. Åpne invitasjonen for å svare.",
-  "allCaughtUp": "Alt er oppdatert",
   "allFilter": "Alle",
-  "allMembersLabel": "Alle medlemmer",
-  "allPaymentsConfirmed": "Alle betalinger blir bekreftet.",
   "allTrips": "Alle turer",
-  "amountHint": "12.50",
   "amountLabel": "Beløp",
   "amountMustBeGreaterThanZero": "Beløpet må være større enn 0.",
   "appearance": "Utseende",
   "archivedStatus": "Arkivert",
   "authSubtitleLogin": "Del reisekostnader med venner",
   "authSubtitleRegister": "Opprett konto og begynn å dele reisekostnader",
-  "breakdownConfirmedCount": "bekreftet: {count}",
-  "breakdownPendingCount": "ventende: {count}",
-  "breakdownSentCount": "sendt: {count}",
-  "breakdownSuggestedCount": "foreslått: {count}",
   "cancelAction": "Avbryt",
-  "changeEmailWithPasswordHelper": "Skriv inn passordet ditt for å endre e-postadresse.",
   "chooseReceiptFile": "Velg kvitteringsfil",
   "completeAccountSetupDescription": "Angi e-postadresse og passord for å fullføre kontoen din.",
   "completeAccountSetupTitle": "Fullfør kontooppsettet",
   "confirmReceivedAction": "Bekreft mottak",
   "confirmedAllSettlementsArchived": "Alle oppgjør bekreftet. Turen arkivert.",
   "confirmedAsReceived": "Bekreftet mottatt.",
-  "confirmedLabel": "Bekreftet",
   "couldNotOpenReceiptLink": "Kunne ikke åpne kvitteringslenken.",
   "createAction": "Opprett",
-  "createFirstTripHint": "Opprett din første tur for å komme i gang.",
   "createNewTripTitle": "Opprett ny tur",
   "createTripAction": "Opprett tur",
-  "createTripFirst": "Opprett en tur først.",
   "createdByLine": "{date} - Opprettet av {creator}",
-  "creatorMustFinishTripFirst": "Reiseoppretteren må fullføre reisen for å starte bekreftelsen av oppgjøret.",
-  "currentEmailLabel": "Gjeldende e-postadresse: {email}",
   "currentReceiptAttached": "Gjeldende kvittering er vedlagt.",
-  "dateFormatHint": "YYYY-MM-DD",
   "dateLabel": "Dato",
   "dateMustMatchFormat": "Datoen må være i formatet YYYY-MM-DD.",
   "dateUnknown": "Dato ukjent",
@@ -436,7 +215,6 @@
   "deleteExpenseTitle": "Slett utgift",
   "editExpenseConfirmTitle": "Lagre endringer i utgiftene?",
   "editExpenseConfirmText": "Dette vil oppdatere saldoene for alle på turen.",
-  "directlyExplainedByExpenses": "Forklart direkte ved utgifter: {amount}",
   "doneStatus": "Ferdig",
   "editAction": "Rediger",
   "editExpenseTitle": "Rediger utgift",
@@ -447,16 +225,10 @@
   "enterValidExactAmounts": "Angi gyldige, nøyaktige beløp for alle deltakere.",
   "enterValidPercentages": "Angi gyldige prosentandeler for alle deltakere.",
   "equalSplitLabel": "Del likt",
-  "exactAmountWithValue": "Nøyaktig: {value}",
   "exactAmountsLabel": "Nøyaktige beløp",
   "exactSplitMustMatchTotal": "Den nøyaktige fordelingen må til sammen utgjøre {amount}.",
   "expenseAdded": "Utgift lagt til.",
-  "expenseBreakdownSubtitle": "Hvordan dette medlemmet påvirkes av hver utgift.",
-  "expenseBreakdownTitle": "Utgiftsoversikt",
   "expenseDeleted": "Utgiften er slettet.",
-  "expenseIdDate": "Utgift nr. {id}  -  {date}",
-  "expenseImpactLine": "{date}  -  Betalt {paid}  -  Skylder {owes}",
-  "expenseReactionsTitle": "Reaksjoner",
   "expenseCommentsTitle": "Kommentarer",
   "expenseNoComments": "Ingen kommentarer ennå.",
   "expenseAddCommentHint": "Legg til en kommentar...",
@@ -465,12 +237,9 @@
   "expenseMentionMembersLabel": "Turmedlemmer du kan nevne",
   "expenseDeleteCommentTitle": "Slette kommentar?",
   "expenseUpdated": "Utgiftsopplysningene er oppdatert.",
-  "expenseWithId": "Utgift nr. {id}",
   "expensesCount": "{count, plural, one{{count} utgift} other{{count} utgifter}}",
   "expensesLabel": "Utgifter",
   "failedToCreateTrip": "Det lyktes ikke å opprette turen.",
-  "failedToLoadUsersDirectory": "Kunne ikke laste inn brukerkatalogen.",
-  "filterSettlementByMemberSubtitle": "Filtrer oppgjør etter medlem",
   "finishSoloTripConfirmationText": "Vil du avslutte denne turen og flytte den til arkivet ditt? Utgiftene dine vil fortsatt være tilgjengelige for visning.",
   "soloTripArchived": "Turen er fullført og arkivert.",
   "finishTripSyncPending": "Synkroniser de ventende endringene dine før du avslutter denne turen.",
@@ -478,34 +247,23 @@
   "finishTripConfirmationText": "Fullføre denne turen og starte oppgjør?",
   "finishTripStartSettlementsAction": "Fullfør og start oppgjør",
   "finishTripTitle": "Avslutt tur",
-  "forParticipants": "For: {participants}",
   "forgotPassword": "Glemt passord?",
   "profileSetPassword": "Angi passord",
   "profileManagePassword": "Angi eller endre passord",
   "profilePasswordByEmail": "Angi passord via e-post",
   "passwordEmailBackToProfile": "Tilbake til profilen",
-  "forgotPasswordSubtitle": "Skriv inn e-postadressen din, så sender vi deg en lenke for å tilbakestille passordet.",
   "forgotPasswordSuccessMessage": "Hvis det finnes en konto med denne e-postadressen, har vi sendt en lenke for å tilbakestille passordet.",
   "passwordResetSentTitle": "Sjekk innboksen din",
   "passwordResetSentHint": "Lenken er gyldig i 1 time. Hvis du ikke ser e-posten, sjekk søppelpostmappen.",
   "forgotPasswordTitle": "Tilbakestill passord",
-  "friendsProgressSubtitle": "Hvert medlem og dets bekreftelsesstatus.",
-  "friendsProgressTitle": "Venners fremgang",
-  "friendsSectionComingSoon": "«Venner»-delen kommer snart.",
-  "fromDirection": "Fra {name}",
-  "fromToLine": "{from} til {to}",
   "generateTurnAction": "Trekk neste person",
   "hasAccountQuestion": "Har du allerede en konto?",
-  "helloUser": "Hei, {name}!",
   "iSentAction": "Jeg sendte",
   "invalidEmailFormat": "Ugyldig e-postformat.",
   "languageAction": "Språk",
   "languageEnglish": "Engelsk",
-  "languageLatvian": "Lettisk",
-  "languageSpanish": "Spansk",
   "languageSystem": "System",
   "languageSystemSubtitle": "Bruk enhetens språk",
-  "leaveEmptyKeepPasswordHelper": "La feltet stå tomt for å beholde gjeldende passord.",
   "logInButton": "Logg inn",
   "logOutButton": "Logg ut",
   "logoutFromDeviceQuestion": "Logg av fra denne enheten?",
@@ -523,56 +281,26 @@
   "settlementMarkedNotReceived": "Merkes som ikke mottatt.",
   "confirmSettlementReceivedConfirmTitle": "Bekreftet mottatt?",
   "confirmSettlementReceivedConfirmText": "Bekreft først etter at pengene er synlige på kontoen din. Denne handlingen kan fullføre oppgjøret.",
-  "memberSummariesSubtitle": "Gjeldende saldostatus for begge parter.",
-  "memberSummariesTitle": "Medlemsoversikter",
-  "memberToPaySummary": "For å betale {total}  -  bekreftet {confirmed}  -  venter {waiting}",
-  "membersImpactSubtitle": "Anslått betalingspåvirkning per medlem.",
-  "membersImpactTitle": "Medlemmers innflytelse",
-  "membersIncludedInExpense": "Medlemmer inkludert",
   "membersLabel": "Medlemmer",
   "moreCount": "+ {count} flere",
-  "myFilter": "Min",
-  "myImpactTitle": "Min innvirkning",
-  "firstNameHint": "Fornavnet ditt",
-  "firstNameLabel": "Fornavn",
-  "firstNameLengthValidation": "Fornavnet må bestå av 2–64 tegn.",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Fullt navn",
   "fullNameValidation": "Skriv inn for- og etternavn (minst 2 tegn hver).",
-  "lastNameHint": "Etternavnet ditt",
-  "lastNameLabel": "Etternavn",
-  "lastNameLengthValidation": "Etternavnet må bestå av 2–64 tegn.",
-  "nameHint": "Ditt navn",
-  "nameLabel": "Navn",
-  "nameLengthValidation": "Navnet må bestå av minst 2 tegn.",
   "navActivities": "Statistikk",
-  "navAddTrip": "Legg til tur",
   "navBalances": "Saldoer",
   "navExpenses": "Utgifter",
   "navFriends": "Venner",
   "navHome": "Hjem",
   "navProfile": "Profil",
-  "navRandom": "Tilfeldig",
-  "netLabel": "Nettosaldo",
   "newPasswordLabel": "Nytt passord",
-  "nicknameHint": "Slik vil vennene dine se deg",
-  "nicknameLabel": "Kallenavn",
-  "nicknameLengthValidation": "Kallenavnet må bestå av minst 2 tegn.",
   "noAccountQuestion": "Har du ikke konto ennå?",
   "noBalancesYet": "Ingen saldoer ennå.",
   "noChangesToSave": "Ingen endringer å lagre.",
-  "noDirectExpenseLink": "Det ble ikke funnet noen direkte lenke for enkeltutgifter. Dette oppgjøret beregnes ut fra den totale reisebalansen.",
-  "noExpenseImpactForMember": "Ingen kostnadsmessige konsekvenser for dette medlemmet.",
-  "noExpensesByUserYet": "Ingen utgifter for {name} ennå.",
   "noExpensesYet": "Ingen utgifter ennå.",
-  "noExtraUsersToAdd": "Ingen ekstra brukere å legge til.",
   "noInternetDeleteQueued": "Ingen internettforbindelse. Slett i kø.",
   "noInternetExpenseQueued": "Ingen internettforbindelse. Utgiften står i kø.",
   "noInternetUpdateQueued": "Ingen internettforbindelse. Oppdatering i kø.",
-  "noMatchingRows": "Ingen samsvarende rader.",
-  "noMembersFound": "Ingen medlemmer funnet.",
   "noNewMembersAdded": "Disse personene er allerede medlemmer eller har invitasjoner som venter på svar.",
-  "noNotePlaceholder": "Ingen merknad",
   "notificationsToday": "I dag",
   "notificationsEmptyBody": "Oppdateringer om turer, utgifter og venner vil vises her.",
   "notificationsCached": "Offline – viser lagrede varsler.",
@@ -596,21 +324,10 @@
   },
   "notificationsUnread": "Ulest",
   "noNotificationsYet": "Ingen varsler ennå.",
-  "noParticipantData": "Ingen deltakerdata.",
-  "noParticipantsSelected": "Ingen deltakere valgt.",
-  "noPaymentRowsInTrip": "Ingen betalingslinjer i denne turen.",
-  "noPaymentsNeeded": "Ingen betalinger nødvendig.",
   "noPicksYet": "Ingen valg ennå.",
-  "noSettlementActivityForMember": "Ingen avregningsaktivitet for dette medlemmet.",
-  "noSettlementRowsYet": "Ingen avregningslinjer ennå.",
   "noSettlements": "Ingen oppgjør",
-  "noTransferNeededForFilter": "Ingen overføring nødvendig for det valgte filteret.",
-  "noTransferRowsToShow": "Ingen overføringslinjer å vise.",
   "noTripDataLoaded": "Ingen reisedata lastet inn.",
-  "noTripsYet": "Ingen turer ennå.",
-  "noUsersFoundYet": "Ingen brukere funnet ennå.",
   "notSetValue": "Ikke angitt",
-  "notYetConfirmedTitle": "Ikke bekreftet ennå",
   "noteHint": "Middag, taxi, billetter...",
   "noteLabel": "Merknad",
   "noteMustBeMaxChars": "Merknaden må være på maksimalt {max} tegn.",
@@ -633,9 +350,6 @@
   "notificationFriendInviteAcceptedTitle": "Invitasjon godtatt",
   "notificationFriendInviteAcceptedBody": "{name} har akseptert venninvitasjonen din.",
   "notificationFriendInviteAcceptedBodyGeneric": "Invitasjonen din til vennen din ble akseptert.",
-  "notificationFriendInviteRejectedTitle": "Invitasjon avslått",
-  "notificationFriendInviteRejectedBody": "{name} har avvist vennskapsinvitasjonen din.",
-  "notificationFriendInviteRejectedBodyGeneric": "Invitasjonen din til vennen din ble avvist.",
   "notificationTripAddedTitle": "Lagt til i turen",
   "notificationTripAddedBody": "{name} har lagt deg til i turen «{trip}».",
   "notificationTripAddedBodyNoActor": "Du ble lagt til i turen «{trip}».",
@@ -685,34 +399,21 @@
   "offlineQueuePendingChanges": "Frakoblet kø: {count, plural, one{{count} ventende endring} other{{count} ventende endringer}}",
   "syncAllSynced": "Alt synkronisert",
   "syncChangesWaiting": "{count} venter på synkronisering",
-  "syncFailedTapToRetry": "Synkroniseringen mislyktes, trykk for å prøve på nytt",
   "offlineQueueStatus": "Offline kø",
   "offlineStatus": "Offline",
   "onlineStatus": "Online",
   "onlyCreatorCanFinishTrip": "Kun turarrangøren kan avslutte turen.",
   "openLabel": "Åpne",
   "openReceiptAction": "Åpne kvittering",
-  "openSettlements": "Åpne oppgjør",
-  "overviewTitle": "Oversikt",
-  "owesLabel": "Skylder",
   "paidByLabel": "Betalt av",
   "paidLabel": "Betalt",
-  "paidOwesLine": "Betalt {paid}  -  Skylder {owes}",
-  "participantsEmptyMeansAll": "Deltakere (tomt felt = alle medlemmer)",
-  "participantsTitle": "Deltakere",
   "passwordLabel": "Passord",
-  "passwordComplexityHelper": "Bruk minst 1 stor bokstav, 1 tall og 1 symbol.",
   "passwordComplexityValidation": "Passordet må inneholde 1 stor bokstav, 1 tall og 1 symbol.",
   "passwordMinLength": "Passordet må bestå av minst 8 tegn.",
   "passwordMinLengthShort": "Passordet må bestå av minst 6 tegn.",
-  "passwordResetComingSoon": "Tilbakestilling av passord kommer snart.",
   "passwordsDoNotMatch": "Passordene stemmer ikke overens.",
   "payerName": "{name} (betaler)",
-  "pendingLabel": "Venter",
-  "pendingPaymentsSubtitle": "Betalinger som fortsatt venter på full bekreftelse.",
   "percentLabel": "Prosent",
-  "percentSplitMustBe100": "Prosentfordelingen må til sammen utgjøre nøyaktig 100 %.",
-  "percentWithValue": "{value}",
   "percentagesLabel": "Prosentandeler",
   "pickAtLeastOneParticipant": "Velg minst én deltaker.",
   "pickMembersGenerateTurn": "Velg deltakere og trekk neste person.",
@@ -721,7 +422,6 @@
   "profileRefreshCachedData": "Kunne ikke oppdatere profilen. Viser data fra hurtigbufferen.",
   "profileTitle": "Profil",
   "profileUpdated": "Profilen er oppdatert.",
-  "uploadAvatarAction": "Last opp avatar",
   "takePhotoAction": "Ta et bilde",
   "chooseFromLibraryAction": "Velg fra biblioteket",
   "removeAvatarAction": "Fjern avatar",
@@ -738,101 +438,44 @@
   "queueUpdateExpenseWithId": "I kø: oppdater utgift nr. {id}",
   "queuedChange": "Endring i kø",
   "queuedChangesTitle": "Endringer i køen ({count})",
-  "queuedCountLabel": "I kø ({count})",
   "randomCycleDrawLeft": "Syklus {cycleNo}, trekk {drawNo} – {remaining} igjen",
   "receiptFallbackName": "kvittering",
   "receiptLinkInvalid": "Kvitteringslenken er ugyldig.",
-  "receiptOptionalLabel": "Kvittering (valgfritt)",
   "recentPicksTitle": "Siste trekninger",
-  "reloadProfile": "Oppdater profil",
-  "rememberMe": "Husk meg",
-  "removeCurrentReceipt": "Fjern gjeldende kvittering",
   "repeatNewPasswordLabel": "Gjenta nytt passord",
   "repeatPasswordLabel": "Gjenta passord",
   "requestFailedTryAgain": "Forespørselen mislyktes. Prøv på nytt.",
   "retryAction": "Prøv på nytt",
-  "rowsLabel": "Rader",
   "backToLoginAction": "Tilbake til pålogging",
   "saveAction": "Lagre",
   "saveCredentialsButton": "Lagre påloggingsopplysninger",
-  "saveProfileButton": "Lagre profil",
   "sendResetLinkButton": "Send tilbakestillingslenke",
-  "searchUsersHint": "Søk etter personer etter navn eller e-postadresse",
   "selectedPeopleLabel": "Utvalgte personer",
-  "noSearchMatches": "Ingen matchende brukere funnet.",
   "savingButton": "Lagrer...",
   "selectAtLeastTwoMembers": "Velg minst to medlemmer.",
-  "selectMembersHint": "Velg medlemmer",
-  "selectedFileLabel": "Valgt: {name}",
   "selectedLabel": "Valgt",
-  "selectedUserFallback": "Valgt bruker",
   "settings": "Innstillinger",
-  "settleUpAction": "Gjør opp",
   "settledLabel": "Gjort opp",
   "settledStatus": "Gjort opp",
-  "settlementActivitySubtitle": "Overføringer knyttet til dette medlemmet.",
-  "settlementActivityTitle": "Oppgjørsaktivitet",
-  "settlementCompletedTitle": "Oppgjøret er fullført",
-  "settlementConfirmedProgress": "{confirmed} / {total} bekreftet",
-  "settlementCountLabel": "Oppgjør: {count}",
-  "settlementImpactTitle": "Konsekvenser for oppgjør",
-  "settlementImpactWithFilter": "Konsekvenser for avregning: {name}",
-  "settlementInProgress": "Oppgjør pågår",
-  "settlementInProgressTitle": "Oppgjør pågår",
-  "settlementLabel": "Oppgjør",
-  "settlementOverviewArchivedSubtitle": "Turen er arkivert. Alle oppgjør er fullført.",
-  "settlementOverviewInProgressSubtitle": "Spor bekreftelser på oppgjør.",
-  "settlementOverviewPreviewSubtitle": "Forhåndsvisning av overføringer når turen er ferdig.",
-  "settlementPreview": "Forhåndsvisning av oppgjør",
-  "settlementPreviewTitle": "Forhåndsvisning av oppgjør",
-  "settlementProgressTripArchived": "Turen er arkivert",
-  "settlementWithId": "Oppgjør nr. {id}",
   "settlements": "Oppgjør",
-  "settlementsAlreadyCompletedSubtitle": "Oppgjørene er allerede fullført.",
-  "settlementsDone": "Oppgjør utført",
   "settlingStatus": "Oppgjør",
   "shareUnit": "andel",
   "sharesLabel": "Andeler",
-  "sharesMustBePositiveIntegers": "Antall andeler må være et positivt heltall.",
-  "sharesWithValue": "Andeler: {value}",
-  "showActiveTrips": "Vis aktive turer",
   "signUpButton": "Registrer deg",
-  "splitBreakdownSubtitle": "Hvordan utgiften fordeles",
   "splitBreakdownTitle": "Fordeling av kostnader",
   "splitHintEqual": "Del likt mellom de valgte deltakerne.",
-  "splitHintExact": "Angi nøyaktig beløp for hver deltaker. Summen må stemme overens med totalbeløpet.",
-  "splitHintPercent": "Angi prosentandel for hver deltaker. Summen må være 100 %.",
-  "splitHintShares": "Angi delingsenheter (1, 2, 3...). Kostnaden deles proporsjonalt.",
   "splitLabel": "Split",
-  "splitLabelValue": "Split: {value}",
-  "splitModeEqual": "Lik fordeling ({target})",
-  "splitModeExact": "Eksakte beløp ({target})",
   "splitModeLabel": "Delt modus",
-  "splitModePercent": "Prosentandeler ({target})",
-  "splitModeShares": "Andeler ({target})",
   "statusConfirmed": "Bekreftet",
   "statusPending": "Venter",
   "statusSent": "Sendt",
-  "statusSuggested": "Foreslått",
-  "statusWithValue": "Status: {status}",
-  "suggestedTransferDirections": "Foreslåtte betalingsretninger",
-  "suggestedTransferFromExpense": "Foreslått overføring fra utgifter",
   "suggestedTransferRows": "{count, plural, one{{count} foreslått overføring} other{{count} foreslåtte overføringer}}",
-  "suggestedTransfersSubtitle": "Forventede rader for betaler -> mottaker.",
-  "suggestedTransfersTitle": "Foreslåtte overføringer",
-  "summarySettledUp": "Gjort opp",
-  "summaryYouAreOwed": "Andre skylder deg",
-  "summaryYouOwe": "Du skylder",
-  "syncAction": "Synkronisering",
   "syncNowAction": "Synkroniser nå",
   "syncingStatus": "Synkronisering",
-  "tapToViewDetails": "Trykk for å se detaljer",
   "themeModeDark": "Mørk",
-  "themeModeDarkSubtitle": "Myk mørk farge (ikke ren svart)",
   "themeModeLight": "Lys",
   "themeModeSystem": "System",
   "themeModeSystemSubtitle": "Bruk utseendet på enheten",
-  "toDirection": "Til {name}",
   "totalLabel": "Totalt",
   "travelerFallbackName": "Reisende",
   "tripAlreadyClosed": "Turen er allerede avsluttet.",
@@ -848,9 +491,7 @@
   "tripNameHint": "Skitur til Østerrike",
   "tripNameLabel": "Turenavn",
   "tripNameLengthValidation": "Turenavnet må bestå av minst 2 tegn.",
-  "tripSnapshotTitle": "Reiseoversikt",
   "tripTitleShort": "Reise",
-  "tripStatusWithValue": "Reisestatus: {status}",
   "tripWithId": "Tur nr. {id}",
   "unexpectedErrorLoadingProfile": "Uventet feil ved innlasting av profil",
   "unexpectedErrorLoadingTripData": "Uventet feil ved innlasting av reisedata",
@@ -858,26 +499,11 @@
   "unexpectedErrorSavingChanges": "Uventet feil ved lagring av endringer",
   "unexpectedErrorSavingCredentials": "Uventet feil ved lagring av påloggingsopplysninger",
   "unexpectedErrorUpdatingProfile": "Uventet feil ved oppdatering av profil",
-  "unknownError": "Ukjent feil",
   "unknownLabel": "Ukjent",
-  "unreadLabel": "Ulest",
   "unreadUpdates": "{count, plural, one{{count} ulest oppdatering} other{{count} uleste oppdateringer}}",
   "missingTripRouteArgument": "Manglende argument for reiserute.",
-  "userIdLabel": "Bruker-ID: {id}",
-  "userPaidOwesNetLine": "Betalt {paid}  -  Skylder {owes}  -  Netto {net}",
   "userWithId": "Bruker {id}",
-  "valueLabel": "Verdi",
-  "viewAllTrips": "Vis alle turer",
-  "viewByPersonTitle": "Visning per person",
-  "whoOwesWhatSubtitle": "Hvem har betalt, og hvem skylder penger.",
-  "whoOwesWhatTitle": "Hvem skylder hva",
-  "whoOwesWhatWithFilter": "Hvem skylder hva: {name}",
-  "whyPaymentExistsSubtitle": "Utgiftslinjer som inngår i denne overføringen.",
-  "whyPaymentExistsTitle": "Hvorfor denne betalingen finnes",
   "youLabel": "Du",
-  "youSettledForExpense": "Du har gjort opp din del av denne utgiften.",
-  "youShouldPay": "Du bør betale {amount}",
-  "youShouldReceive": "Du bør motta {amount}",
   "yourShare": "Din andel",
   "yourTrips": "Turene dine",
   "homeYourActiveTrips": "Dine aktive turer",
@@ -909,8 +535,6 @@
   "quickSplitYourPart": "din del {amount}",
   "quickSplitAddToTrip": "Legg til i en reise",
   "quickSplitAddToTripHint": "Blir en utgift i reisen",
-  "quickSplitAddToTripOnlyPayer": "Bare den som betalte, kan legge den til i en reise.",
-  "quickSplitNoActiveTrip": "Du har ingen aktiv reise.",
   "quickSplitStillListed": "Lagt til i reisen, men ligger fortsatt i hurtigdelinger.",
   "quickSplitDeleteTitle": "Slette hurtigdelingen?",
   "quickSplitDeleteMessage": "Den forsvinner for alle som er med.",
@@ -920,27 +544,12 @@
   "quickSplitsOffline": "Hurtigdelinger krever internett.",
   "quickSplitsShowMore": "Vis flere",
   "receiptButtonTooltip": "Skann eller velg en kvittering",
-  "scanReceiptAction": "Skann kvittering",
   "homeYourArchivedTrips": "Dine arkiverte turer",
-  "authIntroSplitSmarter": "Del smartere.",
-  "authIntroTravelFree": "Reis fritt.",
-  "authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo": "Spor delte kostnader på tvers av valutaer og gjør opp regningen umiddelbart – uten pinlige gjeldsbrev.",
-  "authIntroPlanTogether": "Planlegg sammen.",
-  "authIntroPayClearly": "Betal tydelig.",
-  "authIntroCreateTripsSecondsAddFriendsKeepEveryExpense": "Opprett turer på få sekunder, legg til venner og sørg for at alle utgifter er gjennomsiktige for alle.",
-  "authIntroSettleFast": "Avslutt raskt.",
-  "authIntroStayFriends": "La oss forbli venner.",
-  "authIntroFromSharedDinnersFullTripsSplytoKeepsBalances": "Fra felles middager til hele turer sørger Splyto for at regnskapet blir rettferdig og stressfritt.",
   "authIntroAppleSignFailedPleaseTryAgain": "Apple-pålogging mislyktes. Prøv på nytt.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Google-pålogging mislyktes. Prøv på nytt.",
   "authIntroCreateAccount": "Opprett din konto.",
-  "authIntroChooseSign": "Velg hvordan du ønsker å registrere deg.",
   "authIntroContinueGoogle": "Fortsett med Google",
   "authIntroContinueApple": "Fortsett med Apple",
-  "authIntroBack": "Tilbake",
-  "authIntroSplitSettled": "Deling avregnet",
-  "authIntroParis3Friends": "Paris · 3 venner",
-  "authIntroGetStarted": "Kom i gang",
   "authIntroAlreadyHaveAccount": "Har du allerede en konto? ",
   "authIntroSignIn": "Logg inn",
   "authIntroSignUpWithEmail": "Registrer deg med e-post",
@@ -967,30 +576,18 @@
   "profileEmailSendVerification": "Send lenke",
   "profileEmailVerificationSent": "E-post for bekreftelse er sendt. Sjekk innboksen din.",
   "profileAccountSectionTitle": "KONTO",
-  "profileAccountSettings": "Kontoinnstillinger",
   "profileChangePhoto": "Endre profilbilde",
   "profileAppearance": "Utseende",
-  "profileThemeDisplayMode": "Tema og visningsmodus",
   "profileLanguage": "Språk",
-  "profileDisplayLanguage": "Visningsspråk",
-  "profileNotificationsSectionHeading": "VARSELER",
   "profileAppBanners": "Bannere i appen",
   "profileShowNewNotificationBannersInsideApp": "Vis nye varselbannere inne i appen",
   "profilePushNotificationsTitle": "Push-varsler",
   "profilePhoneNotificationsExpensesFriendsTripsSettlements": "Telefonvarsler for utgifter, venner, turer og oppgjør",
-  "profileSupportSectionHeading": "STØTTE",
   "profileContactUs": "Kontakt oss",
-  "profileReportBugSuggestion": "Rapporter feil / Forslag",
   "profileRateSplyto": "Vurder Splyto",
-  "profileLeaveStoreRating": "Gi en vurdering av butikken",
-  "profileSecuritySectionHeading": "SIKKERHET",
   "profileAccountAndSecurity": "Konto og sikkerhet",
   "profileHelpTitle": "Hjelp",
   "profileChangePassword": "Endre passord",
-  "profileUpdateAccountPassword": "Oppdater kontopassordet",
-  "profileDangerZoneSectionHeading": "FAREZONE",
-  "profileManageAccountAccess": "Administrer tilgang til kontoen",
-  "profileMadeWithLabel": "Laget med",
   "profileStoreRatingActionWillConnectedNextStep": "Handlingen «Lagre vurdering» vil bli koblet til i neste trinn.",
   "profileFailedSaveNotificationSettings": "Det gikk ikke an å lagre varslingsinnstillingene.",
   "profilePushNotificationsSectionTitle": "PUSH-VARSELER",
@@ -998,39 +595,21 @@
   "profileInAppTripMemberAddedTitle": "Medlem lagt til i turen",
   "profileInAppAutoSettlementReminderTitle": "Automatisk påminnelse om oppgjør",
   "profileExpenseUpdates": "Oppdateringer av utgifter",
-  "profileExpenseAddedBannersInsideApp": "Bannere for lagt til utgifter inne i appen",
   "profileExpenseAddedNotificationsPhone": "Varsler om lagt til utgifter på telefonen",
   "profileFriendInvites": "Venn inviterer",
-  "profileFriendInvitesBannersInsideApp": "Bannere for venneforespørsler og svar inne i appen",
   "profileFriendRequestResponseNotifications": "Varsler om venneforespørsler og svar",
   "profileTripUpdates": "Reiseoppdateringer",
-  "profileTripUpdatesBannersInsideApp": "Bannere for turens livssyklus og medlemsstatus inne i appen",
-  "profileTripLifecycleMemberStatusChanges": "Reisens livssyklus og endringer i medlemsstatus",
   "profileSettlementUpdates": "Oppdateringer om oppgjør",
-  "profileSettlementUpdatesBannersInsideApp": "Merkede bannere for «sendt» og «bekreftet betaling» inne i appen",
-  "profileMarkedSentConfirmedPaymentUpdates": "Merkede sendte og bekreftede betalingsoppdateringer",
   "profileRemoveImage": "Fjern bilde",
-  "profileAddDetailsAttachScreenshotBeforeSending": "Legg til detaljer eller legg ved skjermbilde før du sender",
-  "profileCouldNotOpenWebsite": "Kunne ikke åpne nettstedet.",
-  "profileOpenWebsiteQuestion": "Åpne nettstedet?",
-  "profileOpenPortfolioAction": "Åpne portfolio.egm.lv",
-  "profileImageFormatNotSupportedDevicePleaseChooseJpg": "Dette bildeformatet støttes ikke på denne enheten. Velg JPG eller PNG.",
   "profileEditSetValidEmailEditProfileChangingPassword": "En gyldig e-postadresse for kontoen er nødvendig for å endre passordet ditt. Kontakt kundestøtte hvis e-postadressen din mangler eller er feil.",
-  "profileEditDeletionLinkSentEmail": "Slettingslenke sendt til e-postadressen din.",
   "profileEditCouldNotSendDeletionLinkTryAgain": "Det var ikke mulig å sende slettingslenken. Prøv på nytt.",
-  "profileEditEnterCurrentPasswordChangeEmail": "Skriv inn gjeldende passord for å endre e-postadresse.",
-  "profileEditVerificationWasSentNewEmailSecurityNoticeWas": "Bekreftelsen ble sendt til den nye e-postadressen. Sikkerhetsmeldingen ble sendt til din nåværende e-postadresse.",
   "profileEditOverviewCurrency": "Din valuta",
   "profileEditPaymentMethod": "Betalingsmåte",
   "profileEditBankTransferRevolutPaypalMe": "Bankoverføring, Revolut, PayPal.me",
-  "profileEditEnterPasswordOptionalGoogleApple": "Skriv inn passordet ditt (valgfritt for Google/Apple)",
-  "profileEditSendDeletionLinkEmail": "Send slettingslenke til e-post",
   "profileEditBackProfile": "Tilbake til profilen",
-  "profileEditSetValidEmailProfileChangingPassword": "Angi en gyldig e-postadresse i profilen før du endrer passord.",
   "profileEditPasswordUpdated": "Passord oppdatert.",
   "profileEditFailedUpdatePassword": "Det gikk ikke an å oppdatere passordet.",
   "profileEditEmail": "Konto: {email}",
-  "profileEditPrimary": "Primær",
   "profileEditSearchCurrency": "Søk etter valuta",
   "profileEditNoCurrenciesFound": "Ingen valutaer funnet",
   "profileEditOverviewTotalsConvertedCurrency": "Andelen din på forsiden summeres også i denne valutaen, og nye turer starter i den.",
@@ -1042,7 +621,6 @@
   "profileEditRevtagRevolutMe": "Revtag / revolut.me",
   "profileEditPaypalMeLink": "paypal.me-lenke",
   "profileEditChoosePaymentMethod": "Velg betalingsmåte",
-  "profileEditTapChange": "Trykk for å endre",
   "profileEditUkTransfersSortCode6DigitsNumber8": "For overføringer i Storbritannia må sorteringskoden være på 6 siffer og kontonummeret på 8 siffer.",
   "profileEditPaymentInfo": "Betalingsinformasjon",
   "profileEditSaveDetails": "Lagre opplysninger",
@@ -1070,7 +648,6 @@
   "profileEditRevolutMe": "Revolut.me",
   "imageCropperAdjustAvatar": "Juster avatar",
   "imageCropperAdjustTripImage": "Juster reisebilde",
-  "receiptCropHint": "Dra i kantene slik at hele kvitteringen kommer med.",
   "imageCropRotate": "Roter bilde",
   "imageCropReset": "Tilbakestill beskjæring",
   "imageCropEditAction": "Rediger beskjæring",
@@ -1221,14 +798,12 @@
   "shellYesAction": "Ja",
   "shellOnlyTripCreatorCanDelete": "Kun turarrangøren kan slette denne turen.",
   "shellOnlyActiveTripsCanDelete": "Bare aktive turer kan slettes.",
-  "shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded": "Slette «{tripLabel}»? Dette er kun tillatt før utgifter legges til.",
   "shellTripDeleted": "Turen er slettet.",
   "shellFailedToDeleteTrip": "Det lyktes ikke å slette turen.",
   "shellFailedToLoadNotifications": "Kunne ikke laste inn varsler.",
   "shellNewNotificationTitle": "Ny varsling: {title}",
   "shellFailedToUpdateNotifications": "Kunne ikke oppdatere varslinger.",
   "shellMarkAllAsReadAction": "Merk alt som lest",
-  "shellNewSection": "Ny",
   "shellEarlierSection": "Tidligere",
   "shellShowMoreEarlierAction": "Vis flere tidligere",
   "shellLoadingMore": "Laster inn mer...",
@@ -1239,8 +814,6 @@
   "shellYesterday": "I går",
   "shellInviteAlreadyMemberOpenTripNow": "Du er allerede medlem av «{tripName}». Vil du åpne denne turen nå?\n\nInvitert av: {inviterName}",
   "shellInviteJoinTripQuestion": "Vil du bli med på turen «{tripName}»?\n\nInvitert av: {inviterName}",
-  "tripsSelectedImage": "Valgt bilde: {arg1}",
-  "tripsTripImageAlreadySet": "Turbilde er allerede angitt.",
   "tripsTripCreatedButImageUploadFailed": "Turen er opprettet, men bildeopplastingen mislyktes.",
   "tripsTripCreatedButImageUploadFailedWithReason": "Turen er opprettet, men bildeopplastingen mislyktes: {arg1}",
   "@tripsTripCreatedButImageUploadFailedWithReason": {
@@ -1248,18 +821,8 @@
       "arg1": {}
     }
   },
-  "tripsJoinTripViaInvite": "Bli med på turen via invitasjon",
-  "tripsTotalTrips": "Totalt antall turer",
-  "tripsTotalSpent": "Totalt brukt",
-  "tripsMixedCurrencies": "Blandede valutaer",
-  "tripsShowActive": "Vis aktiv",
-  "tripsSeeAll": "Se alt",
-  "tripsGridView": "Rutenettvisning",
-  "tripsListView": "Listevisning",
-  "tripsAddNewTrip": "Legg til ny tur",
   "tripsLoadMore": "Last inn mer",
   "tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded": "Slette «{arg1}»? Dette er kun tillatt før utgifter legges til.",
-  "tripsTripDates": "Reisedatoer",
   "tripsFrom": "Fra",
   "tripsSelectDate": "Velg dato",
   "tripsTo": "Til",
@@ -1267,68 +830,28 @@
   "tripsSelectStartDate": "Velg når reisen starter.",
   "tripsEndDateOptional": "Valgfritt",
   "tripsClearEndDate": "Fjern sluttdato",
-  "tripsTripEndDateMustBeOnOrAfterStartDate": "Reisens sluttdato må være på eller etter startdatoen.",
-  "tripsTripPeriodFormatIsInvalidPleasePickDatesAgain": "Formatet for reiseperioden er ugyldig. Vennligst velg datoer på nytt.",
-  "tripsYouAreAlreadyAMemberOfThisTrip": "Du er allerede medlem av denne turen.",
-  "tripsJoinedTripSuccessfully": "Du har blitt med på turen.",
-  "tripsFailedToJoinTripFromInvite": "Det lyktes ikke å bli med på turen fra invitasjonen.",
-  "tripsJoinTrip": "Bli med på turen",
-  "tripsPasteInviteLinkOrInviteToken": "Lim inn invitasjonslenken eller invitasjonstokenet.",
-  "tripsHttpsInviteNorthSeaAbc123def4": "https://.../?invite=north-sea-abc123def4",
-  "tripsEnterAValidInviteLinkOrToken": "Skriv inn en gyldig invitasjonslenke eller et gyldig token.",
-  "tripsClipboardIsEmpty": "Utklippstavlen er tom.",
-  "tripsPaste": "Lim inn",
-  "tripsJoin": "Bli med",
   "workspaceTripMembers": "Reisedeltakere",
   "workspaceFailedToLoadFriends": "Kunne ikke laste inn venner.",
-  "workspaceFailedToGenerateInviteLink": "Det lyktes ikke å generere invitasjonslenken.",
-  "workspaceInviteLink": "Invitasjonslenke",
-  "workspaceGeneratingInviteLink": "Genererer invitasjonslenke...",
-  "workspaceInviteLinkUnavailable": "Invitasjonslenken er ikke tilgjengelig.",
-  "workspaceCopyInviteLink": "Kopier invitasjonslenke",
-  "workspaceInviteLinkCopied": "Invitasjonslenken er kopiert.",
-  "workspaceExpiresUtc": "Utløper: {arg1} UTC",
   "workspaceNoFriendsAvailableAddFriendsFirst": "Ingen venner tilgjengelig. Legg til venner først.",
   "workspaceSettle": "Avregning",
   "workspaceOwesToTheGroup": "Skylder gruppen",
-  "workspaceGetsBackFromGroup": "Skal få penger tilbake fra gruppen",
-  "workspaceShowingTop4ByBalanceDifference": "Viser de 4 øverste etter saldoforskjell.",
   "workspaceOpenFlow": "Detaljer",
-  "workspaceFriend": "Venn",
-  "workspaceSettlementTransfer": "Overføring av oppgjør",
-  "workspaceCompleted": "Fullført",
-  "workspaceWaitingForConfirmation": "Venter på bekreftelse",
-  "workspaceWaitingForPayment": "Venter på betaling",
-  "workspaceActionNeeded": "Tiltak som må iverksettes",
-  "workspacePaymentSToMarkAsSentToConfirmAsReceived": "Betalinger som skal merkes som sendt: {arg1}; bekreftes som mottatt: {arg2}.",
   "workspaceReadyToSettle": "Klar til å gjøre opp",
-  "workspaceAllMembersAreReadyYouCanStartSettlements": "Alle medlemmer er klare. Du kan starte oppgjørene.",
-  "workspaceWaitingForEveryoneToMarkReady": "Venter på at alle skal merke seg som klare.",
   "workspaceIMReady": "Jeg er klar",
-  "workspaceConfirmThatYouAddedAllYourExpenses": "Bekreft at du har lagt til alle utgiftene dine.",
-  "workspaceFinishButtonUnlocksOnceEveryoneMarksReady": "«Fullfør»-knappen blir tilgjengelig når alle har merket seg som klare.",
   "workspaceGetsBackFromTheGroup": "Skal få penger tilbake fra gruppen",
   "workspaceSettledWithTheGroup": "Avtalt med gruppen",
-  "workspaceTotalPaid": "Totalt betalt",
-  "workspaceTotalOwes": "Totalt skyldig",
-  "workspaceTransactionHistory": "Transaksjonshistorikk",
-  "workspaceNoTransactionsYetForThisMember": "Ingen transaksjoner ennå for dette medlemmet.",
-  "workspaceSettlements": "Oppgjør: {arg1}",
   "workspaceAllMembersMustMarkReadyBeforeStartingSettlements": "Alle medlemmer må merke seg som klare før avregningene starter.",
   "workspaceYouMarkedYourselfReadyToSettle": "Du har merket deg selv som klar til å betale.",
   "workspaceReadyToSettleMarkRemoved": "«Klar til oppgjør»-merket er fjernet.",
   "workspaceReminderSent": "Påminnelse sendt.",
-  "workspaceInviteLinkOrAddFromFriends": "Invitasjonslenke eller legg til fra venner",
   "workspaceOnlyTripCreatorCanEditThisTrip": "Bare turarrangøren kan redigere denne turen.",
   "workspaceTripUpdated": "Turen er oppdatert.",
   "workspaceFailedToUpdateTrip": "Kunne ikke oppdatere turen.",
-  "workspaceNoMembersSelectedYet": "Ingen medlemmer er valgt ennå.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Ingen internettilgang. Utgiften lagres uten bilde av kvitteringen.",
   "workspaceRandomPicker": "Tilfeldig valg",
   "workspaceCurrency": "Valuta",
   "workspaceCategory": "Kategori",
   "workspaceCustomCategory": "Egendefinert kategori",
-  "workspaceCategoryName": "Kategorinavn",
   "workspaceApartmentRentParkingEtc": "Leie av leilighet, parkering osv.",
   "workspaceEnterACustomCategory": "Angi en egendefinert kategori.",
   "workspacePickAnExpenseCategory": "Velg en utgiftskategori.",
@@ -1336,13 +859,6 @@
   "workspaceCategoryMustBeUpTo64Characters": "Kategorien må være på opptil 64 tegn.",
   "workspacePercentageSplitMustTotal100": "Prosentfordelingen må til sammen utgjøre 100 %.",
   "workspaceSharesMustBeGreaterThan0ForAllParticipants": "Antall andeler må være større enn 0 for hver deltaker.",
-  "workspaceTotalAmount": "Totalt beløp",
-  "workspaceOriginal": "Original",
-  "workspaceTotalCost": "Totalkostnad",
-  "workspaceStarted": "Startet {arg1}",
-  "workspaceEnded": "Avsluttet {arg1}",
-  "workspaceArchivedTrip": "Arkivert tur",
-  "workspaceActiveTrip": "Aktiv tur",
   "workspaceMemberProfile": "Medlemsprofil",
   "workspaceTripOwner": "Tureier",
   "workspaceMember": "Medlem",
@@ -1363,12 +879,7 @@
   "workspaceCommonTrips": "Felles reiser",
   "workspaceLoadingCommonTrips": "Laster felles reiser…",
   "workspaceNoCommonTripsFoundYet": "Ingen felles reiser funnet ennå.",
-  "workspaceCouldNotLoadAllCommonTripsShowingCurrentOne": "Ikke alle felles reiser kunne lastes. Den aktuelle reisen vises.",
-  "workspaceMembers": "medlemmer",
-  "workspaceExpense": "Utgifter",
-  "workspacePaid": "betalt",
   "workspaceLoadingMoreExpenses": "Laster inn flere utgifter...",
-  "workspaceScrollDownToLoadMore": "Rull ned for å laste inn mer",
   "workspaceTripFinished": "Turen er avsluttet",
   "workspaceSettlementsAreUnlockedForThisTrip": "Oppgjør er aktivert for denne turen.",
   "workspaceFinishTripToStartSettlements": "Fullfør turen for å starte oppgjørene.",
@@ -1388,22 +899,7 @@
   "workspaceWaitingForTheOtherMemberToCompleteTheNextStep": "Venter på at det andre medlemmet skal fullføre neste trinn.",
   "workspaceSendReminder": "Send påminnelse",
   "workspaceInProgress": "Pågår",
-  "workspaceTimeUnknown": "Tid ukjent",
-  "workspaceRemind": "Påminnelse",
-  "workspaceYourPosition": "Din posisjon",
-  "workspaceRecentActivity": "Nylig aktivitet",
   "workspaceNoRecentActivityYet": "Ingen nylig aktivitet ennå.",
-  "workspaceAddAtLeastOneMemberToStartSplittingExpenses": "Legg til minst ett medlem for å begynne å dele utgiftene.",
-  "workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses": "Merk deg som klar til å gjøre opp etter at du har lagt til alle utgiftene dine.",
-  "workspaceWaitingForMemberSToMarkReady": "Deltakere som ikke er klare ennå: {arg1}.",
-  "workspaceAllMembersAreReadyYouCanFinishTheTripAnd": "Alle medlemmene er klare. Du kan avslutte turen og starte oppgjøret.",
-  "workspaceAllMembersAreReadyWaitingForTheTripOwnerTo": "Alle medlemmene er klare. Venter på at turarrangøren skal starte oppgjøret.",
-  "workspaceSettlementInProgressConfirmed": "Oppgjør pågår: {arg1}/{arg2} bekreftet.",
-  "workspaceNoActionsPendingThisTripIsSettled": "Ingen ventende handlinger. Denne turen er avsluttet.",
-  "workspaceNoActionsNeededRightNow": "Ingen tiltak er nødvendig akkurat nå.",
-  "workspaceYouShouldReceive": "Du bør motta {arg1}.",
-  "workspaceYouShouldPay": "Du bør betale {arg1}.",
-  "workspaceYouAreCurrentlySettledInThisTrip": "Du er for øyeblikket registrert på denne turen.",
   "workspaceUnknownTime": "Ukjent tidspunkt",
   "workspaceJustNow": "Akkurat nå",
   "workspaceMinAgo": "For {arg1} min siden",
@@ -1419,32 +915,17 @@
   "friendsMoreActions": "Flere handlinger",
   "friendsThisFriendHasNotAddedPayoutDetailsYet": "Denne vennen har ikke lagt til utbetalingsopplysninger ennå.",
   "friendsCouldNotLoadCommonTripsRightNow": "Kunne ikke laste felles reiser akkurat nå.",
-  "friendsFinished": "Ferdig",
-  "friendsTrip": "Tur nr. {arg1}",
   "friendsMembers": "Medlemmer: {arg1}",
-  "friendsNoDate": "Ingen dato",
-  "friendsIncomingRequests": "INNKOMMENDE FORESPØRSLER",
-  "friendsSentInvites": "SENDTE INVITASJONER",
-  "friendsMyFriends": "MINE VENNER",
   "friendsRequests": "Forespørsler",
-  "friendsIncoming": "Innkommende",
   "friendsIncomingRequestSubtitle": "vil være venner",
   "friendsOutgoingInviteSubtitle": "Invitasjon sendt",
   "friendsNoPendingActivity": "Ingen venneforespørsler",
-  "friendsInviteSentTo": "Invitasjon sendt til {arg1}.",
-  "friendsNoIncomingRequests": "Ingen innkommende forespørsler",
   "friendsDecline": "Avslå",
   "friendsAccept": "Godta",
-  "friendsNoSentInvites": "Ingen sendte invitasjoner",
   "friendsNoFriendsYet": "Ingen venner ennå",
-  "friendsScrollDownToLoadMoreFriends": "Rull ned for å laste inn flere venner.",
   "friendsUser": "Bruker",
-  "friendsSearchUsers": "Søk etter brukere",
-  "friendsFindByNameOrEmailAndSendInvite": "Søk etter navn eller e-post og send invitasjon",
   "friendsScanQr": "Skann QR-koden",
-  "friendsScanAnotherUserToAddFriend": "Skann en annen bruker for å legge til en venn",
   "friendsMyQr": "Min QR",
-  "friendsShowOrShareYourQrCode": "Vis eller del QR-koden din",
   "friendsScanFriendQrTitle": "Skann vennens QR-kode",
   "friendsPlaceFriendQrInsideFrame": "Plasser vennens QR-kode inne i rammen",
   "friendsHoldFriendQrInsideFrame": "Hold QR-koden innenfor rammen",
@@ -1452,7 +933,6 @@
   "friendsConfirmSendFriendInviteText": "{arg1} vil motta vennforespørselen din.",
   "friendsConfirmAcceptFriendRequestText": "Godta {arg1}s venneforespørsel?",
   "friendsMyFriendQrTitle": "My Friend QR",
-  "friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode": "Skann denne QR-koden eller del lenken for å legge meg til på Splyto.",
   "friendsAddMeOnTripSplitFriends": "Legg meg til på Splyto.",
   "friendsTripSplitFriendCode": "Splyto-vennelink",
   "shareAction": "Del",
@@ -1464,40 +944,16 @@
   "friendsFailedToProcessFriendQr": "Kunne ikke behandle vennens QR-kode.",
   "friendsCouldNotLoadYourUserProfile": "Kunne ikke laste inn brukerprofilen din.",
   "friendsMyProfile": "Min profil",
-  "friendsUnexpectedErrorLoadingFriends": "Uventet feil ved innlasting av venner.",
   "friendsFriendAdded": "Venn lagt til.",
   "friendsRequestDeclined": "Forespørsel avvist.",
   "friendsFailedToUpdateRequest": "Kunne ikke oppdatere forespørselen.",
-  "friendsCancelInvite": "Avbryt invitasjon",
-  "friendsCancelInviteTo": "Avbryte invitasjonen til {arg1}?",
   "friendsKeep": "Behold",
   "friendsInviteToCancelled": "Invitasjonen til {arg1} er kansellert.",
   "friendsFailedToCancelInvite": "Det lyktes ikke å avbryte invitasjonen.",
-  "analyticsOther": "Annet",
-  "analyticsSelectATripForAnalytics": "Velg en tur for analyse",
-  "analyticsMembers": "{arg1} • Medlemmer: {arg2} • {arg3} • {arg4}",
   "analyticsDailySpending": "Daglige utgifter",
-  "analyticsMyDaily": "Mine daglige utgifter",
-  "analyticsGroupDaily": "Gruppens daglige utgifter",
-  "analyticsByMember": "Per deltaker",
-  "analyticsShowLess": "Vis mindre",
   "analyticsByCategory": "Etter kategori",
-  "analyticsQuickInsights": "Raske innsikter",
-  "analyticsBiggestExpense": "Største utgift: {arg1} ({arg2})",
-  "analyticsTopSpender": "Største forbruker: {arg1} ({arg2})",
-  "analyticsHighestGroupDay": "Gruppens beste dag: {arg1} ({arg2})",
-  "analyticsNoDates": "Ingen datoer",
-  "friendsSearchFailedTryAgain": "Søket mislyktes. Prøv på nytt.",
-  "friendsFailedToSendInvite": "Det lyktes ikke å sende invitasjonen.",
   "friendsAddFriend": "Legg til venn",
-  "friendsSearchByNameOrEmail": "Søk etter navn eller e-postadresse",
-  "friendsTypeAtLeast2CharactersToSearch": "Skriv inn minst 2 tegn for å søke.",
-  "friendsNoUsersFound": "Ingen brukere funnet",
   "friendsInviteAction": "Inviter",
-  "workspacePaidForGroup": "Betalt for gruppen",
-  "workspacePaidForGroupDate": "Betalt for gruppen • {arg1}",
-  "workspaceShareOfExpense": "Deling av utgifter",
-  "workspaceShareOfExpenseDate": "Utgiftsdeling • {arg1}",
   "paymentHolderNameCopied": "Innehaverens navn er kopiert.",
   "paymentIbanCopied": "IBAN kopiert.",
   "paymentSwiftCopied": "SWIFT kopiert.",
@@ -1525,7 +981,6 @@
   "paymentNotReceivedTitle": "Betaling ikke mottatt",
   "paymentNotReceivedText": "Merk {arg1}-betalingen fra {arg2} som ikke mottatt?",
   "paymentMarkedNotReceived": "Betaling merket som ikke mottatt.",
-  "paymentActivityTitle": "Betalingsaktivitet",
   "paymentOpenRequestsCount": "Åpne betalingsforespørsler: {arg1}",
   "paymentAwaitingConfirmationCount": "Betalinger som venter på bekreftelse: {arg1}",
   "paymentRecordedPaymentsTitle": "Registrerte betalinger",
@@ -1549,7 +1004,6 @@
   "paymentRequestDeclineText": "Avslå betalingsforespørselen på {arg1} fra {arg2}? Personen får et varsel.",
   "paymentRequestDeclined": "Betalingsforespørsel avvist.",
   "paymentPendingBeforeFinish": "Avklar åpne betalingsforespørsler og ubekreftede betalinger før endelig oppgjør.",
-  "paymentFinishBlockedByPending": "Fullføring låses opp etter at betalingsforespørsler og ubekreftede betalinger er løst.",
   "notificationPaymentRequestedTitle": "Betaling forespurt",
   "notificationPaymentRequestedBody": "{arg1} har bedt deg om {arg2}.",
   "notificationPaymentRequestedBodyGeneric": "Du har mottatt en betalingsforespørsel.",
@@ -1577,8 +1031,6 @@
   "quickStartTitle": "Hurtigstart",
   "quickStartCreateTitle": "Alene eller med venner",
   "quickStartCreateBody": "Opprett en tur for deg selv eller en gruppe. Legg til venner med lenke eller QR-kode, og inviter dem.",
-  "quickStartInviteTitle": "Reis sammen eller alene",
-  "quickStartInviteBody": "Inviter venner til å være med på turen din, eller start en personlig tur på egen hånd.",
   "quickStartExpenseTitle": "Utgifter i mange valutaer",
   "quickStartExpenseBody": "Velg hvem som betalte og hvordan det deles. Andre valutaer regnes om til kursen på kjøpsdatoen, også hvis du legger dem til senere.",
   "quickStartSettleTitle": "Gjør opp enkelt",
@@ -1594,8 +1046,6 @@
   "quickStartSkip": "Hopp over",
   "quickStartCreateAction": "Opprett tur",
   "quickStartSignUpAction": "Registrer deg",
-  "quickStartClose": "Lukk hurtigstart",
-  "quickStartSubtitle": "Se hvordan turer og utgifter fungerer",
   "quickStartStep": "Trinn {step} av {total}",
   "@quickStartStep": {
     "placeholders": {
@@ -1609,8 +1059,6 @@
   },
   "workspaceTripTotal": "Totalsum for turen",
   "workspacePersonalTotal": "Totalt brukt",
-  "workspaceBalanceEven": "Saldoen din er i balanse",
-  "workspaceBalanceOwe": "Du skylder {amount}",
   "workspaceBalanceReceive": "Du får tilbake {amount}",
   "workspaceMemberCount": "Medlemmer: {count}",
   "workspaceSearchExpenses": "Søk etter utgifter",
@@ -1624,17 +1072,9 @@
   "workspaceLoadMoreExpenses": "Last inn flere utgifter",
   "workspaceOriginalExpenseAmount": "Opprinnelig beløp: {amount}",
   "workspaceCommentCount": "Kommentarer: {count}",
-  "workspaceExpenseActions": "Utgiftshandlinger",
   "workspaceLoadErrorTitle": "Kunne ikke laste inn denne turen",
   "workspaceCachedWarning": "Viser lagrede data. Disse kan være utdaterte.",
   "workspaceActivityTab": "Aktivitet",
-  "@workspaceBalanceOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "@workspaceBalanceReceive": {
     "placeholders": {
       "amount": {
@@ -1666,7 +1106,6 @@
   "workspaceLoadingTrip": "Laster inn tur",
   "workspaceRefreshFailed": "Oppdatering mislyktes",
   "expenseDetailsTitle": "Utgiftsdetaljer",
-  "expenseQuickCategories": "Hurtigkategorier",
   "expenseReceiptUploading": "Laster opp kvittering…",
   "expenseReceiptUploadOnSave": "Kvitteringen lastes opp når du lagrer.",
   "expenseCommentsLoadFailed": "Kunne ikke laste inn kommentarer. Prøv igjen.",
@@ -1682,24 +1121,6 @@
   },
   "balanceEmptyBody": "Saldoer vises etter at utgifter er lagt til.",
   "balanceAfterPayments": "Saldoene inkluderer bekreftede betalinger.",
-  "balanceExpenseShare": "Utgiftsdeling",
-  "balanceHistoryScope": "Lagt inn utgifter og bekreftede betalinger. Denne listen inneholder kanskje ikke hele reisehistorikken.",
-  "balancePaymentTo": "Betaling til {name}",
-  "@balancePaymentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "balancePaymentFrom": "Betaling fra {name}",
-  "@balancePaymentFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settlementEmptyActive": "Merk alle som klare før du starter sluttoppgjøret.",
   "settlementEmptyClosed": "Det er ingen overføringer oppført for denne turen.",
   "settlementConfirmedCount": "{count} av {total} overføringer bekreftet",
@@ -1726,20 +1147,11 @@
   },
   "settlementMemberReady": "Klar",
   "settlementMemberNotReady": "Ikke klar",
-  "settlementSuggested": "Foreslått overføring",
   "activityLoadFailed": "Kunne ikke oppdatere aktiviteten. Eventuelle synlige oppføringer kan være utdaterte.",
   "activityMember": "Reisedeltaker",
   "friendsEmptyBody": "Finn en venn ved navn eller e-post, eller bruk en QR-kode.",
   "friendsDeclineAction": "Avslå",
   "friendsLoading": "Laster inn venner",
-  "friendsCommonTripsCount": "Delte turer: {count}",
-  "@friendsCommonTripsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "memberActivityScope": "Basert på registrerte utgifter; dette dekker kanskje ikke hele turen.",
   "sharedTripsLoadedLimit": "Viser opptil 20 delte turer.",
   "memberRemoveTitle": "Fjerne medlem?",
@@ -1768,7 +1180,6 @@
   "analyticsYourSpending": "Dine utgifter",
   "analyticsActiveArchived": "Aktive og arkiverte turer",
   "analyticsTrips": "Reiser",
-  "analyticsAveragePerTrip": "Gjennomsnitt per tur",
   "analyticsPaidByMember": "Betalt av medlem",
   "analyticsYouPaid": "Du betalte",
   "analyticsYouGetBack": "Du får tilbake",
@@ -1800,7 +1211,6 @@
   "inviteTripMembersAction": "Inviter medlemmer",
   "tripCoverPhoto": "Forsidebilde",
   "tripInviteLaterHint": "Du kan invitere personer etter at du har opprettet turen.",
-  "inviteClipboardFailed": "Kunne ikke få tilgang til utklippstavlen. Prøv på nytt.",
   "friendInviteToTrip": "Inviter til tur",
   "friendChooseTrip": "Velg en tur",
   "friendNoInvitableTrips": "Ingen tilgjengelige turer. Du kan invitere venner til aktive gruppeturer du administrerer, med mindre de allerede er medlemmer eller har en invitasjon som venter på godkjenning.",
@@ -1811,7 +1221,6 @@
   "profileContactEmailAction": "Skriv en e-post",
   "profileContactEmailUnavailable": "Kunne ikke åpne en e-postapp. Kopier adressen og skriv til oss fra e-postappen din.",
   "profilePrivacyPolicy": "Personvernerklæring",
-  "privacyLoadFailed": "Det var ikke mulig å laste inn personvernerklæringen. Prøv på nytt.",
   "addReceiptAction": "Legg til kvittering",
   "receiptPickFailed": "Det gikk ikke an å laste inn kvitteringen. Prøv på nytt.",
   "receiptPdfUnreadable": "Kunne ikke åpne denne PDF-filen. Den kan være skadet eller beskyttet med passord.",
@@ -1829,7 +1238,6 @@
   "removeReceiptAction": "Fjern kvittering",
   "restoreReceiptAction": "Gjenopprett forrige kvittering",
   "expenseSplitBetween": "Fordel mellom",
-  "expenseEditParticipants": "Velg deltakere",
   "expenseCustomSplit": "Tilpasset fordeling",
   "expenseAdjustmentsLabel": "Justeringer",
   "expenseAdjustmentFieldLabel": "+ eller −",
@@ -1840,7 +1248,6 @@
   "expenseRemoveItem": "Fjern vare",
   "expenseItemName": "Vare",
   "expenseItemExtra": "Skatt eller tips",
-  "expenseItemExtraHint": "Deles i forhold til hver persons varer.",
   "expenseItemsPeople": "Personer",
   "expenseItemsEntered": "Lagt inn fra kvitteringen",
   "expenseItemsEnteredOf": "{entered} av {total}",
@@ -1856,11 +1263,9 @@
   "expenseItemsOfQty": "{count} av {total}",
   "expenseItemsSharedWith": "Delt med {names}",
   "expenseItemsNotAssigned": "Ikke fordelt ennå",
-  "expenseItemsNextPerson": "Neste person",
   "expenseItemsAllAssigned": "Alle varer fordelt · {total}",
   "expenseItemsExtraShort": "Etter andel",
   "expenseItemShared": "Delt",
-  "expenseItemsInvalid": "Hver vare må ha et navn, et beløp og minst én person.",
   "expenseItemsTotal": "Totalt fra varer: {total}",
   "expenseItemsMustMatchTotal": "Varene må bli {total} til sammen.",
   "tripGuestAddAction": "Legg til person uten appen",
@@ -1903,12 +1308,6 @@
   "homeTripShareFailed": "Kunne ikke dele turen. Prøv på nytt.",
   "settleStillToReceive": "Gjenstår å motta",
   "settleStillToPay": "Gjenstår å betale",
-  "settleEstimateCaption": "Estimat basert på nåværende utgifter. Beløpene kan endres frem til turen er avsluttet.",
-  "settleOutstandingCaption": "Venter på betaling eller bekreftelse.",
-  "settleWaitingForYou": "Venter på at du skal merke deg som klar.",
-  "settleWhoPaysWhom": "Hvem betaler hvem",
-  "settlePreviewCaption": "Forhåndsvisning · fullført når turen avsluttes",
-  "settleOpenPaymentCaption": "Åpne en betaling for å se detaljer og tilgjengelige handlinger.",
   "settleStepReady": "Klar",
   "settleStepTripEnds": "Turen slutter",
   "settleStepPay": "Betal",
@@ -1998,7 +1397,6 @@
   "travelMapDeleteConfirm": "Vil du fjerne dette besøket fra ditt private kart?",
   "travelMapFit": "Vis alle steder",
   "travelMapSaved": "Besøk lagret",
-  "travelMapVisited": "Besøkt",
   "travelMapLimit": "Kartet ditt har nådd 1 000 besøk. Fjern et gammelt besøk før du legger til et nytt.",
   "travelMapCounts": "{countries, plural, one{{countries} land} other{{countries} land}} · {cities, plural, one{{cities} by} other{{cities} byer}}",
   "@travelMapCounts": {
@@ -2124,12 +1522,9 @@
   "activityEventPaymentCancelled": "avbrøt en betalingspost",
   "activityEventPaymentNotReceived": "merket en betaling som ikke mottatt",
   "activityEventUnknown": "gjorde en endring",
-  "privacyEnglishFallback": "Personvernerklæringen er foreløpig tilgjengelig på engelsk.",
   "activityRoleAdmin": "Admin",
   "accountDeleteTitle": "Slett konto",
   "accountDeleteIntro": "Bekreft slettingen via e-post. Etter bekreftelsen kan den ikke angres.",
-  "accountDeleteConsequences": "Sletting er permanent. Profilen din blir anonymisert, og tilgangen til kontoen fjernes. Delte reise- og utgiftsoppføringer beholdes for andre medlemmer.",
-  "accountDeleteReasonsTitle": "Hva kunne vi ha gjort bedre?",
   "accountDeleteReasonsHint": "Årsak (valgfritt)",
   "accountDeleteReasonNotUsing": "Jeg trenger ikke lenger Splyto til turene mine",
   "accountDeleteReasonAnotherWay": "Jeg administrerer delte utgifter på en annen måte",
@@ -2137,7 +1532,6 @@
   "accountDeleteReasonTechnical": "Jeg har støtt på feil eller tekniske problemer",
   "accountDeleteReasonPrivacy": "Jeg vil helst slette kontoopplysningene mine",
   "accountDeleteReasonOther": "Jeg vil slette kontoen min av en annen grunn",
-  "accountDeleteEmailStep": "Neste trinn er bekreftelse via e-post.",
   "accountDeletePasswordHint": "Skriv inn ditt nåværende Splyto-passord for å be om bekreftelses-e-posten. Kontoen din er fortsatt aktiv.",
   "accountDeleteInboxTitle": "Ett siste trinn i innboksen din",
   "accountDeleteSentBody": "Bekreftelseslenke sendt til {email}.",
@@ -2150,7 +1544,6 @@
       }
     }
   },
-  "friendsShowMore": "Vis flere",
   "tripReportTitle": "Reiserapport",
   "tripReportDetailedTitle": "Detaljert reiserapport",
   "tripReportDates": "Datoer",
@@ -2260,8 +1653,6 @@
   "receiptAiTotalsMismatch": "Summene stemmer ikke, sjekk varene.",
   "receiptAiCheckItems": "Noen linjer var vanskelige å lese, sjekk dem.",
   "receiptAiNoticeTitle": "Lese kvitteringen med AI?",
-  "receiptAiNoticeBody": "Bildet av kvitteringen sendes til OpenAI for å lese varene. Bare bildet sendes, ikke navnet ditt, e-posten din eller reisen. Du sjekker alt før du lagrer. Mer i personvernerklæringen.",
-  "receiptAiNoticeContinue": "Fortsett",
   "expenseItemsAddFirst": "Legg til varer først, og velg så hvem som hadde hva.",
   "quickSplitFromAction": "Fra en hurtigdeling",
   "quickSplitFromTitle": "Legg til en hurtigdeling",
@@ -2300,7 +1691,6 @@
   "yearSummarySeasonNotice": "Oppsummeringen av fjoråret er tilgjengelig fra 1. januar til 31. mars.",
   "expenseItemsClearAll": "Slett alle varer",
   "receiptRetakePhoto": "Ta på nytt",
-  "receiptUsePhoto": "Bruk bilde",
   "expenseSplitPersonal": "Personlig",
   "expenseSplitPersonalHint": "Bare for den som betaler. Ikke med i turens totalsum eller gjeld.",
   "expenseFilterOnlyPersonal": "Bare personlige",
@@ -2310,7 +1700,6 @@
   "expenseLockedExplain": "Bare den som la den til, kan åpne den.",
   "expensePersonalDetailsNote": "Personlig: ikke med i turens totalsum eller gjeld. Andre ser bare beløpet.",
   "workspacePersonalSpentLine": "Personlig {personal} · Totalt brukt {total}",
-  "analyticsPersonalLine": "Personlige utgifter {amount}",
   "analyticsNoType": "Ingen type",
   "memberStillToSettle": "Gjenstår å gjøre opp",
   "memberSettlePaysYou": "Betaler deg",

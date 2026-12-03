@@ -123,22 +123,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get premiumRefreshStatus => 'Planstatus aktualisieren';
 
   @override
-  String get accountSectionTitle => 'Konto';
-
-  @override
   String get activeStatus => 'Aktiv';
 
   @override
-  String get activeTripPlural => 'aktive Reisen';
-
-  @override
-  String get activeTripSingle => 'aktive Reise';
-
-  @override
   String get activeTrips => 'Aktive Reisen';
-
-  @override
-  String get activitiesComingSoon => 'Der Abschnitt „Aktivitäten“ folgt in Kürze.';
 
   @override
   String get addAction => 'Hinzufügen';
@@ -148,12 +136,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get addExpensesAction => 'Ausgaben hinzufügen';
-
-  @override
-  String get addMembersAction => 'Mitglieder hinzufügen';
-
-  @override
-  String get addTripMembersTitle => 'Reiseteilnehmer einladen';
 
   @override
   String addedMembersCount(num count) {
@@ -188,22 +170,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tripInvitationBody => 'Du wurdest zu einer Reise eingeladen. Öffne die Einladung, um zu antworten.';
 
   @override
-  String get allCaughtUp => 'Alles auf dem neuesten Stand';
-
-  @override
   String get allFilter => 'Alle';
 
   @override
-  String get allMembersLabel => 'Alle Mitglieder';
-
-  @override
-  String get allPaymentsConfirmed => 'Alle Zahlungen werden bestätigt.';
-
-  @override
   String get allTrips => 'Alle Reisen';
-
-  @override
-  String get amountHint => '12.50';
 
   @override
   String get amountLabel => 'Betrag';
@@ -224,30 +194,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authSubtitleRegister => 'Erstelle ein Konto und beginne mit der Aufteilung von Reisen';
 
   @override
-  String breakdownConfirmedCount(Object count) {
-    return 'bestätigt: $count';
-  }
-
-  @override
-  String breakdownPendingCount(Object count) {
-    return 'Ausstehend: $count';
-  }
-
-  @override
-  String breakdownSentCount(Object count) {
-    return 'gesendet: $count';
-  }
-
-  @override
-  String breakdownSuggestedCount(Object count) {
-    return 'Vorschlag: $count';
-  }
-
-  @override
   String get cancelAction => 'Abbrechen';
-
-  @override
-  String get changeEmailWithPasswordHelper => 'Gib dein Passwort ein, um die E-Mail-Adresse zu ändern.';
 
   @override
   String get chooseReceiptFile => 'Belegdatei auswählen';
@@ -268,16 +215,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get confirmedAsReceived => 'Als erhalten bestätigt.';
 
   @override
-  String get confirmedLabel => 'Bestätigt';
-
-  @override
   String get couldNotOpenReceiptLink => 'Der Beleg-Link konnte nicht geöffnet werden.';
 
   @override
   String get createAction => 'Erstellen';
-
-  @override
-  String get createFirstTripHint => 'Erstelle deine erste Reise, um loszulegen.';
 
   @override
   String get createNewTripTitle => 'Neue Reise erstellen';
@@ -286,26 +227,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get createTripAction => 'Reise erstellen';
 
   @override
-  String get createTripFirst => 'Erstelle zuerst eine Reise.';
-
-  @override
   String createdByLine(Object creator, Object date) {
     return '$date -  Erstellt von $creator';
   }
 
   @override
-  String get creatorMustFinishTripFirst => 'Der Reiseorganisator muss die Reise abschließen, um die Abrechnungsbestätigung zu starten.';
-
-  @override
-  String currentEmailLabel(Object email) {
-    return 'Aktuelle E-Mail-Adresse: $email';
-  }
-
-  @override
   String get currentReceiptAttached => 'Die aktuelle Quittung ist beigefügt.';
-
-  @override
-  String get dateFormatHint => 'YYYY-MM-DD';
 
   @override
   String get dateLabel => 'Datum';
@@ -330,11 +257,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get editExpenseConfirmText => 'Dadurch werden die Salden für alle Teilnehmer der Reise aktualisiert.';
-
-  @override
-  String directlyExplainedByExpenses(Object amount) {
-    return 'Direkt anhand der Ausgaben erläutert: $amount';
-  }
 
   @override
   String get doneStatus => 'Fertig';
@@ -367,11 +289,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get equalSplitLabel => 'Gleichmäßig aufteilen';
 
   @override
-  String exactAmountWithValue(Object value) {
-    return 'Genau: $value';
-  }
-
-  @override
   String get exactAmountsLabel => 'Genaue Beträge';
 
   @override
@@ -383,26 +300,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expenseAdded => 'Ausgabe hinzugefügt.';
 
   @override
-  String get expenseBreakdownSubtitle => 'Inwiefern dieses Mitglied von den einzelnen Ausgaben betroffen ist.';
-
-  @override
-  String get expenseBreakdownTitle => 'Aufschlüsselung der Ausgaben';
-
-  @override
   String get expenseDeleted => 'Ausgabe gelöscht.';
-
-  @override
-  String expenseIdDate(Object date, Object id) {
-    return 'Ausgabe Nr. $id  -  $date';
-  }
-
-  @override
-  String expenseImpactLine(Object date, Object owes, Object paid) {
-    return '$date  -  Bezahlt $paid  -  Schuldet $owes';
-  }
-
-  @override
-  String get expenseReactionsTitle => 'Reaktionen';
 
   @override
   String get expenseCommentsTitle => 'Kommentare';
@@ -429,11 +327,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expenseUpdated => 'Ausgaben aktualisiert.';
 
   @override
-  String expenseWithId(Object id) {
-    return 'Ausgabe Nr. $id';
-  }
-
-  @override
   String expensesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -449,12 +342,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get failedToCreateTrip => 'Die Reise konnte nicht erstellt werden.';
-
-  @override
-  String get failedToLoadUsersDirectory => 'Das Benutzerverzeichnis konnte nicht geladen werden.';
-
-  @override
-  String get filterSettlementByMemberSubtitle => 'Abrechnungen nach Mitglied filtern';
 
   @override
   String get finishSoloTripConfirmationText => 'Diese Reise abschließen und in dein Archiv verschieben? Deine Ausgaben bleiben weiterhin einsehbar.';
@@ -478,11 +365,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get finishTripTitle => 'Reise beenden';
 
   @override
-  String forParticipants(Object participants) {
-    return 'Für: $participants';
-  }
-
-  @override
   String get forgotPassword => 'Passwort vergessen?';
 
   @override
@@ -498,9 +380,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get passwordEmailBackToProfile => 'Zurück zum Profil';
 
   @override
-  String get forgotPasswordSubtitle => 'Gib deine E-Mail-Adresse ein, dann senden wir dir einen Link zum Zurücksetzen des Passworts.';
-
-  @override
   String get forgotPasswordSuccessMessage => 'Falls ein Konto mit dieser E-Mail-Adresse existiert, haben wir einen Link zum Zurücksetzen des Passworts gesendet.';
 
   @override
@@ -513,34 +392,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get forgotPasswordTitle => 'Passwort zurücksetzen';
 
   @override
-  String get friendsProgressSubtitle => 'Jedes Mitglied und dessen Bestätigungsstatus.';
-
-  @override
-  String get friendsProgressTitle => 'Fortschritte der Freunde';
-
-  @override
-  String get friendsSectionComingSoon => 'Der Bereich „Freunde“ folgt in Kürze.';
-
-  @override
-  String fromDirection(Object name) {
-    return 'Von $name';
-  }
-
-  @override
-  String fromToLine(Object from, Object to) {
-    return '$from bis $to';
-  }
-
-  @override
   String get generateTurnAction => 'Nächste Person auslosen';
 
   @override
   String get hasAccountQuestion => 'Hast du bereits ein Konto?';
-
-  @override
-  String helloUser(Object name) {
-    return 'Hallo, $name!';
-  }
 
   @override
   String get iSentAction => 'Ich habe gesendet';
@@ -555,19 +410,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get languageEnglish => 'Englisch';
 
   @override
-  String get languageLatvian => 'Lettisch';
-
-  @override
-  String get languageSpanish => 'Spanisch';
-
-  @override
   String get languageSystem => 'System';
 
   @override
   String get languageSystemSubtitle => 'Gerätesprache verwenden';
-
-  @override
-  String get leaveEmptyKeepPasswordHelper => 'Lass das Feld leer, um das aktuelle Passwort zu behalten.';
 
   @override
   String get logInButton => 'Anmelden';
@@ -621,47 +467,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get confirmSettlementReceivedConfirmText => 'Bestätige erst, wenn das Geld auf deinem Konto eingegangen ist. Diese Aktion kann die Abrechnung abschließen.';
 
   @override
-  String get memberSummariesSubtitle => 'Aktueller Kontostand für beide Seiten.';
-
-  @override
-  String get memberSummariesTitle => 'Mitgliederübersichten';
-
-  @override
-  String memberToPaySummary(Object confirmed, Object total, Object waiting) {
-    return 'Zur Zahlung $total  -  bestätigt $confirmed  -  ausstehend $waiting';
-  }
-
-  @override
-  String get membersImpactSubtitle => 'Geschätzte Auswirkungen auf die Zahlungen pro Mitglied.';
-
-  @override
-  String get membersImpactTitle => 'Auswirkungen auf die Mitglieder';
-
-  @override
-  String get membersIncludedInExpense => 'Eingeschlossene Mitglieder';
-
-  @override
   String get membersLabel => 'Mitglieder';
 
   @override
   String moreCount(Object count) {
     return '+ $count weitere';
   }
-
-  @override
-  String get myFilter => 'Mein';
-
-  @override
-  String get myImpactTitle => 'Meine Auswirkungen';
-
-  @override
-  String get firstNameHint => 'Dein Vorname';
-
-  @override
-  String get firstNameLabel => 'Vorname';
-
-  @override
-  String get firstNameLengthValidation => 'Der Vorname muss aus 2 bis 64 Zeichen bestehen.';
 
   @override
   String get fullNameHint => 'John Smith';
@@ -673,28 +484,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get fullNameValidation => 'Gib Vor- und Nachnamen ein (jeweils mindestens 2 Zeichen).';
 
   @override
-  String get lastNameHint => 'Dein Nachname';
-
-  @override
-  String get lastNameLabel => 'Nachname';
-
-  @override
-  String get lastNameLengthValidation => 'Der Nachname muss aus 2 bis 64 Zeichen bestehen.';
-
-  @override
-  String get nameHint => 'Dein Name';
-
-  @override
-  String get nameLabel => 'Name';
-
-  @override
-  String get nameLengthValidation => 'Der Name muss mindestens 2 Zeichen lang sein.';
-
-  @override
   String get navActivities => 'Statistik';
-
-  @override
-  String get navAddTrip => 'Reise hinzufügen';
 
   @override
   String get navBalances => 'Salden';
@@ -712,22 +502,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get navProfile => 'Profil';
 
   @override
-  String get navRandom => 'Zufällig';
-
-  @override
-  String get netLabel => 'Saldo';
-
-  @override
   String get newPasswordLabel => 'Neues Passwort';
-
-  @override
-  String get nicknameHint => 'So sehen dich deine Freunde';
-
-  @override
-  String get nicknameLabel => 'Spitzname';
-
-  @override
-  String get nicknameLengthValidation => 'Der Spitzname muss mindestens 2 Zeichen lang sein.';
 
   @override
   String get noAccountQuestion => 'Noch kein Konto?';
@@ -739,21 +514,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noChangesToSave => 'Es sind keine Änderungen zu speichern.';
 
   @override
-  String get noDirectExpenseLink => 'Es wurde kein direkter Link zu einer einzelnen Ausgabe gefunden. Diese Abrechnung wird auf Basis des gesamten Reisebetrags berechnet.';
-
-  @override
-  String get noExpenseImpactForMember => 'Für dieses Mitglied entstehen keine Kosten.';
-
-  @override
-  String noExpensesByUserYet(Object name) {
-    return 'Bisher keine Ausgaben für $name.';
-  }
-
-  @override
   String get noExpensesYet => 'Bisher keine Ausgaben.';
-
-  @override
-  String get noExtraUsersToAdd => 'Es müssen keine zusätzlichen Nutzer hinzugefügt werden.';
 
   @override
   String get noInternetDeleteQueued => 'Kein Internet. Aus der Warteschlange löschen.';
@@ -765,16 +526,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noInternetUpdateQueued => 'Kein Internet. Aktualisierung in der Warteschlange.';
 
   @override
-  String get noMatchingRows => 'Keine übereinstimmenden Zeilen.';
-
-  @override
-  String get noMembersFound => 'Es wurden keine Mitglieder gefunden.';
-
-  @override
   String get noNewMembersAdded => 'Diese Personen sind bereits Mitglieder oder haben ausstehende Einladungen.';
-
-  @override
-  String get noNotePlaceholder => 'Keine Anmerkung';
 
   @override
   String get notificationsToday => 'Heute';
@@ -808,49 +560,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noNotificationsYet => 'Noch keine Benachrichtigungen.';
 
   @override
-  String get noParticipantData => 'Keine Teilnehmerdaten.';
-
-  @override
-  String get noParticipantsSelected => 'Es wurden keine Teilnehmer ausgewählt.';
-
-  @override
-  String get noPaymentRowsInTrip => 'Keine Zahlungszeilen in dieser Reise.';
-
-  @override
-  String get noPaymentsNeeded => 'Es sind keine Zahlungen erforderlich.';
-
-  @override
   String get noPicksYet => 'Noch keine Auswahl.';
-
-  @override
-  String get noSettlementActivityForMember => 'Für dieses Mitglied liegen keine Abrechnungsvorgänge vor.';
-
-  @override
-  String get noSettlementRowsYet => 'Noch keine Abrechnungszeilen.';
 
   @override
   String get noSettlements => 'Keine Abrechnungen';
 
   @override
-  String get noTransferNeededForFilter => 'Für den ausgewählten Filter ist keine Überweisung erforderlich.';
-
-  @override
-  String get noTransferRowsToShow => 'Es sind keine Überweisungszeilen anzuzeigen.';
-
-  @override
   String get noTripDataLoaded => 'Es wurden keine Reisedaten geladen.';
 
   @override
-  String get noTripsYet => 'Noch keine Reisen.';
-
-  @override
-  String get noUsersFoundYet => 'Es wurden noch keine Nutzer gefunden.';
-
-  @override
   String get notSetValue => 'Nicht festgelegt';
-
-  @override
-  String get notYetConfirmedTitle => 'Noch nicht bestätigt';
 
   @override
   String get noteHint => 'Abendessen, Taxi, Eintrittskarten...';
@@ -937,17 +656,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notificationFriendInviteAcceptedBodyGeneric => 'Deine Einladung wurde angenommen.';
-
-  @override
-  String get notificationFriendInviteRejectedTitle => 'Einladung abgelehnt';
-
-  @override
-  String notificationFriendInviteRejectedBody(Object name) {
-    return '$name hat deine Freundschaftseinladung abgelehnt.';
-  }
-
-  @override
-  String get notificationFriendInviteRejectedBodyGeneric => 'Deine Einladung als Freund wurde abgelehnt.';
 
   @override
   String get notificationTripAddedTitle => 'Zur Reise hinzugefügt';
@@ -1149,9 +857,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get syncFailedTapToRetry => 'Synchronisierung fehlgeschlagen, zum erneuten Versuch antippen';
-
-  @override
   String get offlineQueueStatus => 'Offline-Warteschlange';
 
   @override
@@ -1170,36 +875,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get openReceiptAction => 'Beleg öffnen';
 
   @override
-  String get openSettlements => 'Abrechnungen öffnen';
-
-  @override
-  String get overviewTitle => 'Übersicht';
-
-  @override
-  String get owesLabel => 'Schuldet';
-
-  @override
   String get paidByLabel => 'Bezahlt von';
 
   @override
   String get paidLabel => 'Bezahlt';
 
   @override
-  String paidOwesLine(Object owes, Object paid) {
-    return 'Bezahlt $paid  -  Schuldet $owes';
-  }
-
-  @override
-  String get participantsEmptyMeansAll => 'Teilnehmer (leer = alle Mitglieder)';
-
-  @override
-  String get participantsTitle => 'Teilnehmer';
-
-  @override
   String get passwordLabel => 'Passwort';
-
-  @override
-  String get passwordComplexityHelper => 'Verwende mindestens 1 Großbuchstaben, 1 Ziffer und 1 Sonderzeichen.';
 
   @override
   String get passwordComplexityValidation => 'Das Passwort muss 1 Großbuchstaben, 1 Ziffer und 1 Sonderzeichen enthalten.';
@@ -1211,9 +893,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get passwordMinLengthShort => 'Das Passwort muss mindestens 6 Zeichen lang sein.';
 
   @override
-  String get passwordResetComingSoon => 'Die Passwortzurücksetzung ist in Kürze verfügbar.';
-
-  @override
   String get passwordsDoNotMatch => 'Die Passwörter stimmen nicht überein.';
 
   @override
@@ -1222,21 +901,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get pendingLabel => 'Ausstehend';
-
-  @override
-  String get pendingPaymentsSubtitle => 'Zahlungen warten noch auf die vollständige Bestätigung.';
-
-  @override
   String get percentLabel => 'Prozent';
-
-  @override
-  String get percentSplitMustBe100 => 'Die prozentuale Aufteilung muss sich genau auf 100 % summieren.';
-
-  @override
-  String percentWithValue(Object value) {
-    return '$value';
-  }
 
   @override
   String get percentagesLabel => 'Prozentanteile';
@@ -1265,9 +930,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profileUpdated => 'Profil aktualisiert.';
-
-  @override
-  String get uploadAvatarAction => 'Avatar hochladen';
 
   @override
   String get takePhotoAction => 'Foto aufnehmen';
@@ -1326,11 +988,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String queuedCountLabel(Object count) {
-    return 'In der Warteschlange ($count)';
-  }
-
-  @override
   String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
     return 'Zyklus $cycleNo, Ziehung $drawNo – $remaining übrig';
   }
@@ -1342,19 +999,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get receiptLinkInvalid => 'Der Beleg-Link ist ungültig.';
 
   @override
-  String get receiptOptionalLabel => 'Beleg (optional)';
-
-  @override
   String get recentPicksTitle => 'Letzte Auslosungen';
-
-  @override
-  String get reloadProfile => 'Profil neu laden';
-
-  @override
-  String get rememberMe => 'Angemeldet bleiben';
-
-  @override
-  String get removeCurrentReceipt => 'Aktuelle Quittung entfernen';
 
   @override
   String get repeatNewPasswordLabel => 'Neues Passwort wiederholen';
@@ -1369,9 +1014,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get retryAction => 'Erneut versuchen';
 
   @override
-  String get rowsLabel => 'Zeilen';
-
-  @override
   String get backToLoginAction => 'Zurück zur Anmeldung';
 
   @override
@@ -1381,19 +1023,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get saveCredentialsButton => 'Anmeldedaten speichern';
 
   @override
-  String get saveProfileButton => 'Profil speichern';
-
-  @override
   String get sendResetLinkButton => 'Link zum Zurücksetzen senden';
 
   @override
-  String get searchUsersHint => 'Personen nach Namen oder E-Mail-Adresse suchen';
-
-  @override
   String get selectedPeopleLabel => 'Ausgewählte Personen';
-
-  @override
-  String get noSearchMatches => 'Es wurden keine passenden Nutzer gefunden.';
 
   @override
   String get savingButton => 'Wird gespeichert...';
@@ -1402,24 +1035,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get selectAtLeastTwoMembers => 'Wähle mindestens zwei Teilnehmer aus.';
 
   @override
-  String get selectMembersHint => 'Mitglieder auswählen';
-
-  @override
-  String selectedFileLabel(Object name) {
-    return 'Ausgewählt: $name';
-  }
-
-  @override
   String get selectedLabel => 'Ausgewählt';
 
   @override
-  String get selectedUserFallback => 'Ausgewählter Nutzer';
-
-  @override
   String get settings => 'Einstellungen';
-
-  @override
-  String get settleUpAction => 'Abrechnen';
 
   @override
   String get settledLabel => 'Ausgeglichen';
@@ -1428,72 +1047,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settledStatus => 'Ausgeglichen';
 
   @override
-  String get settlementActivitySubtitle => 'Mit diesem Mitglied verknüpfte Überweisungen.';
-
-  @override
-  String get settlementActivityTitle => 'Abrechnungsvorgänge';
-
-  @override
-  String get settlementCompletedTitle => 'Abrechnung abgeschlossen';
-
-  @override
-  String settlementConfirmedProgress(Object confirmed, Object total) {
-    return '$confirmed / $total bestätigt';
-  }
-
-  @override
-  String settlementCountLabel(Object count) {
-    return 'Abrechnungen: $count';
-  }
-
-  @override
-  String get settlementImpactTitle => 'Auswirkungen auf die Abrechnung';
-
-  @override
-  String settlementImpactWithFilter(Object name) {
-    return 'Auswirkungen auf die Abrechnung: $name';
-  }
-
-  @override
-  String get settlementInProgress => 'Abrechnung läuft';
-
-  @override
-  String get settlementInProgressTitle => 'Abrechnung läuft';
-
-  @override
-  String get settlementLabel => 'Abrechnung';
-
-  @override
-  String get settlementOverviewArchivedSubtitle => 'Reise archiviert. Alle Abrechnungen abgeschlossen.';
-
-  @override
-  String get settlementOverviewInProgressSubtitle => 'Verfolge die Zahlungsbestätigungen.';
-
-  @override
-  String get settlementOverviewPreviewSubtitle => 'Vorschau auf Überweisungen nach Abschluss der Reise.';
-
-  @override
-  String get settlementPreview => 'Vorschau auf die Abrechnung';
-
-  @override
-  String get settlementPreviewTitle => 'Vorschau auf die Abrechnung';
-
-  @override
-  String get settlementProgressTripArchived => 'Reise archiviert';
-
-  @override
-  String settlementWithId(Object id) {
-    return 'Abrechnung Nr. $id';
-  }
-
-  @override
   String get settlements => 'Abrechnungen';
-
-  @override
-  String get settlementsAlreadyCompletedSubtitle => 'Die Abrechnungen sind bereits abgeschlossen.';
-
-  @override
-  String get settlementsDone => 'Abrechnungen abgeschlossen';
 
   @override
   String get settlingStatus => 'Abrechnung';
@@ -1505,21 +1059,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get sharesLabel => 'Anteile';
 
   @override
-  String get sharesMustBePositiveIntegers => 'Die Anzahl der Anteile muss eine positive ganze Zahl sein.';
-
-  @override
-  String sharesWithValue(Object value) {
-    return 'Anteile: $value';
-  }
-
-  @override
-  String get showActiveTrips => 'Aktive Reisen anzeigen';
-
-  @override
   String get signUpButton => 'Registrieren';
-
-  @override
-  String get splitBreakdownSubtitle => 'Wie die Kosten aufgeteilt werden';
 
   @override
   String get splitBreakdownTitle => 'Aufschlüsselung der Kosten';
@@ -1528,44 +1068,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get splitHintEqual => 'Gleichmäßige Aufteilung unter den ausgewählten Teilnehmern.';
 
   @override
-  String get splitHintExact => 'Gib für jeden Teilnehmer den genauen Betrag ein. Die Summe muss mit dem Gesamtbetrag übereinstimmen.';
-
-  @override
-  String get splitHintPercent => 'Gib für jeden Teilnehmer einen Prozentsatz ein. Die Summe muss 100 % betragen.';
-
-  @override
-  String get splitHintShares => 'Gib die Anteile ein (1, 2, 3...). Die Kosten werden anteilig aufgeteilt.';
-
-  @override
   String get splitLabel => 'Splitter';
 
   @override
-  String splitLabelValue(Object value) {
-    return 'Split: $value';
-  }
-
-  @override
-  String splitModeEqual(Object target) {
-    return 'Gleichmäßige Aufteilung ($target)';
-  }
-
-  @override
-  String splitModeExact(Object target) {
-    return 'Genaue Beträge ($target)';
-  }
-
-  @override
   String get splitModeLabel => 'Split-Modus';
-
-  @override
-  String splitModePercent(Object target) {
-    return 'Prozentsätze ($target)';
-  }
-
-  @override
-  String splitModeShares(Object target) {
-    return 'Anteile ($target)';
-  }
 
   @override
   String get statusConfirmed => 'Bestätigt';
@@ -1575,20 +1081,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get statusSent => 'Abgesandt';
-
-  @override
-  String get statusSuggested => 'Vorgeschlagen';
-
-  @override
-  String statusWithValue(Object status) {
-    return 'Status: $status';
-  }
-
-  @override
-  String get suggestedTransferDirections => 'Vorgeschlagene Zahlungsrichtungen';
-
-  @override
-  String get suggestedTransferFromExpense => 'Vorgeschlagene Übertragung aus den Ausgaben';
 
   @override
   String suggestedTransferRows(num count) {
@@ -1602,37 +1094,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get suggestedTransfersSubtitle => 'Erwartete Zeilen für Zahler und Empfänger.';
-
-  @override
-  String get suggestedTransfersTitle => 'Vorgeschlagene Überweisungen';
-
-  @override
-  String get summarySettledUp => 'Ausgeglichen';
-
-  @override
-  String get summaryYouAreOwed => 'Andere schulden dir';
-
-  @override
-  String get summaryYouOwe => 'Du schuldest';
-
-  @override
-  String get syncAction => 'Synchronisieren';
-
-  @override
   String get syncNowAction => 'Jetzt synchronisieren';
 
   @override
   String get syncingStatus => 'Synchronisierung';
 
   @override
-  String get tapToViewDetails => 'Tippe hier, um Details anzuzeigen';
-
-  @override
   String get themeModeDark => 'Dunkel';
-
-  @override
-  String get themeModeDarkSubtitle => 'Sanftes Dunkel (kein reines Schwarz)';
 
   @override
   String get themeModeLight => 'Hell';
@@ -1642,11 +1110,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get themeModeSystemSubtitle => 'Geräte-Design verwenden';
-
-  @override
-  String toDirection(Object name) {
-    return 'An $name';
-  }
 
   @override
   String get totalLabel => 'Gesamt';
@@ -1696,15 +1159,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tripNameLengthValidation => 'Der Name der Reise muss mindestens 2 Zeichen lang sein.';
 
   @override
-  String get tripSnapshotTitle => 'Reiseübersicht';
-
-  @override
   String get tripTitleShort => 'Reise';
-
-  @override
-  String tripStatusWithValue(Object status) {
-    return 'Reisestatus: $status';
-  }
 
   @override
   String tripWithId(Object id) {
@@ -1730,13 +1185,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get unexpectedErrorUpdatingProfile => 'Unerwarteter Fehler beim Aktualisieren des Profils';
 
   @override
-  String get unknownError => 'Unbekannter Fehler';
-
-  @override
   String get unknownLabel => 'Unbekannt';
-
-  @override
-  String get unreadLabel => 'Ungelesen';
 
   @override
   String unreadUpdates(num count) {
@@ -1753,61 +1202,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get missingTripRouteArgument => 'Argument „Reiseroute“ fehlt.';
 
   @override
-  String userIdLabel(Object id) {
-    return 'Benutzer-ID: $id';
-  }
-
-  @override
-  String userPaidOwesNetLine(Object net, Object owes, Object paid) {
-    return 'Bezahlt $paid  -  Schuldet $owes  -  Netto $net';
-  }
-
-  @override
   String userWithId(Object id) {
     return 'Benutzer $id';
   }
 
   @override
-  String get valueLabel => 'Wert';
-
-  @override
-  String get viewAllTrips => 'Alle Reisen anzeigen';
-
-  @override
-  String get viewByPersonTitle => 'Ansicht nach Person';
-
-  @override
-  String get whoOwesWhatSubtitle => 'Wer hat bezahlt und wer schuldet noch etwas?';
-
-  @override
-  String get whoOwesWhatTitle => 'Wer schuldet was?';
-
-  @override
-  String whoOwesWhatWithFilter(Object name) {
-    return 'Wer schuldet was: $name';
-  }
-
-  @override
-  String get whyPaymentExistsSubtitle => 'Zu dieser Überweisung beitragende Ausgabenzeilen.';
-
-  @override
-  String get whyPaymentExistsTitle => 'Warum diese Zahlungsart existiert';
-
-  @override
   String get youLabel => 'Du';
-
-  @override
-  String get youSettledForExpense => 'Du hast deinen Anteil an dieser Ausgabe beglichen.';
-
-  @override
-  String youShouldPay(Object amount) {
-    return 'Du solltest bezahlen $amount';
-  }
-
-  @override
-  String youShouldReceive(Object amount) {
-    return 'Du solltest $amount erhalten';
-  }
 
   @override
   String get yourShare => 'Dein Anteil';
@@ -1913,12 +1313,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickSplitAddToTripHint => 'Wird eine Reiseausgabe';
 
   @override
-  String get quickSplitAddToTripOnlyPayer => 'Nur wer bezahlt hat, kann es zu einer Reise hinzufügen.';
-
-  @override
-  String get quickSplitNoActiveTrip => 'Du hast keine aktive Reise.';
-
-  @override
   String get quickSplitStillListed => 'Zur Reise hinzugefügt, aber noch in den schnellen Aufteilungen.';
 
   @override
@@ -1946,37 +1340,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get receiptButtonTooltip => 'Beleg scannen oder auswählen';
 
   @override
-  String get scanReceiptAction => 'Beleg scannen';
-
-  @override
   String get homeYourArchivedTrips => 'Deine archivierten Reisen';
-
-  @override
-  String get authIntroSplitSmarter => 'Teile Kosten smarter auf.';
-
-  @override
-  String get authIntroTravelFree => 'Reise frei.';
-
-  @override
-  String get authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo => 'Verfolge geteilte Kosten über Währungen hinweg und rechne sofort ab – ganz ohne umständliche Schuldscheine.';
-
-  @override
-  String get authIntroPlanTogether => 'Plane gemeinsam.';
-
-  @override
-  String get authIntroPayClearly => 'Zahle klar und deutlich.';
-
-  @override
-  String get authIntroCreateTripsSecondsAddFriendsKeepEveryExpense => 'Erstelle Reisen in Sekunden, füge Freunde hinzu und halte alle Ausgaben für alle transparent.';
-
-  @override
-  String get authIntroSettleFast => 'Rechne schnell ab.';
-
-  @override
-  String get authIntroStayFriends => 'Bleibt Freunde.';
-
-  @override
-  String get authIntroFromSharedDinnersFullTripsSplytoKeepsBalances => 'Von gemeinsamen Abendessen bis hin zu kompletten Reisen sorgt Splyto für faire und stressfreie Abrechnungen.';
 
   @override
   String get authIntroAppleSignFailedPleaseTryAgain => 'Die Anmeldung bei Apple ist fehlgeschlagen. Bitte versuche es erneut.';
@@ -1988,25 +1352,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get authIntroCreateAccount => 'Erstelle dein Konto.';
 
   @override
-  String get authIntroChooseSign => 'Wähle aus, wie du dich registrieren möchtest.';
-
-  @override
   String get authIntroContinueGoogle => 'Weiter mit Google';
 
   @override
   String get authIntroContinueApple => 'Weiter mit Apple';
-
-  @override
-  String get authIntroBack => 'Zurück';
-
-  @override
-  String get authIntroSplitSettled => 'Aufteilung abgeschlossen';
-
-  @override
-  String get authIntroParis3Friends => 'Paris · 3 Freunde';
-
-  @override
-  String get authIntroGetStarted => 'Los geht’s';
 
   @override
   String get authIntroAlreadyHaveAccount => 'Hast du bereits ein Konto? ';
@@ -2089,25 +1438,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileAccountSectionTitle => 'KONTO';
 
   @override
-  String get profileAccountSettings => 'Kontoeinstellungen';
-
-  @override
   String get profileChangePhoto => 'Profilfoto ändern';
 
   @override
   String get profileAppearance => 'Darstellung';
 
   @override
-  String get profileThemeDisplayMode => 'Thema & Anzeigemodus';
-
-  @override
   String get profileLanguage => 'Sprache';
-
-  @override
-  String get profileDisplayLanguage => 'Anzeigesprache';
-
-  @override
-  String get profileNotificationsSectionHeading => 'BENACHRICHTIGUNGEN';
 
   @override
   String get profileAppBanners => 'In-App-Banner';
@@ -2122,22 +1459,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilePhoneNotificationsExpensesFriendsTripsSettlements => 'Benachrichtigungen auf dem Smartphone zu Ausgaben, Freunden, Reisen und Abrechnungen';
 
   @override
-  String get profileSupportSectionHeading => 'SUPPORT';
-
-  @override
   String get profileContactUs => 'Kontaktiere uns';
 
   @override
-  String get profileReportBugSuggestion => 'Fehler melden / Vorschlag';
-
-  @override
   String get profileRateSplyto => 'Splyto bewerten';
-
-  @override
-  String get profileLeaveStoreRating => 'Eine Bewertung für den Shop abgeben';
-
-  @override
-  String get profileSecuritySectionHeading => 'SICHERHEIT';
 
   @override
   String get profileAccountAndSecurity => 'Konto und Sicherheit';
@@ -2147,18 +1472,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profileChangePassword => 'Passwort ändern';
-
-  @override
-  String get profileUpdateAccountPassword => 'Passwort für das Konto aktualisieren';
-
-  @override
-  String get profileDangerZoneSectionHeading => 'GEFAHRENZONE';
-
-  @override
-  String get profileManageAccountAccess => 'Zugriff auf das Konto verwalten';
-
-  @override
-  String get profileMadeWithLabel => 'Erstellt mit';
 
   @override
   String get profileStoreRatingActionWillConnectedNextStep => 'Die Funktion zum Speichern von Bewertungen wird im nächsten Schritt integriert.';
@@ -2182,16 +1495,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileExpenseUpdates => 'Aktualisierungen zu Ausgaben';
 
   @override
-  String get profileExpenseAddedBannersInsideApp => 'Banner zu hinzugefügten Ausgaben innerhalb der App';
-
-  @override
   String get profileExpenseAddedNotificationsPhone => 'Benachrichtigungen über hinzugefügte Ausgaben auf dem Smartphone';
 
   @override
   String get profileFriendInvites => 'Freund lädt ein';
-
-  @override
-  String get profileFriendInvitesBannersInsideApp => 'Banner für Freundschaftsanfragen und Antworten innerhalb der App';
 
   @override
   String get profileFriendRequestResponseNotifications => 'Benachrichtigungen zu Freundschaftsanfragen und Antworten';
@@ -2200,52 +1507,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileTripUpdates => 'Reise-Updates';
 
   @override
-  String get profileTripUpdatesBannersInsideApp => 'Banner zum Reiseverlauf und zum Teilnehmerstatus innerhalb der App';
-
-  @override
-  String get profileTripLifecycleMemberStatusChanges => 'Verlauf der Reise und Änderungen des Teilnehmerstatus';
-
-  @override
   String get profileSettlementUpdates => 'Aktualisierungen zur Abrechnung';
-
-  @override
-  String get profileSettlementUpdatesBannersInsideApp => 'In der App angezeigte Banner für „Als gesendet markiert“ und „Zahlung bestätigt“';
-
-  @override
-  String get profileMarkedSentConfirmedPaymentUpdates => 'Als gesendet markierte und bestätigte Zahlungsaktualisierungen';
 
   @override
   String get profileRemoveImage => 'Bild entfernen';
 
   @override
-  String get profileAddDetailsAttachScreenshotBeforeSending => 'Füge vor dem Senden Details hinzu oder hänge einen Screenshot an';
-
-  @override
-  String get profileCouldNotOpenWebsite => 'Die Website konnte nicht geöffnet werden.';
-
-  @override
-  String get profileOpenWebsiteQuestion => 'Website öffnen?';
-
-  @override
-  String get profileOpenPortfolioAction => 'portfolio.egm.lv öffnen';
-
-  @override
-  String get profileImageFormatNotSupportedDevicePleaseChooseJpg => 'Dieses Bildformat wird auf diesem Gerät nicht unterstützt. Bitte wähle JPG oder PNG.';
-
-  @override
   String get profileEditSetValidEmailEditProfileChangingPassword => 'Zum Ändern deines Passworts ist eine gültige E-Mail-Adresse für dein Konto erforderlich. Wende dich an den Support, falls deine E-Mail-Adresse fehlt oder falsch ist.';
 
   @override
-  String get profileEditDeletionLinkSentEmail => 'Der Link zum Löschen wurde an deine E-Mail-Adresse gesendet.';
-
-  @override
   String get profileEditCouldNotSendDeletionLinkTryAgain => 'Der Löschlink konnte nicht gesendet werden. Bitte versuche es erneut.';
-
-  @override
-  String get profileEditEnterCurrentPasswordChangeEmail => 'Gib dein aktuelles Passwort ein, um die E-Mail-Adresse zu ändern.';
-
-  @override
-  String get profileEditVerificationWasSentNewEmailSecurityNoticeWas => 'Die Bestätigungs-E-Mail wurde an die neue E-Mail-Adresse gesendet. Der Sicherheitshinweis wurde an deine aktuelle E-Mail-Adresse gesendet.';
 
   @override
   String get profileEditOverviewCurrency => 'Deine Währung';
@@ -2257,16 +1528,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profileEditBankTransferRevolutPaypalMe => 'Banküberweisung, Revolut, PayPal.me';
 
   @override
-  String get profileEditEnterPasswordOptionalGoogleApple => 'Gib dein Passwort ein (optional für Google/Apple)';
-
-  @override
-  String get profileEditSendDeletionLinkEmail => 'Löschlink per E-Mail senden';
-
-  @override
   String get profileEditBackProfile => 'Zurück zum Profil';
-
-  @override
-  String get profileEditSetValidEmailProfileChangingPassword => 'Gib im Profil eine gültige E-Mail-Adresse an, bevor du das Passwort änderst.';
 
   @override
   String get profileEditPasswordUpdated => 'Passwort aktualisiert.';
@@ -2278,9 +1540,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String profileEditEmail(Object email) {
     return 'Konto: $email';
   }
-
-  @override
-  String get profileEditPrimary => 'Primär';
 
   @override
   String get profileEditSearchCurrency => 'Währung suchen';
@@ -2314,9 +1573,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profileEditChoosePaymentMethod => 'Zahlungsmethode auswählen';
-
-  @override
-  String get profileEditTapChange => 'Zum Ändern antippen';
 
   @override
   String get profileEditUkTransfersSortCode6DigitsNumber8 => 'Bei Überweisungen innerhalb Großbritanniens muss die Bankleitzahl 6-stellig und die Kontonummer 8-stellig sein.';
@@ -2398,9 +1654,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get imageCropperAdjustTripImage => 'Reisebild anpassen';
-
-  @override
-  String get receiptCropHint => 'Ziehe die Ränder so, dass der ganze Beleg im Rahmen liegt.';
 
   @override
   String get imageCropRotate => 'Foto drehen';
@@ -2853,11 +2106,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shellOnlyActiveTripsCanDelete => 'Nur aktive Reisen können gelöscht werden.';
 
   @override
-  String shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded(Object tripLabel) {
-    return '„$tripLabel“ löschen? Dies ist nur zulässig, bevor Ausgaben hinzugefügt werden.';
-  }
-
-  @override
   String get shellTripDeleted => 'Reise gelöscht.';
 
   @override
@@ -2876,9 +2124,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shellMarkAllAsReadAction => 'Alle als gelesen markieren';
-
-  @override
-  String get shellNewSection => 'Neu';
 
   @override
   String get shellEarlierSection => 'Früher';
@@ -2915,14 +2160,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String tripsSelectedImage(Object arg1) {
-    return 'Ausgewähltes Bild: $arg1';
-  }
-
-  @override
-  String get tripsTripImageAlreadySet => 'Reisebild bereits festgelegt.';
-
-  @override
   String get tripsTripCreatedButImageUploadFailed => 'Reise erstellt, aber Bild-Upload fehlgeschlagen.';
 
   @override
@@ -2931,42 +2168,12 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get tripsJoinTripViaInvite => 'Per Einladung an einer Reise teilnehmen';
-
-  @override
-  String get tripsTotalTrips => 'Gesamtzahl der Reisen';
-
-  @override
-  String get tripsTotalSpent => 'Gesamtbetrag';
-
-  @override
-  String get tripsMixedCurrencies => 'Gemischte Währungen';
-
-  @override
-  String get tripsShowActive => 'Aktiv anzeigen';
-
-  @override
-  String get tripsSeeAll => 'Alle anzeigen';
-
-  @override
-  String get tripsGridView => 'Rasteransicht';
-
-  @override
-  String get tripsListView => 'Listenansicht';
-
-  @override
-  String get tripsAddNewTrip => 'Neue Reise hinzufügen';
-
-  @override
   String get tripsLoadMore => 'Mehr laden';
 
   @override
   String tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded(Object arg1) {
     return '„$arg1“ löschen? Dies ist nur zulässig, bevor Ausgaben hinzugefügt werden.';
   }
-
-  @override
-  String get tripsTripDates => 'Reisetermine';
 
   @override
   String get tripsFrom => 'Von';
@@ -2990,69 +2197,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tripsClearEndDate => 'Enddatum entfernen';
 
   @override
-  String get tripsTripEndDateMustBeOnOrAfterStartDate => 'Das Enddatum der Reise muss am oder nach dem Startdatum liegen.';
-
-  @override
-  String get tripsTripPeriodFormatIsInvalidPleasePickDatesAgain => 'Das Format des Reisezeitraums ist ungültig. Bitte wähle die Daten erneut aus.';
-
-  @override
-  String get tripsYouAreAlreadyAMemberOfThisTrip => 'Du bist bereits Mitglied dieser Reise.';
-
-  @override
-  String get tripsJoinedTripSuccessfully => 'Reise erfolgreich beigetreten.';
-
-  @override
-  String get tripsFailedToJoinTripFromInvite => 'Der Beitritt zur Reise über die Einladung ist fehlgeschlagen.';
-
-  @override
-  String get tripsJoinTrip => 'An der Reise teilnehmen';
-
-  @override
-  String get tripsPasteInviteLinkOrInviteToken => 'Füge den Einladungslink oder das Einladungs-Token ein.';
-
-  @override
-  String get tripsHttpsInviteNorthSeaAbc123def4 => 'https://.../?invite=north-sea-abc123def4';
-
-  @override
-  String get tripsEnterAValidInviteLinkOrToken => 'Gib einen gültigen Einladungslink oder ein gültiges Token ein.';
-
-  @override
-  String get tripsClipboardIsEmpty => 'Die Zwischenablage ist leer.';
-
-  @override
-  String get tripsPaste => 'Einfügen';
-
-  @override
-  String get tripsJoin => 'Beitreten';
-
-  @override
   String get workspaceTripMembers => 'Reiseteilnehmer';
 
   @override
   String get workspaceFailedToLoadFriends => 'Freunde konnten nicht geladen werden.';
-
-  @override
-  String get workspaceFailedToGenerateInviteLink => 'Die Erstellung des Einladungslinks ist fehlgeschlagen.';
-
-  @override
-  String get workspaceInviteLink => 'Einladungslink';
-
-  @override
-  String get workspaceGeneratingInviteLink => 'Einladungslink wird generiert...';
-
-  @override
-  String get workspaceInviteLinkUnavailable => 'Einladungslink nicht verfügbar.';
-
-  @override
-  String get workspaceCopyInviteLink => 'Einladungslink kopieren';
-
-  @override
-  String get workspaceInviteLinkCopied => 'Einladungslink kopiert.';
-
-  @override
-  String workspaceExpiresUtc(Object arg1) {
-    return 'Ablauf: $arg1 UTC';
-  }
 
   @override
   String get workspaceNoFriendsAvailableAddFriendsFirst => 'Es sind keine Freunde verfügbar. Füge zuerst Freunde hinzu.';
@@ -3064,77 +2212,19 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceOwesToTheGroup => 'Schuld gegenüber der Gruppe';
 
   @override
-  String get workspaceGetsBackFromGroup => 'Bekommt Geld von der Gruppe zurück';
-
-  @override
-  String get workspaceShowingTop4ByBalanceDifference => 'Anzeige der Top 4 nach Saldo-Differenz.';
-
-  @override
   String get workspaceOpenFlow => 'Details';
-
-  @override
-  String get workspaceFriend => 'Freund';
-
-  @override
-  String get workspaceSettlementTransfer => 'Überweisung zur Abrechnung';
-
-  @override
-  String get workspaceCompleted => 'Abgeschlossen';
-
-  @override
-  String get workspaceWaitingForConfirmation => 'Warten auf Bestätigung';
-
-  @override
-  String get workspaceWaitingForPayment => 'Warten auf Zahlung';
-
-  @override
-  String get workspaceActionNeeded => 'Erforderliche Maßnahme';
-
-  @override
-  String workspacePaymentSToMarkAsSentToConfirmAsReceived(Object arg1, Object arg2) {
-    return '$arg1 Zahlung(en) als gesendet markieren, $arg2 als erhalten bestätigen.';
-  }
 
   @override
   String get workspaceReadyToSettle => 'Bereit zur Abrechnung';
 
   @override
-  String get workspaceAllMembersAreReadyYouCanStartSettlements => 'Alle Teilnehmer sind bereit. Du kannst mit der Abrechnung beginnen.';
-
-  @override
-  String get workspaceWaitingForEveryoneToMarkReady => 'Es wird gewartet, bis alle sich als bereit markiert haben.';
-
-  @override
   String get workspaceIMReady => 'Ich bin bereit';
-
-  @override
-  String get workspaceConfirmThatYouAddedAllYourExpenses => 'Vergewissere dich, dass du alle deine Ausgaben hinzugefügt hast.';
-
-  @override
-  String get workspaceFinishButtonUnlocksOnceEveryoneMarksReady => 'Die Schaltfläche „Beenden“ wird freigeschaltet, sobald alle Teilnehmer „Bereit“ markiert haben.';
 
   @override
   String get workspaceGetsBackFromTheGroup => 'Bekommt Geld von der Gruppe zurück';
 
   @override
   String get workspaceSettledWithTheGroup => 'Mit der Gruppe abgeklärt';
-
-  @override
-  String get workspaceTotalPaid => 'Gesamtbetrag bezahlt';
-
-  @override
-  String get workspaceTotalOwes => 'Gesamtbetrag der Verbindlichkeiten';
-
-  @override
-  String get workspaceTransactionHistory => 'Transaktionsverlauf';
-
-  @override
-  String get workspaceNoTransactionsYetForThisMember => 'Für dieses Mitglied liegen noch keine Transaktionen vor.';
-
-  @override
-  String workspaceSettlements(Object arg1) {
-    return 'Abrechnungen: $arg1';
-  }
 
   @override
   String get workspaceAllMembersMustMarkReadyBeforeStartingSettlements => 'Alle Teilnehmer müssen sich als „bereit“ markieren, bevor mit der Abrechnung begonnen wird.';
@@ -3149,9 +2239,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceReminderSent => 'Erinnerung gesendet.';
 
   @override
-  String get workspaceInviteLinkOrAddFromFriends => 'Einladungslink oder aus dem Freundeskreis hinzufügen';
-
-  @override
   String get workspaceOnlyTripCreatorCanEditThisTrip => 'Nur der Reiseersteller kann diese Reise bearbeiten.';
 
   @override
@@ -3159,9 +2246,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceFailedToUpdateTrip => 'Die Aktualisierung der Reise ist fehlgeschlagen.';
-
-  @override
-  String get workspaceNoMembersSelectedYet => 'Es wurden noch keine Teilnehmer ausgewählt.';
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Kein Internet. Die Ausgabe wird ohne Belegbild gespeichert.';
@@ -3177,9 +2261,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceCustomCategory => 'Benutzerdefinierte Kategorie';
-
-  @override
-  String get workspaceCategoryName => 'Kategoriename';
 
   @override
   String get workspaceApartmentRentParkingEtc => 'Miete für eine Wohnung, Parkplatz usw.';
@@ -3201,31 +2282,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceSharesMustBeGreaterThan0ForAllParticipants => 'Die Anzahl der Anteile muss für alle Teilnehmer größer als 0 sein.';
-
-  @override
-  String get workspaceTotalAmount => 'Gesamtbetrag';
-
-  @override
-  String get workspaceOriginal => 'Original';
-
-  @override
-  String get workspaceTotalCost => 'Gesamtkosten';
-
-  @override
-  String workspaceStarted(Object arg1) {
-    return '$arg1 gestartet';
-  }
-
-  @override
-  String workspaceEnded(Object arg1) {
-    return 'Beendet $arg1';
-  }
-
-  @override
-  String get workspaceArchivedTrip => 'Archivierte Reise';
-
-  @override
-  String get workspaceActiveTrip => 'Aktive Reise';
 
   @override
   String get workspaceMemberProfile => 'Mitgliederprofil';
@@ -3288,22 +2344,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceNoCommonTripsFoundYet => 'Noch keine gemeinsamen Reisen gefunden.';
 
   @override
-  String get workspaceCouldNotLoadAllCommonTripsShowingCurrentOne => 'Nicht alle gemeinsamen Reisen konnten geladen werden. Die aktuelle Reise wird angezeigt.';
-
-  @override
-  String get workspaceMembers => 'Mitglieder';
-
-  @override
-  String get workspaceExpense => 'Ausgaben';
-
-  @override
-  String get workspacePaid => 'bezahlt';
-
-  @override
   String get workspaceLoadingMoreExpenses => 'Weitere Ausgaben werden geladen...';
-
-  @override
-  String get workspaceScrollDownToLoadMore => 'Scroll nach unten, um mehr zu laden';
 
   @override
   String get workspaceTripFinished => 'Reise beendet';
@@ -3371,60 +2412,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get workspaceInProgress => 'In Bearbeitung';
 
   @override
-  String get workspaceTimeUnknown => 'Zeit unbekannt';
-
-  @override
-  String get workspaceRemind => 'Zur Erinnerung';
-
-  @override
-  String get workspaceYourPosition => 'Deine Position';
-
-  @override
-  String get workspaceRecentActivity => 'Aktuelle Aktivitäten';
-
-  @override
   String get workspaceNoRecentActivityYet => 'Noch keine aktuellen Aktivitäten.';
-
-  @override
-  String get workspaceAddAtLeastOneMemberToStartSplittingExpenses => 'Füge mindestens ein Mitglied hinzu, um mit der Aufteilung der Ausgaben zu beginnen.';
-
-  @override
-  String get workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses => 'Markiere dich als bereit zur Abrechnung, nachdem du alle deine Ausgaben hinzugefügt hast.';
-
-  @override
-  String workspaceWaitingForMemberSToMarkReady(Object arg1) {
-    return 'Noch nicht bereite Mitglieder: $arg1.';
-  }
-
-  @override
-  String get workspaceAllMembersAreReadyYouCanFinishTheTripAnd => 'Alle Teilnehmer sind bereit. Du kannst die Reise abschließen und mit der Abrechnung beginnen.';
-
-  @override
-  String get workspaceAllMembersAreReadyWaitingForTheTripOwnerTo => 'Alle Teilnehmer sind bereit. Es wird darauf gewartet, dass der Reiseveranstalter die Abrechnung einleitet.';
-
-  @override
-  String workspaceSettlementInProgressConfirmed(Object arg1, Object arg2) {
-    return 'Abrechnung läuft: $arg1/$arg2 bestätigt.';
-  }
-
-  @override
-  String get workspaceNoActionsPendingThisTripIsSettled => 'Es stehen keine Aktionen aus. Diese Reise ist abgeschlossen.';
-
-  @override
-  String get workspaceNoActionsNeededRightNow => 'Derzeit sind keine Maßnahmen erforderlich.';
-
-  @override
-  String workspaceYouShouldReceive(Object arg1) {
-    return 'Du solltest $arg1 erhalten.';
-  }
-
-  @override
-  String workspaceYouShouldPay(Object arg1) {
-    return 'Du solltest $arg1 bezahlen.';
-  }
-
-  @override
-  String get workspaceYouAreCurrentlySettledInThisTrip => 'Bei dieser Reise ist für dich derzeit alles ausgeglichen.';
 
   @override
   String get workspaceUnknownTime => 'Unbekannte Uhrzeit';
@@ -3480,35 +2468,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get friendsCouldNotLoadCommonTripsRightNow => 'Gemeinsame Reisen konnten gerade nicht geladen werden.';
 
   @override
-  String get friendsFinished => 'Fertig';
-
-  @override
-  String friendsTrip(Object arg1) {
-    return 'Reise Nr. $arg1';
-  }
-
-  @override
   String friendsMembers(Object arg1) {
     return 'Mitglieder: $arg1';
   }
 
   @override
-  String get friendsNoDate => 'Kein Datum';
-
-  @override
-  String get friendsIncomingRequests => 'EINGEHENDE ANFRAGEN';
-
-  @override
-  String get friendsSentInvites => 'VERSANDTE EINLADUNGEN';
-
-  @override
-  String get friendsMyFriends => 'MEINE FREUNDE';
-
-  @override
   String get friendsRequests => 'Anfragen';
-
-  @override
-  String get friendsIncoming => 'Eingehend';
 
   @override
   String get friendsIncomingRequestSubtitle => 'möchte befreundet sein';
@@ -3520,48 +2485,22 @@ class AppLocalizationsDe extends AppLocalizations {
   String get friendsNoPendingActivity => 'Keine Freundschaftsanfragen';
 
   @override
-  String friendsInviteSentTo(Object arg1) {
-    return 'Einladung an $arg1 gesendet.';
-  }
-
-  @override
-  String get friendsNoIncomingRequests => 'Keine eingehenden Anfragen';
-
-  @override
   String get friendsDecline => 'Ablehnen';
 
   @override
   String get friendsAccept => 'Akzeptieren';
 
   @override
-  String get friendsNoSentInvites => 'Keine versendeten Einladungen';
-
-  @override
   String get friendsNoFriendsYet => 'Noch keine Freunde';
-
-  @override
-  String get friendsScrollDownToLoadMoreFriends => 'Scrolle nach unten, um weitere Freunde zu laden.';
 
   @override
   String get friendsUser => 'Benutzer';
 
   @override
-  String get friendsSearchUsers => 'Benutzer suchen';
-
-  @override
-  String get friendsFindByNameOrEmailAndSendInvite => 'Nach Namen oder E-Mail-Adresse suchen und Einladung versenden';
-
-  @override
   String get friendsScanQr => 'QR-Code scannen';
 
   @override
-  String get friendsScanAnotherUserToAddFriend => 'Scanne einen anderen Nutzer, um ihn als Freund hinzuzufügen';
-
-  @override
   String get friendsMyQr => 'Mein QR-Code';
-
-  @override
-  String get friendsShowOrShareYourQrCode => 'Zeige oder teile deinen QR-Code';
 
   @override
   String get friendsScanFriendQrTitle => 'QR-Code eines Freundes scannen';
@@ -3589,9 +2528,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get friendsMyFriendQrTitle => 'My Friend QR';
-
-  @override
-  String get friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode => 'Scanne diesen QR-Code oder teile den Link, um mich auf Splyto hinzuzufügen.';
 
   @override
   String get friendsAddMeOnTripSplitFriends => 'Füge mich auf Splyto hinzu.';
@@ -3627,9 +2563,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get friendsMyProfile => 'Mein Profil';
 
   @override
-  String get friendsUnexpectedErrorLoadingFriends => 'Unerwarteter Fehler beim Laden von Freunden.';
-
-  @override
   String get friendsFriendAdded => 'Freund hinzugefügt.';
 
   @override
@@ -3637,14 +2570,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get friendsFailedToUpdateRequest => 'Die Aktualisierung der Anfrage ist fehlgeschlagen.';
-
-  @override
-  String get friendsCancelInvite => 'Einladung widerrufen';
-
-  @override
-  String friendsCancelInviteTo(Object arg1) {
-    return 'Einladung an $arg1 widerrufen?';
-  }
 
   @override
   String get friendsKeep => 'Behalten';
@@ -3658,91 +2583,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get friendsFailedToCancelInvite => 'Die Einladung konnte nicht storniert werden.';
 
   @override
-  String get analyticsOther => 'Sonstiges';
-
-  @override
-  String get analyticsSelectATripForAnalytics => 'Wähle eine Reise für die Auswertung aus';
-
-  @override
-  String analyticsMembers(Object arg1, Object arg2, Object arg3, Object arg4) {
-    return '$arg1 • Mitglieder: $arg2 • $arg3 • $arg4';
-  }
-
-  @override
   String get analyticsDailySpending => 'Tägliche Ausgaben';
-
-  @override
-  String get analyticsMyDaily => 'Meine täglichen Ausgaben';
-
-  @override
-  String get analyticsGroupDaily => 'Tägliche Gruppenausgaben';
-
-  @override
-  String get analyticsByMember => 'Nach Mitglied';
-
-  @override
-  String get analyticsShowLess => 'Weniger anzeigen';
 
   @override
   String get analyticsByCategory => 'Nach Kategorie';
 
   @override
-  String get analyticsQuickInsights => 'Schnelle Einblicke';
-
-  @override
-  String analyticsBiggestExpense(Object arg1, Object arg2) {
-    return 'Größter Kostenpunkt: $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsTopSpender(Object arg1, Object arg2) {
-    return 'Größter Ausgeber: $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsHighestGroupDay(Object arg1, Object arg2) {
-    return 'Tag mit den meisten Gruppenmitgliedern: $arg1 ($arg2)';
-  }
-
-  @override
-  String get analyticsNoDates => 'Keine Daten';
-
-  @override
-  String get friendsSearchFailedTryAgain => 'Die Suche ist fehlgeschlagen. Bitte versuch es erneut.';
-
-  @override
-  String get friendsFailedToSendInvite => 'Das Senden der Einladung ist fehlgeschlagen.';
-
-  @override
   String get friendsAddFriend => 'Freund hinzufügen';
 
   @override
-  String get friendsSearchByNameOrEmail => 'Suche nach Name oder E-Mail-Adresse';
-
-  @override
-  String get friendsTypeAtLeast2CharactersToSearch => 'Gib mindestens 2 Zeichen ein, um zu suchen.';
-
-  @override
-  String get friendsNoUsersFound => 'Keine Nutzer gefunden';
-
-  @override
   String get friendsInviteAction => 'Einladen';
-
-  @override
-  String get workspacePaidForGroup => 'Bezahlt für die Gruppe';
-
-  @override
-  String workspacePaidForGroupDate(Object arg1) {
-    return 'Bezahlt für die Gruppe • $arg1';
-  }
-
-  @override
-  String get workspaceShareOfExpense => 'Kostenbeteiligung';
-
-  @override
-  String workspaceShareOfExpenseDate(Object arg1) {
-    return 'Kostenteilung • $arg1';
-  }
 
   @override
   String get paymentHolderNameCopied => 'Name des Inhabers kopiert.';
@@ -3838,9 +2688,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get paymentMarkedNotReceived => 'Zahlung als nicht eingegangen markiert.';
 
   @override
-  String get paymentActivityTitle => 'Zahlungsvorgänge';
-
-  @override
   String paymentOpenRequestsCount(Object arg1) {
     return 'Offene Zahlungsanfragen: $arg1';
   }
@@ -3924,9 +2771,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paymentPendingBeforeFinish => 'Kläre offene Zahlungsanfragen und unbestätigte Zahlungen vor der endgültigen Abrechnung.';
-
-  @override
-  String get paymentFinishBlockedByPending => 'Die Freigabe erfolgt, nachdem Zahlungsaufforderungen und unbestätigte Zahlungen geklärt sind.';
 
   @override
   String get notificationPaymentRequestedTitle => 'Zahlungsaufforderung';
@@ -4026,12 +2870,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickStartCreateBody => 'Erstelle eine Reise für dich oder eine Gruppe. Füge Freunde per Link oder QR-Code hinzu und lade sie ein.';
 
   @override
-  String get quickStartInviteTitle => 'Gemeinsam oder alleine reisen';
-
-  @override
-  String get quickStartInviteBody => 'Lade Freunde ein, an deiner Reise teilzunehmen, oder starte ganz allein eine persönliche Reise.';
-
-  @override
   String get quickStartExpenseTitle => 'Ausgaben in vielen Währungen';
 
   @override
@@ -4077,12 +2915,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get quickStartSignUpAction => 'Registrieren';
 
   @override
-  String get quickStartClose => 'Schnellstart schließen';
-
-  @override
-  String get quickStartSubtitle => 'So funktionieren Reisen und Ausgaben';
-
-  @override
   String quickStartStep(int step, int total) {
     return 'Schritt $step von $total';
   }
@@ -4092,14 +2924,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspacePersonalTotal => 'Gesamtbetrag';
-
-  @override
-  String get workspaceBalanceEven => 'Dein Saldo ist ausgeglichen';
-
-  @override
-  String workspaceBalanceOwe(String amount) {
-    return 'Du schuldest $amount';
-  }
 
   @override
   String workspaceBalanceReceive(String amount) {
@@ -4149,9 +2973,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get workspaceExpenseActions => 'Maßnahmen im Zusammenhang mit Ausgaben';
-
-  @override
   String get workspaceLoadErrorTitle => 'Diese Reise konnte nicht geladen werden';
 
   @override
@@ -4168,9 +2989,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expenseDetailsTitle => 'Ausgabenangaben';
-
-  @override
-  String get expenseQuickCategories => 'Schnellkategorien';
 
   @override
   String get expenseReceiptUploading => 'Beleg wird hochgeladen…';
@@ -4199,22 +3017,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get balanceAfterPayments => 'Die Kontostände enthalten bestätigte Zahlungen.';
 
   @override
-  String get balanceExpenseShare => 'Kostenbeteiligung';
-
-  @override
-  String get balanceHistoryScope => 'Hochgeladene Ausgaben und bestätigte Zahlungen. Diese Liste enthält möglicherweise nicht den gesamten Reiseverlauf.';
-
-  @override
-  String balancePaymentTo(String name) {
-    return 'Zahlung an $name';
-  }
-
-  @override
-  String balancePaymentFrom(String name) {
-    return 'Zahlung von $name';
-  }
-
-  @override
   String get settlementEmptyActive => 'Markiere alle als bereit, bevor du mit der endgültigen Abrechnung beginnst.';
 
   @override
@@ -4237,9 +3039,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settlementMemberNotReady => 'Noch nicht bereit';
 
   @override
-  String get settlementSuggested => 'Vorgeschlagene Übertragung';
-
-  @override
   String get activityLoadFailed => 'Die Aktivitäten konnten nicht aktualisiert werden. Alle sichtbaren Einträge sind möglicherweise veraltet.';
 
   @override
@@ -4253,11 +3052,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get friendsLoading => 'Freunde werden geladen';
-
-  @override
-  String friendsCommonTripsCount(int count) {
-    return 'Geteilte Reisen: $count';
-  }
 
   @override
   String get memberActivityScope => 'Basierend auf den hochgeladenen Ausgaben; dies deckt möglicherweise nicht die gesamte Reise ab.';
@@ -4304,9 +3098,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get analyticsTrips => 'Reisen';
-
-  @override
-  String get analyticsAveragePerTrip => 'Durchschnitt pro Reise';
 
   @override
   String get analyticsPaidByMember => 'Bezahlung durch das Mitglied';
@@ -4389,9 +3180,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tripInviteLaterHint => 'Du kannst Personen einladen, nachdem du die Reise erstellt hast.';
 
   @override
-  String get inviteClipboardFailed => 'Auf die Zwischenablage konnte nicht zugegriffen werden. Bitte versuche es erneut.';
-
-  @override
   String get friendInviteToTrip => 'Zur Reise einladen';
 
   @override
@@ -4420,9 +3208,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profilePrivacyPolicy => 'Datenschutzerklärung';
-
-  @override
-  String get privacyLoadFailed => 'Die Datenschutzerklärung konnte nicht geladen werden. Bitte versuche es erneut.';
 
   @override
   String get addReceiptAction => 'Beleg hinzufügen';
@@ -4478,9 +3263,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expenseSplitBetween => 'Aufteilung zwischen';
 
   @override
-  String get expenseEditParticipants => 'Teilnehmer auswählen';
-
-  @override
   String get expenseCustomSplit => 'Individuelle Aufteilung';
 
   @override
@@ -4509,9 +3291,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expenseItemExtra => 'Steuer oder Trinkgeld';
-
-  @override
-  String get expenseItemExtraHint => 'Wird anteilig nach den Positionen jeder Person aufgeteilt.';
 
   @override
   String get expenseItemsPeople => 'Personen';
@@ -4581,9 +3360,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get expenseItemsNotAssigned => 'Noch nicht zugeordnet';
 
   @override
-  String get expenseItemsNextPerson => 'Nächste Person';
-
-  @override
   String expenseItemsAllAssigned(String total) {
     return 'Alle Positionen zugeordnet · $total';
   }
@@ -4593,9 +3369,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get expenseItemShared => 'Geteilt';
-
-  @override
-  String get expenseItemsInvalid => 'Jede Position braucht einen Namen, einen Betrag und mindestens eine Person.';
 
   @override
   String expenseItemsTotal(String total) {
@@ -4671,24 +3444,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settleStillToPay => 'Noch zu bezahlen';
-
-  @override
-  String get settleEstimateCaption => 'Die Schätzung basiert auf den aktuellen Ausgaben. Die Beträge können sich bis zum Ende der Reise ändern.';
-
-  @override
-  String get settleOutstandingCaption => 'Warten auf Zahlung oder Bestätigung.';
-
-  @override
-  String get settleWaitingForYou => 'Wir warten darauf, dass du dich als bereit markierst.';
-
-  @override
-  String get settleWhoPaysWhom => 'Wer bezahlt wen?';
-
-  @override
-  String get settlePreviewCaption => 'Vorschau · wird nach Beendigung der Reise finalisiert';
-
-  @override
-  String get settleOpenPaymentCaption => 'Öffne eine Zahlung, um Details und verfügbare Aktionen anzuzeigen.';
 
   @override
   String get settleStepReady => 'Bereit';
@@ -4958,9 +3713,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get travelMapSaved => 'Besuch gespeichert';
-
-  @override
-  String get travelMapVisited => 'Besucht';
 
   @override
   String get travelMapLimit => 'Deine Karte hat 1.000 Besuche erreicht. Lösche einen alten Besuch, bevor du einen neuen hinzufügst.';
@@ -5253,9 +4005,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get activityEventUnknown => 'hat eine Änderung vorgenommen';
 
   @override
-  String get privacyEnglishFallback => 'Die Datenschutzerklärung ist derzeit auf Englisch verfügbar.';
-
-  @override
   String get activityRoleAdmin => 'Admin';
 
   @override
@@ -5263,12 +4012,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get accountDeleteIntro => 'Bestätige die Löschung per E-Mail. Danach kann sie nicht rückgängig gemacht werden.';
-
-  @override
-  String get accountDeleteConsequences => 'Die Löschung ist endgültig. Dein Profil wird anonymisiert und der Kontozugriff entfernt. Gemeinsame Reise- und Ausgabeneinträge bleiben für andere Mitglieder erhalten.';
-
-  @override
-  String get accountDeleteReasonsTitle => 'Was hätten wir besser machen können?';
 
   @override
   String get accountDeleteReasonsHint => 'Grund (optional)';
@@ -5292,9 +4035,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accountDeleteReasonOther => 'Ich möchte mein Konto aus einem anderen Grund löschen';
 
   @override
-  String get accountDeleteEmailStep => 'Der nächste Schritt ist die Bestätigung per E-Mail.';
-
-  @override
   String get accountDeletePasswordHint => 'Gib dein aktuelles Splyto-Passwort ein, um die Bestätigungs-E-Mail anzufordern. Dein Konto ist weiterhin aktiv.';
 
   @override
@@ -5310,9 +4050,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get accountDeleteSending => 'Versenden einer Bestätigungs-E-Mail';
-
-  @override
-  String get friendsShowMore => 'Mehr anzeigen';
 
   @override
   String get tripReportTitle => 'Reisebericht';
@@ -5698,12 +4435,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Beleg mit KI lesen?';
 
   @override
-  String get receiptAiNoticeBody => 'Das Belegfoto wird an OpenAI gesendet, um die Positionen zu lesen. Gesendet wird nur das Foto, nicht dein Name, deine E-Mail oder deine Reise. Du prüfst alles vor dem Speichern. Mehr in der Datenschutzerklärung.';
-
-  @override
-  String get receiptAiNoticeContinue => 'Weiter';
-
-  @override
   String get expenseItemsAddFirst => 'Füge zuerst Positionen hinzu und wähle dann, wer was hatte.';
 
   @override
@@ -5758,9 +4489,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get receiptRetakePhoto => 'Erneut aufnehmen';
 
   @override
-  String get receiptUsePhoto => 'Foto verwenden';
-
-  @override
   String get expenseSplitPersonal => 'Persönlich';
 
   @override
@@ -5787,11 +4515,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String workspacePersonalSpentLine(String personal, String total) {
     return 'Persönlich $personal · Insgesamt ausgegeben $total';
-  }
-
-  @override
-  String analyticsPersonalLine(String amount) {
-    return 'Persönliche Ausgaben $amount';
   }
 
   @override

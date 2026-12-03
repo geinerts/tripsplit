@@ -70,45 +70,10 @@
       "count": {}
     }
   },
-  "@breakdownConfirmedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownPendingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSentCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSuggestedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@createdByLine": {
     "placeholders": {
       "creator": {},
       "date": {}
-    }
-  },
-  "@currentEmailLabel": {
-    "placeholders": {
-      "email": {}
-    }
-  },
-  "@directlyExplainedByExpenses": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@exactAmountWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@exactSplitMustMatchTotal": {
@@ -116,65 +81,14 @@
       "amount": {}
     }
   },
-  "@expenseIdDate": {
-    "placeholders": {
-      "date": {},
-      "id": {}
-    }
-  },
-  "@expenseImpactLine": {
-    "placeholders": {
-      "date": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
-  "@expenseWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
   "@expensesCount": {
     "placeholders": {
       "count": {}
     }
   },
-  "@forParticipants": {
-    "placeholders": {
-      "participants": {}
-    }
-  },
-  "@fromDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@fromToLine": {
-    "placeholders": {
-      "from": {},
-      "to": {}
-    }
-  },
-  "@helloUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@memberToPaySummary": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {},
-      "waiting": {}
-    }
-  },
   "@moreCount": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@noExpensesByUserYet": {
-    "placeholders": {
-      "name": {}
     }
   },
   "@noteMustBeMaxChars": {
@@ -192,20 +106,9 @@
       "count": {}
     }
   },
-  "@paidOwesLine": {
-    "placeholders": {
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@payerName": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@percentWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@pickedCycleCompleted": {
@@ -238,11 +141,6 @@
       "count": {}
     }
   },
-  "@queuedCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@randomCycleDrawLeft": {
     "placeholders": {
       "cycleNo": {},
@@ -250,85 +148,14 @@
       "remaining": {}
     }
   },
-  "@selectedFileLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementConfirmedProgress": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {}
-    }
-  },
-  "@settlementCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@settlementImpactWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@sharesWithValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitLabelValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitModeEqual": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeExact": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModePercent": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeShares": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@statusWithValue": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "@suggestedTransferRows": {
     "placeholders": {
       "count": {}
     }
   },
-  "@toDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@tripCreated": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@tripStatusWithValue": {
-    "placeholders": {
-      "status": {}
     }
   },
   "@tripWithId": {
@@ -341,49 +168,16 @@
       "count": {}
     }
   },
-  "@userIdLabel": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@userPaidOwesNetLine": {
-    "placeholders": {
-      "net": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@userWithId": {
     "placeholders": {
       "id": {}
     }
   },
-  "@whoOwesWhatWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@youShouldPay": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@youShouldReceive": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "accountSectionTitle": "Účet",
   "activeStatus": "Aktivní",
-  "activeTripPlural": "aktivní výlety",
-  "activeTripSingle": "aktivní výlet",
   "activeTrips": "Aktivní výlety",
-  "activitiesComingSoon": "Sekce „Aktivity“ bude brzy k dispozici.",
   "addAction": "Přidat",
   "addExpenseTitle": "Přidat výdaj",
   "addExpensesAction": "Přidat výdaje",
-  "addMembersAction": "Přidat členy",
-  "addTripMembersTitle": "Pozvat účastníky cesty",
   "addedMembersCount": "{count, plural, one{{count} odeslaná pozvánka} few{{count} odeslané pozvánky} other{{count} odeslaných pozvánek}}.",
   "tripInvitationDeclined": "Pozvánka na výlet byla odmítnuta.",
   "tripInviteAction": "Pozvat",
@@ -392,42 +186,27 @@
   "tripInvitationRevoke": "Zrušit pozvánku",
   "tripInvitationRevokeFailed": "Pozvánku se nepodařilo zrušit. Zkus to znovu.",
   "tripInvitationBody": "Máš pozvánku na výlet. Otevři ji a odpověz.",
-  "allCaughtUp": "Vše je aktuální",
   "allFilter": "Vše",
-  "allMembersLabel": "Všichni členové",
-  "allPaymentsConfirmed": "Všechny platby jsou potvrzeny.",
   "allTrips": "Všechny výlety",
-  "amountHint": "12.50",
   "amountLabel": "Částka",
   "amountMustBeGreaterThanZero": "Částka musí být větší než 0.",
   "appearance": "Vzhled",
   "archivedStatus": "Archivováno",
   "authSubtitleLogin": "Rozděl si cestovní výdaje s přáteli",
   "authSubtitleRegister": "Vytvoř si účet a začni sdílet náklady na cesty",
-  "breakdownConfirmedCount": "potvrzeno: {count}",
-  "breakdownPendingCount": "čeká na schválení: {count}",
-  "breakdownSentCount": "odesláno: {count}",
-  "breakdownSuggestedCount": "navrhováno: {count}",
   "cancelAction": "Zrušit",
-  "changeEmailWithPasswordHelper": "Zadej své heslo pro změnu e-mailové adresy.",
   "chooseReceiptFile": "Vybrat soubor s potvrzením",
   "completeAccountSetupDescription": "Zadej svou e-mailovou adresu a heslo a dokonči tak nastavení účtu.",
   "completeAccountSetupTitle": "Dokončit nastavení účtu",
   "confirmReceivedAction": "Potvrdit přijetí",
   "confirmedAllSettlementsArchived": "Všechny platby potvrzeny. Výlet archivován.",
   "confirmedAsReceived": "Potvrzeno jako přijato.",
-  "confirmedLabel": "Potvrzeno",
   "couldNotOpenReceiptLink": "Nelze otevřít odkaz na potvrzení.",
   "createAction": "Vytvořit",
-  "createFirstTripHint": "Vytvoř si svůj první výlet a začni.",
   "createNewTripTitle": "Vytvořit nový výlet",
   "createTripAction": "Vytvořit výlet",
-  "createTripFirst": "Nejdřív vytvoř výlet.",
   "createdByLine": "{date} -  Vytvořil {creator}",
-  "creatorMustFinishTripFirst": "Organizátor cesty musí cestu dokončit, aby mohl zahájit potvrzení vyúčtování.",
-  "currentEmailLabel": "Aktuální e-mail: {email}",
   "currentReceiptAttached": "Aktuální potvrzení je přiloženo.",
-  "dateFormatHint": "YYYY-MM-DD",
   "dateLabel": "Datum",
   "dateMustMatchFormat": "Datum musí být ve formátu YYYY-MM-DD.",
   "dateUnknown": "Datum neznámé",
@@ -436,7 +215,6 @@
   "deleteExpenseTitle": "Smazat výdaj",
   "editExpenseConfirmTitle": "Uložit změny výdajů?",
   "editExpenseConfirmText": "Tím se aktualizují zůstatky u všech účastníků cesty.",
-  "directlyExplainedByExpenses": "Přímo vysvětleno na příkladu výdajů: {amount}",
   "doneStatus": "Hotovo",
   "editAction": "Upravit",
   "editExpenseTitle": "Upravit výdaj",
@@ -447,16 +225,10 @@
   "enterValidExactAmounts": "Zadej platné a přesné částky pro všechny účastníky.",
   "enterValidPercentages": "Zadej platné procentní podíly pro všechny účastníky.",
   "equalSplitLabel": "Rovnoměrné rozdělení",
-  "exactAmountWithValue": "Přesně: {value}",
   "exactAmountsLabel": "Přesné částky",
   "exactSplitMustMatchTotal": "Přesný rozpis musí v součtu činit {amount}.",
   "expenseAdded": "Výdaj přidaný.",
-  "expenseBreakdownSubtitle": "Jak se jednotlivé výdaje dotýkají tohoto člena.",
-  "expenseBreakdownTitle": "Rozpis výdajů",
   "expenseDeleted": "Výdaj smazán.",
-  "expenseIdDate": "Výdaj č. {id}  -  {date}",
-  "expenseImpactLine": "{date}  -  Zaplaceno {paid}  -  Dluží {owes}",
-  "expenseReactionsTitle": "Reakce",
   "expenseCommentsTitle": "Komentáře",
   "expenseNoComments": "Zatím žádné komentáře.",
   "expenseAddCommentHint": "Přidat komentář...",
@@ -465,12 +237,9 @@
   "expenseMentionMembersLabel": "Členové výletu, které lze zmínit",
   "expenseDeleteCommentTitle": "Smazat komentář?",
   "expenseUpdated": "Výdaje aktualizovány.",
-  "expenseWithId": "Výdaj č. {id}",
   "expensesCount": "{count, plural, one{{count} výdaj} few{{count} výdaje} other{{count} výdajů}}",
   "expensesLabel": "Výdaje",
   "failedToCreateTrip": "Vytvoření cesty se nezdařilo.",
-  "failedToLoadUsersDirectory": "Nepodařilo se načíst adresář uživatelů.",
-  "filterSettlementByMemberSubtitle": "Filtrování vyúčtování podle účastníků",
   "finishSoloTripConfirmationText": "Chceš tuto cestu dokončit a přesunout do archivu? Tvoje výdaje zůstanou k nahlédnutí.",
   "soloTripArchived": "Cesta byla dokončena a archivována.",
   "finishTripSyncPending": "Před dokončením této cesty synchronizuj své čekající změny.",
@@ -478,34 +247,23 @@
   "finishTripConfirmationText": "Dokončit tuto cestu a zahájit vyúčtování?",
   "finishTripStartSettlementsAction": "Dokončit a zahájit vyúčtování",
   "finishTripTitle": "Dokončit výlet",
-  "forParticipants": "Pro: {participants}",
   "forgotPassword": "Zapomenuté heslo?",
   "profileSetPassword": "Nastavit heslo",
   "profileManagePassword": "Nastavit nebo změnit heslo",
   "profilePasswordByEmail": "Nastavení hesla e-mailem",
   "passwordEmailBackToProfile": "Zpět na profil",
-  "forgotPasswordSubtitle": "Zadej svůj e-mail a my ti pošleme odkaz pro obnovení hesla.",
   "forgotPasswordSuccessMessage": "Pokud existuje účet s touto e-mailovou adresou, poslali jsme ti odkaz pro obnovení hesla.",
   "passwordResetSentTitle": "Zkontroluj doručenou poštu",
   "passwordResetSentHint": "Odkaz platí 1 hodinu. Pokud e-mail nevidíš, zkontroluj složku spam.",
   "forgotPasswordTitle": "Obnovit heslo",
-  "friendsProgressSubtitle": "Každý člen a jeho stav potvrzení.",
-  "friendsProgressTitle": "Pokrok přátel",
-  "friendsSectionComingSoon": "Sekce „Přátelé“ bude brzy k dispozici.",
-  "fromDirection": "Od {name}",
-  "fromToLine": "{from} až {to}",
   "generateTurnAction": "Vylosovat další osobu",
   "hasAccountQuestion": "Už máš účet?",
-  "helloUser": "Ahoj, {name}!",
   "iSentAction": "Poslal jsem",
   "invalidEmailFormat": "Neplatný formát e-mailu.",
   "languageAction": "Jazyk",
   "languageEnglish": "Angličtina",
-  "languageLatvian": "Lotyšština",
-  "languageSpanish": "Španělština",
   "languageSystem": "Systém",
   "languageSystemSubtitle": "Použít jazyk zařízení",
-  "leaveEmptyKeepPasswordHelper": "Nech pole prázdné, chceš-li zachovat stávající heslo.",
   "logInButton": "Přihlásit se",
   "logOutButton": "Odhlásit se",
   "logoutFromDeviceQuestion": "Odhlásit se z tohoto zařízení?",
@@ -523,56 +281,26 @@
   "settlementMarkedNotReceived": "Označeno jako nepřijaté.",
   "confirmSettlementReceivedConfirmTitle": "Potvrdit přijetí?",
   "confirmSettlementReceivedConfirmText": "Potvrď až poté, co se peníze objeví na tvém účtu. Tímto krokem může být vypořádání dokončeno.",
-  "memberSummariesSubtitle": "Aktuální stav zůstatku pro obě strany.",
-  "memberSummariesTitle": "Přehledy členů",
-  "memberToPaySummary": "Zaplatit {total}  -  potvrzeno {confirmed}  -  čeká se {waiting}",
-  "membersImpactSubtitle": "Odhadovaný dopad na platbu na jednoho člena.",
-  "membersImpactTitle": "Vliv členů",
-  "membersIncludedInExpense": "Zahrnutí členů",
   "membersLabel": "Členové",
   "moreCount": "+dalších {count}",
-  "myFilter": "Moje",
-  "myImpactTitle": "Můj dopad",
-  "firstNameHint": "Tvoje křestní jméno",
-  "firstNameLabel": "Jméno",
-  "firstNameLengthValidation": "Křestní jméno musí mít 2–64 znaků.",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Celé jméno",
   "fullNameValidation": "Zadej jméno a příjmení (minimálně 2 znaky v každém poli).",
-  "lastNameHint": "Tvoje příjmení",
-  "lastNameLabel": "Jméno",
-  "lastNameLengthValidation": "Příjmení musí mít 2–64 znaků.",
-  "nameHint": "Tvoje jméno",
-  "nameLabel": "Název",
-  "nameLengthValidation": "Jméno musí mít alespoň 2 znaky.",
   "navActivities": "Statistiky",
-  "navAddTrip": "Přidat výlet",
   "navBalances": "Zůstatky",
   "navExpenses": "Výdaje",
   "navFriends": "Přátelé",
   "navHome": "Domů",
   "navProfile": "Profil",
-  "navRandom": "Náhodné",
-  "netLabel": "Čistý zůstatek",
   "newPasswordLabel": "Nové heslo",
-  "nicknameHint": "Jak tě uvidí tví přátelé",
-  "nicknameLabel": "Přezdívka",
-  "nicknameLengthValidation": "Přezdívka musí mít alespoň 2 znaky.",
   "noAccountQuestion": "Ještě nemáš účet?",
   "noBalancesYet": "Zatím žádné zůstatky.",
   "noChangesToSave": "Žádné změny k uložení.",
-  "noDirectExpenseLink": "Nebyl nalezen žádný přímý odkaz na jednotlivé výdaje. Tato úhrada se vypočítává z celkové částky za výlet.",
-  "noExpenseImpactForMember": "Pro tohoto člena to nemá žádný finanční dopad.",
-  "noExpensesByUserYet": "{name} zatím nemá žádné výdaje.",
   "noExpensesYet": "Zatím žádné výdaje.",
-  "noExtraUsersToAdd": "Není třeba přidávat žádné další uživatele.",
   "noInternetDeleteQueued": "Žádné připojení k internetu. Smazat položky ve frontě.",
   "noInternetExpenseQueued": "Žádné připojení k internetu. Výdaj zařazen do fronty.",
   "noInternetUpdateQueued": "Žádné připojení k internetu. Aktualizace zařazena do fronty.",
-  "noMatchingRows": "Žádné shodné řádky.",
-  "noMembersFound": "Nebyli nalezeni žádní členové.",
   "noNewMembersAdded": "Tito lidé již jsou členy nebo mají nevyřízené pozvánky.",
-  "noNotePlaceholder": "Žádná poznámka",
   "notificationsToday": "Dnes",
   "notificationsEmptyBody": "Zde se budou zobrazovat aktualizace týkající se výletů, výdajů a přátel.",
   "notificationsCached": "Offline — zobrazení uložených oznámení.",
@@ -596,21 +324,10 @@
   },
   "notificationsUnread": "Nepřečteno",
   "noNotificationsYet": "Zatím žádná oznámení.",
-  "noParticipantData": "Žádné údaje o účastnících.",
-  "noParticipantsSelected": "Nebyli vybráni žádní účastníci.",
-  "noPaymentRowsInTrip": "V této cestě nejsou žádné platební řádky.",
-  "noPaymentsNeeded": "Žádné platby nejsou nutné.",
   "noPicksYet": "Zatím žádné výběry.",
-  "noSettlementActivityForMember": "U tohoto člena nedochází k žádným platebním transakcím.",
-  "noSettlementRowsYet": "Zatím žádné řádky vyúčtování.",
   "noSettlements": "Žádná vyrovnání",
-  "noTransferNeededForFilter": "Pro vybraný filtr není nutný žádný převod.",
-  "noTransferRowsToShow": "Nezobrazují se žádné řádky s převody.",
   "noTripDataLoaded": "Nebyly načteny žádné údaje o cestě.",
-  "noTripsYet": "Zatím žádné výlety.",
-  "noUsersFoundYet": "Zatím nebyli nalezeni žádní uživatelé.",
   "notSetValue": "Není nastaveno",
-  "notYetConfirmedTitle": "Zatím nepotvrzeno",
   "noteHint": "Večeře, taxi, vstupenky...",
   "noteLabel": "Poznámka",
   "noteMustBeMaxChars": "Poznámka smí mít maximálně {max} znaků.",
@@ -633,9 +350,6 @@
   "notificationFriendInviteAcceptedTitle": "Pozvánka přijata",
   "notificationFriendInviteAcceptedBody": "{name} přijal/a tvoji pozvánku k přátelství.",
   "notificationFriendInviteAcceptedBodyGeneric": "Tvoje pozvánka pro přítele byla přijata.",
-  "notificationFriendInviteRejectedTitle": "Pozvánka odmítnuta",
-  "notificationFriendInviteRejectedBody": "{name} odmítl/a tvoji pozvánku k přátelství.",
-  "notificationFriendInviteRejectedBodyGeneric": "Tvoje pozvánka pro přítele byla odmítnuta.",
   "notificationTripAddedTitle": "Přidáno k výletu",
   "notificationTripAddedBody": "{name} tě přidal do výletu „{trip}“.",
   "notificationTripAddedBodyNoActor": "Přidali tě do výletu „{trip}“.",
@@ -685,34 +399,21 @@
   "offlineQueuePendingChanges": "Offline fronta: {count, plural, one{{count} čekající změna} few{{count} čekající změny} other{{count} čekajících změn}}",
   "syncAllSynced": "Vše synchronizováno",
   "syncChangesWaiting": "{count} čeká na synchronizaci",
-  "syncFailedTapToRetry": "Synchronizace se nezdařila, klepnutím zkusit znovu",
   "offlineQueueStatus": "Offline fronta",
   "offlineStatus": "Offline",
   "onlineStatus": "Online",
   "onlyCreatorCanFinishTrip": "Výlet může ukončit pouze jeho organizátor.",
   "openLabel": "Otevřít",
   "openReceiptAction": "Otevřít účtenku",
-  "openSettlements": "Otevřít vyrovnání",
-  "overviewTitle": "Přehled",
-  "owesLabel": "Dluží",
   "paidByLabel": "Platí",
   "paidLabel": "Placené",
-  "paidOwesLine": "Zaplaceno {paid} -  Dluží {owes}",
-  "participantsEmptyMeansAll": "Účastníci (prázdné = všichni členové)",
-  "participantsTitle": "Účastníci",
   "passwordLabel": "Heslo",
-  "passwordComplexityHelper": "Použij alespoň 1 velké písmeno, 1 číslici a 1 symbol.",
   "passwordComplexityValidation": "Heslo musí obsahovat 1 velké písmeno, 1 číslici a 1 symbol.",
   "passwordMinLength": "Heslo musí mít alespoň 8 znaků.",
   "passwordMinLengthShort": "Heslo musí mít alespoň 6 znaků.",
-  "passwordResetComingSoon": "Obnovení hesla bude brzy k dispozici.",
   "passwordsDoNotMatch": "Hesla se neshodují.",
   "payerName": "{name} (plátce)",
-  "pendingLabel": "Čeká",
-  "pendingPaymentsSubtitle": "Platby stále čekají na úplné potvrzení.",
   "percentLabel": "Procenta",
-  "percentSplitMustBe100": "Součet procentuálních podílů musí činit přesně 100 %.",
-  "percentWithValue": "{value}",
   "percentagesLabel": "Procenta",
   "pickAtLeastOneParticipant": "Vyber alespoň jednoho účastníka.",
   "pickMembersGenerateTurn": "Vyber účastníky a vylosuj další osobu.",
@@ -721,7 +422,6 @@
   "profileRefreshCachedData": "Nepodařilo se aktualizovat profil. Zobrazují se data z mezipaměti.",
   "profileTitle": "Profil",
   "profileUpdated": "Profil aktualizován.",
-  "uploadAvatarAction": "Nahrát avatar",
   "takePhotoAction": "Vyfotit",
   "chooseFromLibraryAction": "Vybrat z knihovny",
   "removeAvatarAction": "Odstranit avatar",
@@ -738,101 +438,44 @@
   "queueUpdateExpenseWithId": "Ve frontě: aktualizace výdaje č. {id}",
   "queuedChange": "Změny ve frontě",
   "queuedChangesTitle": "Změny ve frontě ({count})",
-  "queuedCountLabel": "Ve frontě ({count})",
   "randomCycleDrawLeft": "Cyklus {cycleNo}, čerpání {drawNo} – zbývá {remaining}",
   "receiptFallbackName": "účtenka",
   "receiptLinkInvalid": "Odkaz na potvrzení je neplatný.",
-  "receiptOptionalLabel": "Účtenka (nepovinné)",
   "recentPicksTitle": "Poslední losování",
-  "reloadProfile": "Obnovit profil",
-  "rememberMe": "Zapamatovat si mě",
-  "removeCurrentReceipt": "Odstranit aktuální potvrzení",
   "repeatNewPasswordLabel": "Nové heslo znovu",
   "repeatPasswordLabel": "Heslo znovu",
   "requestFailedTryAgain": "Žádost se nezdařila. Zkus to znovu.",
   "retryAction": "Zkusit znovu",
-  "rowsLabel": "Řádky",
   "backToLoginAction": "Zpět k přihlášení",
   "saveAction": "Uložit",
   "saveCredentialsButton": "Uložení přihlašovacích údajů",
-  "saveProfileButton": "Uložit profil",
   "sendResetLinkButton": "Odeslat odkaz pro resetování",
-  "searchUsersHint": "Hledat lidi podle jména nebo e-mailu",
   "selectedPeopleLabel": "Vybrané osoby",
-  "noSearchMatches": "Nebyli nalezeni žádní odpovídající uživatelé.",
   "savingButton": "Ukládání...",
   "selectAtLeastTwoMembers": "Vyber alespoň dva členy.",
-  "selectMembersHint": "Vybrat členy",
-  "selectedFileLabel": "Vybráno: {name}",
   "selectedLabel": "Vybrané",
-  "selectedUserFallback": "Vybraný uživatel",
   "settings": "Nastavení",
-  "settleUpAction": "Vyrovnat dluhy",
   "settledLabel": "Vyrovnáno",
   "settledStatus": "Vyrovnáno",
-  "settlementActivitySubtitle": "Převody spojené s tímto členem.",
-  "settlementActivityTitle": "Účtování",
-  "settlementCompletedTitle": "Vypořádání dokončeno",
-  "settlementConfirmedProgress": "{confirmed} / {total} potvrzeno",
-  "settlementCountLabel": "Vyrovnání: {count}",
-  "settlementImpactTitle": "Dopad na vypořádání",
-  "settlementImpactWithFilter": "Dopad na vypořádání: {name}",
-  "settlementInProgress": "Probíhá vypořádání",
-  "settlementInProgressTitle": "Probíhá vypořádání",
-  "settlementLabel": "Vyrovnání",
-  "settlementOverviewArchivedSubtitle": "Cesta archivována. Všechny vyúčtování dokončeny.",
-  "settlementOverviewInProgressSubtitle": "Sleduj potvrzení o vypořádání.",
-  "settlementOverviewPreviewSubtitle": "Náhled převodů po skončení cesty.",
-  "settlementPreview": "Náhled vyúčtování",
-  "settlementPreviewTitle": "Náhled vyúčtování",
-  "settlementProgressTripArchived": "Cesta archivována",
-  "settlementWithId": "Vyúčtování č. {id}",
   "settlements": "Vyrovnání",
-  "settlementsAlreadyCompletedSubtitle": "Vyúčtování již byla dokončena.",
-  "settlementsDone": "Provedené vyúčtování",
   "settlingStatus": "Vypořádání",
   "shareUnit": "podíl",
   "sharesLabel": "Podíly",
-  "sharesMustBePositiveIntegers": "Počet podílů musí být kladné celé číslo.",
-  "sharesWithValue": "Podíly: {value}",
-  "showActiveTrips": "Zobrazit aktivní výlety",
   "signUpButton": "Zaregistrovat se",
-  "splitBreakdownSubtitle": "Jak se rozdělují výdaje",
   "splitBreakdownTitle": "Rozpis rozdělení",
   "splitHintEqual": "Rozděl částku rovným dílem mezi vybrané účastníky.",
-  "splitHintExact": "Zadej přesnou částku pro každého účastníka. Součet se musí shodovat s celkovou částkou.",
-  "splitHintPercent": "Zadej procentuální podíl pro každého účastníka. Součet musí činit 100 %.",
-  "splitHintShares": "Zadej počet sdílených jednotek (1, 2, 3...). Náklady se rozdělí proporcionálně.",
   "splitLabel": "Rozdělit",
-  "splitLabelValue": "Split: {value}",
-  "splitModeEqual": "Rovnoměrné rozdělení ({target})",
-  "splitModeExact": "Přesné částky ({target})",
   "splitModeLabel": "Režim rozdělení",
-  "splitModePercent": "Procenta ({target})",
-  "splitModeShares": "Podíly ({target})",
   "statusConfirmed": "Potvrzeno",
   "statusPending": "Čeká",
   "statusSent": "Odesláno",
-  "statusSuggested": "Navrženo",
-  "statusWithValue": "Stav: {status}",
-  "suggestedTransferDirections": "Navržené směry plateb",
-  "suggestedTransferFromExpense": "Navrhovaný převod z výdajů",
   "suggestedTransferRows": "{count, plural, one{{count} navržený převod} few{{count} navržené převody} other{{count} navržených převodů}}",
-  "suggestedTransfersSubtitle": "Očekávané řádky plátce -> příjemce.",
-  "suggestedTransfersTitle": "Doporučené převody",
-  "summarySettledUp": "Vyrovnáno",
-  "summaryYouAreOwed": "Ostatní ti dluží",
-  "summaryYouOwe": "Dlužíš",
-  "syncAction": "Synchronizace",
   "syncNowAction": "Synchronizovat nyní",
   "syncingStatus": "Synchronizace",
-  "tapToViewDetails": "Klepnutím zobrazíš podrobnosti",
   "themeModeDark": "Tmavý",
-  "themeModeDarkSubtitle": "Jemná tmavá barva (ne čistě černá)",
   "themeModeLight": "Světlý",
   "themeModeSystem": "Systém",
   "themeModeSystemSubtitle": "Používat vzhled zařízení",
-  "toDirection": "Příjemce: {name}",
   "totalLabel": "Celkem",
   "travelerFallbackName": "Cestující",
   "tripAlreadyClosed": "Cesta již byla ukončena.",
@@ -848,9 +491,7 @@
   "tripNameHint": "Lyžařský výlet do Rakouska",
   "tripNameLabel": "Název výletu",
   "tripNameLengthValidation": "Název cesty musí mít alespoň 2 znaky.",
-  "tripSnapshotTitle": "Snímek cesty",
   "tripTitleShort": "Výlet",
-  "tripStatusWithValue": "Stav cesty: {status}",
   "tripWithId": "Cesta č. {id}",
   "unexpectedErrorLoadingProfile": "Došlo k neočekávané chybě při načítání profilu",
   "unexpectedErrorLoadingTripData": "Došlo k neočekávané chybě při načítání údajů o cestě",
@@ -858,26 +499,11 @@
   "unexpectedErrorSavingChanges": "Neočekávaná chyba při ukládání změn",
   "unexpectedErrorSavingCredentials": "Neočekávaná chyba při ukládání přihlašovacích údajů",
   "unexpectedErrorUpdatingProfile": "Neočekávaná chyba při aktualizaci profilu",
-  "unknownError": "Neznámá chyba",
   "unknownLabel": "Neznámé",
-  "unreadLabel": "Nepřečteno",
   "unreadUpdates": "{count, plural, one{{count} nepřečtená aktualizace} few{{count} nepřečtené aktualizace} other{{count} nepřečtených aktualizací}}",
   "missingTripRouteArgument": "Chybí argument trasy cesty.",
-  "userIdLabel": "ID uživatele: {id}",
-  "userPaidOwesNetLine": "Zaplaceno {paid}  -  Dluží {owes}  -  Čistá částka {net}",
   "userWithId": "Uživatel {id}",
-  "valueLabel": "Hodnota",
-  "viewAllTrips": "Zobrazit všechny výlety",
-  "viewByPersonTitle": "Zobrazení podle osoby",
-  "whoOwesWhatSubtitle": "Kdo zaplatil a kdo dluží.",
-  "whoOwesWhatTitle": "Kdo komu co dluží",
-  "whoOwesWhatWithFilter": "Kdo komu dluží: {name}",
-  "whyPaymentExistsSubtitle": "Řádky výdajů, které se na tento převod vztahují.",
-  "whyPaymentExistsTitle": "Proč tato platba existuje",
   "youLabel": "Ty",
-  "youSettledForExpense": "Svůj podíl na tomto výdaji už máš vyrovnaný.",
-  "youShouldPay": "Měl bys zaplatit. {amount}",
-  "youShouldReceive": "Máš dostat {amount}",
   "yourShare": "Tvůj podíl",
   "yourTrips": "Tvoje výlety",
   "homeYourActiveTrips": "Tvoje aktivní výlety",
@@ -909,8 +535,6 @@
   "quickSplitYourPart": "tvůj podíl {amount}",
   "quickSplitAddToTrip": "Přidat do cesty",
   "quickSplitAddToTripHint": "Stane se výdajem cesty",
-  "quickSplitAddToTripOnlyPayer": "Do cesty to může přidat jen ten, kdo platil.",
-  "quickSplitNoActiveTrip": "Nemáš žádnou aktivní cestu.",
   "quickSplitStillListed": "Přidáno do cesty, ale stále je v rychlých rozděleních.",
   "quickSplitDeleteTitle": "Smazat rychlé rozdělení?",
   "quickSplitDeleteMessage": "Zmizí všem, kdo v něm jsou.",
@@ -920,27 +544,12 @@
   "quickSplitsOffline": "Rychlá rozdělení potřebují internet.",
   "quickSplitsShowMore": "Zobrazit další",
   "receiptButtonTooltip": "Naskenovat nebo vybrat účtenku",
-  "scanReceiptAction": "Naskenovat účtenku",
   "homeYourArchivedTrips": "Tvoje archivované výlety",
-  "authIntroSplitSmarter": "Rozděluj chytřeji.",
-  "authIntroTravelFree": "Cestuj svobodně.",
-  "authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo": "Sleduj sdílené náklady v různých měnách a vyrovnej účty okamžitě – žádné trapné dlužní úpisy.",
-  "authIntroPlanTogether": "Plánuj společně.",
-  "authIntroPayClearly": "Plať přehledně.",
-  "authIntroCreateTripsSecondsAddFriendsKeepEveryExpense": "Vytvářej výlety během několika sekund, přidávej přátele a měj všechny výdaje přehledné pro všechny.",
-  "authIntroSettleFast": "Vyrovnej účty rychle.",
-  "authIntroStayFriends": "Zůstaňme přáteli.",
-  "authIntroFromSharedDinnersFullTripsSplytoKeepsBalances": "Od společných večeří až po celé výlety – Splyto zajišťuje spravedlivé vyúčtování bez stresu.",
   "authIntroAppleSignFailedPleaseTryAgain": "Přihlášení přes Apple se nezdařilo. Zkus to prosím znovu.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Přihlášení přes Google se nezdařilo. Zkus to prosím znovu.",
   "authIntroCreateAccount": "Vytvoř si účet.",
-  "authIntroChooseSign": "Vyber si, jak se chceš zaregistrovat.",
   "authIntroContinueGoogle": "Pokračovat s Google",
   "authIntroContinueApple": "Pokračovat s Apple",
-  "authIntroBack": "Zpět",
-  "authIntroSplitSettled": "Rozdělení vypořádáno",
-  "authIntroParis3Friends": "Paříž · 3 přátelé",
-  "authIntroGetStarted": "Začínáme",
   "authIntroAlreadyHaveAccount": "Už máš účet? ",
   "authIntroSignIn": "Přihlásit se",
   "authIntroSignUpWithEmail": "Zaregistrovat se e-mailem",
@@ -967,30 +576,18 @@
   "profileEmailSendVerification": "Odeslat odkaz",
   "profileEmailVerificationSent": "Ověřovací e-mail byl odeslán. Zkontroluj doručenou poštu.",
   "profileAccountSectionTitle": "ÚČET",
-  "profileAccountSettings": "Nastavení účtu",
   "profileChangePhoto": "Změnit profilovou fotku",
   "profileAppearance": "Vzhled",
-  "profileThemeDisplayMode": "Téma a režim zobrazení",
   "profileLanguage": "Jazyk",
-  "profileDisplayLanguage": "Jazyk zobrazení",
-  "profileNotificationsSectionHeading": "OZNÁMENÍ",
   "profileAppBanners": "Bannery v aplikaci",
   "profileShowNewNotificationBannersInsideApp": "Zobrazovat nové oznamovací pruhy uvnitř aplikace",
   "profilePushNotificationsTitle": "Push notifikace",
   "profilePhoneNotificationsExpensesFriendsTripsSettlements": "Telefonní oznámení týkající se výdajů, přátel, výletů a vyúčtování",
-  "profileSupportSectionHeading": "PODPORA",
   "profileContactUs": "Kontaktuj nás",
-  "profileReportBugSuggestion": "Nahlásit chybu / Návrh",
   "profileRateSplyto": "Ohodnotit Splyto",
-  "profileLeaveStoreRating": "Ohodnotit v obchodě s aplikacemi",
-  "profileSecuritySectionHeading": "BEZPEČNOST",
   "profileAccountAndSecurity": "Účet a zabezpečení",
   "profileHelpTitle": "Nápověda",
   "profileChangePassword": "Změnit heslo",
-  "profileUpdateAccountPassword": "Aktualizovat heslo k účtu",
-  "profileDangerZoneSectionHeading": "NEBEZPEČNÁ ZÓNA",
-  "profileManageAccountAccess": "Správa přístupu k účtu",
-  "profileMadeWithLabel": "Vytvořeno pomocí",
   "profileStoreRatingActionWillConnectedNextStep": "Funkce hodnocení v obchodě bude propojena v dalším kroku.",
   "profileFailedSaveNotificationSettings": "Nepodařilo se uložit nastavení oznámení.",
   "profilePushNotificationsSectionTitle": "PUSHOVÁ OZNÁMENÍ",
@@ -998,39 +595,21 @@
   "profileInAppTripMemberAddedTitle": "Člen přidaný do výletu",
   "profileInAppAutoSettlementReminderTitle": "Automatická upomínka k vyúčtování",
   "profileExpenseUpdates": "Aktualizace výdajů",
-  "profileExpenseAddedBannersInsideApp": "Bannery s přidanými výdaji uvnitř aplikace",
   "profileExpenseAddedNotificationsPhone": "Oznámení o přidaných výdajích do telefonu",
   "profileFriendInvites": "Pozvánka od přítele",
-  "profileFriendInvitesBannersInsideApp": "Bannery s žádostmi o přátelství a odpověďmi v aplikaci",
   "profileFriendRequestResponseNotifications": "Oznámení o žádostech o přátelství a odpovědích na ně",
   "profileTripUpdates": "Aktualizace výletu",
-  "profileTripUpdatesBannersInsideApp": "Bannery s informacemi o průběhu cesty a stavu členů v aplikaci",
-  "profileTripLifecycleMemberStatusChanges": "Životní cyklus výletu a změny stavu členů",
   "profileSettlementUpdates": "Aktualizace vyúčtování",
-  "profileSettlementUpdatesBannersInsideApp": "Označené bannery „odesláno“ a „potvrzeno“ v aplikaci",
-  "profileMarkedSentConfirmedPaymentUpdates": "Označené odeslané a potvrzené aktualizace plateb",
   "profileRemoveImage": "Odstranit obrázek",
-  "profileAddDetailsAttachScreenshotBeforeSending": "Před odesláním doplň podrobnosti nebo přilož snímek obrazovky",
-  "profileCouldNotOpenWebsite": "Nelze otevřít webovou stránku.",
-  "profileOpenWebsiteQuestion": "Otevřít webovou stránku?",
-  "profileOpenPortfolioAction": "Otevřít portfolio.egm.lv",
-  "profileImageFormatNotSupportedDevicePleaseChooseJpg": "Tento formát obrázku není na tomto zařízení podporován. Vyber prosím formát JPG nebo PNG.",
   "profileEditSetValidEmailEditProfileChangingPassword": "Ke změně hesla je nutná platná e-mailová adresa účtu. Pokud ti e-mailová adresa chybí nebo je nesprávná, obrať se na podporu.",
-  "profileEditDeletionLinkSentEmail": "Odkaz pro smazání byl zaslán na tvůj e-mail.",
   "profileEditCouldNotSendDeletionLinkTryAgain": "Nepodařilo se odeslat odkaz pro smazání. Zkus to prosím znovu.",
-  "profileEditEnterCurrentPasswordChangeEmail": "Pro změnu e-mailové adresy zadej aktuální heslo.",
-  "profileEditVerificationWasSentNewEmailSecurityNoticeWas": "Ověřovací e-mail byl odeslán na novou e-mailovou adresu. Bezpečnostní upozornění bylo odesláno na tvou aktuální e-mailovou adresu.",
   "profileEditOverviewCurrency": "Tvoje měna",
   "profileEditPaymentMethod": "Způsob platby",
   "profileEditBankTransferRevolutPaypalMe": "Bankovní převod, Revolut, PayPal.me",
-  "profileEditEnterPasswordOptionalGoogleApple": "Zadej své heslo (volitelné pro Google/Apple)",
-  "profileEditSendDeletionLinkEmail": "Odeslat odkaz na smazání na e-mail",
   "profileEditBackProfile": "Zpět na profil",
-  "profileEditSetValidEmailProfileChangingPassword": "Před změnou hesla zadej do profilu platnou e-mailovou adresu.",
   "profileEditPasswordUpdated": "Heslo bylo aktualizováno.",
   "profileEditFailedUpdatePassword": "Aktualizace hesla se nezdařila.",
   "profileEditEmail": "Účet: {email}",
-  "profileEditPrimary": "Hlavní",
   "profileEditSearchCurrency": "Vyhledávání měny",
   "profileEditNoCurrenciesFound": "Nebyly nalezeny žádné měny",
   "profileEditOverviewTotalsConvertedCurrency": "Tvůj podíl na úvodní stránce se sečte i v této měně a nové cesty v ní začínají.",
@@ -1042,7 +621,6 @@
   "profileEditRevtagRevolutMe": "Revtag / revolut.me",
   "profileEditPaypalMeLink": "odkaz paypal.me",
   "profileEditChoosePaymentMethod": "Vyber způsob platby",
-  "profileEditTapChange": "Klepnutím změníš",
   "profileEditUkTransfersSortCode6DigitsNumber8": "U převodů ve Velké Británii musí mít kód banky 6 číslic a číslo účtu 8 číslic.",
   "profileEditPaymentInfo": "Informace o platbách",
   "profileEditSaveDetails": "Uložit podrobnosti",
@@ -1070,7 +648,6 @@
   "profileEditRevolutMe": "Revolut.me",
   "imageCropperAdjustAvatar": "Upravit avatar",
   "imageCropperAdjustTripImage": "Upravit obrázek výletu",
-  "receiptCropHint": "Přetáhni okraje tak, aby byla v rámečku celá účtenka.",
   "imageCropRotate": "Otočit fotku",
   "imageCropReset": "Obnovit ořez",
   "imageCropEditAction": "Upravit oříznutí",
@@ -1221,14 +798,12 @@
   "shellYesAction": "Ano",
   "shellOnlyTripCreatorCanDelete": "Tuto cestu může smazat pouze její tvůrce.",
   "shellOnlyActiveTripsCanDelete": "Smazat lze pouze aktivní výlety.",
-  "shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded": "Smazat „{tripLabel}“? To je povoleno pouze před přidáním jakýchkoli výdajů.",
   "shellTripDeleted": "Cesta byla smazána.",
   "shellFailedToDeleteTrip": "Vymazání cesty se nezdařilo.",
   "shellFailedToLoadNotifications": "Nepodařilo se načíst oznámení.",
   "shellNewNotificationTitle": "Nové oznámení: {title}",
   "shellFailedToUpdateNotifications": "Nepodařilo se aktualizovat oznámení.",
   "shellMarkAllAsReadAction": "Označit vše jako přečtené",
-  "shellNewSection": "Nové",
   "shellEarlierSection": "Dříve",
   "shellShowMoreEarlierAction": "Zobrazit více dřívějších",
   "shellLoadingMore": "Načítání dalších...",
@@ -1239,8 +814,6 @@
   "shellYesterday": "Včera",
   "shellInviteAlreadyMemberOpenTripNow": "Už jsi členem výletu „{tripName}“. Chceš tento výlet otevřít nyní?\n\nPozval tě: {inviterName}",
   "shellInviteJoinTripQuestion": "Chceš se připojit k výletu „{tripName}“?\n\nPozval tě: {inviterName}",
-  "tripsSelectedImage": "Vybraný obrázek: {arg1}",
-  "tripsTripImageAlreadySet": "Obrázek výletu je již nastaven.",
   "tripsTripCreatedButImageUploadFailed": "Cesta byla vytvořena, ale nahrání obrázku se nezdařilo.",
   "tripsTripCreatedButImageUploadFailedWithReason": "Cesta byla vytvořena, ale nahrání obrázku se nezdařilo: {arg1}",
   "@tripsTripCreatedButImageUploadFailedWithReason": {
@@ -1248,18 +821,8 @@
       "arg1": {}
     }
   },
-  "tripsJoinTripViaInvite": "Připojit se k výletu přes pozvánku",
-  "tripsTotalTrips": "Celkový počet výletů",
-  "tripsTotalSpent": "Celková částka utracená",
-  "tripsMixedCurrencies": "Smíšené měny",
-  "tripsShowActive": "Zobrazit aktivní",
-  "tripsSeeAll": "Zobrazit vše",
-  "tripsGridView": "Zobrazení v mřížce",
-  "tripsListView": "Zobrazení seznamu",
-  "tripsAddNewTrip": "Přidat nový výlet",
   "tripsLoadMore": "Načíst více",
   "tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded": "Odstranit „{arg1}“? To je povoleno pouze před přidáním jakýchkoli výdajů.",
-  "tripsTripDates": "Termíny výletu",
   "tripsFrom": "Od",
   "tripsSelectDate": "Vybrat datum",
   "tripsTo": "K",
@@ -1267,68 +830,28 @@
   "tripsSelectStartDate": "Vyber, kdy cesta začíná.",
   "tripsEndDateOptional": "Nepovinné",
   "tripsClearEndDate": "Odebrat datum konce",
-  "tripsTripEndDateMustBeOnOrAfterStartDate": "Datum ukončení cesty musí být stejné jako datum zahájení nebo pozdější.",
-  "tripsTripPeriodFormatIsInvalidPleasePickDatesAgain": "Formát období cesty je neplatný. Zvol prosím data znovu.",
-  "tripsYouAreAlreadyAMemberOfThisTrip": "Už jsi členem této cesty.",
-  "tripsJoinedTripSuccessfully": "Účast na výletu byla úspěšně potvrzena.",
-  "tripsFailedToJoinTripFromInvite": "Nepodařilo se připojit k výletu z pozvánky.",
-  "tripsJoinTrip": "Připojit se k výletu",
-  "tripsPasteInviteLinkOrInviteToken": "Vlož odkaz na pozvánku nebo token pozvánky.",
-  "tripsHttpsInviteNorthSeaAbc123def4": "https://.../?invite=north-sea-abc123def4",
-  "tripsEnterAValidInviteLinkOrToken": "Zadej platný odkaz na pozvánku nebo token.",
-  "tripsClipboardIsEmpty": "Schránka je prázdná.",
-  "tripsPaste": "Vložit",
-  "tripsJoin": "Připojit se",
   "workspaceTripMembers": "Účastníci cesty",
   "workspaceFailedToLoadFriends": "Načtení přátel se nezdařilo.",
-  "workspaceFailedToGenerateInviteLink": "Nepodařilo se vygenerovat odkaz na pozvánku.",
-  "workspaceInviteLink": "Odkaz pro pozvání",
-  "workspaceGeneratingInviteLink": "Vytváření pozvánkového odkazu...",
-  "workspaceInviteLinkUnavailable": "Odkaz pro pozvání není k dispozici.",
-  "workspaceCopyInviteLink": "Kopírovat odkaz na pozvánku",
-  "workspaceInviteLinkCopied": "Odkaz na pozvánku zkopírován.",
-  "workspaceExpiresUtc": "Platnost vyprší: {arg1} UTC",
   "workspaceNoFriendsAvailableAddFriendsFirst": "Žádní přátelé k dispozici. Nejdřív si přidej přátele.",
   "workspaceSettle": "Vypořádání",
   "workspaceOwesToTheGroup": "Dluží skupině",
-  "workspaceGetsBackFromGroup": "Má dostat peníze od skupiny",
-  "workspaceShowingTop4ByBalanceDifference": "Zobrazuje 4 nejvýznamnější položky podle rozdílu zůstatku.",
   "workspaceOpenFlow": "Podrobnosti",
-  "workspaceFriend": "Přítel",
-  "workspaceSettlementTransfer": "Převod vyúčtování",
-  "workspaceCompleted": "Dokončeno",
-  "workspaceWaitingForConfirmation": "Čekání na potvrzení",
-  "workspaceWaitingForPayment": "Čekání na platbu",
-  "workspaceActionNeeded": "Potřebné kroky",
-  "workspacePaymentSToMarkAsSentToConfirmAsReceived": "Platby k označení jako odeslané: {arg1}; k potvrzení jako přijaté: {arg2}.",
   "workspaceReadyToSettle": "Připraveni k vypořádání",
-  "workspaceAllMembersAreReadyYouCanStartSettlements": "Všichni členové jsou připraveni. Můžeš zahájit vyúčtování.",
-  "workspaceWaitingForEveryoneToMarkReady": "Čeká se, až všichni označí, že jsou připraveni.",
   "workspaceIMReady": "Jsem připraven",
-  "workspaceConfirmThatYouAddedAllYourExpenses": "Ověř, že máš zadané všechny své výdaje.",
-  "workspaceFinishButtonUnlocksOnceEveryoneMarksReady": "Tlačítko „Dokončit“ se odemkne, jakmile všichni označí, že jsou připraveni.",
   "workspaceGetsBackFromTheGroup": "Má dostat peníze od skupiny",
   "workspaceSettledWithTheGroup": "Dohodnuto se skupinou",
-  "workspaceTotalPaid": "Celková zaplacená částka",
-  "workspaceTotalOwes": "Celková dlužná částka",
-  "workspaceTransactionHistory": "Historie transakcí",
-  "workspaceNoTransactionsYetForThisMember": "U tohoto člena zatím nebyly provedeny žádné transakce.",
-  "workspaceSettlements": "Vyúčtování: {arg1}",
   "workspaceAllMembersMustMarkReadyBeforeStartingSettlements": "Všichni členové musí před zahájením vyúčtování označit, že jsou připraveni.",
   "workspaceYouMarkedYourselfReadyToSettle": "Označil(a) ses jako připraven(a) k vypořádání.",
   "workspaceReadyToSettleMarkRemoved": "Označení „Připraveno k vypořádání“ bylo odstraněno.",
   "workspaceReminderSent": "Byla odeslána upomínka.",
-  "workspaceInviteLinkOrAddFromFriends": "Pozvánkový odkaz nebo přidání z přátel",
   "workspaceOnlyTripCreatorCanEditThisTrip": "Tuto cestu může upravovat pouze její tvůrce.",
   "workspaceTripUpdated": "Cesta aktualizována.",
   "workspaceFailedToUpdateTrip": "Aktualizace cesty se nezdařila.",
-  "workspaceNoMembersSelectedYet": "Zatím nebyli vybráni žádní členové.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Bez připojení k internetu. Výdaj bude uložen bez snímku účtenky.",
   "workspaceRandomPicker": "Náhodný výběr",
   "workspaceCurrency": "Měna",
   "workspaceCategory": "Kategorie",
   "workspaceCustomCategory": "Vlastní kategorie",
-  "workspaceCategoryName": "Název kategorie",
   "workspaceApartmentRentParkingEtc": "Nájem bytu, parkování atd.",
   "workspaceEnterACustomCategory": "Zadej vlastní kategorii.",
   "workspacePickAnExpenseCategory": "Vyber kategorii výdajů.",
@@ -1336,13 +859,6 @@
   "workspaceCategoryMustBeUpTo64Characters": "Název kategorie musí mít maximálně 64 znaků.",
   "workspacePercentageSplitMustTotal100": "Součet procentuálních podílů musí činit 100 %.",
   "workspaceSharesMustBeGreaterThan0ForAllParticipants": "Počet podílů musí být u každého účastníka větší než 0.",
-  "workspaceTotalAmount": "Celková částka",
-  "workspaceOriginal": "Originál",
-  "workspaceTotalCost": "Celkové náklady",
-  "workspaceStarted": "Spuštěno {arg1}",
-  "workspaceEnded": "Ukončeno {arg1}",
-  "workspaceArchivedTrip": "Archivovaná cesta",
-  "workspaceActiveTrip": "Aktivní výlet",
   "workspaceMemberProfile": "Profil člena",
   "workspaceTripOwner": "Organizátor cesty",
   "workspaceMember": "Člen",
@@ -1363,12 +879,7 @@
   "workspaceCommonTrips": "Společné cesty",
   "workspaceLoadingCommonTrips": "Načítání společných cest…",
   "workspaceNoCommonTripsFoundYet": "Zatím nebyly nalezeny žádné společné cesty.",
-  "workspaceCouldNotLoadAllCommonTripsShowingCurrentOne": "Nepodařilo se načíst všechny společné cesty. Zobrazuje se aktuální cesta.",
-  "workspaceMembers": "členové",
-  "workspaceExpense": "Výdaje",
-  "workspacePaid": "placené",
   "workspaceLoadingMoreExpenses": "Načítání dalších výdajů...",
-  "workspaceScrollDownToLoadMore": "Posuň se dolů a načti další",
   "workspaceTripFinished": "Cesta skončila",
   "workspaceSettlementsAreUnlockedForThisTrip": "Pro tuto cestu jsou odemčeny vyúčtování.",
   "workspaceFinishTripToStartSettlements": "Dokonči výlet a zahaj vyúčtování.",
@@ -1388,22 +899,7 @@
   "workspaceWaitingForTheOtherMemberToCompleteTheNextStep": "Čeká se, až druhý člen dokončí další krok.",
   "workspaceSendReminder": "Odeslat připomenutí",
   "workspaceInProgress": "Probíhá",
-  "workspaceTimeUnknown": "Čas neznámý",
-  "workspaceRemind": "Připomenutí",
-  "workspaceYourPosition": "Tvoje pozice",
-  "workspaceRecentActivity": "Nedávná aktivita",
   "workspaceNoRecentActivityYet": "Zatím žádná nedávná aktivita.",
-  "workspaceAddAtLeastOneMemberToStartSplittingExpenses": "Přidej alespoň jednoho člena a začni rozdělovat výdaje.",
-  "workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses": "Po přidání všech výdajů se označ jako připraven(a) k vyúčtování.",
-  "workspaceWaitingForMemberSToMarkReady": "Účastníci, kteří ještě nejsou připraveni: {arg1}.",
-  "workspaceAllMembersAreReadyYouCanFinishTheTripAnd": "Všichni členové jsou připraveni. Můžeš výlet ukončit a zahájit vyúčtování.",
-  "workspaceAllMembersAreReadyWaitingForTheTripOwnerTo": "Všichni členové jsou připraveni. Čeká se na organizátora cesty, aby zahájil vyúčtování.",
-  "workspaceSettlementInProgressConfirmed": "Probíhá vypořádání: {arg1} / {arg2} potvrzeno.",
-  "workspaceNoActionsPendingThisTripIsSettled": "Žádné nevyřízené akce. Tato cesta je vyřízena.",
-  "workspaceNoActionsNeededRightNow": "V tuto chvíli není třeba podnikat žádné kroky.",
-  "workspaceYouShouldReceive": "Máš dostat {arg1}.",
-  "workspaceYouShouldPay": "Máš zaplatit {arg1}.",
-  "workspaceYouAreCurrentlySettledInThisTrip": "V této cestě máš momentálně vše vyrovnáno.",
   "workspaceUnknownTime": "Neznámý čas",
   "workspaceJustNow": "Právě teď",
   "workspaceMinAgo": "Před {arg1} min",
@@ -1419,32 +915,17 @@
   "friendsMoreActions": "Další akce",
   "friendsThisFriendHasNotAddedPayoutDetailsYet": "Tento přítel ještě nezadal údaje pro výplatu.",
   "friendsCouldNotLoadCommonTripsRightNow": "Společné cesty se nyní nepodařilo načíst.",
-  "friendsFinished": "Dokončeno",
-  "friendsTrip": "Výlet č. {arg1}",
   "friendsMembers": "Členové: {arg1}",
-  "friendsNoDate": "Žádné datum",
-  "friendsIncomingRequests": "PŘICHÁZEJÍCÍ ŽÁDOSTI",
-  "friendsSentInvites": "ODESLANÉ POZVÁNKY",
-  "friendsMyFriends": "MOJI PŘÁTELÉ",
   "friendsRequests": "Žádosti",
-  "friendsIncoming": "Příchozí",
   "friendsIncomingRequestSubtitle": "chce být přáteli",
   "friendsOutgoingInviteSubtitle": "Pozvánka odeslána",
   "friendsNoPendingActivity": "Žádné žádosti o přátelství",
-  "friendsInviteSentTo": "Pozvánka odeslána {arg1}.",
-  "friendsNoIncomingRequests": "Žádné příchozí žádosti",
   "friendsDecline": "Odmítnout",
   "friendsAccept": "Přijmout",
-  "friendsNoSentInvites": "Žádné odeslané pozvánky",
   "friendsNoFriendsYet": "Zatím žádní přátelé",
-  "friendsScrollDownToLoadMoreFriends": "Posuň se dolů a načti další přátele.",
   "friendsUser": "Uživatel",
-  "friendsSearchUsers": "Vyhledávání uživatelů",
-  "friendsFindByNameOrEmailAndSendInvite": "Vyhledej podle jména nebo e-mailu a pošli pozvánku",
   "friendsScanQr": "Naskenovat QR kód",
-  "friendsScanAnotherUserToAddFriend": "Naskenuj jiného uživatele a přidej si ho jako přítele",
   "friendsMyQr": "Můj QR",
-  "friendsShowOrShareYourQrCode": "Zobraz nebo sdílej svůj QR kód",
   "friendsScanFriendQrTitle": "Naskenovat QR kód přítele",
   "friendsPlaceFriendQrInsideFrame": "Umísti QR kód přítele do rámečku",
   "friendsHoldFriendQrInsideFrame": "Drž QR kód uvnitř rámečku",
@@ -1452,7 +933,6 @@
   "friendsConfirmSendFriendInviteText": "{arg1} obdrží tvoji žádost o přátelství.",
   "friendsConfirmAcceptFriendRequestText": "Přijmout žádost o přátelství od {arg1}?",
   "friendsMyFriendQrTitle": "My Friend QR",
-  "friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode": "Naskenuj tento QR kód nebo sdílej odkaz a přidej si mě na Splyto.",
   "friendsAddMeOnTripSplitFriends": "Přidej si mě na Splyto.",
   "friendsTripSplitFriendCode": "Odkaz na přítele ve Splyto",
   "shareAction": "Sdílet",
@@ -1464,40 +944,16 @@
   "friendsFailedToProcessFriendQr": "Zpracování QR kódu přítele se nezdařilo.",
   "friendsCouldNotLoadYourUserProfile": "Nepodařilo se načíst tvůj uživatelský profil.",
   "friendsMyProfile": "Můj profil",
-  "friendsUnexpectedErrorLoadingFriends": "Došlo k neočekávané chybě při načítání přátel.",
   "friendsFriendAdded": "Přidán přítel.",
   "friendsRequestDeclined": "Žádost zamítnuta.",
   "friendsFailedToUpdateRequest": "Aktualizaci žádosti se nepodařilo provést.",
-  "friendsCancelInvite": "Zrušit pozvánku",
-  "friendsCancelInviteTo": "Zrušit pozvánku pro {arg1}?",
   "friendsKeep": "Ponechat",
   "friendsInviteToCancelled": "Pozvánka na {arg1} byla zrušena.",
   "friendsFailedToCancelInvite": "Zrušení pozvánky se nezdařilo.",
-  "analyticsOther": "Ostatní",
-  "analyticsSelectATripForAnalytics": "Vyber výlet pro analýzu",
-  "analyticsMembers": "{arg1} • Členové: {arg2} • {arg3} • {arg4}",
   "analyticsDailySpending": "Denní výdaje",
-  "analyticsMyDaily": "Moje denní výdaje",
-  "analyticsGroupDaily": "Denní výdaje skupiny",
-  "analyticsByMember": "Podle účastníka",
-  "analyticsShowLess": "Zobrazit méně",
   "analyticsByCategory": "Podle kategorie",
-  "analyticsQuickInsights": "Stručné informace",
-  "analyticsBiggestExpense": "Největší výdaj: {arg1} ({arg2})",
-  "analyticsTopSpender": "Největší utráceč: {arg1} ({arg2})",
-  "analyticsHighestGroupDay": "Nejvyšší denní počet členů ve skupině: {arg1} ({arg2})",
-  "analyticsNoDates": "Žádná data",
-  "friendsSearchFailedTryAgain": "Vyhledávání se nezdařilo. Zkus to znovu.",
-  "friendsFailedToSendInvite": "Odeslání pozvánky se nezdařilo.",
   "friendsAddFriend": "Přidat přítele",
-  "friendsSearchByNameOrEmail": "Vyhledávání podle jména nebo e-mailu",
-  "friendsTypeAtLeast2CharactersToSearch": "Pro vyhledávání zadej alespoň 2 znaky.",
-  "friendsNoUsersFound": "Nebyli nalezeni žádní uživatelé",
   "friendsInviteAction": "Pozvat",
-  "workspacePaidForGroup": "Placená skupina",
-  "workspacePaidForGroupDate": "Zaplaceno za skupinu • {arg1}",
-  "workspaceShareOfExpense": "Rozdělení nákladů",
-  "workspaceShareOfExpenseDate": "Rozdělení nákladů • {arg1}",
   "paymentHolderNameCopied": "Jméno držitele zkopírováno.",
   "paymentIbanCopied": "IBAN zkopírován.",
   "paymentSwiftCopied": "SWIFT zkopírováno.",
@@ -1525,7 +981,6 @@
   "paymentNotReceivedTitle": "Platba nebyla přijata",
   "paymentNotReceivedText": "Označit platbu {arg1} od {arg2} jako nepřijatou?",
   "paymentMarkedNotReceived": "Platba označena jako nepřijatá.",
-  "paymentActivityTitle": "Platební činnost",
   "paymentOpenRequestsCount": "Otevřené žádosti o platbu: {arg1}",
   "paymentAwaitingConfirmationCount": "Platby čekající na potvrzení: {arg1}",
   "paymentRecordedPaymentsTitle": "Zaznamenané platby",
@@ -1549,7 +1004,6 @@
   "paymentRequestDeclineText": "Odmítnout žádost o platbu ve výši {arg1} od osoby {arg2}? Tato osoba dostane oznámení.",
   "paymentRequestDeclined": "Žádost o platbu byla zamítnuta.",
   "paymentPendingBeforeFinish": "Před konečným vyúčtováním vyřeš otevřené žádosti o platbu a nepotvrzené platby.",
-  "paymentFinishBlockedByPending": "Dokončení se odemkne až po vyřešení žádostí o platbu a nepotvrzených plateb.",
   "notificationPaymentRequestedTitle": "Žádost o platbu",
   "notificationPaymentRequestedBody": "{arg1} tě požádal o {arg2}.",
   "notificationPaymentRequestedBodyGeneric": "Máš novou žádost o platbu.",
@@ -1577,8 +1031,6 @@
   "quickStartTitle": "Rychlý start",
   "quickStartCreateTitle": "Sami nebo s přáteli",
   "quickStartCreateBody": "Vytvoř výlet pro sebe nebo skupinu. Přidej přátele odkazem nebo QR kódem a pozvi je.",
-  "quickStartInviteTitle": "Cestuj s ostatními nebo samostatně",
-  "quickStartInviteBody": "Pozvi přátele, aby se k tvé cestě připojili, nebo si založ vlastní osobní cestu.",
   "quickStartExpenseTitle": "Výdaje v mnoha měnách",
   "quickStartExpenseBody": "Zvol, kdo platil a jak se má částka rozdělit. Jiné měny se převádějí podle kurzu z data nákupu, i když je přidáš později.",
   "quickStartSettleTitle": "Vyrovnej účty snadno",
@@ -1594,8 +1046,6 @@
   "quickStartSkip": "Přeskočit",
   "quickStartCreateAction": "Vytvořit výlet",
   "quickStartSignUpAction": "Zaregistrovat se",
-  "quickStartClose": "Zavřít Rychlý start",
-  "quickStartSubtitle": "Podívej se, jak fungují výlety a výdaje",
   "quickStartStep": "Krok {step} z {total}",
   "@quickStartStep": {
     "placeholders": {
@@ -1609,8 +1059,6 @@
   },
   "workspaceTripTotal": "Celková částka za výlet",
   "workspacePersonalTotal": "Celková částka utracená",
-  "workspaceBalanceEven": "Tvůj zůstatek je vyrovnaný",
-  "workspaceBalanceOwe": "Dlužíš {amount}",
   "workspaceBalanceReceive": "Dostaneš zpět {amount}",
   "workspaceMemberCount": "Členové: {count}",
   "workspaceSearchExpenses": "Vyhledávání výdajů",
@@ -1624,17 +1072,9 @@
   "workspaceLoadMoreExpenses": "Načíst další výdaje",
   "workspaceOriginalExpenseAmount": "Původní částka: {amount}",
   "workspaceCommentCount": "Komentáře: {count}",
-  "workspaceExpenseActions": "Úkony související s výdaji",
   "workspaceLoadErrorTitle": "Tento výlet se nepodařilo načíst",
   "workspaceCachedWarning": "Zobrazení uložených údajů. Mohou být zastaralé.",
   "workspaceActivityTab": "Aktivita",
-  "@workspaceBalanceOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "@workspaceBalanceReceive": {
     "placeholders": {
       "amount": {
@@ -1666,7 +1106,6 @@
   "workspaceLoadingTrip": "Načítání cesty",
   "workspaceRefreshFailed": "Obnovení se nezdařilo",
   "expenseDetailsTitle": "Podrobnosti o výdajích",
-  "expenseQuickCategories": "Rychlé kategorie",
   "expenseReceiptUploading": "Nahrávání účtenky…",
   "expenseReceiptUploadOnSave": "Účtenka se nahraje při uložení.",
   "expenseCommentsLoadFailed": "Nepodařilo se načíst komentáře. Zkus to znovu.",
@@ -1682,24 +1121,6 @@
   },
   "balanceEmptyBody": "Zůstatky se zobrazí po přidání výdajů.",
   "balanceAfterPayments": "Zůstatky zahrnují potvrzené platby.",
-  "balanceExpenseShare": "Sdílení výdajů",
-  "balanceHistoryScope": "Nahrané výdaje a potvrzené platby. Tento seznam nemusí obsahovat celou historii cesty.",
-  "balancePaymentTo": "Platba pro {name}",
-  "@balancePaymentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "balancePaymentFrom": "Platba od {name}",
-  "@balancePaymentFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settlementEmptyActive": "Před zahájením konečného vyúčtování označ všechny účastníky jako připravené.",
   "settlementEmptyClosed": "U této cesty nejsou uvedeny žádné převody.",
   "settlementConfirmedCount": "{count} z {total} převodů potvrzeno",
@@ -1726,20 +1147,11 @@
   },
   "settlementMemberReady": "Hotovo",
   "settlementMemberNotReady": "Není připraveno",
-  "settlementSuggested": "Doporučený převod",
   "activityLoadFailed": "Nelze aktualizovat aktivitu. Veškeré zobrazené záznamy mohou být zastaralé.",
   "activityMember": "Účastník cesty",
   "friendsEmptyBody": "Vyhledej přítele podle jména nebo e-mailu, případně použij QR kód.",
   "friendsDeclineAction": "Odmítnout",
   "friendsLoading": "Načítání přátel",
-  "friendsCommonTripsCount": "Sdílené výlety: {count}",
-  "@friendsCommonTripsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "memberActivityScope": "Na základě zadaných výdajů; nemusí to pokrývat celou cestu.",
   "sharedTripsLoadedLimit": "Zobrazuje se až 20 sdílených výletů.",
   "memberRemoveTitle": "Odstranit člena?",
@@ -1768,7 +1180,6 @@
   "analyticsYourSpending": "Tvoje výdaje",
   "analyticsActiveArchived": "Aktivní a archivované výlety",
   "analyticsTrips": "Výlety",
-  "analyticsAveragePerTrip": "Průměr na jednu cestu",
   "analyticsPaidByMember": "Hradí člen",
   "analyticsYouPaid": "Zaplatil jsi.",
   "analyticsYouGetBack": "Dostaneš zpět",
@@ -1800,7 +1211,6 @@
   "inviteTripMembersAction": "Pozvat členy",
   "tripCoverPhoto": "Úvodní fotografie",
   "tripInviteLaterHint": "Lidi můžeš pozvat až po vytvoření výletu.",
-  "inviteClipboardFailed": "Nelze získat přístup ke schránce. Zkus to znovu.",
   "friendInviteToTrip": "Pozvat na výlet",
   "friendChooseTrip": "Vyber výlet",
   "friendNoInvitableTrips": "Žádné dostupné výlety. Přátele můžeš pozvat do aktivních skupinových výletů, které spravuješ, pokud už nejsou členy nebo nemají pozvánku v čekání.",
@@ -1811,7 +1221,6 @@
   "profileContactEmailAction": "Napsat e-mail",
   "profileContactEmailUnavailable": "Nepodařilo se otevřít e-mailovou aplikaci. Zkopíruj adresu a napiš nám ze své e-mailové aplikace.",
   "profilePrivacyPolicy": "Zásady ochrany osobních údajů",
-  "privacyLoadFailed": "Nepodařilo se načíst zásady ochrany osobních údajů. Zkus to prosím znovu.",
   "addReceiptAction": "Přidat účtenku",
   "receiptPickFailed": "Nepodařilo se načíst účtenku. Zkus to prosím znovu.",
   "receiptPdfUnreadable": "Tento PDF se nepodařilo otevřít. Může být poškozený nebo chráněný heslem.",
@@ -1829,7 +1238,6 @@
   "removeReceiptAction": "Odstranit potvrzení",
   "restoreReceiptAction": "Obnovit předchozí potvrzení",
   "expenseSplitBetween": "Rozdělení mezi",
-  "expenseEditParticipants": "Vyber účastníky",
   "expenseCustomSplit": "Vlastní rozdělení",
   "expenseAdjustmentsLabel": "Úpravy",
   "expenseAdjustmentFieldLabel": "+ nebo −",
@@ -1840,7 +1248,6 @@
   "expenseRemoveItem": "Odebrat položku",
   "expenseItemName": "Položka",
   "expenseItemExtra": "Daň nebo spropitné",
-  "expenseItemExtraHint": "Rozdělí se poměrně podle položek každé osoby.",
   "expenseItemsPeople": "Lidé",
   "expenseItemsEntered": "Zadáno z účtenky",
   "expenseItemsEnteredOf": "{entered} z {total}",
@@ -1856,11 +1263,9 @@
   "expenseItemsOfQty": "{count} z {total}",
   "expenseItemsSharedWith": "Sdíleno s: {names}",
   "expenseItemsNotAssigned": "Zatím nepřiřazeno",
-  "expenseItemsNextPerson": "Další osoba",
   "expenseItemsAllAssigned": "Všechny položky přiřazeny · {total}",
   "expenseItemsExtraShort": "Podle položek",
   "expenseItemShared": "Sdílené",
-  "expenseItemsInvalid": "Každá položka potřebuje název, částku a alespoň jednu osobu.",
   "expenseItemsTotal": "Celkem z položek: {total}",
   "expenseItemsMustMatchTotal": "Položky musí dát dohromady {total}.",
   "tripGuestAddAction": "Přidat osobu bez aplikace",
@@ -1903,12 +1308,6 @@
   "homeTripShareFailed": "Cestu se nepodařilo sdílet. Zkus to prosím znovu.",
   "settleStillToReceive": "Zbývá obdržet",
   "settleStillToPay": "Ještě k zaplacení",
-  "settleEstimateCaption": "Odhad vychází z aktuálních výdajů. Částky se mohou měnit až do konce cesty.",
-  "settleOutstandingCaption": "Čeká se na platbu nebo potvrzení.",
-  "settleWaitingForYou": "Čekáme, až se označíš jako připraven(a).",
-  "settleWhoPaysWhom": "Kdo komu platí",
-  "settlePreviewCaption": "Náhled · dokončeno po skončení cesty",
-  "settleOpenPaymentCaption": "Otevři platbu a uvidíš podrobnosti a dostupné akce.",
   "settleStepReady": "Připraveni",
   "settleStepTripEnds": "Konec výletu",
   "settleStepPay": "Platba",
@@ -1998,7 +1397,6 @@
   "travelMapDeleteConfirm": "Chceš tuto návštěvu odstranit ze své soukromé mapy?",
   "travelMapFit": "Zobrazit všechna místa",
   "travelMapSaved": "Návštěva uložena",
-  "travelMapVisited": "Navštívené",
   "travelMapLimit": "Tvoje mapa dosáhla 1 000 návštěv. Před přidáním další návštěvy odstraň starou.",
   "travelMapCounts": "{countries, plural, one{{countries} země} few{{countries} země} other{{countries} zemí}} · {cities, plural, one{{cities} město} few{{cities} města} other{{cities} měst}}",
   "@travelMapCounts": {
@@ -2124,12 +1522,9 @@
   "activityEventPaymentCancelled": "zrušil(a) záznam o platbě",
   "activityEventPaymentNotReceived": "označil(a) platbu jako nepřijatou",
   "activityEventUnknown": "provedl(a) změnu",
-  "privacyEnglishFallback": "Zásady ochrany osobních údajů jsou zatím dostupné v angličtině.",
   "activityRoleAdmin": "Správce",
   "accountDeleteTitle": "Smazat účet",
   "accountDeleteIntro": "Potvrď smazání e-mailem. Po potvrzení ho nelze vrátit zpět.",
-  "accountDeleteConsequences": "Vymazání je trvalé. Tvůj profil je anonymizován a přístup k účtu je zrušen. Sdílené záznamy o cestách a výdajích jsou uchovávány pro ostatní členy.",
-  "accountDeleteReasonsTitle": "Co jsme mohli udělat lépe?",
   "accountDeleteReasonsHint": "Důvod (nepovinné)",
   "accountDeleteReasonNotUsing": "Pro své výlety již Splyto nepotřebuji",
   "accountDeleteReasonAnotherWay": "Sdílené výdaje spravuji jiným způsobem",
@@ -2137,7 +1532,6 @@
   "accountDeleteReasonTechnical": "Narážím na chyby nebo technické problémy",
   "accountDeleteReasonPrivacy": "Chci raději odstranit údaje o svém účtu",
   "accountDeleteReasonOther": "Odcházím z jiného důvodu",
-  "accountDeleteEmailStep": "Dalším krokem je potvrzení e-mailem.",
   "accountDeletePasswordHint": "Zadej své aktuální heslo ke Splyto a požádej o potvrzovací e-mail. Tvůj účet je stále aktivní.",
   "accountDeleteInboxTitle": "Ještě jeden poslední krok ve tvé doručené poště",
   "accountDeleteSentBody": "Potvrzovací odkaz byl odeslán na {email}.",
@@ -2150,7 +1544,6 @@
       }
     }
   },
-  "friendsShowMore": "Zobrazit více",
   "tripReportTitle": "Zpráva z cesty",
   "tripReportDetailedTitle": "Podrobná zpráva z cesty",
   "tripReportDates": "Termín",
@@ -2260,8 +1653,6 @@
   "receiptAiTotalsMismatch": "Součty nesedí, zkontroluj položky.",
   "receiptAiCheckItems": "Některé řádky byly špatně čitelné, zkontroluj je.",
   "receiptAiNoticeTitle": "Přečíst účtenku pomocí AI?",
-  "receiptAiNoticeBody": "Fotka účtenky se odešle do OpenAI, aby se přečetly položky. Odesílá se jen fotka, ne tvé jméno, e-mail ani výlet. Vše zkontroluješ před uložením. Více v zásadách ochrany soukromí.",
-  "receiptAiNoticeContinue": "Pokračovat",
   "expenseItemsAddFirst": "Nejdřív přidej položky, pak vyber, kdo co měl.",
   "quickSplitFromAction": "Z rychlého rozdělení",
   "quickSplitFromTitle": "Přidat rychlé rozdělení",
@@ -2300,7 +1691,6 @@
   "yearSummarySeasonNotice": "Souhrn předchozího roku je dostupný od 1. ledna do 31. března.",
   "expenseItemsClearAll": "Smazat všechny položky",
   "receiptRetakePhoto": "Vyfotit znovu",
-  "receiptUsePhoto": "Použít fotku",
   "expenseSplitPersonal": "Osobní",
   "expenseSplitPersonalHint": "Jen pro toho, kdo platí. Nepočítá se do součtu výletu ani do dluhů.",
   "expenseFilterOnlyPersonal": "Jen osobní",
@@ -2310,7 +1700,6 @@
   "expenseLockedExplain": "Otevřít ho může jen ten, kdo ho přidal.",
   "expensePersonalDetailsNote": "Osobní: nepočítá se do součtu výletu ani do dluhů. Ostatní vidí jen částku.",
   "workspacePersonalSpentLine": "Osobní {personal} · Celkem utraceno {total}",
-  "analyticsPersonalLine": "Osobní výdaje {amount}",
   "analyticsNoType": "Bez typu",
   "memberStillToSettle": "Zbývá vyrovnat",
   "memberSettlePaysYou": "Zaplatí ti",

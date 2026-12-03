@@ -123,22 +123,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get premiumRefreshStatus => 'Päivitä suunnitelman tila';
 
   @override
-  String get accountSectionTitle => 'Tili';
-
-  @override
   String get activeStatus => 'Aktiivinen';
 
   @override
-  String get activeTripPlural => 'aktiiviset matkat';
-
-  @override
-  String get activeTripSingle => 'aktiivinen matka';
-
-  @override
   String get activeTrips => 'Aktiiviset matkat';
-
-  @override
-  String get activitiesComingSoon => 'Toiminto-osio tulossa pian.';
 
   @override
   String get addAction => 'Lisää';
@@ -148,12 +136,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get addExpensesAction => 'Lisää kuluja';
-
-  @override
-  String get addMembersAction => 'Lisää jäseniä';
-
-  @override
-  String get addTripMembersTitle => 'Kutsu matkan jäseniä';
 
   @override
   String addedMembersCount(num count) {
@@ -188,22 +170,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tripInvitationBody => 'Sinut on kutsuttu matkalle. Avaa kutsu vastataksesi siihen.';
 
   @override
-  String get allCaughtUp => 'Kaikki ajan tasalla';
-
-  @override
   String get allFilter => 'Kaikki';
 
   @override
-  String get allMembersLabel => 'Kaikki jäsenet';
-
-  @override
-  String get allPaymentsConfirmed => 'Kaikki maksut vahvistetaan.';
-
-  @override
   String get allTrips => 'Kaikki matkat';
-
-  @override
-  String get amountHint => '12.50';
 
   @override
   String get amountLabel => 'Summa';
@@ -224,30 +194,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get authSubtitleRegister => 'Luo tili ja aloita matkojen jakaminen';
 
   @override
-  String breakdownConfirmedCount(Object count) {
-    return 'vahvistettu: $count';
-  }
-
-  @override
-  String breakdownPendingCount(Object count) {
-    return 'odottaa hyväksyntää: $count';
-  }
-
-  @override
-  String breakdownSentCount(Object count) {
-    return 'lähetetty: $count';
-  }
-
-  @override
-  String breakdownSuggestedCount(Object count) {
-    return 'ehdotus: $count';
-  }
-
-  @override
   String get cancelAction => 'Peruuta';
-
-  @override
-  String get changeEmailWithPasswordHelper => 'Syötä salasanasi vaihtaaksesi sähköpostiosoitetta.';
 
   @override
   String get chooseReceiptFile => 'Valitse kuittitiedosto';
@@ -268,16 +215,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get confirmedAsReceived => 'Vahvistettu vastaanotetuksi.';
 
   @override
-  String get confirmedLabel => 'Vahvistettu';
-
-  @override
   String get couldNotOpenReceiptLink => 'Kuitin linkkiä ei voitu avata.';
 
   @override
   String get createAction => 'Luo';
-
-  @override
-  String get createFirstTripHint => 'Luo ensimmäinen matkasi päästäksesi alkuun.';
 
   @override
   String get createNewTripTitle => 'Luo uusi matka';
@@ -286,26 +227,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get createTripAction => 'Luo matka';
 
   @override
-  String get createTripFirst => 'Luo ensin matka.';
-
-  @override
   String createdByLine(Object creator, Object date) {
     return '$date -  Luonut $creator';
   }
 
   @override
-  String get creatorMustFinishTripFirst => 'Matkan luojan on saatava matka päätökseen, jotta maksujen vahvistaminen voi alkaa.';
-
-  @override
-  String currentEmailLabel(Object email) {
-    return 'Nykyinen sähköpostiosoite: $email';
-  }
-
-  @override
   String get currentReceiptAttached => 'Liitteenä on nykyinen kuitti.';
-
-  @override
-  String get dateFormatHint => 'YYYY-MM-DD';
 
   @override
   String get dateLabel => 'Päivämäärä';
@@ -330,11 +257,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get editExpenseConfirmText => 'Tämä päivittää kaikkien matkan osallistujien saldot.';
-
-  @override
-  String directlyExplainedByExpenses(Object amount) {
-    return 'Selitetään suoraan kuluilla: $amount';
-  }
 
   @override
   String get doneStatus => 'Valmis';
@@ -367,11 +289,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get equalSplitLabel => 'Jaa tasan';
 
   @override
-  String exactAmountWithValue(Object value) {
-    return 'Tarkka: $value';
-  }
-
-  @override
   String get exactAmountsLabel => 'Tarkat summat';
 
   @override
@@ -383,26 +300,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get expenseAdded => 'Kulu lisätty.';
 
   @override
-  String get expenseBreakdownSubtitle => 'Miten kukin kulu vaikuttaa tähän jäseneen.';
-
-  @override
-  String get expenseBreakdownTitle => 'Kulujen erittely';
-
-  @override
   String get expenseDeleted => 'Kulu poistettu.';
-
-  @override
-  String expenseIdDate(Object date, Object id) {
-    return 'Kulu nro $id  -  $date';
-  }
-
-  @override
-  String expenseImpactLine(Object date, Object owes, Object paid) {
-    return '$date  -  Maksettu $paid  -  Velkaa $owes';
-  }
-
-  @override
-  String get expenseReactionsTitle => 'Reaktiot';
 
   @override
   String get expenseCommentsTitle => 'Kommentit';
@@ -429,11 +327,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get expenseUpdated => 'Kulut päivitetty.';
 
   @override
-  String expenseWithId(Object id) {
-    return 'Kulu nro $id';
-  }
-
-  @override
   String expensesCount(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -449,12 +342,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get failedToCreateTrip => 'Matkan luominen epäonnistui.';
-
-  @override
-  String get failedToLoadUsersDirectory => 'Käyttäjähakemiston lataaminen epäonnistui.';
-
-  @override
-  String get filterSettlementByMemberSubtitle => 'Suodata maksut jäsenittäin';
 
   @override
   String get finishSoloTripConfirmationText => 'Haluatko lopettaa tämän matkan ja siirtää sen arkistoosi? Kulusi pysyvät näkyvissä.';
@@ -478,11 +365,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get finishTripTitle => 'Lopeta matka';
 
   @override
-  String forParticipants(Object participants) {
-    return 'Vastaanottajat: $participants';
-  }
-
-  @override
   String get forgotPassword => 'Unohditko salasanasi?';
 
   @override
@@ -498,9 +380,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get passwordEmailBackToProfile => 'Takaisin profiiliin';
 
   @override
-  String get forgotPasswordSubtitle => 'Syötä sähköpostiosoitteesi, niin lähetämme sinulle linkin salasanan nollaamiseen.';
-
-  @override
   String get forgotPasswordSuccessMessage => 'Jos tällä sähköpostiosoitteella on tili, olemme lähettäneet salasanan nollauslinkin.';
 
   @override
@@ -513,34 +392,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get forgotPasswordTitle => 'Nollaa salasana';
 
   @override
-  String get friendsProgressSubtitle => 'Jokainen jäsen ja hänen vahvistustilansa.';
-
-  @override
-  String get friendsProgressTitle => 'Ystävien edistyminen';
-
-  @override
-  String get friendsSectionComingSoon => 'Ystävät-osio tulossa pian.';
-
-  @override
-  String fromDirection(Object name) {
-    return 'Lähettäjä: $name';
-  }
-
-  @override
-  String fromToLine(Object from, Object to) {
-    return '$from to $to';
-  }
-
-  @override
   String get generateTurnAction => 'Arvo seuraava henkilö';
 
   @override
   String get hasAccountQuestion => 'Onko sinulla jo tili?';
-
-  @override
-  String helloUser(Object name) {
-    return 'Hei, $name!';
-  }
 
   @override
   String get iSentAction => 'Lähetin';
@@ -555,19 +410,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get languageEnglish => 'Englanti';
 
   @override
-  String get languageLatvian => 'Latvia';
-
-  @override
-  String get languageSpanish => 'Espanja';
-
-  @override
   String get languageSystem => 'Järjestelmä';
 
   @override
   String get languageSystemSubtitle => 'Käytä laitteen kieltä';
-
-  @override
-  String get leaveEmptyKeepPasswordHelper => 'Jätä kenttä tyhjäksi, jos haluat säilyttää nykyisen salasanan.';
 
   @override
   String get logInButton => 'Kirjaudu sisään';
@@ -621,47 +467,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get confirmSettlementReceivedConfirmText => 'Vahvista vasta, kun rahat näkyvät tililläsi. Tämä toiminto saattaa saattaa maksun loppuun.';
 
   @override
-  String get memberSummariesSubtitle => 'Kummankin osapuolen nykyinen saldotilanne.';
-
-  @override
-  String get memberSummariesTitle => 'Jäsenten yhteenvedot';
-
-  @override
-  String memberToPaySummary(Object confirmed, Object total, Object waiting) {
-    return 'Maksettava summa $total  -  vahvistettu $confirmed  -  odottaa $waiting';
-  }
-
-  @override
-  String get membersImpactSubtitle => 'Arvioitu maksun vaikutus jäsentä kohden.';
-
-  @override
-  String get membersImpactTitle => 'Jäsenten vaikutus';
-
-  @override
-  String get membersIncludedInExpense => 'Mukana olevat jäsenet';
-
-  @override
   String get membersLabel => 'Jäsenet';
 
   @override
   String moreCount(Object count) {
     return '+ $count lisää';
   }
-
-  @override
-  String get myFilter => 'Oma';
-
-  @override
-  String get myImpactTitle => 'Vaikutukseni';
-
-  @override
-  String get firstNameHint => 'Etunimesi';
-
-  @override
-  String get firstNameLabel => 'Etunimi';
-
-  @override
-  String get firstNameLengthValidation => 'Etunimen on oltava 2–64 merkkiä pitkä.';
 
   @override
   String get fullNameHint => 'John Smith';
@@ -673,28 +484,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get fullNameValidation => 'Syötä etu- ja sukunimi (vähintään 2 merkkiä kumpikin).';
 
   @override
-  String get lastNameHint => 'Sukunimesi';
-
-  @override
-  String get lastNameLabel => 'Sukunimi';
-
-  @override
-  String get lastNameLengthValidation => 'Sukunimen on oltava 2–64 merkkiä pitkä.';
-
-  @override
-  String get nameHint => 'Nimesi';
-
-  @override
-  String get nameLabel => 'Nimi';
-
-  @override
-  String get nameLengthValidation => 'Nimen on oltava vähintään 2 merkkiä pitkä.';
-
-  @override
   String get navActivities => 'Tilastot';
-
-  @override
-  String get navAddTrip => 'Lisää matka';
 
   @override
   String get navBalances => 'Saldot';
@@ -712,22 +502,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get navProfile => 'Profiili';
 
   @override
-  String get navRandom => 'Satunnainen';
-
-  @override
-  String get netLabel => 'Nettosaldo';
-
-  @override
   String get newPasswordLabel => 'Uusi salasana';
-
-  @override
-  String get nicknameHint => 'Miten ystävät näkevät sinut';
-
-  @override
-  String get nicknameLabel => 'Lempinimi';
-
-  @override
-  String get nicknameLengthValidation => 'Lempinimen on oltava vähintään 2 merkkiä pitkä.';
 
   @override
   String get noAccountQuestion => 'Eikö sinulla ole vielä tiliä?';
@@ -739,21 +514,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noChangesToSave => 'Ei muutoksia tallennettavaksi.';
 
   @override
-  String get noDirectExpenseLink => 'Suoraa yksittäisen kulun linkkiä ei löytynyt. Tämä maksu lasketaan matkan kokonaissaldosta.';
-
-  @override
-  String get noExpenseImpactForMember => 'Tästä ei aiheudu kustannuksia kyseiselle jäsenelle.';
-
-  @override
-  String noExpensesByUserYet(Object name) {
-    return '$name:lle ei ole vielä kuluja.';
-  }
-
-  @override
   String get noExpensesYet => 'Kuluja ei ole vielä.';
-
-  @override
-  String get noExtraUsersToAdd => 'Lisäkäyttäjiä ei tarvitse lisätä.';
 
   @override
   String get noInternetDeleteQueued => 'Ei internetiä. Poista jonosta.';
@@ -765,16 +526,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noInternetUpdateQueued => 'Ei internet-yhteyttä. Päivitys jonossa.';
 
   @override
-  String get noMatchingRows => 'Ei vastaavia rivejä.';
-
-  @override
-  String get noMembersFound => 'Jäseniä ei löytynyt.';
-
-  @override
   String get noNewMembersAdded => 'Nämä henkilöt ovat jo jäseniä tai heillä on odottavia kutsuja.';
-
-  @override
-  String get noNotePlaceholder => 'Ei huomautuksia';
 
   @override
   String get notificationsToday => 'Tänään';
@@ -808,49 +560,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get noNotificationsYet => 'Ilmoituksia ei ole vielä.';
 
   @override
-  String get noParticipantData => 'Ei osallistujatietoja.';
-
-  @override
-  String get noParticipantsSelected => 'Osallistujia ei ole valittu.';
-
-  @override
-  String get noPaymentRowsInTrip => 'Tällä matkalla ei ole maksurivejä.';
-
-  @override
-  String get noPaymentsNeeded => 'Maksuja ei tarvita.';
-
-  @override
   String get noPicksYet => 'Ei valintoja vielä.';
-
-  @override
-  String get noSettlementActivityForMember => 'Tälle jäsenelle ei ole maksutapahtumia.';
-
-  @override
-  String get noSettlementRowsYet => 'Maksurivejä ei ole vielä.';
 
   @override
   String get noSettlements => 'Ei velkojen tasauksia';
 
   @override
-  String get noTransferNeededForFilter => 'Valitulle suodattimelle ei tarvita siirtoa.';
-
-  @override
-  String get noTransferRowsToShow => 'Näytettäviä tilisiirtoja ei ole.';
-
-  @override
   String get noTripDataLoaded => 'Matkan tietoja ei ole ladattu.';
 
   @override
-  String get noTripsYet => 'Matkanne eivät ole vielä alkaneet.';
-
-  @override
-  String get noUsersFoundYet => 'Käyttäjiä ei vielä löytynyt.';
-
-  @override
   String get notSetValue => 'Ei määritetty';
-
-  @override
-  String get notYetConfirmedTitle => 'Ei vielä vahvistettu';
 
   @override
   String get noteHint => 'Illallinen, taksi, liput...';
@@ -937,17 +656,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get notificationFriendInviteAcceptedBodyGeneric => 'Ystäväsi kutsu on hyväksytty.';
-
-  @override
-  String get notificationFriendInviteRejectedTitle => 'Kutsu hylätty';
-
-  @override
-  String notificationFriendInviteRejectedBody(Object name) {
-    return '$name on hylännyt ystäväkutsusi.';
-  }
-
-  @override
-  String get notificationFriendInviteRejectedBodyGeneric => 'Ystäväsi kutsu hylättiin.';
 
   @override
   String get notificationTripAddedTitle => 'Lisätty matkaan';
@@ -1149,9 +857,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get syncFailedTapToRetry => 'Synkronointi epäonnistui, napauta yrittääksesi uudelleen';
-
-  @override
   String get offlineQueueStatus => 'Offline-jono';
 
   @override
@@ -1170,36 +875,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get openReceiptAction => 'Avaa kuitti';
 
   @override
-  String get openSettlements => 'Avaa velkojen tasaukset';
-
-  @override
-  String get overviewTitle => 'Yleiskatsaus';
-
-  @override
-  String get owesLabel => 'Velkaa';
-
-  @override
   String get paidByLabel => 'Maksaja';
 
   @override
   String get paidLabel => 'Maksettu';
 
   @override
-  String paidOwesLine(Object owes, Object paid) {
-    return 'Maksettu $paid  -  Velkaa $owes';
-  }
-
-  @override
-  String get participantsEmptyMeansAll => 'Osallistujat (tyhjä = kaikki jäsenet)';
-
-  @override
-  String get participantsTitle => 'Osallistujat';
-
-  @override
   String get passwordLabel => 'Salasana';
-
-  @override
-  String get passwordComplexityHelper => 'Käytä vähintään yhtä isoa kirjainta, yhtä numeroa ja yhtä symbolia.';
 
   @override
   String get passwordComplexityValidation => 'Salasanan on sisällettävä 1 iso kirjain, 1 numero ja 1 erikoismerkki.';
@@ -1211,9 +893,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get passwordMinLengthShort => 'Salasanan on oltava vähintään 6 merkkiä pitkä.';
 
   @override
-  String get passwordResetComingSoon => 'Salasanan nollaus tulossa pian.';
-
-  @override
   String get passwordsDoNotMatch => 'Salasanat eivät täsmää.';
 
   @override
@@ -1222,21 +901,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get pendingLabel => 'Odottaa';
-
-  @override
-  String get pendingPaymentsSubtitle => 'Maksut odottavat edelleen lopullista vahvistusta.';
-
-  @override
   String get percentLabel => 'Prosentti';
-
-  @override
-  String get percentSplitMustBe100 => 'Jakosuhteiden summan on oltava tarkalleen 100 %.';
-
-  @override
-  String percentWithValue(Object value) {
-    return '$value';
-  }
 
   @override
   String get percentagesLabel => 'Prosenttiosuudet';
@@ -1265,9 +930,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get profileUpdated => 'Profiili päivitetty.';
-
-  @override
-  String get uploadAvatarAction => 'Lataa avatar';
 
   @override
   String get takePhotoAction => 'Ota kuva';
@@ -1326,11 +988,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String queuedCountLabel(Object count) {
-    return 'Jonossa ($count)';
-  }
-
-  @override
   String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
     return 'Sykli $cycleNo, piirrä $drawNo – jäljellä $remaining';
   }
@@ -1342,19 +999,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get receiptLinkInvalid => 'Kuitilinkki on virheellinen.';
 
   @override
-  String get receiptOptionalLabel => 'Kuitti (valinnainen)';
-
-  @override
   String get recentPicksTitle => 'Viimeisimmät arvonnat';
-
-  @override
-  String get reloadProfile => 'Päivitä profiili';
-
-  @override
-  String get rememberMe => 'Muista minut';
-
-  @override
-  String get removeCurrentReceipt => 'Poista nykyinen kuitti';
 
   @override
   String get repeatNewPasswordLabel => 'Toista uusi salasana';
@@ -1369,9 +1014,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get retryAction => 'Yritä uudelleen';
 
   @override
-  String get rowsLabel => 'Rivit';
-
-  @override
   String get backToLoginAction => 'Takaisin kirjautumissivulle';
 
   @override
@@ -1381,19 +1023,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get saveCredentialsButton => 'Tallenna tunnistetiedot';
 
   @override
-  String get saveProfileButton => 'Tallenna profiili';
-
-  @override
   String get sendResetLinkButton => 'Lähetä nollauslinkki';
 
   @override
-  String get searchUsersHint => 'Hae henkilöitä nimen tai sähköpostiosoitteen perusteella';
-
-  @override
   String get selectedPeopleLabel => 'Valitut henkilöt';
-
-  @override
-  String get noSearchMatches => 'Vastaavia käyttäjiä ei löytynyt.';
 
   @override
   String get savingButton => 'Tallennetaan...';
@@ -1402,24 +1035,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get selectAtLeastTwoMembers => 'Valitse vähintään kaksi jäsentä.';
 
   @override
-  String get selectMembersHint => 'Valitse jäsenet';
-
-  @override
-  String selectedFileLabel(Object name) {
-    return 'Valittu: $name';
-  }
-
-  @override
   String get selectedLabel => 'Valittu';
 
   @override
-  String get selectedUserFallback => 'Valittu käyttäjä';
-
-  @override
   String get settings => 'Asetukset';
-
-  @override
-  String get settleUpAction => 'Tasaa velat';
 
   @override
   String get settledLabel => 'Tasattu';
@@ -1428,72 +1047,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settledStatus => 'Tasattu';
 
   @override
-  String get settlementActivitySubtitle => 'Tähän jäseneen liittyvät siirrot.';
-
-  @override
-  String get settlementActivityTitle => 'Maksujen käsittely';
-
-  @override
-  String get settlementCompletedTitle => 'Maksu suoritettu';
-
-  @override
-  String settlementConfirmedProgress(Object confirmed, Object total) {
-    return '$confirmed / $total vahvistettu';
-  }
-
-  @override
-  String settlementCountLabel(Object count) {
-    return 'Velkojen tasaukset: $count';
-  }
-
-  @override
-  String get settlementImpactTitle => 'Vaikutus maksuliikenteeseen';
-
-  @override
-  String settlementImpactWithFilter(Object name) {
-    return 'Vaikutus sovitteluun: $name';
-  }
-
-  @override
-  String get settlementInProgress => 'Maksun käsittely käynnissä';
-
-  @override
-  String get settlementInProgressTitle => 'Maksun käsittely käynnissä';
-
-  @override
-  String get settlementLabel => 'Velkojen tasaus';
-
-  @override
-  String get settlementOverviewArchivedSubtitle => 'Matka on arkistoitu. Kaikki maksut on suoritettu.';
-
-  @override
-  String get settlementOverviewInProgressSubtitle => 'Seuraa maksuvahvistuksia.';
-
-  @override
-  String get settlementOverviewPreviewSubtitle => 'Esikatsele siirrot matkan päättymistä varten.';
-
-  @override
-  String get settlementPreview => 'Maksun ennakkonäkymä';
-
-  @override
-  String get settlementPreviewTitle => 'Maksun ennakkonäkymä';
-
-  @override
-  String get settlementProgressTripArchived => 'Matka arkistoitu';
-
-  @override
-  String settlementWithId(Object id) {
-    return 'Maksutapahtuma nro $id';
-  }
-
-  @override
   String get settlements => 'Velkojen tasaukset';
-
-  @override
-  String get settlementsAlreadyCompletedSubtitle => 'Maksut on jo suoritettu.';
-
-  @override
-  String get settlementsDone => 'Maksut suoritettu';
 
   @override
   String get settlingStatus => 'Maksujen selvittäminen';
@@ -1505,21 +1059,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get sharesLabel => 'Osuudet';
 
   @override
-  String get sharesMustBePositiveIntegers => 'Osuuksien määrän on oltava positiivinen kokonaisluku.';
-
-  @override
-  String sharesWithValue(Object value) {
-    return 'Osuudet: $value';
-  }
-
-  @override
-  String get showActiveTrips => 'Näytä aktiiviset matkat';
-
-  @override
   String get signUpButton => 'Rekisteröidy';
-
-  @override
-  String get splitBreakdownSubtitle => 'Kulujen jakautuminen';
 
   @override
   String get splitBreakdownTitle => 'Jakautumisen erittely';
@@ -1528,44 +1068,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get splitHintEqual => 'Jaa summa tasan valittujen osallistujien kesken.';
 
   @override
-  String get splitHintExact => 'Syötä jokaiselle osallistujalle tarkka summa. Summan on vastattava kokonaissummaa.';
-
-  @override
-  String get splitHintPercent => 'Syötä prosenttiosuus jokaiselle osallistujalle. Summan on oltava 100 %.';
-
-  @override
-  String get splitHintShares => 'Syötä jakoyksiköt (1, 2, 3...). Kustannukset jaetaan suhteellisesti.';
-
-  @override
   String get splitLabel => 'Jaa';
 
   @override
-  String splitLabelValue(Object value) {
-    return 'Split: $value';
-  }
-
-  @override
-  String splitModeEqual(Object target) {
-    return 'Tasa-arvoinen jako ($target)';
-  }
-
-  @override
-  String splitModeExact(Object target) {
-    return 'Tarkat summat ($target)';
-  }
-
-  @override
   String get splitModeLabel => 'Jaettu tila';
-
-  @override
-  String splitModePercent(Object target) {
-    return 'Prosenttiosuudet ($target)';
-  }
-
-  @override
-  String splitModeShares(Object target) {
-    return 'Osuudet ($target)';
-  }
 
   @override
   String get statusConfirmed => 'Vahvistettu';
@@ -1575,20 +1081,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get statusSent => 'Lähetetty';
-
-  @override
-  String get statusSuggested => 'Ehdotettu';
-
-  @override
-  String statusWithValue(Object status) {
-    return 'Tila: $status';
-  }
-
-  @override
-  String get suggestedTransferDirections => 'Ehdotetut maksusuunnat';
-
-  @override
-  String get suggestedTransferFromExpense => 'Ehdotettu siirto kuluista';
 
   @override
   String suggestedTransferRows(num count) {
@@ -1602,37 +1094,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get suggestedTransfersSubtitle => 'Odotetut maksaja- ja vastaanottajarivit.';
-
-  @override
-  String get suggestedTransfersTitle => 'Ehdotetut siirrot';
-
-  @override
-  String get summarySettledUp => 'Tasattu';
-
-  @override
-  String get summaryYouAreOwed => 'Muut ovat sinulle velkaa';
-
-  @override
-  String get summaryYouOwe => 'Olet velkaa';
-
-  @override
-  String get syncAction => 'Synkronointi';
-
-  @override
   String get syncNowAction => 'Synkronoi nyt';
 
   @override
   String get syncingStatus => 'Synkronointi';
 
   @override
-  String get tapToViewDetails => 'Napauta nähdäksesi yksityiskohdat';
-
-  @override
   String get themeModeDark => 'Tumma';
-
-  @override
-  String get themeModeDarkSubtitle => 'Pehmeä tumma (ei puhdasta mustaa)';
 
   @override
   String get themeModeLight => 'Vaalea';
@@ -1642,11 +1110,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get themeModeSystemSubtitle => 'Käytä laitteen ulkoasua';
-
-  @override
-  String toDirection(Object name) {
-    return '$name:lle';
-  }
 
   @override
   String get totalLabel => 'Yhteensä';
@@ -1696,15 +1159,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tripNameLengthValidation => 'Matkan nimen on oltava vähintään 2 merkkiä pitkä.';
 
   @override
-  String get tripSnapshotTitle => 'Matkan tilannekatsaus';
-
-  @override
   String get tripTitleShort => 'Matka';
-
-  @override
-  String tripStatusWithValue(Object status) {
-    return 'Matkan tila: $status';
-  }
 
   @override
   String tripWithId(Object id) {
@@ -1730,13 +1185,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get unexpectedErrorUpdatingProfile => 'Odottamaton virhe profiilin päivittämisessä';
 
   @override
-  String get unknownError => 'Tuntematon virhe';
-
-  @override
   String get unknownLabel => 'Tuntematon';
-
-  @override
-  String get unreadLabel => 'Lukematon';
 
   @override
   String unreadUpdates(num count) {
@@ -1753,61 +1202,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get missingTripRouteArgument => 'Matkan reittiparametri puuttuu.';
 
   @override
-  String userIdLabel(Object id) {
-    return 'Käyttäjätunnus: $id';
-  }
-
-  @override
-  String userPaidOwesNetLine(Object net, Object owes, Object paid) {
-    return 'Maksettu $paid  -  Velkaa $owes  -  Netto $net';
-  }
-
-  @override
   String userWithId(Object id) {
     return 'Käyttäjä $id';
   }
 
   @override
-  String get valueLabel => 'Arvo';
-
-  @override
-  String get viewAllTrips => 'Näytä kaikki matkat';
-
-  @override
-  String get viewByPersonTitle => 'Näytä henkilön mukaan';
-
-  @override
-  String get whoOwesWhatSubtitle => 'Kuka maksoi ja kuka on velkaa.';
-
-  @override
-  String get whoOwesWhatTitle => 'Kuka on velkaa mitäkin';
-
-  @override
-  String whoOwesWhatWithFilter(Object name) {
-    return 'Kuka on velkaa mitäkin: $name';
-  }
-
-  @override
-  String get whyPaymentExistsSubtitle => 'Tähän siirtoon vaikuttavat kulurivit.';
-
-  @override
-  String get whyPaymentExistsTitle => 'Miksi tämä maksu on olemassa';
-
-  @override
   String get youLabel => 'Sinä';
-
-  @override
-  String get youSettledForExpense => 'Olet maksanut osuutesi tästä kulusta.';
-
-  @override
-  String youShouldPay(Object amount) {
-    return 'Sinun pitäisi maksaa. $amount';
-  }
-
-  @override
-  String youShouldReceive(Object amount) {
-    return 'Sinun tulee saada $amount';
-  }
 
   @override
   String get yourShare => 'Oma osuus';
@@ -1913,12 +1313,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get quickSplitAddToTripHint => 'Muuttuu matkan kuluksi';
 
   @override
-  String get quickSplitAddToTripOnlyPayer => 'Vain maksaja voi lisätä sen matkaan.';
-
-  @override
-  String get quickSplitNoActiveTrip => 'Sinulla ei ole aktiivista matkaa.';
-
-  @override
   String get quickSplitStillListed => 'Lisätty matkaan, mutta näkyy yhä pikajaoissa.';
 
   @override
@@ -1946,37 +1340,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get receiptButtonTooltip => 'Skannaa tai valitse kuitti';
 
   @override
-  String get scanReceiptAction => 'Skannaa kuitti';
-
-  @override
   String get homeYourArchivedTrips => 'Arkistoidut matkasi';
-
-  @override
-  String get authIntroSplitSmarter => 'Jaa älykkäämmin.';
-
-  @override
-  String get authIntroTravelFree => 'Matkusta vapaasti.';
-
-  @override
-  String get authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo => 'Seuraa jaettavia kustannuksia eri valuutoissa ja selvitä tilit välittömästi – ilman hankalia velkakirjoja.';
-
-  @override
-  String get authIntroPlanTogether => 'Suunnittele yhdessä.';
-
-  @override
-  String get authIntroPayClearly => 'Maksaminen on tehtävä selkeästi.';
-
-  @override
-  String get authIntroCreateTripsSecondsAddFriendsKeepEveryExpense => 'Luo matkoja sekunneissa, lisää ystäviä ja pidä kaikki kulut läpinäkyvinä kaikille.';
-
-  @override
-  String get authIntroSettleFast => 'Hoida asia nopeasti.';
-
-  @override
-  String get authIntroStayFriends => 'Pysytään ystävinä.';
-
-  @override
-  String get authIntroFromSharedDinnersFullTripsSplytoKeepsBalances => 'Yhteisistä illallisista kokonaisiin matkoihin – Splyto pitää tilit tasapainossa ja huolehtii stressittömästä kokemuksesta.';
 
   @override
   String get authIntroAppleSignFailedPleaseTryAgain => 'Apple-kirjautuminen epäonnistui. Yritä uudelleen.';
@@ -1988,25 +1352,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get authIntroCreateAccount => 'Luo tili.';
 
   @override
-  String get authIntroChooseSign => 'Valitse, miten haluat rekisteröityä.';
-
-  @override
   String get authIntroContinueGoogle => 'Jatka Googlen avulla';
 
   @override
   String get authIntroContinueApple => 'Jatka Apple-palvelussa';
-
-  @override
-  String get authIntroBack => 'Takaisin';
-
-  @override
-  String get authIntroSplitSettled => 'Jako vahvistettu';
-
-  @override
-  String get authIntroParis3Friends => 'Pariisi · 3 ystävää';
-
-  @override
-  String get authIntroGetStarted => 'Aloita';
 
   @override
   String get authIntroAlreadyHaveAccount => 'Onko sinulla jo tili? ';
@@ -2089,25 +1438,13 @@ class AppLocalizationsFi extends AppLocalizations {
   String get profileAccountSectionTitle => 'TILI';
 
   @override
-  String get profileAccountSettings => 'Tilin asetukset';
-
-  @override
   String get profileChangePhoto => 'Vaihda profiilikuva';
 
   @override
   String get profileAppearance => 'Ulkoasu';
 
   @override
-  String get profileThemeDisplayMode => 'Teema ja näyttötila';
-
-  @override
   String get profileLanguage => 'Kieli';
-
-  @override
-  String get profileDisplayLanguage => 'Näytön kieli';
-
-  @override
-  String get profileNotificationsSectionHeading => 'ILMOITUKSET';
 
   @override
   String get profileAppBanners => 'Sovelluksen sisäiset bannerit';
@@ -2122,22 +1459,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get profilePhoneNotificationsExpensesFriendsTripsSettlements => 'Puhelimen ilmoitukset kuluista, ystävistä, matkoista ja tilityksistä';
 
   @override
-  String get profileSupportSectionHeading => 'TUKI';
-
-  @override
   String get profileContactUs => 'Ota yhteyttä';
 
   @override
-  String get profileReportBugSuggestion => 'Ilmoita virheestä / Ehdotus';
-
-  @override
   String get profileRateSplyto => 'Arvostele Splyto';
-
-  @override
-  String get profileLeaveStoreRating => 'Jätä arvostelu kaupasta';
-
-  @override
-  String get profileSecuritySectionHeading => 'TURVALLISUUS';
 
   @override
   String get profileAccountAndSecurity => 'Tili ja turvallisuus';
@@ -2147,18 +1472,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get profileChangePassword => 'Vaihda salasana';
-
-  @override
-  String get profileUpdateAccountPassword => 'Päivitä tilin salasana';
-
-  @override
-  String get profileDangerZoneSectionHeading => 'VAARALUOKKA';
-
-  @override
-  String get profileManageAccountAccess => 'Hallitse tilin käyttöoikeuksia';
-
-  @override
-  String get profileMadeWithLabel => 'Toteutettu';
 
   @override
   String get profileStoreRatingActionWillConnectedNextStep => 'Arvostelutoiminto liitetään mukaan seuraavassa vaiheessa.';
@@ -2182,16 +1495,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get profileExpenseUpdates => 'Kulujen päivitykset';
 
   @override
-  String get profileExpenseAddedBannersInsideApp => 'Sovelluksen sisällä näkyvät kulujen lisäysbannerit';
-
-  @override
   String get profileExpenseAddedNotificationsPhone => 'Kulujen lisäysilmoitukset puhelimeen';
 
   @override
   String get profileFriendInvites => 'Ystävä kutsuu';
-
-  @override
-  String get profileFriendInvitesBannersInsideApp => 'Ystäväpyyntö- ja vastausbannerit sovelluksen sisällä';
 
   @override
   String get profileFriendRequestResponseNotifications => 'Ystäväpyyntö- ja vastausilmoitukset';
@@ -2200,52 +1507,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get profileTripUpdates => 'Matkan päivitykset';
 
   @override
-  String get profileTripUpdatesBannersInsideApp => 'Matkan elinkaaren ja jäsenten tilan bannerit sovelluksen sisällä';
-
-  @override
-  String get profileTripLifecycleMemberStatusChanges => 'Matkan elinkaari ja jäsenen tilan muutokset';
-
-  @override
   String get profileSettlementUpdates => 'Maksujen käsittelyn päivitykset';
-
-  @override
-  String get profileSettlementUpdatesBannersInsideApp => 'Sovelluksen sisällä näkyvät lähetetyt ja vahvistetut maksubannerit';
-
-  @override
-  String get profileMarkedSentConfirmedPaymentUpdates => 'Merkitty lähetetyiksi ja vahvistetuiksi maksupäivitykset';
 
   @override
   String get profileRemoveImage => 'Poista kuva';
 
   @override
-  String get profileAddDetailsAttachScreenshotBeforeSending => 'Lisää yksityiskohdat tai liitä kuvakaappaus ennen lähettämistä';
-
-  @override
-  String get profileCouldNotOpenWebsite => 'Verkkosivustoa ei voitu avata.';
-
-  @override
-  String get profileOpenWebsiteQuestion => 'Avaa verkkosivusto?';
-
-  @override
-  String get profileOpenPortfolioAction => 'Avaa portfolio.egm.lv';
-
-  @override
-  String get profileImageFormatNotSupportedDevicePleaseChooseJpg => 'Tätä kuvamuotoa ei tueta tällä laitteella. Valitse JPG tai PNG.';
-
-  @override
   String get profileEditSetValidEmailEditProfileChangingPassword => 'Salasanan vaihtamiseen tarvitaan voimassa oleva tilin sähköpostiosoite. Ota yhteyttä tukeen, jos sähköpostiosoitteesi puuttuu tai on virheellinen.';
 
   @override
-  String get profileEditDeletionLinkSentEmail => 'Poistolinkki on lähetetty sähköpostiisi.';
-
-  @override
   String get profileEditCouldNotSendDeletionLinkTryAgain => 'Poistolinkkiä ei voitu lähettää. Yritä uudelleen.';
-
-  @override
-  String get profileEditEnterCurrentPasswordChangeEmail => 'Syötä nykyinen salasana, jos haluat muuttaa sähköpostiosoitetta.';
-
-  @override
-  String get profileEditVerificationWasSentNewEmailSecurityNoticeWas => 'Vahvistus on lähetetty uuteen sähköpostiosoitteeseen. Turvallisuusilmoitus on lähetetty nykyiseen sähköpostiosoitteeseesi.';
 
   @override
   String get profileEditOverviewCurrency => 'Valuuttasi';
@@ -2257,16 +1528,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get profileEditBankTransferRevolutPaypalMe => 'Pankkisiirto, Revolut, PayPal.me';
 
   @override
-  String get profileEditEnterPasswordOptionalGoogleApple => 'Syötä salasanasi (valinnainen Google/Apple)';
-
-  @override
-  String get profileEditSendDeletionLinkEmail => 'Lähetä poistolinkki sähköpostitse';
-
-  @override
   String get profileEditBackProfile => 'Takaisin profiiliin';
-
-  @override
-  String get profileEditSetValidEmailProfileChangingPassword => 'Määritä profiiliin voimassa oleva sähköpostiosoite ennen salasanan vaihtamista.';
 
   @override
   String get profileEditPasswordUpdated => 'Salasana päivitetty.';
@@ -2278,9 +1540,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String profileEditEmail(Object email) {
     return 'Tili: $email';
   }
-
-  @override
-  String get profileEditPrimary => 'Ensisijainen';
 
   @override
   String get profileEditSearchCurrency => 'Hae valuutta';
@@ -2314,9 +1573,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get profileEditChoosePaymentMethod => 'Valitse maksutapa';
-
-  @override
-  String get profileEditTapChange => 'Napauta muuttaaksesi';
 
   @override
   String get profileEditUkTransfersSortCode6DigitsNumber8 => 'Yhdistyneessä kuningaskunnassa suoritettavissa tilisiirroissa pankkitunnuksen on oltava 6-numeroinen ja tilinumero 8-numeroinen.';
@@ -2398,9 +1654,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get imageCropperAdjustTripImage => 'Mukauta matkan kuvaa';
-
-  @override
-  String get receiptCropHint => 'Vedä reunoja niin, että koko kuitti mahtuu rajaukseen.';
 
   @override
   String get imageCropRotate => 'Kierrä kuvaa';
@@ -2853,11 +2106,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get shellOnlyActiveTripsCanDelete => 'Vain aktiiviset matkat voidaan poistaa.';
 
   @override
-  String shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded(Object tripLabel) {
-    return 'Poistaako ”$tripLabel”? Tämä on sallittua vain ennen kuin kuluja on lisätty.';
-  }
-
-  @override
   String get shellTripDeleted => 'Matka on poistettu.';
 
   @override
@@ -2876,9 +2124,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get shellMarkAllAsReadAction => 'Merkitse kaikki luetuiksi';
-
-  @override
-  String get shellNewSection => 'Uusi';
 
   @override
   String get shellEarlierSection => 'Aiemmin';
@@ -2915,14 +2160,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String tripsSelectedImage(Object arg1) {
-    return 'Valittu kuva: $arg1';
-  }
-
-  @override
-  String get tripsTripImageAlreadySet => 'Matkan kuva on jo asetettu.';
-
-  @override
   String get tripsTripCreatedButImageUploadFailed => 'Matka luotu, mutta kuvan lataus epäonnistui.';
 
   @override
@@ -2931,42 +2168,12 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get tripsJoinTripViaInvite => 'Liity matkalle kutsun kautta';
-
-  @override
-  String get tripsTotalTrips => 'Matkien kokonaismäärä';
-
-  @override
-  String get tripsTotalSpent => 'Kokonaiskulut';
-
-  @override
-  String get tripsMixedCurrencies => 'Eri valuutat';
-
-  @override
-  String get tripsShowActive => 'Näytä aktiiviset';
-
-  @override
-  String get tripsSeeAll => 'Katso kaikki';
-
-  @override
-  String get tripsGridView => 'Ruudukkonäkymä';
-
-  @override
-  String get tripsListView => 'Luettelonäkymä';
-
-  @override
-  String get tripsAddNewTrip => 'Lisää uusi matka';
-
-  @override
   String get tripsLoadMore => 'Lataa lisää';
 
   @override
   String tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded(Object arg1) {
     return 'Poistaako ”$arg1”? Tämä on sallittua vain ennen kuin kuluja on lisätty.';
   }
-
-  @override
-  String get tripsTripDates => 'Matkan päivämäärät';
 
   @override
   String get tripsFrom => 'Lähde:';
@@ -2990,69 +2197,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tripsClearEndDate => 'Poista päättymispäivä';
 
   @override
-  String get tripsTripEndDateMustBeOnOrAfterStartDate => 'Matkan päättymispäivän on oltava alkamispäivänä tai sen jälkeen.';
-
-  @override
-  String get tripsTripPeriodFormatIsInvalidPleasePickDatesAgain => 'Matkan keston muoto on virheellinen. Valitse päivämäärät uudelleen.';
-
-  @override
-  String get tripsYouAreAlreadyAMemberOfThisTrip => 'Olet jo tämän matkan jäsen.';
-
-  @override
-  String get tripsJoinedTripSuccessfully => 'Liityit matkaan onnistuneesti.';
-
-  @override
-  String get tripsFailedToJoinTripFromInvite => 'Matkan liittymistä kutsusta ei onnistunut.';
-
-  @override
-  String get tripsJoinTrip => 'Liity matkalle';
-
-  @override
-  String get tripsPasteInviteLinkOrInviteToken => 'Liitä kutsulinkki tai kutsutunnus.';
-
-  @override
-  String get tripsHttpsInviteNorthSeaAbc123def4 => 'https://.../?invite=north-sea-abc123def4';
-
-  @override
-  String get tripsEnterAValidInviteLinkOrToken => 'Syötä kelvollinen kutsulinkki tai tunnus.';
-
-  @override
-  String get tripsClipboardIsEmpty => 'Leikepöytä on tyhjä.';
-
-  @override
-  String get tripsPaste => 'Liitä';
-
-  @override
-  String get tripsJoin => 'Liity mukaan';
-
-  @override
   String get workspaceTripMembers => 'Matkan osallistujat';
 
   @override
   String get workspaceFailedToLoadFriends => 'Ystävien lataaminen epäonnistui.';
-
-  @override
-  String get workspaceFailedToGenerateInviteLink => 'Kutsulinkin luominen epäonnistui.';
-
-  @override
-  String get workspaceInviteLink => 'Kutsulinkki';
-
-  @override
-  String get workspaceGeneratingInviteLink => 'Kutsulinkkiä luodaan...';
-
-  @override
-  String get workspaceInviteLinkUnavailable => 'Kutsulinkki ei ole käytettävissä.';
-
-  @override
-  String get workspaceCopyInviteLink => 'Kopioi kutsulinkki';
-
-  @override
-  String get workspaceInviteLinkCopied => 'Kutsulinkki kopioitu.';
-
-  @override
-  String workspaceExpiresUtc(Object arg1) {
-    return 'Vanhenee: $arg1 UTC';
-  }
 
   @override
   String get workspaceNoFriendsAvailableAddFriendsFirst => 'Ystäviä ei ole saatavilla. Lisää ensin ystäviä.';
@@ -3064,77 +2212,19 @@ class AppLocalizationsFi extends AppLocalizations {
   String get workspaceOwesToTheGroup => 'Velka ryhmälle';
 
   @override
-  String get workspaceGetsBackFromGroup => 'Saa rahaa takaisin ryhmältä';
-
-  @override
-  String get workspaceShowingTop4ByBalanceDifference => 'Näytetään 4 parasta saldon eron mukaan.';
-
-  @override
   String get workspaceOpenFlow => 'Yksityiskohdat';
-
-  @override
-  String get workspaceFriend => 'Ystävä';
-
-  @override
-  String get workspaceSettlementTransfer => 'Maksun siirto';
-
-  @override
-  String get workspaceCompleted => 'Valmis';
-
-  @override
-  String get workspaceWaitingForConfirmation => 'Odotetaan vahvistusta';
-
-  @override
-  String get workspaceWaitingForPayment => 'Maksua odotetaan';
-
-  @override
-  String get workspaceActionNeeded => 'Toimenpide vaaditaan';
-
-  @override
-  String workspacePaymentSToMarkAsSentToConfirmAsReceived(Object arg1, Object arg2) {
-    return 'Lähetetyiksi merkittäviä maksuja: $arg1; vastaanotetuiksi vahvistettavia maksuja: $arg2.';
-  }
 
   @override
   String get workspaceReadyToSettle => 'Valmis maksamaan';
 
   @override
-  String get workspaceAllMembersAreReadyYouCanStartSettlements => 'Kaikki jäsenet ovat valmiina. Voit aloittaa maksujen käsittelyn.';
-
-  @override
-  String get workspaceWaitingForEveryoneToMarkReady => 'Odotetaan, että kaikki merkitsevät olevansa valmiina.';
-
-  @override
   String get workspaceIMReady => 'Olen valmis';
-
-  @override
-  String get workspaceConfirmThatYouAddedAllYourExpenses => 'Varmista, että olet lisännyt kaikki kulusi.';
-
-  @override
-  String get workspaceFinishButtonUnlocksOnceEveryoneMarksReady => 'Lopeta-painike avautuu, kun kaikki ovat merkinneet olevansa valmiita.';
 
   @override
   String get workspaceGetsBackFromTheGroup => 'Saa rahaa takaisin ryhmältä';
 
   @override
   String get workspaceSettledWithTheGroup => 'Sovittu ryhmän kanssa';
-
-  @override
-  String get workspaceTotalPaid => 'Maksettu yhteensä';
-
-  @override
-  String get workspaceTotalOwes => 'Velkasumma';
-
-  @override
-  String get workspaceTransactionHistory => 'Tapahtumahistoria';
-
-  @override
-  String get workspaceNoTransactionsYetForThisMember => 'Tälle jäsenelle ei ole vielä tehty tapahtumia.';
-
-  @override
-  String workspaceSettlements(Object arg1) {
-    return 'Maksut: $arg1';
-  }
 
   @override
   String get workspaceAllMembersMustMarkReadyBeforeStartingSettlements => 'Kaikkien jäsenten on merkittävä olevansa valmiina ennen maksujen selvittämisen aloittamista.';
@@ -3149,9 +2239,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get workspaceReminderSent => 'Muistutus lähetetty.';
 
   @override
-  String get workspaceInviteLinkOrAddFromFriends => 'Kutsu linkillä tai lisää ystävien joukosta';
-
-  @override
   String get workspaceOnlyTripCreatorCanEditThisTrip => 'Vain matkan luoja voi muokata tätä matkaa.';
 
   @override
@@ -3159,9 +2246,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get workspaceFailedToUpdateTrip => 'Matkan päivittäminen epäonnistui.';
-
-  @override
-  String get workspaceNoMembersSelectedYet => 'Jäseniä ei ole vielä valittu.';
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Ei internetiä. Kulu tallennetaan ilman kuittikuvaa.';
@@ -3177,9 +2261,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get workspaceCustomCategory => 'Mukautettu luokka';
-
-  @override
-  String get workspaceCategoryName => 'Luokan nimi';
 
   @override
   String get workspaceApartmentRentParkingEtc => 'Asunnon vuokra, pysäköinti jne.';
@@ -3201,31 +2282,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get workspaceSharesMustBeGreaterThan0ForAllParticipants => 'Jokaisen osallistujan osuuksien määrän on oltava suurempi kuin 0.';
-
-  @override
-  String get workspaceTotalAmount => 'Kokonaissumma';
-
-  @override
-  String get workspaceOriginal => 'Alkuperäinen';
-
-  @override
-  String get workspaceTotalCost => 'Kokonaiskustannukset';
-
-  @override
-  String workspaceStarted(Object arg1) {
-    return 'Käynnistetty $arg1';
-  }
-
-  @override
-  String workspaceEnded(Object arg1) {
-    return 'Päättynyt $arg1';
-  }
-
-  @override
-  String get workspaceArchivedTrip => 'Arkistoitu matka';
-
-  @override
-  String get workspaceActiveTrip => 'Aktiivinen matka';
 
   @override
   String get workspaceMemberProfile => 'Jäsenprofiili';
@@ -3288,22 +2344,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get workspaceNoCommonTripsFoundYet => 'Yhteisiä matkoja ei vielä löytynyt.';
 
   @override
-  String get workspaceCouldNotLoadAllCommonTripsShowingCurrentOne => 'Kaikkia yhteisiä matkoja ei voitu ladata. Näytetään nykyinen matka.';
-
-  @override
-  String get workspaceMembers => 'jäsenet';
-
-  @override
-  String get workspaceExpense => 'Kulut';
-
-  @override
-  String get workspacePaid => 'maksettu';
-
-  @override
   String get workspaceLoadingMoreExpenses => 'Ladataan lisää kuluja...';
-
-  @override
-  String get workspaceScrollDownToLoadMore => 'Vieritä alaspäin ladataksesi lisää';
 
   @override
   String get workspaceTripFinished => 'Matka päättynyt';
@@ -3371,60 +2412,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get workspaceInProgress => 'Käynnissä';
 
   @override
-  String get workspaceTimeUnknown => 'Aika tuntematon';
-
-  @override
-  String get workspaceRemind => 'Muistutus';
-
-  @override
-  String get workspaceYourPosition => 'Sinun kantasi';
-
-  @override
-  String get workspaceRecentActivity => 'Viimeaikainen toiminta';
-
-  @override
   String get workspaceNoRecentActivityYet => 'Ei vielä viimeaikaista toimintaa.';
-
-  @override
-  String get workspaceAddAtLeastOneMemberToStartSplittingExpenses => 'Lisää vähintään yksi jäsen, jotta voit aloittaa kulujen jakamisen.';
-
-  @override
-  String get workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses => 'Merkitse itsesi valmiiksi maksamaan, kun olet lisännyt kaikki kulusi.';
-
-  @override
-  String workspaceWaitingForMemberSToMarkReady(Object arg1) {
-    return 'Osallistujat, jotka eivät vielä ole valmiita: $arg1.';
-  }
-
-  @override
-  String get workspaceAllMembersAreReadyYouCanFinishTheTripAnd => 'Kaikki jäsenet ovat valmiina. Voit päättää matkan ja aloittaa maksujen selvityksen.';
-
-  @override
-  String get workspaceAllMembersAreReadyWaitingForTheTripOwnerTo => 'Kaikki jäsenet ovat valmiina. Odotetaan matkan järjestäjän aloittavan maksujen käsittelyn.';
-
-  @override
-  String workspaceSettlementInProgressConfirmed(Object arg1, Object arg2) {
-    return 'Maksun käsittely käynnissä: $arg1 / $arg2 vahvistettu.';
-  }
-
-  @override
-  String get workspaceNoActionsPendingThisTripIsSettled => 'Ei odottavia toimia. Tämä matka on selvitetty.';
-
-  @override
-  String get workspaceNoActionsNeededRightNow => 'Tällä hetkellä ei tarvita mitään toimia.';
-
-  @override
-  String workspaceYouShouldReceive(Object arg1) {
-    return 'Sinun pitäisi saada $arg1.';
-  }
-
-  @override
-  String workspaceYouShouldPay(Object arg1) {
-    return 'Sinun tulisi maksaa $arg1.';
-  }
-
-  @override
-  String get workspaceYouAreCurrentlySettledInThisTrip => 'Olet tällä hetkellä mukana tässä matkassa.';
 
   @override
   String get workspaceUnknownTime => 'Tuntematon aika';
@@ -3480,35 +2468,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get friendsCouldNotLoadCommonTripsRightNow => 'Yhteisiä matkoja ei voitu ladata juuri nyt.';
 
   @override
-  String get friendsFinished => 'Valmis';
-
-  @override
-  String friendsTrip(Object arg1) {
-    return 'Matka #$arg1';
-  }
-
-  @override
   String friendsMembers(Object arg1) {
     return 'Jäsenet: $arg1';
   }
 
   @override
-  String get friendsNoDate => 'Ei päivämäärää';
-
-  @override
-  String get friendsIncomingRequests => 'SAAPUVAT PYYNNÖT';
-
-  @override
-  String get friendsSentInvites => 'LÄHETETYT KUTSUT';
-
-  @override
-  String get friendsMyFriends => 'YSTÄVÄNI';
-
-  @override
   String get friendsRequests => 'Pyynnöt';
-
-  @override
-  String get friendsIncoming => 'Saapuvat';
 
   @override
   String get friendsIncomingRequestSubtitle => 'haluaa olla ystävä';
@@ -3520,48 +2485,22 @@ class AppLocalizationsFi extends AppLocalizations {
   String get friendsNoPendingActivity => 'Ei ystäväpyyntöjä';
 
   @override
-  String friendsInviteSentTo(Object arg1) {
-    return 'Kutsu lähetetty $arg1:lle.';
-  }
-
-  @override
-  String get friendsNoIncomingRequests => 'Ei saapuvia pyyntöjä';
-
-  @override
   String get friendsDecline => 'Hylkää';
 
   @override
   String get friendsAccept => 'Hyväksy';
 
   @override
-  String get friendsNoSentInvites => 'Ei lähetettyjä kutsuja';
-
-  @override
   String get friendsNoFriendsYet => 'Ei vielä ystäviä';
-
-  @override
-  String get friendsScrollDownToLoadMoreFriends => 'Vieritä alaspäin ladataksesi lisää ystäviä.';
 
   @override
   String get friendsUser => 'Käyttäjä';
 
   @override
-  String get friendsSearchUsers => 'Käyttäjien haku';
-
-  @override
-  String get friendsFindByNameOrEmailAndSendInvite => 'Etsi nimen tai sähköpostiosoitteen perusteella ja lähetä kutsu';
-
-  @override
   String get friendsScanQr => 'Skannaa QR-koodi';
 
   @override
-  String get friendsScanAnotherUserToAddFriend => 'Skannaa toinen käyttäjä lisätäksesi hänet ystäväksi';
-
-  @override
   String get friendsMyQr => 'Oma QR-koodi';
-
-  @override
-  String get friendsShowOrShareYourQrCode => 'Näytä tai jaa QR-koodisi';
 
   @override
   String get friendsScanFriendQrTitle => 'Skannaa ystävän QR-koodi';
@@ -3589,9 +2528,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get friendsMyFriendQrTitle => 'My Friend QR';
-
-  @override
-  String get friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode => 'Skannaa tämä QR-koodi tai jaa linkki lisätäksesi minut Splytoon.';
 
   @override
   String get friendsAddMeOnTripSplitFriends => 'Lisää minut Splytoon.';
@@ -3627,9 +2563,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get friendsMyProfile => 'Oma profiili';
 
   @override
-  String get friendsUnexpectedErrorLoadingFriends => 'Ystävien lataamisessa tapahtui odottamaton virhe.';
-
-  @override
   String get friendsFriendAdded => 'Ystävä lisätty.';
 
   @override
@@ -3637,14 +2570,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get friendsFailedToUpdateRequest => 'Pyynnön päivittäminen epäonnistui.';
-
-  @override
-  String get friendsCancelInvite => 'Peruuta kutsu';
-
-  @override
-  String friendsCancelInviteTo(Object arg1) {
-    return 'Peruutetaanko kutsu $arg1:lle?';
-  }
 
   @override
   String get friendsKeep => 'Säilytä';
@@ -3658,91 +2583,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get friendsFailedToCancelInvite => 'Kutsun peruuttaminen epäonnistui.';
 
   @override
-  String get analyticsOther => 'Muu';
-
-  @override
-  String get analyticsSelectATripForAnalytics => 'Valitse matka analytiikkaa varten';
-
-  @override
-  String analyticsMembers(Object arg1, Object arg2, Object arg3, Object arg4) {
-    return '$arg1 • Jäsenet: $arg2 • $arg3 • $arg4';
-  }
-
-  @override
   String get analyticsDailySpending => 'Päivittäiset menot';
-
-  @override
-  String get analyticsMyDaily => 'Päivittäiset kuluni';
-
-  @override
-  String get analyticsGroupDaily => 'Ryhmän päivittäiset kulut';
-
-  @override
-  String get analyticsByMember => 'Osallistujittain';
-
-  @override
-  String get analyticsShowLess => 'Näytä vähemmän';
 
   @override
   String get analyticsByCategory => 'Luokittain';
 
   @override
-  String get analyticsQuickInsights => 'Pikakatsaus';
-
-  @override
-  String analyticsBiggestExpense(Object arg1, Object arg2) {
-    return 'Suurin kulu: $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsTopSpender(Object arg1, Object arg2) {
-    return 'Eniten kuluttanut: $arg1 ($arg2)';
-  }
-
-  @override
-  String analyticsHighestGroupDay(Object arg1, Object arg2) {
-    return 'Ryhmän ennätyspäivä: $arg1 ($arg2)';
-  }
-
-  @override
-  String get analyticsNoDates => 'Ei päivämääriä';
-
-  @override
-  String get friendsSearchFailedTryAgain => 'Haku epäonnistui. Yritä uudelleen.';
-
-  @override
-  String get friendsFailedToSendInvite => 'Kutsun lähettäminen epäonnistui.';
-
-  @override
   String get friendsAddFriend => 'Lisää ystävä';
 
   @override
-  String get friendsSearchByNameOrEmail => 'Hae nimen tai sähköpostiosoitteen perusteella';
-
-  @override
-  String get friendsTypeAtLeast2CharactersToSearch => 'Kirjoita hakua varten vähintään 2 merkkiä.';
-
-  @override
-  String get friendsNoUsersFound => 'Käyttäjiä ei löytynyt';
-
-  @override
   String get friendsInviteAction => 'Kutsu';
-
-  @override
-  String get workspacePaidForGroup => 'Maksettu ryhmä';
-
-  @override
-  String workspacePaidForGroupDate(Object arg1) {
-    return 'Maksettu ryhmä • $arg1';
-  }
-
-  @override
-  String get workspaceShareOfExpense => 'Kustannusten jakaminen';
-
-  @override
-  String workspaceShareOfExpenseDate(Object arg1) {
-    return 'Kustannusten jakaminen • $arg1';
-  }
 
   @override
   String get paymentHolderNameCopied => 'Käyttäjän nimi kopioitu.';
@@ -3838,9 +2688,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get paymentMarkedNotReceived => 'Maksu on merkitty vastaanottamattomaksi.';
 
   @override
-  String get paymentActivityTitle => 'Maksutoiminta';
-
-  @override
   String paymentOpenRequestsCount(Object arg1) {
     return 'Avoimet maksupyynnöt: $arg1';
   }
@@ -3924,9 +2771,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paymentPendingBeforeFinish => 'Selvitä avoimet maksupyynnöt ja vahvistamattomat maksut ennen lopullista tilitystä.';
-
-  @override
-  String get paymentFinishBlockedByPending => 'Maali avautuu, kun maksupyynnöt ja vahvistamattomat maksut on ratkaistu.';
 
   @override
   String get notificationPaymentRequestedTitle => 'Maksua pyydetty';
@@ -4026,12 +2870,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get quickStartCreateBody => 'Luo matka itsellesi tai ryhmälle. Lisää ystäviä linkillä tai QR-koodilla ja kutsu heidät mukaan.';
 
   @override
-  String get quickStartInviteTitle => 'Matkusta yhdessä tai yksin';
-
-  @override
-  String get quickStartInviteBody => 'Kutsu ystäviä mukaan matkallesi tai aloita henkilökohtainen matka yksin.';
-
-  @override
   String get quickStartExpenseTitle => 'Kulut monissa valuutoissa';
 
   @override
@@ -4077,12 +2915,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get quickStartSignUpAction => 'Rekisteröidy';
 
   @override
-  String get quickStartClose => 'Sulje Pikaopas';
-
-  @override
-  String get quickStartSubtitle => 'Katso, miten matkat ja kulut toimivat';
-
-  @override
   String quickStartStep(int step, int total) {
     return 'Vaihe $step / $total';
   }
@@ -4092,14 +2924,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get workspacePersonalTotal => 'Kokonaiskulut';
-
-  @override
-  String get workspaceBalanceEven => 'Saldosi on tasattu';
-
-  @override
-  String workspaceBalanceOwe(String amount) {
-    return 'Olet velkaa $amount';
-  }
 
   @override
   String workspaceBalanceReceive(String amount) {
@@ -4149,9 +2973,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get workspaceExpenseActions => 'Kulujen käsittely';
-
-  @override
   String get workspaceLoadErrorTitle => 'Tätä matkaa ei voitu ladata';
 
   @override
@@ -4168,9 +2989,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get expenseDetailsTitle => 'Kulutiedot';
-
-  @override
-  String get expenseQuickCategories => 'Pikaluokat';
 
   @override
   String get expenseReceiptUploading => 'Ladataan kuittia…';
@@ -4199,22 +3017,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get balanceAfterPayments => 'Saldot sisältävät vahvistetut maksut.';
 
   @override
-  String get balanceExpenseShare => 'Kulujen jakaminen';
-
-  @override
-  String get balanceHistoryScope => 'Kirjatut kulut ja vahvistetut maksut. Tämä luettelo ei välttämättä sisällä koko matkahistoriaa.';
-
-  @override
-  String balancePaymentTo(String name) {
-    return 'Maksu $name:lle';
-  }
-
-  @override
-  String balancePaymentFrom(String name) {
-    return 'Maksu lähettäjältä $name';
-  }
-
-  @override
   String get settlementEmptyActive => 'Merkitse kaikki valmiiksi ennen lopullisten tilitysten aloittamista.';
 
   @override
@@ -4237,9 +3039,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get settlementMemberNotReady => 'Ei valmis';
 
   @override
-  String get settlementSuggested => 'Ehdotettu siirto';
-
-  @override
   String get activityLoadFailed => 'Toimintaa ei voitu päivittää. Näkyvät merkinnät voivat olla vanhentuneita.';
 
   @override
@@ -4253,11 +3052,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get friendsLoading => 'Ystävien lataaminen';
-
-  @override
-  String friendsCommonTripsCount(int count) {
-    return 'Jaetut matkat: $count';
-  }
 
   @override
   String get memberActivityScope => 'Perustuu syötettyihin kuluihin; tämä ei välttämättä kata koko matkaa.';
@@ -4304,9 +3098,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get analyticsTrips => 'Matkan';
-
-  @override
-  String get analyticsAveragePerTrip => 'Keskimääräinen matkaa kohti';
 
   @override
   String get analyticsPaidByMember => 'Jäsen maksaa';
@@ -4389,9 +3180,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get tripInviteLaterHint => 'Voit kutsua ihmisiä matkan luomisen jälkeen.';
 
   @override
-  String get inviteClipboardFailed => 'Leikepöytää ei voitu käyttää. Yritä uudelleen.';
-
-  @override
   String get friendInviteToTrip => 'Kutsu matkalle';
 
   @override
@@ -4420,9 +3208,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get profilePrivacyPolicy => 'Tietosuojakäytäntö';
-
-  @override
-  String get privacyLoadFailed => 'Tietosuojakäytäntöä ei voitu ladata. Yritä uudelleen.';
 
   @override
   String get addReceiptAction => 'Lisää kuitti';
@@ -4478,9 +3263,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get expenseSplitBetween => 'Jaa seuraavasti';
 
   @override
-  String get expenseEditParticipants => 'Valitse osallistujat';
-
-  @override
   String get expenseCustomSplit => 'Mukautettu jakaminen';
 
   @override
@@ -4509,9 +3291,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get expenseItemExtra => 'Vero tai juomaraha';
-
-  @override
-  String get expenseItemExtraHint => 'Jaetaan suhteessa kunkin tuotteisiin.';
 
   @override
   String get expenseItemsPeople => 'Henkilöt';
@@ -4581,9 +3360,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get expenseItemsNotAssigned => 'Ei vielä jaettu';
 
   @override
-  String get expenseItemsNextPerson => 'Seuraava henkilö';
-
-  @override
   String expenseItemsAllAssigned(String total) {
     return 'Kaikki tuotteet jaettu · $total';
   }
@@ -4593,9 +3369,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get expenseItemShared => 'Jaettu';
-
-  @override
-  String get expenseItemsInvalid => 'Jokaisella tuotteella on oltava nimi, summa ja vähintään yksi henkilö.';
 
   @override
   String expenseItemsTotal(String total) {
@@ -4671,24 +3444,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settleStillToPay => 'Vielä maksamatta';
-
-  @override
-  String get settleEstimateCaption => 'Arvio perustuu nykyisiin kuluihin. Summat voivat muuttua ennen matkan päättymistä.';
-
-  @override
-  String get settleOutstandingCaption => 'Odotetaan maksua tai vahvistusta.';
-
-  @override
-  String get settleWaitingForYou => 'Odotamme, että merkitset olevasi valmis.';
-
-  @override
-  String get settleWhoPaysWhom => 'Kuka maksaa kenelle';
-
-  @override
-  String get settlePreviewCaption => 'Esikatselu · viimeistellään matkan päättyessä';
-
-  @override
-  String get settleOpenPaymentCaption => 'Avaa maksu nähdäksesi yksityiskohdat ja käytettävissä olevat toiminnot.';
 
   @override
   String get settleStepReady => 'Valmiit';
@@ -4958,9 +3713,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get travelMapSaved => 'Käy tallennetussa';
-
-  @override
-  String get travelMapVisited => 'Käyty';
 
   @override
   String get travelMapLimit => 'Karttasi on saavuttanut 1 000 käyntiä. Poista vanha käynti ennen uuden lisäämistä.';
@@ -5253,9 +4005,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get activityEventUnknown => 'teki muutoksen';
 
   @override
-  String get privacyEnglishFallback => 'Tietosuojakäytäntö on tällä hetkellä saatavilla englanniksi.';
-
-  @override
   String get activityRoleAdmin => 'Järjestelmänvalvoja';
 
   @override
@@ -5263,12 +4012,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get accountDeleteIntro => 'Vahvista poistaminen sähköpostitse. Vahvistuksen jälkeen sitä ei voi perua.';
-
-  @override
-  String get accountDeleteConsequences => 'Poisto on lopullinen. Profiilisi anonymisoidaan ja pääsy tilillesi poistetaan. Jaetut matka- ja kulutiedot säilytetään muiden jäsenten käyttöön.';
-
-  @override
-  String get accountDeleteReasonsTitle => 'Mitä olisimme voineet tehdä paremmin?';
 
   @override
   String get accountDeleteReasonsHint => 'Syy (vapaaehtoinen)';
@@ -5292,9 +4035,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get accountDeleteReasonOther => 'Haluan poistaa tilini muusta syystä';
 
   @override
-  String get accountDeleteEmailStep => 'Seuraava vaihe on vahvistus sähköpostitse.';
-
-  @override
   String get accountDeletePasswordHint => 'Syötä nykyinen Splyto-salasanasi pyytääksesi vahvistussähköpostia. Tilisi on edelleen aktiivinen.';
 
   @override
@@ -5310,9 +4050,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get accountDeleteSending => 'Lähetetään vahvistussähköpostia';
-
-  @override
-  String get friendsShowMore => 'Näytä lisää';
 
   @override
   String get tripReportTitle => 'Matkaraportti';
@@ -5698,12 +4435,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get receiptAiNoticeTitle => 'Luetaanko kuitti tekoälyllä?';
 
   @override
-  String get receiptAiNoticeBody => 'Kuitin kuva lähetetään OpenAI:lle tuotteiden lukemista varten. Vain kuva lähetetään, ei nimeäsi, sähköpostiasi tai matkaasi. Tarkistat kaiken ennen tallentamista. Lisää tietosuojakäytännössä.';
-
-  @override
-  String get receiptAiNoticeContinue => 'Jatka';
-
-  @override
   String get expenseItemsAddFirst => 'Lisää ensin tuotteet ja valitse sitten, kuka otti mitäkin.';
 
   @override
@@ -5758,9 +4489,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get receiptRetakePhoto => 'Ota uudelleen';
 
   @override
-  String get receiptUsePhoto => 'Käytä kuvaa';
-
-  @override
   String get expenseSplitPersonal => 'Henkilökohtainen';
 
   @override
@@ -5787,11 +4515,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String workspacePersonalSpentLine(String personal, String total) {
     return 'Henkilökohtaiset $personal · Yhteensä käytetty $total';
-  }
-
-  @override
-  String analyticsPersonalLine(String amount) {
-    return 'Henkilökohtaiset kulut $amount';
   }
 
   @override

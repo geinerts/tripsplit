@@ -70,45 +70,10 @@
       "count": {}
     }
   },
-  "@breakdownConfirmedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownPendingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSentCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSuggestedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@createdByLine": {
     "placeholders": {
       "creator": {},
       "date": {}
-    }
-  },
-  "@currentEmailLabel": {
-    "placeholders": {
-      "email": {}
-    }
-  },
-  "@directlyExplainedByExpenses": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@exactAmountWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@exactSplitMustMatchTotal": {
@@ -116,65 +81,14 @@
       "amount": {}
     }
   },
-  "@expenseIdDate": {
-    "placeholders": {
-      "date": {},
-      "id": {}
-    }
-  },
-  "@expenseImpactLine": {
-    "placeholders": {
-      "date": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
-  "@expenseWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
   "@expensesCount": {
     "placeholders": {
       "count": {}
     }
   },
-  "@forParticipants": {
-    "placeholders": {
-      "participants": {}
-    }
-  },
-  "@fromDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@fromToLine": {
-    "placeholders": {
-      "from": {},
-      "to": {}
-    }
-  },
-  "@helloUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@memberToPaySummary": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {},
-      "waiting": {}
-    }
-  },
   "@moreCount": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@noExpensesByUserYet": {
-    "placeholders": {
-      "name": {}
     }
   },
   "@noteMustBeMaxChars": {
@@ -192,20 +106,9 @@
       "count": {}
     }
   },
-  "@paidOwesLine": {
-    "placeholders": {
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@payerName": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@percentWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@pickedCycleCompleted": {
@@ -238,11 +141,6 @@
       "count": {}
     }
   },
-  "@queuedCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@randomCycleDrawLeft": {
     "placeholders": {
       "cycleNo": {},
@@ -250,85 +148,14 @@
       "remaining": {}
     }
   },
-  "@selectedFileLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementConfirmedProgress": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {}
-    }
-  },
-  "@settlementCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@settlementImpactWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@sharesWithValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitLabelValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitModeEqual": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeExact": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModePercent": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeShares": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@statusWithValue": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "@suggestedTransferRows": {
     "placeholders": {
       "count": {}
     }
   },
-  "@toDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@tripCreated": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@tripStatusWithValue": {
-    "placeholders": {
-      "status": {}
     }
   },
   "@tripWithId": {
@@ -341,49 +168,16 @@
       "count": {}
     }
   },
-  "@userIdLabel": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@userPaidOwesNetLine": {
-    "placeholders": {
-      "net": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@userWithId": {
     "placeholders": {
       "id": {}
     }
   },
-  "@whoOwesWhatWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@youShouldPay": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@youShouldReceive": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "accountSectionTitle": "Обліковий запис",
   "activeStatus": "Активний",
-  "activeTripPlural": "активні поїздки",
-  "activeTripSingle": "активна подорож",
   "activeTrips": "Активні поїздки",
-  "activitiesComingSoon": "Розділ «Активності» з’явиться найближчим часом.",
   "addAction": "Додати",
   "addExpenseTitle": "Додати витрати",
   "addExpensesAction": "Додати витрати",
-  "addMembersAction": "Додати учасників",
-  "addTripMembersTitle": "Запрошуйте учасників поїздки",
   "addedMembersCount": "{count, plural, one{{count} надіслане запрошення} few{{count} надіслані запрошення} many{{count} надісланих запрошень} other{{count} надісланих запрошень}}.",
   "tripInvitationDeclined": "Запрошення на поїздку відхилено.",
   "tripInviteAction": "Запросити",
@@ -392,42 +186,27 @@
   "tripInvitationRevoke": "Скасувати запрошення",
   "tripInvitationRevokeFailed": "Не вдалося скасувати запрошення. Спробуйте ще раз.",
   "tripInvitationBody": "Вас запросили до поїздки. Відкрийте запрошення, щоб відповісти.",
-  "allCaughtUp": "Усе переглянуто",
   "allFilter": "Усі",
-  "allMembersLabel": "Усі учасники",
-  "allPaymentsConfirmed": "Усі платежі підтверджуються.",
   "allTrips": "Усі поїздки",
-  "amountHint": "12.50",
   "amountLabel": "Сума",
   "amountMustBeGreaterThanZero": "Сума повинна бути більшою за 0.",
   "appearance": "Зовнішній вигляд",
   "archivedStatus": "Архів",
   "authSubtitleLogin": "Розділяйте витрати на подорож із друзями",
   "authSubtitleRegister": "Створіть обліковий запис і почніть ділити витрати на поїздки",
-  "breakdownConfirmedCount": "підтверджено: {count}",
-  "breakdownPendingCount": "у процесі розгляду: {count}",
-  "breakdownSentCount": "надіслано: {count}",
-  "breakdownSuggestedCount": "рекомендовано: {count}",
   "cancelAction": "Скасувати",
-  "changeEmailWithPasswordHelper": "Введіть свій пароль, щоб змінити електронну адресу.",
   "chooseReceiptFile": "Виберіть файл квитанції",
   "completeAccountSetupDescription": "Вкажіть свою електронну адресу та пароль, щоб завершити реєстрацію облікового запису.",
   "completeAccountSetupTitle": "Завершіть налаштування облікового запису",
   "confirmReceivedAction": "Підтвердити отримання",
   "confirmedAllSettlementsArchived": "Усі розрахунки підтверджено. Подорож архівується.",
   "confirmedAsReceived": "Отримано та підтверджено.",
-  "confirmedLabel": "Підтверджено",
   "couldNotOpenReceiptLink": "Не вдалося відкрити посилання на квитанцію.",
   "createAction": "Створити",
-  "createFirstTripHint": "Створіть свою першу поїздку, щоб розпочати.",
   "createNewTripTitle": "Створити нову подорож",
   "createTripAction": "Створити поїздку",
-  "createTripFirst": "Спочатку створіть поїздку.",
   "createdByLine": "{date} -  Створено {creator}",
-  "creatorMustFinishTripFirst": "Організатор поїздки повинен завершити поїздку, щоб розпочати підтвердження розрахунків.",
-  "currentEmailLabel": "Поточна електронна адреса: {email}",
   "currentReceiptAttached": "Поточний квитанцію додано.",
-  "dateFormatHint": "YYYY-MM-DD",
   "dateLabel": "Дата",
   "dateMustMatchFormat": "Дата повинна відповідати формату YYYY-MM-DD.",
   "dateUnknown": "Дата невідома",
@@ -436,7 +215,6 @@
   "deleteExpenseTitle": "Видалити витрати",
   "editExpenseConfirmTitle": "Зберегти зміни у витратах?",
   "editExpenseConfirmText": "Це оновить залишки на рахунках усіх учасників поїздки.",
-  "directlyExplainedByExpenses": "Пряме пояснення витрат: {amount}",
   "doneStatus": "Готово",
   "editAction": "Редагувати",
   "editExpenseTitle": "Редагування витрат",
@@ -447,16 +225,10 @@
   "enterValidExactAmounts": "Введіть дійсні точні суми для всіх учасників.",
   "enterValidPercentages": "Введіть дійсні відсотки для всіх учасників.",
   "equalSplitLabel": "Порівну",
-  "exactAmountWithValue": "Точно: {value}",
   "exactAmountsLabel": "Точні суми",
   "exactSplitMustMatchTotal": "Точна сума розподілу повинна дорівнювати {amount}.",
   "expenseAdded": "Додано витрату.",
-  "expenseBreakdownSubtitle": "Як кожна витрата впливає на цього учасника.",
-  "expenseBreakdownTitle": "Розподіл витрат",
   "expenseDeleted": "Витрата видалена.",
-  "expenseIdDate": "Витрата № {id}  -  {date}",
-  "expenseImpactLine": "{date}  -  Оплачено {paid}  -  Заборгувано {owes}",
-  "expenseReactionsTitle": "Реакції",
   "expenseCommentsTitle": "Коментарі",
   "expenseNoComments": "Поки що коментарів немає.",
   "expenseAddCommentHint": "Додати коментар...",
@@ -465,12 +237,9 @@
   "expenseMentionMembersLabel": "Учасники поїздки, яких можна згадати",
   "expenseDeleteCommentTitle": "Видалити коментар?",
   "expenseUpdated": "Витрати оновлено.",
-  "expenseWithId": "Витрата № {id}",
   "expensesCount": "{count, plural, one{{count} витрата} few{{count} витрати} many{{count} витрат} other{{count} витрат}}",
   "expensesLabel": "Витрати",
   "failedToCreateTrip": "Не вдалося створити поїздку.",
-  "failedToLoadUsersDirectory": "Не вдалося завантажити каталог користувачів.",
-  "filterSettlementByMemberSubtitle": "Фільтруйте розрахунки за учасниками",
   "finishSoloTripConfirmationText": "Завершити цю поїздку та перемістити її до архіву? Ваші витрати залишаться доступними для перегляду.",
   "soloTripArchived": "Подорож завершена та архівується.",
   "finishTripSyncPending": "Синхронізуйте свої зміни, що очікують на затвердження, перед завершенням цієї подорожі.",
@@ -478,34 +247,23 @@
   "finishTripConfirmationText": "Завершити цю поїздку та розпочати розрахунки?",
   "finishTripStartSettlementsAction": "Завершення та початок розрахунків",
   "finishTripTitle": "Завершити поїздку",
-  "forParticipants": "Для: {participants}",
   "forgotPassword": "Забули пароль?",
   "profileSetPassword": "Установити пароль",
   "profileManagePassword": "Установити або змінити пароль",
   "profilePasswordByEmail": "Встановити пароль електронною поштою",
   "passwordEmailBackToProfile": "Назад до профілю",
-  "forgotPasswordSubtitle": "Введіть свою електронну адресу, і ми надішлемо посилання для скидання пароля.",
   "forgotPasswordSuccessMessage": "Якщо обліковий запис із цією електронною адресою вже існує, ми надіслали посилання для скидання пароля.",
   "passwordResetSentTitle": "Перевірте вхідні",
   "passwordResetSentHint": "Посилання дійсне 1 годину. Якщо ви не бачите листа, перевірте папку «Спам».",
   "forgotPasswordTitle": "Скинути пароль",
-  "friendsProgressSubtitle": "Кожен учасник та його статус підтвердження.",
-  "friendsProgressTitle": "Прогрес друзів",
-  "friendsSectionComingSoon": "Розділ «Друзі» з’явиться незабаром.",
-  "fromDirection": "Від {name}",
-  "fromToLine": "{from} до {to}",
   "generateTurnAction": "Обрати наступну людину жеребкуванням",
   "hasAccountQuestion": "У вас уже є обліковий запис?",
-  "helloUser": "Привіт, {name}!",
   "iSentAction": "Я надіслав",
   "invalidEmailFormat": "Неправильний формат електронної адреси.",
   "languageAction": "Мова",
   "languageEnglish": "Англійська",
-  "languageLatvian": "Латвійська",
-  "languageSpanish": "Іспанська",
   "languageSystem": "Системна",
   "languageSystemSubtitle": "Використовувати мову пристрою",
-  "leaveEmptyKeepPasswordHelper": "Залиште поле порожнім, щоб зберегти поточний пароль.",
   "logInButton": "Увійти",
   "logOutButton": "Вийти",
   "logoutFromDeviceQuestion": "Вийти з цього пристрою?",
@@ -523,56 +281,26 @@
   "settlementMarkedNotReceived": "Позначено як «не отримано».",
   "confirmSettlementReceivedConfirmTitle": "Чи підтвердили отримання?",
   "confirmSettlementReceivedConfirmText": "Підтверджуйте лише після того, як гроші з’являться на вашому рахунку. Ця дія може завершити розрахунок.",
-  "memberSummariesSubtitle": "Поточний стан балансу для обох сторін.",
-  "memberSummariesTitle": "Короткі відомості про учасників",
-  "memberToPaySummary": "Оплатити {total}  -  підтверджено {confirmed}  -  очікує {waiting}",
-  "membersImpactSubtitle": "Орієнтовний вплив на оплату на одного учасника.",
-  "membersImpactTitle": "Вплив учасників",
-  "membersIncludedInExpense": "Учасники, що включені",
   "membersLabel": "Учасники",
   "moreCount": "+ ще {count}",
-  "myFilter": "Мій",
-  "myImpactTitle": "Мій вплив",
-  "firstNameHint": "Ваше ім’я",
-  "firstNameLabel": "Ім'я",
-  "firstNameLengthValidation": "Ім’я має містити від 2 до 64 символів.",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Повне ім’я",
   "fullNameValidation": "Введіть ім’я та прізвище (щонайменше по 2 символи в кожному).",
-  "lastNameHint": "Ваше прізвище",
-  "lastNameLabel": "Ім'я",
-  "lastNameLengthValidation": "Прізвище має містити від 2 до 64 символів.",
-  "nameHint": "Ваше ім’я",
-  "nameLabel": "Ім'я",
-  "nameLengthValidation": "Ім’я має містити щонайменше 2 символи.",
   "navActivities": "Статистика",
-  "navAddTrip": "Додати поїздку",
   "navBalances": "Баланси",
   "navExpenses": "Витрати",
   "navFriends": "Друзі",
   "navHome": "Головна",
   "navProfile": "Профіль",
-  "navRandom": "Випадкове",
-  "netLabel": "Чистий баланс",
   "newPasswordLabel": "Новий пароль",
-  "nicknameHint": "Як вас бачитимуть друзі",
-  "nicknameLabel": "Прізвисько",
-  "nicknameLengthValidation": "Прізвисько має складатися щонайменше з 2 символів.",
   "noAccountQuestion": "Ще немає облікового запису?",
   "noBalancesYet": "Поки що немає балансів.",
   "noChangesToSave": "Зміни не збережено.",
-  "noDirectExpenseLink": "Прямого посилання на окрему витрату не знайдено. Ця сума розраховується на основі загального балансу поїздки.",
-  "noExpenseImpactForMember": "Цей учасник не несе жодних витрат.",
-  "noExpensesByUserYet": "{name} поки що не має витрат.",
   "noExpensesYet": "Витрат поки що немає.",
-  "noExtraUsersToAdd": "Не потрібно додавати додаткових користувачів.",
   "noInternetDeleteQueued": "Немає інтернету. Видалити з черги.",
   "noInternetExpenseQueued": "Немає інтернету. Витрати поставлені в чергу.",
   "noInternetUpdateQueued": "Відсутність інтернету. Оновлення в черзі.",
-  "noMatchingRows": "Відповідних записів не знайдено.",
-  "noMembersFound": "Учасників не знайдено.",
   "noNewMembersAdded": "Ці особи вже є учасниками або мають запрошення, що очікують на підтвердження.",
-  "noNotePlaceholder": "Без приміток",
   "notificationsToday": "Сьогодні",
   "notificationsEmptyBody": "Тут з’являтимуться оновлення щодо поїздок, витрат та друзів.",
   "notificationsCached": "Офлайн — відображення збережених сповіщень.",
@@ -596,21 +324,10 @@
   },
   "notificationsUnread": "Непрочитано",
   "noNotificationsYet": "Поки що повідомлень немає.",
-  "noParticipantData": "Дані учасників не збираються.",
-  "noParticipantsSelected": "Учасники не обрані.",
-  "noPaymentRowsInTrip": "У цій поїздці немає рядків про платежі.",
-  "noPaymentsNeeded": "Платежі не потрібні.",
   "noPicksYet": "Поки що немає виборів.",
-  "noSettlementActivityForMember": "Для цього учасника немає операцій з розрахунками.",
-  "noSettlementRowsYet": "Поки що немає рядків щодо розрахунків.",
   "noSettlements": "Немає розрахунків",
-  "noTransferNeededForFilter": "Для обраного фільтра переказ не потрібен.",
-  "noTransferRowsToShow": "Немає переказів для відображення.",
   "noTripDataLoaded": "Дані про поїздку не завантажено.",
-  "noTripsYet": "Поїздок ще немає.",
-  "noUsersFoundYet": "Поки що користувачів не знайдено.",
   "notSetValue": "Не встановлено",
-  "notYetConfirmedTitle": "Ще не підтверджено",
   "noteHint": "Вечеря, таксі, квитки...",
   "noteLabel": "Примітка",
   "noteMustBeMaxChars": "Примітка має містити не більше {max} символів.",
@@ -633,9 +350,6 @@
   "notificationFriendInviteAcceptedTitle": "Запрошення прийнято",
   "notificationFriendInviteAcceptedBody": "{name} прийняв ваше запрошення у друзі.",
   "notificationFriendInviteAcceptedBodyGeneric": "Ваше запрошення друга було прийнято.",
-  "notificationFriendInviteRejectedTitle": "Запрошення відхилено",
-  "notificationFriendInviteRejectedBody": "{name} відхилив ваше запрошення у друзі.",
-  "notificationFriendInviteRejectedBodyGeneric": "Ваше запрошення друга було відхилено.",
   "notificationTripAddedTitle": "Додано до поїздки",
   "notificationTripAddedBody": "{name} додав вас до поїздки «{trip}».",
   "notificationTripAddedBodyNoActor": "Вас додано до поїздки «{trip}».",
@@ -685,34 +399,21 @@
   "offlineQueuePendingChanges": "Черга офлайн: {count, plural, one{{count} зміна в очікуванні} few{{count} зміни в очікуванні} many{{count} змін в очікуванні} other{{count} змін в очікуванні}}",
   "syncAllSynced": "Усе синхронізовано",
   "syncChangesWaiting": "{count} очікують на синхронізацію",
-  "syncFailedTapToRetry": "Синхронізація не вдалася, натисніть, щоб спробувати ще раз",
   "offlineQueueStatus": "Черга в автономному режимі",
   "offlineStatus": "Офлайн",
   "onlineStatus": "Онлайн",
   "onlyCreatorCanFinishTrip": "Лише організатор поїздки може завершити поїздку.",
   "openLabel": "Відкрити",
   "openReceiptAction": "Відкрити чек",
-  "openSettlements": "Відкрити розрахунки",
-  "overviewTitle": "Огляд",
-  "owesLabel": "Борг",
   "paidByLabel": "Оплачується",
   "paidLabel": "Платний",
-  "paidOwesLine": "Оплачено {paid}  -  Заборгував {owes}",
-  "participantsEmptyMeansAll": "Учасники (порожнє поле = усі учасники)",
-  "participantsTitle": "Учасники",
   "passwordLabel": "Логін",
-  "passwordComplexityHelper": "Використовуйте щонайменше 1 велику літеру, 1 цифру та 1 символ.",
   "passwordComplexityValidation": "Пароль повинен містити 1 велику літеру, 1 цифру та 1 символ.",
   "passwordMinLength": "Пароль повинен містити щонайменше 8 символів.",
   "passwordMinLengthShort": "Пароль повинен складатися щонайменше з 6 символів.",
-  "passwordResetComingSoon": "Функція скидання пароля з’явиться найближчим часом.",
   "passwordsDoNotMatch": "Паролі не збігаються.",
   "payerName": "{name} (платник)",
-  "pendingLabel": "Очікує",
-  "pendingPaymentsSubtitle": "Платежі все ще очікують на повне підтвердження.",
   "percentLabel": "Відсоток",
-  "percentSplitMustBe100": "Сума відсотків розподілу повинна дорівнювати точно 100%.",
-  "percentWithValue": "{value}",
   "percentagesLabel": "Відсотки",
   "pickAtLeastOneParticipant": "Оберіть принаймні одного учасника.",
   "pickMembersGenerateTurn": "Оберіть учасників і визначте наступну людину жеребкуванням.",
@@ -721,7 +422,6 @@
   "profileRefreshCachedData": "Не вдалося оновити профіль. Відображаються дані з кешу.",
   "profileTitle": "Профіль",
   "profileUpdated": "Профіль оновлено.",
-  "uploadAvatarAction": "Завантажити аватар",
   "takePhotoAction": "Візьміть картину",
   "chooseFromLibraryAction": "Виберіть із бібліотеки",
   "removeAvatarAction": "Видалити аватар",
@@ -738,101 +438,44 @@
   "queueUpdateExpenseWithId": "У черзі: оновлення витрат №{id}",
   "queuedChange": "Зміни в черзі",
   "queuedChangesTitle": "Зміни в черзі ({count})",
-  "queuedCountLabel": "У черзі ({count})",
   "randomCycleDrawLeft": "Цикл {cycleNo}, витяг {drawNo} — залишилося {remaining}",
   "receiptFallbackName": "чек",
   "receiptLinkInvalid": "Посилання на квитанцію недійсне.",
-  "receiptOptionalLabel": "Чек (необов’язково)",
   "recentPicksTitle": "Останні жеребкування",
-  "reloadProfile": "Оновити профіль",
-  "rememberMe": "Запам’ятати мене",
-  "removeCurrentReceipt": "Видалити поточний квитанцію",
   "repeatNewPasswordLabel": "Повторіть новий пароль",
   "repeatPasswordLabel": "Повторіть пароль",
   "requestFailedTryAgain": "Запит не вдався. Спробуйте ще раз.",
   "retryAction": "Спробуйте ще раз",
-  "rowsLabel": "Рядки",
   "backToLoginAction": "Повернутися до входу",
   "saveAction": "Зберегти",
   "saveCredentialsButton": "Збереження облікових даних",
-  "saveProfileButton": "Зберегти профіль",
   "sendResetLinkButton": "Надіслати посилання для скидання",
-  "searchUsersHint": "Пошук людей за іменем або електронною поштою",
   "selectedPeopleLabel": "Вибрані особи",
-  "noSearchMatches": "Не знайдено відповідних користувачів.",
   "savingButton": "Зберігання...",
   "selectAtLeastTwoMembers": "Оберіть щонайменше двох учасників.",
-  "selectMembersHint": "Вибрати учасників",
-  "selectedFileLabel": "Вибрано: {name}",
   "selectedLabel": "Вибрані",
-  "selectedUserFallback": "Вибраний користувач",
   "settings": "Налаштування",
-  "settleUpAction": "Розрахуватися",
   "settledLabel": "Розраховано",
   "settledStatus": "Розраховано",
-  "settlementActivitySubtitle": "Перекази, пов’язані з цим учасником.",
-  "settlementActivityTitle": "Розрахункова діяльність",
-  "settlementCompletedTitle": "Розрахунок завершено",
-  "settlementConfirmedProgress": "{confirmed} / {total} підтверджено",
-  "settlementCountLabel": "Розрахунки: {count}",
-  "settlementImpactTitle": "Вплив на розрахунки",
-  "settlementImpactWithFilter": "Вплив на врегулювання: {name}",
-  "settlementInProgress": "Розрахунок триває",
-  "settlementInProgressTitle": "Розрахунок триває",
-  "settlementLabel": "Розрахунок",
-  "settlementOverviewArchivedSubtitle": "Подорож архівується. Усі розрахунки завершено.",
-  "settlementOverviewInProgressSubtitle": "Відстежуйте підтвердження розрахунків.",
-  "settlementOverviewPreviewSubtitle": "Перегляд переказів після завершення поїздки.",
-  "settlementPreview": "Попередній перегляд розрахунків",
-  "settlementPreviewTitle": "Попередній перегляд розрахунків",
-  "settlementProgressTripArchived": "Подорож архівується",
-  "settlementWithId": "Розрахунок № {id}",
   "settlements": "Розрахунки",
-  "settlementsAlreadyCompletedSubtitle": "Розрахунки вже завершено.",
-  "settlementsDone": "Розрахунки здійснено",
   "settlingStatus": "Розрахунки",
   "shareUnit": "частка",
   "sharesLabel": "Частки",
-  "sharesMustBePositiveIntegers": "Кількість часток має бути додатним цілим числом.",
-  "sharesWithValue": "Частки: {value}",
-  "showActiveTrips": "Показати активні поїздки",
   "signUpButton": "Зареєструватися",
-  "splitBreakdownSubtitle": "Як розподіляються витрати",
   "splitBreakdownTitle": "Розбивка витрат",
   "splitHintEqual": "Розподіліть суму рівномірно між обраними учасниками.",
-  "splitHintExact": "Введіть точну суму для кожного учасника. Сума повинна збігатися із загальною сумою.",
-  "splitHintPercent": "Введіть відсоток для кожного учасника. Сума повинна становити 100%.",
-  "splitHintShares": "Введіть кількість учасників, з якими ділитеся (1, 2, 3...). Вартість розподіляється пропорційно.",
   "splitLabel": "Розсилка",
-  "splitLabelValue": "Split: {value}",
-  "splitModeEqual": "Рівний розподіл ({target})",
-  "splitModeExact": "Точні суми ({target})",
   "splitModeLabel": "Режим «Split»",
-  "splitModePercent": "Відсотки ({target})",
-  "splitModeShares": "Частки ({target})",
   "statusConfirmed": "Підтверджено",
   "statusPending": "Очікує",
   "statusSent": "Сент",
-  "statusSuggested": "Смоктати",
-  "statusWithValue": "Статус: {status}",
-  "suggestedTransferDirections": "Запропоновані напрямки платежів",
-  "suggestedTransferFromExpense": "Пропонований переказ з рахунку витрат",
   "suggestedTransferRows": "{count, plural, one{{count} запропонований переказ} few{{count} запропоновані перекази} many{{count} запропонованих переказів} other{{count} запропонованих переказів}}",
-  "suggestedTransfersSubtitle": "Очікувані рядки «платник» — «одержувач».",
-  "suggestedTransfersTitle": "Рекомендовані перекази",
-  "summarySettledUp": "Розраховано",
-  "summaryYouAreOwed": "Вам винні",
-  "summaryYouOwe": "Ваш борг",
-  "syncAction": "Синхронізація",
   "syncNowAction": "Синхронізувати зараз",
   "syncingStatus": "Синхронізація",
-  "tapToViewDetails": "Натисніть, щоб переглянути деталі",
   "themeModeDark": "Темна",
-  "themeModeDarkSubtitle": "М’який темний (не чистий чорний)",
   "themeModeLight": "Світла",
   "themeModeSystem": "Системна",
   "themeModeSystemSubtitle": "Використовуйте зовнішній вигляд пристрою",
-  "toDirection": "До {name}",
   "totalLabel": "Разом",
   "travelerFallbackName": "Мандрівник",
   "tripAlreadyClosed": "Подорож уже завершена.",
@@ -848,9 +491,7 @@
   "tripNameHint": "Лижна поїздка до Австрії",
   "tripNameLabel": "Назва поїздки",
   "tripNameLengthValidation": "Назва поїздки повинна містити щонайменше 2 символи.",
-  "tripSnapshotTitle": "Знімок поїздки",
   "tripTitleShort": "Подорож",
-  "tripStatusWithValue": "Статус поїздки: {status}",
   "tripWithId": "Подорож № {id}",
   "unexpectedErrorLoadingProfile": "Сталася несподівана помилка під час завантаження профілю",
   "unexpectedErrorLoadingTripData": "Сталася несподівана помилка під час завантаження даних про поїздку",
@@ -858,26 +499,11 @@
   "unexpectedErrorSavingChanges": "Несподівана помилка під час збереження змін",
   "unexpectedErrorSavingCredentials": "Несподівана помилка під час збереження облікових даних",
   "unexpectedErrorUpdatingProfile": "Несподівана помилка під час оновлення профілю",
-  "unknownError": "Невідома помилка",
   "unknownLabel": "Невідомо",
-  "unreadLabel": "Непрочитано",
   "unreadUpdates": "{count, plural, one{{count} непрочитане оновлення} few{{count} непрочитані оновлення} many{{count} непрочитаних оновлень} other{{count} непрочитаних оновлень}}",
   "missingTripRouteArgument": "Відсутній аргумент маршруту поїздки.",
-  "userIdLabel": "Ідентифікатор користувача: {id}",
-  "userPaidOwesNetLine": "Оплачено {paid}  -  Заборгувано {owes}  -  Чисто {net}",
   "userWithId": "Користувач {id}",
-  "valueLabel": "Цінність",
-  "viewAllTrips": "Переглянути всі поїздки",
-  "viewByPersonTitle": "Перегляд за особою",
-  "whoOwesWhatSubtitle": "Хто заплатив, а хто винен.",
-  "whoOwesWhatTitle": "Хто кому що винен",
-  "whoOwesWhatWithFilter": "Хто кому винен: {name}",
-  "whyPaymentExistsSubtitle": "Рядки витрат, що стосуються цього переказу.",
-  "whyPaymentExistsTitle": "Навіщо існує цей платіж",
   "youLabel": "Ви",
-  "youSettledForExpense": "Ви вже розрахувалися за свою частку цієї витрати.",
-  "youShouldPay": "Ви повинні платити {amount}",
-  "youShouldReceive": "Ви повинні отримувати {amount}",
   "yourShare": "Ваша частка",
   "yourTrips": "Ваші поїздки",
   "homeYourActiveTrips": "Ваші активні поїздки",
@@ -909,8 +535,6 @@
   "quickSplitYourPart": "ваша частка {amount}",
   "quickSplitAddToTrip": "Додати до подорожі",
   "quickSplitAddToTripHint": "Стане витратою подорожі",
-  "quickSplitAddToTripOnlyPayer": "Додати до подорожі може лише той, хто платив.",
-  "quickSplitNoActiveTrip": "У вас немає активної подорожі.",
   "quickSplitStillListed": "Додано до подорожі, але досі є у швидких поділах.",
   "quickSplitDeleteTitle": "Видалити швидкий поділ?",
   "quickSplitDeleteMessage": "Він зникне в усіх учасників.",
@@ -920,27 +544,12 @@
   "quickSplitsOffline": "Для швидких поділів потрібен інтернет.",
   "quickSplitsShowMore": "Показати більше",
   "receiptButtonTooltip": "Сканувати або вибрати чек",
-  "scanReceiptAction": "Сканувати чек",
   "homeYourArchivedTrips": "Ваші архівні поїздки",
-  "authIntroSplitSmarter": "Розподіляйте витрати розумніше.",
-  "authIntroTravelFree": "Подорожуйте вільно.",
-  "authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo": "Відстежуйте спільні витрати в різних валютах і миттєво розраховуйтеся — без незручних боргових розписок.",
-  "authIntroPlanTogether": "Плануйте разом.",
-  "authIntroPayClearly": "Платіть чітко.",
-  "authIntroCreateTripsSecondsAddFriendsKeepEveryExpense": "Створюйте поїздки за лічені секунди, додавайте друзів і забезпечуйте прозорість усіх витрат для всіх учасників.",
-  "authIntroSettleFast": "Дійте швидко.",
-  "authIntroStayFriends": "Залишаймося друзями.",
-  "authIntroFromSharedDinnersFullTripsSplytoKeepsBalances": "Від спільних вечерь до повноцінних подорожей — Splyto забезпечує справедливий розподіл витрат і позбавляє вас стресу.",
   "authIntroAppleSignFailedPleaseTryAgain": "Не вдалося увійти через Apple. Спробуйте ще раз.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Не вдалося увійти через Google. Спробуйте ще раз.",
   "authIntroCreateAccount": "Створіть свій обліковий запис.",
-  "authIntroChooseSign": "Оберіть спосіб реєстрації.",
   "authIntroContinueGoogle": "Продовжити з Google",
   "authIntroContinueApple": "Продовжити з Apple",
-  "authIntroBack": "Назад",
-  "authIntroSplitSettled": "Розподіл оплати",
-  "authIntroParis3Friends": "Париж · 3 друзі",
-  "authIntroGetStarted": "Почніть роботу",
   "authIntroAlreadyHaveAccount": "У вас уже є обліковий запис? ",
   "authIntroSignIn": "Увійти",
   "authIntroSignUpWithEmail": "Зареєструйтеся за допомогою електронної пошти",
@@ -967,30 +576,18 @@
   "profileEmailSendVerification": "Надіслати посилання",
   "profileEmailVerificationSent": "Лист для підтвердження надіслано. Перевірте вхідні.",
   "profileAccountSectionTitle": "ОБЛІКОВИЙ ЗАПИС",
-  "profileAccountSettings": "Налаштування облікового запису",
   "profileChangePhoto": "Змінити фото профілю",
   "profileAppearance": "Зовнішній вигляд",
-  "profileThemeDisplayMode": "Тема та режим відображення",
   "profileLanguage": "Мова",
-  "profileDisplayLanguage": "Мова інтерфейсу",
-  "profileNotificationsSectionHeading": "ПОВІДОМЛЕННЯ",
   "profileAppBanners": "Банери в додатку",
   "profileShowNewNotificationBannersInsideApp": "Показувати нові банери сповіщень усередині додатка",
   "profilePushNotificationsTitle": "Push-повідомлення",
   "profilePhoneNotificationsExpensesFriendsTripsSettlements": "Телефонні сповіщення про витрати, друзів, поїздки та розрахунки",
-  "profileSupportSectionHeading": "ПІДТРИМКА",
   "profileContactUs": "Зв’яжіться з нами",
-  "profileReportBugSuggestion": "Повідомити про помилку / Надіслати пропозицію",
   "profileRateSplyto": "Оцініть Splyto",
-  "profileLeaveStoreRating": "Залиште оцінку магазину",
-  "profileSecuritySectionHeading": "БЕЗПЕКА",
   "profileAccountAndSecurity": "Обліковий запис і безпека",
   "profileHelpTitle": "Допомога",
   "profileChangePassword": "Змінити пароль",
-  "profileUpdateAccountPassword": "Оновити пароль облікового запису",
-  "profileDangerZoneSectionHeading": "ЗОНА НЕБЕЗПЕКИ",
-  "profileManageAccountAccess": "Управління доступом до облікового запису",
-  "profileMadeWithLabel": "Створено за допомогою",
   "profileStoreRatingActionWillConnectedNextStep": "Функція оцінки поїздки буде підключена на наступному етапі.",
   "profileFailedSaveNotificationSettings": "Не вдалося зберегти налаштування сповіщень.",
   "profilePushNotificationsSectionTitle": "ПОВІДОМЛЕННЯ PUSH",
@@ -998,39 +595,21 @@
   "profileInAppTripMemberAddedTitle": "Учасник доданий до поїздки",
   "profileInAppAutoSettlementReminderTitle": "Автоматичне нагадування про розрахунок",
   "profileExpenseUpdates": "Оновлення інформації про витрати",
-  "profileExpenseAddedBannersInsideApp": "Додано банери про витрати всередині додатка",
   "profileExpenseAddedNotificationsPhone": "Повідомлення про додані витрати на телефон",
   "profileFriendInvites": "Запрошення від друзів",
-  "profileFriendInvitesBannersInsideApp": "Банери запитів на додавання в друзі та відповідей на них у додатку",
   "profileFriendRequestResponseNotifications": "Сповіщення про запити на додавання в друзі та відповіді на них",
   "profileTripUpdates": "Оновлення про поїздку",
-  "profileTripUpdatesBannersInsideApp": "Банери про життєвий цикл поїздки та статус учасників у додатку",
-  "profileTripLifecycleMemberStatusChanges": "Життєвий цикл поїздки та зміни статусу учасників",
   "profileSettlementUpdates": "Оновлення щодо розрахунків",
-  "profileSettlementUpdatesBannersInsideApp": "Позначені банери про відправлення та підтвердження платежу всередині додатка",
-  "profileMarkedSentConfirmedPaymentUpdates": "Позначені як надіслані та підтверджені оновлення про платежі",
   "profileRemoveImage": "Видалити зображення",
-  "profileAddDetailsAttachScreenshotBeforeSending": "Перед надсиланням додайте деталі або вкладіть скріншот",
-  "profileCouldNotOpenWebsite": "Не вдалося відкрити веб-сайт.",
-  "profileOpenWebsiteQuestion": "Відкрити веб-сайт?",
-  "profileOpenPortfolioAction": "Відкрийте portfolio.egm.lv",
-  "profileImageFormatNotSupportedDevicePleaseChooseJpg": "Цей формат зображення не підтримується на цьому пристрої. Будь ласка, виберіть JPG або PNG.",
   "profileEditSetValidEmailEditProfileChangingPassword": "Для зміни пароля необхідна дійсна електронна адреса облікового запису. Зверніться до служби підтримки, якщо ваша електронна адреса відсутня або вказана неправильно.",
-  "profileEditDeletionLinkSentEmail": "Посилання на видалення надіслано на вашу електронну пошту.",
   "profileEditCouldNotSendDeletionLinkTryAgain": "Не вдалося надіслати посилання на видалення. Спробуйте ще раз.",
-  "profileEditEnterCurrentPasswordChangeEmail": "Введіть поточний пароль, щоб змінити електронну адресу.",
-  "profileEditVerificationWasSentNewEmailSecurityNoticeWas": "Підтвердження було надіслано на нову електронну адресу. Повідомлення про безпеку було надіслано на вашу поточну електронну адресу.",
   "profileEditOverviewCurrency": "Ваша валюта",
   "profileEditPaymentMethod": "Спосіб оплати",
   "profileEditBankTransferRevolutPaypalMe": "Банківський переказ, Revolut, PayPal.me",
-  "profileEditEnterPasswordOptionalGoogleApple": "Введіть свій пароль (не обов’язково для Google/Apple)",
-  "profileEditSendDeletionLinkEmail": "Надіслати посилання на видалення на електронну пошту",
   "profileEditBackProfile": "Назад до профілю",
-  "profileEditSetValidEmailProfileChangingPassword": "Перед зміною пароля вкажіть у профілі дійсну адресу електронної пошти.",
   "profileEditPasswordUpdated": "Оновлено пароль.",
   "profileEditFailedUpdatePassword": "Не вдалося оновити пароль.",
   "profileEditEmail": "Обліковий запис: {email}",
-  "profileEditPrimary": "Основне",
   "profileEditSearchCurrency": "Пошук валюти",
   "profileEditNoCurrenciesFound": "Валюти не знайдено",
   "profileEditOverviewTotalsConvertedCurrency": "Ваша частка на головному екрані також підсумовується в цій валюті, і нові подорожі починаються в ній.",
@@ -1042,7 +621,6 @@
   "profileEditRevtagRevolutMe": "Revtag / revolut.me",
   "profileEditPaypalMeLink": "посилання paypal.me",
   "profileEditChoosePaymentMethod": "Оберіть спосіб оплати",
-  "profileEditTapChange": "Натисніть, щоб змінити",
   "profileEditUkTransfersSortCode6DigitsNumber8": "Для переказів у Великобританії код банку повинен складатися з 6 цифр, а номер рахунку — з 8 цифр.",
   "profileEditPaymentInfo": "Інформація про оплату",
   "profileEditSaveDetails": "Зберегти деталі",
@@ -1070,7 +648,6 @@
   "profileEditRevolutMe": "Revolut.me",
   "imageCropperAdjustAvatar": "Налаштуйте аватар",
   "imageCropperAdjustTripImage": "Налаштуйте зображення поїздки",
-  "receiptCropHint": "Перетягніть краї, щоб у рамку потрапив увесь чек.",
   "imageCropRotate": "Повернути фото",
   "imageCropReset": "Скинути обрізання",
   "imageCropEditAction": "Редагувати кадрування",
@@ -1221,14 +798,12 @@
   "shellYesAction": "Так",
   "shellOnlyTripCreatorCanDelete": "Видалити цю подорож може лише її організатор.",
   "shellOnlyActiveTripsCanDelete": "Видалити можна лише активні поїздки.",
-  "shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded": "Видалити «{tripLabel}»? Це дозволено лише до додавання будь-яких витрат.",
   "shellTripDeleted": "Подорож видалено.",
   "shellFailedToDeleteTrip": "Не вдалося видалити поїздку.",
   "shellFailedToLoadNotifications": "Не вдалося завантажити сповіщення.",
   "shellNewNotificationTitle": "Нове повідомлення: {title}",
   "shellFailedToUpdateNotifications": "Не вдалося оновити сповіщення.",
   "shellMarkAllAsReadAction": "Позначити все як прочитане",
-  "shellNewSection": "Нове",
   "shellEarlierSection": "Раніше",
   "shellShowMoreEarlierAction": "Показати більше попередніх",
   "shellLoadingMore": "Завантажується ще...",
@@ -1239,8 +814,6 @@
   "shellYesterday": "Вчора",
   "shellInviteAlreadyMemberOpenTripNow": "Ви вже є учасником поїздки «{tripName}». Відкрити цю поїздку зараз?\n\nЗапросив: {inviterName}",
   "shellInviteJoinTripQuestion": "Чи хочете ви приєднатися до поїздки «{tripName}»?\n\nЗапросив: {inviterName}",
-  "tripsSelectedImage": "Вибране зображення: {arg1}",
-  "tripsTripImageAlreadySet": "Зображення поїздки вже встановлено.",
   "tripsTripCreatedButImageUploadFailed": "Подорож створено, але завантаження зображення не вдалося.",
   "tripsTripCreatedButImageUploadFailedWithReason": "Подорож створено, але завантаження зображення не вдалося: {arg1}",
   "@tripsTripCreatedButImageUploadFailedWithReason": {
@@ -1248,18 +821,8 @@
       "arg1": {}
     }
   },
-  "tripsJoinTripViaInvite": "Приєднатися до поїздки за запрошенням",
-  "tripsTotalTrips": "Загальна кількість поїздок",
-  "tripsTotalSpent": "Загальна сума витрат",
-  "tripsMixedCurrencies": "Змішані валюти",
-  "tripsShowActive": "Показати активні",
-  "tripsSeeAll": "Переглянути все",
-  "tripsGridView": "Вигляд у вигляді сітки",
-  "tripsListView": "Перегляд у вигляді списку",
-  "tripsAddNewTrip": "Додати нову поїздку",
   "tripsLoadMore": "Завантажити більше",
   "tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded": "Видалити «{arg1}»? Це дозволено лише до додавання будь-яких витрат.",
-  "tripsTripDates": "Дати поїздки",
   "tripsFrom": "Від",
   "tripsSelectDate": "Виберіть дату",
   "tripsTo": "До",
@@ -1267,68 +830,28 @@
   "tripsSelectStartDate": "Виберіть, коли починається поїздка.",
   "tripsEndDateOptional": "Необов’язково",
   "tripsClearEndDate": "Видалити дату завершення",
-  "tripsTripEndDateMustBeOnOrAfterStartDate": "Дата закінчення поїздки має бути не раніше дати початку.",
-  "tripsTripPeriodFormatIsInvalidPleasePickDatesAgain": "Формат періоду поїздки є недійсним. Будь ласка, виберіть дати ще раз.",
-  "tripsYouAreAlreadyAMemberOfThisTrip": "Ви вже є учасником цієї подорожі.",
-  "tripsJoinedTripSuccessfully": "Ви успішно приєдналися до поїздки.",
-  "tripsFailedToJoinTripFromInvite": "Не вдалося приєднатися до поїздки за запрошенням.",
-  "tripsJoinTrip": "Приєднатися до поїздки",
-  "tripsPasteInviteLinkOrInviteToken": "Вставте посилання на запрошення або токен запрошення.",
-  "tripsHttpsInviteNorthSeaAbc123def4": "https://.../?invite=north-sea-abc123def4",
-  "tripsEnterAValidInviteLinkOrToken": "Введіть дійсне посилання на запрошення або токен.",
-  "tripsClipboardIsEmpty": "Буфер обміну порожній.",
-  "tripsPaste": "Вставити",
-  "tripsJoin": "Приєднатися",
   "workspaceTripMembers": "Учасники поїздки",
   "workspaceFailedToLoadFriends": "Не вдалося завантажити друзів.",
-  "workspaceFailedToGenerateInviteLink": "Не вдалося створити посилання на запрошення.",
-  "workspaceInviteLink": "Посилання для запрошення",
-  "workspaceGeneratingInviteLink": "Створюється посилання для запрошення...",
-  "workspaceInviteLinkUnavailable": "Посилання для запрошення недоступне.",
-  "workspaceCopyInviteLink": "Скопіювати посилання на запрошення",
-  "workspaceInviteLinkCopied": "Посилання на запрошення скопійовано.",
-  "workspaceExpiresUtc": "Термін дії: {arg1} UTC",
   "workspaceNoFriendsAvailableAddFriendsFirst": "Друзів немає. Спочатку додайте друзів.",
   "workspaceSettle": "Підсумок",
   "workspaceOwesToTheGroup": "Заборгованість перед групою",
-  "workspaceGetsBackFromGroup": "Має отримати гроші від групи",
-  "workspaceShowingTop4ByBalanceDifference": "Показ 4 найкращих за різницею в балансі.",
   "workspaceOpenFlow": "Деталі",
-  "workspaceFriend": "Друг",
-  "workspaceSettlementTransfer": "Переказ коштів",
-  "workspaceCompleted": "Завершено",
-  "workspaceWaitingForConfirmation": "Очікування підтвердження",
-  "workspaceWaitingForPayment": "Очікування платежу",
-  "workspaceActionNeeded": "Необхідні дії",
-  "workspacePaymentSToMarkAsSentToConfirmAsReceived": "Платежі, які потрібно позначити як надіслані: {arg1}; підтвердити як отримані: {arg2}.",
   "workspaceReadyToSettle": "Готові до розрахунку",
-  "workspaceAllMembersAreReadyYouCanStartSettlements": "Усі учасники готові. Ви можете розпочати розрахунки.",
-  "workspaceWaitingForEveryoneToMarkReady": "Очікування, поки всі позначать себе як готові.",
   "workspaceIMReady": "Я готовий",
-  "workspaceConfirmThatYouAddedAllYourExpenses": "Переконайтеся, що ви додали всі свої витрати.",
-  "workspaceFinishButtonUnlocksOnceEveryoneMarksReady": "Кнопка «Завершити» стає активною, коли всі позначать, що готові.",
   "workspaceGetsBackFromTheGroup": "Має отримати гроші від групи",
   "workspaceSettledWithTheGroup": "Узгоджено з групою",
-  "workspaceTotalPaid": "Загальна сума оплати",
-  "workspaceTotalOwes": "Загальна сума заборгованості",
-  "workspaceTransactionHistory": "Історія транзакцій",
-  "workspaceNoTransactionsYetForThisMember": "Для цього учасника ще немає транзакцій.",
-  "workspaceSettlements": "Розрахунки: {arg1}",
   "workspaceAllMembersMustMarkReadyBeforeStartingSettlements": "Усі учасники повинні позначити себе як «готові» перед початком розрахунків.",
   "workspaceYouMarkedYourselfReadyToSettle": "Ви позначили себе як готового до розрахунку.",
   "workspaceReadyToSettleMarkRemoved": "Позначку готовності до розрахунків знято.",
   "workspaceReminderSent": "Надіслано нагадування.",
-  "workspaceInviteLinkOrAddFromFriends": "Посилання на запрошення або додавання з друзів",
   "workspaceOnlyTripCreatorCanEditThisTrip": "Редагувати цю поїздку може лише її організатор.",
   "workspaceTripUpdated": "Подорож оновлено.",
   "workspaceFailedToUpdateTrip": "Не вдалося оновити поїздку.",
-  "workspaceNoMembersSelectedYet": "Учасники ще не обрані.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Відсутність інтернету. Витрати будуть збережені без зображення квитанції.",
   "workspaceRandomPicker": "Випадковий вибір",
   "workspaceCurrency": "Валюта",
   "workspaceCategory": "Категорія",
   "workspaceCustomCategory": "Категорія «Налаштування»",
-  "workspaceCategoryName": "Назва категорії",
   "workspaceApartmentRentParkingEtc": "Оренда квартири, паркування тощо.",
   "workspaceEnterACustomCategory": "Введіть власну категорію.",
   "workspacePickAnExpenseCategory": "Оберіть категорію витрат.",
@@ -1336,13 +859,6 @@
   "workspaceCategoryMustBeUpTo64Characters": "Категорія повинна містити не більше 64 символів.",
   "workspacePercentageSplitMustTotal100": "Сума відсоткових часток повинна становити 100%.",
   "workspaceSharesMustBeGreaterThan0ForAllParticipants": "Кількість часток має бути більшою за 0 для кожного учасника.",
-  "workspaceTotalAmount": "Загальна сума",
-  "workspaceOriginal": "Оригінал",
-  "workspaceTotalCost": "Загальна вартість",
-  "workspaceStarted": "Запущено {arg1}",
-  "workspaceEnded": "Завершено {arg1}",
-  "workspaceArchivedTrip": "Архів поїздки",
-  "workspaceActiveTrip": "Активна подорож",
   "workspaceMemberProfile": "Профіль учасника",
   "workspaceTripOwner": "Організатор поїздки",
   "workspaceMember": "Учасник",
@@ -1363,12 +879,7 @@
   "workspaceCommonTrips": "Спільні подорожі",
   "workspaceLoadingCommonTrips": "Завантаження спільних подорожей…",
   "workspaceNoCommonTripsFoundYet": "Спільних подорожей поки не знайдено.",
-  "workspaceCouldNotLoadAllCommonTripsShowingCurrentOne": "Не вдалося завантажити всі спільні подорожі. Показано поточну подорож.",
-  "workspaceMembers": "учасники",
-  "workspaceExpense": "Витрати",
-  "workspacePaid": "оплачено",
   "workspaceLoadingMoreExpenses": "Завантажуються інші витрати...",
-  "workspaceScrollDownToLoadMore": "Прокрутіть вниз, щоб завантажити більше",
   "workspaceTripFinished": "Подорож завершено",
   "workspaceSettlementsAreUnlockedForThisTrip": "Розрахунки для цієї поїздки розблоковано.",
   "workspaceFinishTripToStartSettlements": "Завершіть поїздку, щоб розпочати розрахунки.",
@@ -1388,22 +899,7 @@
   "workspaceWaitingForTheOtherMemberToCompleteTheNextStep": "Очікування, поки інший учасник виконає наступний крок.",
   "workspaceSendReminder": "Надіслати нагадування",
   "workspaceInProgress": "У процесі",
-  "workspaceTimeUnknown": "Час невідомий",
-  "workspaceRemind": "Нагадування",
-  "workspaceYourPosition": "Ваша позиція",
-  "workspaceRecentActivity": "Останні дії",
   "workspaceNoRecentActivityYet": "Поки що немає останніх дій.",
-  "workspaceAddAtLeastOneMemberToStartSplittingExpenses": "Додайте хоча б одного учасника, щоб почати розподіл витрат.",
-  "workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses": "Позначте себе як готового до розрахунку після додавання всіх своїх витрат.",
-  "workspaceWaitingForMemberSToMarkReady": "Учасники, які ще не позначили готовність: {arg1}.",
-  "workspaceAllMembersAreReadyYouCanFinishTheTripAnd": "Усі учасники готові. Ви можете завершити поїздку та розпочати розрахунки.",
-  "workspaceAllMembersAreReadyWaitingForTheTripOwnerTo": "Усі учасники готові. Чекаємо, поки організатор поїздки розпочне розрахунки.",
-  "workspaceSettlementInProgressConfirmed": "Розрахунок триває: {arg1}/{arg2} підтверджено.",
-  "workspaceNoActionsPendingThisTripIsSettled": "Дій, що очікують на виконання, немає. Ця поїздка завершена.",
-  "workspaceNoActionsNeededRightNow": "Наразі ніяких дій не потрібно.",
-  "workspaceYouShouldReceive": "Ви повинні отримати {arg1}.",
-  "workspaceYouShouldPay": "Ви повинні сплатити {arg1}.",
-  "workspaceYouAreCurrentlySettledInThisTrip": "Наразі ви зареєстровані в цій поїздці.",
   "workspaceUnknownTime": "Невідомий час",
   "workspaceJustNow": "Саме зараз",
   "workspaceMinAgo": "{arg1} хв тому",
@@ -1419,32 +915,17 @@
   "friendsMoreActions": "Більше дій",
   "friendsThisFriendHasNotAddedPayoutDetailsYet": "Цей друг ще не додав реквізити для виплати.",
   "friendsCouldNotLoadCommonTripsRightNow": "Наразі не вдалося завантажити спільні подорожі.",
-  "friendsFinished": "Завершено",
-  "friendsTrip": "Подорож № {arg1}",
   "friendsMembers": "Учасники: {arg1}",
-  "friendsNoDate": "Без дати",
-  "friendsIncomingRequests": "ВХІДНІ ЗАПИТИ",
-  "friendsSentInvites": "НАДІСЛАНІ ЗАПРОШЕННЯ",
-  "friendsMyFriends": "МОЇ ДРУЗІ",
   "friendsRequests": "Запити",
-  "friendsIncoming": "Вхідні повідомлення",
   "friendsIncomingRequestSubtitle": "хоче подружитися",
   "friendsOutgoingInviteSubtitle": "Запрошення надіслано",
   "friendsNoPendingActivity": "Жодних запитів на додавання в друзі",
-  "friendsInviteSentTo": "Запрошення надіслано {arg1}.",
-  "friendsNoIncomingRequests": "Відсутність вхідних запитів",
   "friendsDecline": "Відхилити",
   "friendsAccept": "Прийняти",
-  "friendsNoSentInvites": "Не надсилайте запрошення",
   "friendsNoFriendsYet": "Поки що немає друзів",
-  "friendsScrollDownToLoadMoreFriends": "Прокрутіть вниз, щоб завантажити більше друзів.",
   "friendsUser": "Користувач",
-  "friendsSearchUsers": "Пошук користувачів",
-  "friendsFindByNameOrEmailAndSendInvite": "Знайдіть за іменем або електронною адресою та надішліть запрошення",
   "friendsScanQr": "Відскануйте QR-код",
-  "friendsScanAnotherUserToAddFriend": "Відскануйте іншого користувача, щоб додати його в друзі",
   "friendsMyQr": "Мій QR-код",
-  "friendsShowOrShareYourQrCode": "Покажіть або поділіться своїм QR-кодом",
   "friendsScanFriendQrTitle": "Відскануйте QR-код друга",
   "friendsPlaceFriendQrInsideFrame": "Розмістіть QR-код друга всередині рамки",
   "friendsHoldFriendQrInsideFrame": "Тримайте QR-код у кадрі",
@@ -1452,7 +933,6 @@
   "friendsConfirmSendFriendInviteText": "{arg1} отримає ваш запит на додавання в друзі.",
   "friendsConfirmAcceptFriendRequestText": "Прийняти запит на дружбу від {arg1}?",
   "friendsMyFriendQrTitle": "My Friend QR",
-  "friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode": "Відскануйте цей QR-код або поділіться посиланням, щоб додати мене в Splyto.",
   "friendsAddMeOnTripSplitFriends": "Додайте мене в Splyto.",
   "friendsTripSplitFriendCode": "Посилання на друга у Splyto",
   "shareAction": "Поділитися",
@@ -1464,40 +944,16 @@
   "friendsFailedToProcessFriendQr": "Не вдалося обробити QR-код друга.",
   "friendsCouldNotLoadYourUserProfile": "Не вдалося завантажити ваш профіль користувача.",
   "friendsMyProfile": "Мій профіль",
-  "friendsUnexpectedErrorLoadingFriends": "Сталася несподівана помилка під час завантаження друзів.",
   "friendsFriendAdded": "Друг додано.",
   "friendsRequestDeclined": "Запит відхилено.",
   "friendsFailedToUpdateRequest": "Не вдалося оновити запит.",
-  "friendsCancelInvite": "Скасувати запрошення",
-  "friendsCancelInviteTo": "Скасувати запрошення для {arg1}?",
   "friendsKeep": "Залишити",
   "friendsInviteToCancelled": "Запрошення до {arg1} скасовано.",
   "friendsFailedToCancelInvite": "Не вдалося скасувати запрошення.",
-  "analyticsOther": "Інше",
-  "analyticsSelectATripForAnalytics": "Виберіть поїздку для аналітики",
-  "analyticsMembers": "{arg1} • Учасники: {arg2} • {arg3} • {arg4}",
   "analyticsDailySpending": "Щоденні витрати",
-  "analyticsMyDaily": "Мої щоденні витрати",
-  "analyticsGroupDaily": "Щоденні витрати групи",
-  "analyticsByMember": "За учасником",
-  "analyticsShowLess": "Показати менше",
   "analyticsByCategory": "За категоріями",
-  "analyticsQuickInsights": "Короткі висновки",
-  "analyticsBiggestExpense": "Найбільші витрати: {arg1} ({arg2})",
-  "analyticsTopSpender": "Найбільший витратник: {arg1} ({arg2})",
-  "analyticsHighestGroupDay": "Найкращий день групи: {arg1} ({arg2})",
-  "analyticsNoDates": "Без дат",
-  "friendsSearchFailedTryAgain": "Пошук не вдався. Спробуйте ще раз.",
-  "friendsFailedToSendInvite": "Не вдалося надіслати запрошення.",
   "friendsAddFriend": "Додати в друзі",
-  "friendsSearchByNameOrEmail": "Пошук за іменем або електронною адресою",
-  "friendsTypeAtLeast2CharactersToSearch": "Для пошуку введіть щонайменше 2 символи.",
-  "friendsNoUsersFound": "Користувачів не знайдено",
   "friendsInviteAction": "Запросити",
-  "workspacePaidForGroup": "Оплачено за групу",
-  "workspacePaidForGroupDate": "Оплачено для групи • {arg1}",
-  "workspaceShareOfExpense": "Розподіл витрат",
-  "workspaceShareOfExpenseDate": "Розподіл витрат • {arg1}",
   "paymentHolderNameCopied": "Ім’я власника скопійовано.",
   "paymentIbanCopied": "IBAN скопійовано.",
   "paymentSwiftCopied": "Копія з SWIFT.",
@@ -1525,7 +981,6 @@
   "paymentNotReceivedTitle": "Платіж не отримано",
   "paymentNotReceivedText": "Позначити платіж {arg1} від {arg2} як не отриманий?",
   "paymentMarkedNotReceived": "Платіж позначено як не отриманий.",
-  "paymentActivityTitle": "Платіжна діяльність",
   "paymentOpenRequestsCount": "Відкриті запити на оплату: {arg1}",
   "paymentAwaitingConfirmationCount": "Платежі, що очікують підтвердження: {arg1}",
   "paymentRecordedPaymentsTitle": "Зареєстровані платежі",
@@ -1549,7 +1004,6 @@
   "paymentRequestDeclineText": "Відхилити запит на оплату суми {arg1} від {arg2}? Ця людина отримає сповіщення.",
   "paymentRequestDeclined": "Запит на оплату відхилено.",
   "paymentPendingBeforeFinish": "Вирішуйте відкриті запити на оплату та непідтверджені платежі до остаточного розрахунку.",
-  "paymentFinishBlockedByPending": "Завершення розблоковується після вирішення питань щодо запитів на оплату та непідтверджених платежів.",
   "notificationPaymentRequestedTitle": "Запит на оплату",
   "notificationPaymentRequestedBody": "{arg1} попросив у вас {arg2}.",
   "notificationPaymentRequestedBodyGeneric": "Ви отримали запит на оплату.",
@@ -1577,8 +1031,6 @@
   "quickStartTitle": "Швидкий старт",
   "quickStartCreateTitle": "Самостійно або з друзями",
   "quickStartCreateBody": "Створіть поїздку для себе чи групи. Додайте друзів за посиланням або QR-кодом і запросіть їх.",
-  "quickStartInviteTitle": "Подорожуйте разом або самостійно",
-  "quickStartInviteBody": "Запрошуйте друзів долучитися до вашої подорожі або розпочніть особисту подорож самостійно.",
   "quickStartExpenseTitle": "Витрати в багатьох валютах",
   "quickStartExpenseBody": "Виберіть, хто заплатив і як розділити. Інші валюти конвертуються за курсом на дату покупки, навіть якщо ви додасте їх пізніше.",
   "quickStartSettleTitle": "Розраховуйтеся просто",
@@ -1594,8 +1046,6 @@
   "quickStartSkip": "Пропустити",
   "quickStartCreateAction": "Створити поїздку",
   "quickStartSignUpAction": "Зареєструватися",
-  "quickStartClose": "Закрити «Швидкий старт»",
-  "quickStartSubtitle": "Дізнайтеся, як працюють поїздки та витрати",
   "quickStartStep": "Крок {step} із {total}",
   "@quickStartStep": {
     "placeholders": {
@@ -1609,8 +1059,6 @@
   },
   "workspaceTripTotal": "Загальна вартість поїздки",
   "workspacePersonalTotal": "Загальна сума витрат",
-  "workspaceBalanceEven": "Ваш баланс вирівняно",
-  "workspaceBalanceOwe": "Ви винні {amount}",
   "workspaceBalanceReceive": "Вам повернуть {amount}",
   "workspaceMemberCount": "Учасники: {count}",
   "workspaceSearchExpenses": "Пошук витрат",
@@ -1624,17 +1072,9 @@
   "workspaceLoadMoreExpenses": "Завантажити більше витрат",
   "workspaceOriginalExpenseAmount": "Початкова сума: {amount}",
   "workspaceCommentCount": "Коментарі: {count}",
-  "workspaceExpenseActions": "Дії, пов’язані з витратами",
   "workspaceLoadErrorTitle": "Не вдалося завантажити цю поїздку",
   "workspaceCachedWarning": "Відображення збережених даних. Вони можуть бути застарілими.",
   "workspaceActivityTab": "Активність",
-  "@workspaceBalanceOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "@workspaceBalanceReceive": {
     "placeholders": {
       "amount": {
@@ -1666,7 +1106,6 @@
   "workspaceLoadingTrip": "Завантаження поїздки",
   "workspaceRefreshFailed": "Оновлення не вдалося",
   "expenseDetailsTitle": "Деталі витрат",
-  "expenseQuickCategories": "Короткі категорії",
   "expenseReceiptUploading": "Завантаження чека…",
   "expenseReceiptUploadOnSave": "Чек завантажиться під час збереження.",
   "expenseCommentsLoadFailed": "Не вдалося завантажити коментарі. Спробуйте ще раз.",
@@ -1682,24 +1121,6 @@
   },
   "balanceEmptyBody": "Суми на рахунках відображаються після додавання витрат.",
   "balanceAfterPayments": "Залишки на рахунках включають підтверджені платежі.",
-  "balanceExpenseShare": "Розподіл витрат",
-  "balanceHistoryScope": "Завантажені витрати та підтверджені платежі. Цей перелік може не містити повну історію поїздки.",
-  "balancePaymentTo": "Платіж на ім’я {name}",
-  "@balancePaymentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "balancePaymentFrom": "Платіж від {name}",
-  "@balancePaymentFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settlementEmptyActive": "Перед початком остаточних розрахунків позначте всіх як готових.",
   "settlementEmptyClosed": "Для цієї поїздки перекази не вказані.",
   "settlementConfirmedCount": "{count} із {total} переказів підтверджено",
@@ -1726,20 +1147,11 @@
   },
   "settlementMemberReady": "Готово",
   "settlementMemberNotReady": "Не готово",
-  "settlementSuggested": "Рекомендований переказ",
   "activityLoadFailed": "Не вдалося оновити активність. Будь-які видимі записи можуть бути застарілими.",
   "activityMember": "Учасник поїздки",
   "friendsEmptyBody": "Знайдіть друга за іменем або електронною адресою, або скористайтеся QR-кодом.",
   "friendsDeclineAction": "Відхилити",
   "friendsLoading": "Завантаження друзів",
-  "friendsCommonTripsCount": "Спільні поїздки: {count}",
-  "@friendsCommonTripsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "memberActivityScope": "На основі завантажених витрат; це може не охоплювати всю подорож.",
   "sharedTripsLoadedLimit": "Відображається до 20 спільних поїздок.",
   "memberRemoveTitle": "Видалити учасника?",
@@ -1768,7 +1180,6 @@
   "analyticsYourSpending": "Ваші витрати",
   "analyticsActiveArchived": "Активні та архівні поїздки",
   "analyticsTrips": "Подорожі",
-  "analyticsAveragePerTrip": "Середній показник за поїздку",
   "analyticsPaidByMember": "Оплата здійснюється учасником",
   "analyticsYouPaid": "Ви платите",
   "analyticsYouGetBack": "Вам повернуть",
@@ -1800,7 +1211,6 @@
   "inviteTripMembersAction": "Запрошувати учасників",
   "tripCoverPhoto": "Фото на обкладинці",
   "tripInviteLaterHint": "Ви можете запрошувати людей після створення поїздки.",
-  "inviteClipboardFailed": "Не вдалося отримати доступ до буфера обміну. Спробуйте ще раз.",
   "friendInviteToTrip": "Запросити до поїздки",
   "friendChooseTrip": "Оберіть поїздку",
   "friendNoInvitableTrips": "Подорожей немає. Ви можете запрошувати друзів до активних групових подорожей, якими ви керуєте, якщо вони ще не є учасниками або не мають запрошення, що очікує на підтвердження.",
@@ -1811,7 +1221,6 @@
   "profileContactEmailAction": "Напишіть електронного листа",
   "profileContactEmailUnavailable": "Не вдалося відкрити додаток електронної пошти. Скопіюйте адресу та напишіть нам із вашого додатка електронної пошти.",
   "profilePrivacyPolicy": "Політика конфіденційності",
-  "privacyLoadFailed": "Не вдалося завантажити політику конфіденційності. Спробуйте ще раз.",
   "addReceiptAction": "Додати квитанцію",
   "receiptPickFailed": "Не вдалося завантажити квитанцію. Спробуйте ще раз.",
   "receiptPdfUnreadable": "Не вдалося відкрити цей PDF. Можливо, він пошкоджений або захищений паролем.",
@@ -1829,7 +1238,6 @@
   "removeReceiptAction": "Видалити квитанцію",
   "restoreReceiptAction": "Відновити попередню квитанцію",
   "expenseSplitBetween": "Розділіть між",
-  "expenseEditParticipants": "Виберіть учасників",
   "expenseCustomSplit": "Індивідуальний розподіл витрат",
   "expenseAdjustmentsLabel": "Коригування",
   "expenseAdjustmentFieldLabel": "+ або −",
@@ -1840,7 +1248,6 @@
   "expenseRemoveItem": "Вилучити позицію",
   "expenseItemName": "Позиція",
   "expenseItemExtra": "Податок або чайові",
-  "expenseItemExtraHint": "Ділиться пропорційно позиціям кожної людини.",
   "expenseItemsPeople": "Люди",
   "expenseItemsEntered": "Введено з чека",
   "expenseItemsEnteredOf": "{entered} з {total}",
@@ -1856,11 +1263,9 @@
   "expenseItemsOfQty": "{count} з {total}",
   "expenseItemsSharedWith": "Разом з: {names}",
   "expenseItemsNotAssigned": "Ще не розподілено",
-  "expenseItemsNextPerson": "Наступна людина",
   "expenseItemsAllAssigned": "Усі позиції розподілено · {total}",
   "expenseItemsExtraShort": "Пропорційно",
   "expenseItemShared": "Спільне",
-  "expenseItemsInvalid": "Кожна позиція повинна мати назву, суму й принаймні одну людину.",
   "expenseItemsTotal": "Разом за позиціями: {total}",
   "expenseItemsMustMatchTotal": "Сума позицій має становити {total}.",
   "tripGuestAddAction": "Додати людину без застосунку",
@@ -1903,12 +1308,6 @@
   "homeTripShareFailed": "Не вдалося поділитися поїздкою. Спробуйте ще раз.",
   "settleStillToReceive": "Ще належить отримати",
   "settleStillToPay": "Ще потрібно сплатити",
-  "settleEstimateCaption": "Оцінка базується на поточних витратах. Суми можуть змінюватися до закінчення поїздки.",
-  "settleOutstandingCaption": "Очікується оплата або підтвердження.",
-  "settleWaitingForYou": "Чекаємо, поки ви позначите, що готові.",
-  "settleWhoPaysWhom": "Хто кому платить",
-  "settlePreviewCaption": "Попередній перегляд · завершується після закінчення поїздки",
-  "settleOpenPaymentCaption": "Відкрийте платіж, щоб переглянути деталі та доступні дії.",
   "settleStepReady": "Готові",
   "settleStepTripEnds": "Кінець подорожі",
   "settleStepPay": "Оплата",
@@ -1998,7 +1397,6 @@
   "travelMapDeleteConfirm": "Видалити цей візит із вашої приватної карти?",
   "travelMapFit": "Показати всі місця",
   "travelMapSaved": "Відвідати збережене",
-  "travelMapVisited": "Відвідано",
   "travelMapLimit": "Ваша карта досягла 1 000 відвідувань. Видаліть старе відвідування, перш ніж додавати нове.",
   "travelMapCounts": "{countries, plural, one{{countries} країна} few{{countries} країни} many{{countries} країн} other{{countries} країн}} · {cities, plural, one{{cities} місто} few{{cities} міста} many{{cities} міст} other{{cities} міст}}",
   "@travelMapCounts": {
@@ -2124,12 +1522,9 @@
   "activityEventPaymentCancelled": "скасував(-ла) запис про платіж",
   "activityEventPaymentNotReceived": "позначив(-ла) платіж як не отриманий",
   "activityEventUnknown": "вніс(-ла) зміну",
-  "privacyEnglishFallback": "Політика конфіденційності наразі доступна англійською мовою.",
   "activityRoleAdmin": "Адміністратор",
   "accountDeleteTitle": "Видалити обліковий запис",
   "accountDeleteIntro": "Підтвердьте видалення через електронну пошту. Після підтвердження його неможливо скасувати.",
-  "accountDeleteConsequences": "Видалення є остаточним. Ваш профіль анонімізується, а доступ до облікового запису скасовується. Записи про спільні поїздки та витрати зберігаються для інших учасників.",
-  "accountDeleteReasonsTitle": "Що ми могли б зробити краще?",
   "accountDeleteReasonsHint": "Причина (необов’язково)",
   "accountDeleteReasonNotUsing": "Мені більше не потрібен Splyto для моїх поїздок",
   "accountDeleteReasonAnotherWay": "Я керую спільними витратами іншим способом",
@@ -2137,7 +1532,6 @@
   "accountDeleteReasonTechnical": "Виникають помилки або технічні проблеми",
   "accountDeleteReasonPrivacy": "Хочу видалити дані свого облікового запису",
   "accountDeleteReasonOther": "Хочу видалити обліковий запис з іншої причини",
-  "accountDeleteEmailStep": "Наступним кроком є підтвердження електронною поштою.",
   "accountDeletePasswordHint": "Введіть свій поточний пароль Splyto, щоб отримати електронний лист із підтвердженням. Ваш обліковий запис досі активний.",
   "accountDeleteInboxTitle": "Останній крок у вашій поштовій скриньці",
   "accountDeleteSentBody": "Посилання для підтвердження надіслано на {email}.",
@@ -2150,7 +1544,6 @@
       }
     }
   },
-  "friendsShowMore": "Показати більше",
   "tripReportTitle": "Звіт про подорож",
   "tripReportDetailedTitle": "Детальний звіт про подорож",
   "tripReportDates": "Дати",
@@ -2260,8 +1653,6 @@
   "receiptAiTotalsMismatch": "Суми не збігаються, перевірте позиції.",
   "receiptAiCheckItems": "Деякі рядки важко прочитати, перевірте їх.",
   "receiptAiNoticeTitle": "Прочитати чек за допомогою ШІ?",
-  "receiptAiNoticeBody": "Фото чека надсилається до OpenAI, щоб розпізнати позиції. Надсилається лише фото, без вашого імені, пошти чи подорожі. Ви перевіряєте все перед збереженням. Детальніше в Політиці конфіденційності.",
-  "receiptAiNoticeContinue": "Продовжити",
   "expenseItemsAddFirst": "Спершу додайте позиції, потім виберіть, хто що брав.",
   "quickSplitFromAction": "Зі швидкого поділу",
   "quickSplitFromTitle": "Додати швидкий поділ",
@@ -2300,7 +1691,6 @@
   "yearSummarySeasonNotice": "Підсумок попереднього року доступний з 1 січня до 31 березня.",
   "expenseItemsClearAll": "Видалити всі позиції",
   "receiptRetakePhoto": "Перезняти",
-  "receiptUsePhoto": "Використати фото",
   "expenseSplitPersonal": "Особиста",
   "expenseSplitPersonalHint": "Лише для того, хто платить. Не входить у загальну суму поїздки та борги.",
   "expenseFilterOnlyPersonal": "Лише особисті",
@@ -2310,7 +1700,6 @@
   "expenseLockedExplain": "Відкрити її може лише той, хто її додав.",
   "expensePersonalDetailsNote": "Особиста: не входить у загальну суму поїздки та борги. Інші бачать лише суму.",
   "workspacePersonalSpentLine": "Особисті {personal} · Усього витрачено {total}",
-  "analyticsPersonalLine": "Особисті витрати {amount}",
   "analyticsNoType": "Без типу",
   "memberStillToSettle": "Залишилось розрахуватися",
   "memberSettlePaysYou": "Платить вам",

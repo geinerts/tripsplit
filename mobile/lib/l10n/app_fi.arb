@@ -70,45 +70,10 @@
       "count": {}
     }
   },
-  "@breakdownConfirmedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownPendingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSentCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSuggestedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@createdByLine": {
     "placeholders": {
       "creator": {},
       "date": {}
-    }
-  },
-  "@currentEmailLabel": {
-    "placeholders": {
-      "email": {}
-    }
-  },
-  "@directlyExplainedByExpenses": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@exactAmountWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@exactSplitMustMatchTotal": {
@@ -116,65 +81,14 @@
       "amount": {}
     }
   },
-  "@expenseIdDate": {
-    "placeholders": {
-      "date": {},
-      "id": {}
-    }
-  },
-  "@expenseImpactLine": {
-    "placeholders": {
-      "date": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
-  "@expenseWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
   "@expensesCount": {
     "placeholders": {
       "count": {}
     }
   },
-  "@forParticipants": {
-    "placeholders": {
-      "participants": {}
-    }
-  },
-  "@fromDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@fromToLine": {
-    "placeholders": {
-      "from": {},
-      "to": {}
-    }
-  },
-  "@helloUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@memberToPaySummary": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {},
-      "waiting": {}
-    }
-  },
   "@moreCount": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@noExpensesByUserYet": {
-    "placeholders": {
-      "name": {}
     }
   },
   "@noteMustBeMaxChars": {
@@ -192,20 +106,9 @@
       "count": {}
     }
   },
-  "@paidOwesLine": {
-    "placeholders": {
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@payerName": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@percentWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@pickedCycleCompleted": {
@@ -238,11 +141,6 @@
       "count": {}
     }
   },
-  "@queuedCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@randomCycleDrawLeft": {
     "placeholders": {
       "cycleNo": {},
@@ -250,85 +148,14 @@
       "remaining": {}
     }
   },
-  "@selectedFileLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementConfirmedProgress": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {}
-    }
-  },
-  "@settlementCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@settlementImpactWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@sharesWithValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitLabelValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitModeEqual": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeExact": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModePercent": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeShares": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@statusWithValue": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "@suggestedTransferRows": {
     "placeholders": {
       "count": {}
     }
   },
-  "@toDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@tripCreated": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@tripStatusWithValue": {
-    "placeholders": {
-      "status": {}
     }
   },
   "@tripWithId": {
@@ -341,49 +168,16 @@
       "count": {}
     }
   },
-  "@userIdLabel": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@userPaidOwesNetLine": {
-    "placeholders": {
-      "net": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@userWithId": {
     "placeholders": {
       "id": {}
     }
   },
-  "@whoOwesWhatWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@youShouldPay": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@youShouldReceive": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "accountSectionTitle": "Tili",
   "activeStatus": "Aktiivinen",
-  "activeTripPlural": "aktiiviset matkat",
-  "activeTripSingle": "aktiivinen matka",
   "activeTrips": "Aktiiviset matkat",
-  "activitiesComingSoon": "Toiminto-osio tulossa pian.",
   "addAction": "Lisää",
   "addExpenseTitle": "Lisää kulu",
   "addExpensesAction": "Lisää kuluja",
-  "addMembersAction": "Lisää jäseniä",
-  "addTripMembersTitle": "Kutsu matkan jäseniä",
   "addedMembersCount": "{count, plural, one{{count} lähetetty kutsu} other{{count} lähetettyä kutsua}}.",
   "tripInvitationDeclined": "Matkakutsu hylätty.",
   "tripInviteAction": "Kutsu",
@@ -392,42 +186,27 @@
   "tripInvitationRevoke": "Peruuta kutsu",
   "tripInvitationRevokeFailed": "Kutsua ei voitu peruuttaa. Yritä uudelleen.",
   "tripInvitationBody": "Sinut on kutsuttu matkalle. Avaa kutsu vastataksesi siihen.",
-  "allCaughtUp": "Kaikki ajan tasalla",
   "allFilter": "Kaikki",
-  "allMembersLabel": "Kaikki jäsenet",
-  "allPaymentsConfirmed": "Kaikki maksut vahvistetaan.",
   "allTrips": "Kaikki matkat",
-  "amountHint": "12.50",
   "amountLabel": "Summa",
   "amountMustBeGreaterThanZero": "Summan on oltava suurempi kuin 0.",
   "appearance": "Ulkoasu",
   "archivedStatus": "Arkistoitu",
   "authSubtitleLogin": "Jaa matkakulut ystävien kanssa",
   "authSubtitleRegister": "Luo tili ja aloita matkojen jakaminen",
-  "breakdownConfirmedCount": "vahvistettu: {count}",
-  "breakdownPendingCount": "odottaa hyväksyntää: {count}",
-  "breakdownSentCount": "lähetetty: {count}",
-  "breakdownSuggestedCount": "ehdotus: {count}",
   "cancelAction": "Peruuta",
-  "changeEmailWithPasswordHelper": "Syötä salasanasi vaihtaaksesi sähköpostiosoitetta.",
   "chooseReceiptFile": "Valitse kuittitiedosto",
   "completeAccountSetupDescription": "Määritä sähköpostiosoitteesi ja salasanasi tilisi luomiseksi.",
   "completeAccountSetupTitle": "Tilin perustaminen valmis",
   "confirmReceivedAction": "Vahvista vastaanotto",
   "confirmedAllSettlementsArchived": "Kaikki maksut vahvistettu. Matka arkistoitu.",
   "confirmedAsReceived": "Vahvistettu vastaanotetuksi.",
-  "confirmedLabel": "Vahvistettu",
   "couldNotOpenReceiptLink": "Kuitin linkkiä ei voitu avata.",
   "createAction": "Luo",
-  "createFirstTripHint": "Luo ensimmäinen matkasi päästäksesi alkuun.",
   "createNewTripTitle": "Luo uusi matka",
   "createTripAction": "Luo matka",
-  "createTripFirst": "Luo ensin matka.",
   "createdByLine": "{date} -  Luonut {creator}",
-  "creatorMustFinishTripFirst": "Matkan luojan on saatava matka päätökseen, jotta maksujen vahvistaminen voi alkaa.",
-  "currentEmailLabel": "Nykyinen sähköpostiosoite: {email}",
   "currentReceiptAttached": "Liitteenä on nykyinen kuitti.",
-  "dateFormatHint": "YYYY-MM-DD",
   "dateLabel": "Päivämäärä",
   "dateMustMatchFormat": "Päivämäärän on oltava muodossa YYYY-MM-DD.",
   "dateUnknown": "Päivämäärä tuntematon",
@@ -436,7 +215,6 @@
   "deleteExpenseTitle": "Poista kulu",
   "editExpenseConfirmTitle": "Tallennetaanko kulujen muutokset?",
   "editExpenseConfirmText": "Tämä päivittää kaikkien matkan osallistujien saldot.",
-  "directlyExplainedByExpenses": "Selitetään suoraan kuluilla: {amount}",
   "doneStatus": "Valmis",
   "editAction": "Muokkaa",
   "editExpenseTitle": "Muokkaa kuluja",
@@ -447,16 +225,10 @@
   "enterValidExactAmounts": "Syötä kaikkien osallistujien osalta voimassa olevat ja tarkat summat.",
   "enterValidPercentages": "Syötä kelvolliset prosenttiosuudet kaikille osallistujille.",
   "equalSplitLabel": "Jaa tasan",
-  "exactAmountWithValue": "Tarkka: {value}",
   "exactAmountsLabel": "Tarkat summat",
   "exactSplitMustMatchTotal": "Tarkka jakosumman on oltava yhteensä {amount}.",
   "expenseAdded": "Kulu lisätty.",
-  "expenseBreakdownSubtitle": "Miten kukin kulu vaikuttaa tähän jäseneen.",
-  "expenseBreakdownTitle": "Kulujen erittely",
   "expenseDeleted": "Kulu poistettu.",
-  "expenseIdDate": "Kulu nro {id}  -  {date}",
-  "expenseImpactLine": "{date}  -  Maksettu {paid}  -  Velkaa {owes}",
-  "expenseReactionsTitle": "Reaktiot",
   "expenseCommentsTitle": "Kommentit",
   "expenseNoComments": "Ei vielä kommentteja.",
   "expenseAddCommentHint": "Lisää kommentti...",
@@ -465,12 +237,9 @@
   "expenseMentionMembersLabel": "Mainittavat matkan jäsenet",
   "expenseDeleteCommentTitle": "Poista kommentti?",
   "expenseUpdated": "Kulut päivitetty.",
-  "expenseWithId": "Kulu nro {id}",
   "expensesCount": "{count, plural, one{{count} kulu} other{{count} kulua}}",
   "expensesLabel": "Kulut",
   "failedToCreateTrip": "Matkan luominen epäonnistui.",
-  "failedToLoadUsersDirectory": "Käyttäjähakemiston lataaminen epäonnistui.",
-  "filterSettlementByMemberSubtitle": "Suodata maksut jäsenittäin",
   "finishSoloTripConfirmationText": "Haluatko lopettaa tämän matkan ja siirtää sen arkistoosi? Kulusi pysyvät näkyvissä.",
   "soloTripArchived": "Matka on päättynyt ja arkistoitu.",
   "finishTripSyncPending": "Synkronoi odottavat muutokset ennen tämän matkan päättymistä.",
@@ -478,34 +247,23 @@
   "finishTripConfirmationText": "Lopetetaanko tämä matka ja aloitetaanko maksujen selvitys?",
   "finishTripStartSettlementsAction": "Lopeta ja aloita tilitykset",
   "finishTripTitle": "Lopeta matka",
-  "forParticipants": "Vastaanottajat: {participants}",
   "forgotPassword": "Unohditko salasanasi?",
   "profileSetPassword": "Aseta salasana",
   "profileManagePassword": "Aseta tai vaihda salasana",
   "profilePasswordByEmail": "Aseta salasana sähköpostitse",
   "passwordEmailBackToProfile": "Takaisin profiiliin",
-  "forgotPasswordSubtitle": "Syötä sähköpostiosoitteesi, niin lähetämme sinulle linkin salasanan nollaamiseen.",
   "forgotPasswordSuccessMessage": "Jos tällä sähköpostiosoitteella on tili, olemme lähettäneet salasanan nollauslinkin.",
   "passwordResetSentTitle": "Tarkista saapuneet",
   "passwordResetSentHint": "Linkki on voimassa 1 tunnin. Jos et näe viestiä, tarkista roskapostikansio.",
   "forgotPasswordTitle": "Nollaa salasana",
-  "friendsProgressSubtitle": "Jokainen jäsen ja hänen vahvistustilansa.",
-  "friendsProgressTitle": "Ystävien edistyminen",
-  "friendsSectionComingSoon": "Ystävät-osio tulossa pian.",
-  "fromDirection": "Lähettäjä: {name}",
-  "fromToLine": "{from} to {to}",
   "generateTurnAction": "Arvo seuraava henkilö",
   "hasAccountQuestion": "Onko sinulla jo tili?",
-  "helloUser": "Hei, {name}!",
   "iSentAction": "Lähetin",
   "invalidEmailFormat": "Sähköpostiosoitteen muoto on virheellinen.",
   "languageAction": "Kieli",
   "languageEnglish": "Englanti",
-  "languageLatvian": "Latvia",
-  "languageSpanish": "Espanja",
   "languageSystem": "Järjestelmä",
   "languageSystemSubtitle": "Käytä laitteen kieltä",
-  "leaveEmptyKeepPasswordHelper": "Jätä kenttä tyhjäksi, jos haluat säilyttää nykyisen salasanan.",
   "logInButton": "Kirjaudu sisään",
   "logOutButton": "Kirjaudu ulos",
   "logoutFromDeviceQuestion": "Kirjaudutko ulos tästä laitteesta?",
@@ -523,56 +281,26 @@
   "settlementMarkedNotReceived": "Merkitty vastaanottamattomaksi.",
   "confirmSettlementReceivedConfirmTitle": "Onko vastaanotto vahvistettu?",
   "confirmSettlementReceivedConfirmText": "Vahvista vasta, kun rahat näkyvät tililläsi. Tämä toiminto saattaa saattaa maksun loppuun.",
-  "memberSummariesSubtitle": "Kummankin osapuolen nykyinen saldotilanne.",
-  "memberSummariesTitle": "Jäsenten yhteenvedot",
-  "memberToPaySummary": "Maksettava summa {total}  -  vahvistettu {confirmed}  -  odottaa {waiting}",
-  "membersImpactSubtitle": "Arvioitu maksun vaikutus jäsentä kohden.",
-  "membersImpactTitle": "Jäsenten vaikutus",
-  "membersIncludedInExpense": "Mukana olevat jäsenet",
   "membersLabel": "Jäsenet",
   "moreCount": "+ {count} lisää",
-  "myFilter": "Oma",
-  "myImpactTitle": "Vaikutukseni",
-  "firstNameHint": "Etunimesi",
-  "firstNameLabel": "Etunimi",
-  "firstNameLengthValidation": "Etunimen on oltava 2–64 merkkiä pitkä.",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Koko nimi",
   "fullNameValidation": "Syötä etu- ja sukunimi (vähintään 2 merkkiä kumpikin).",
-  "lastNameHint": "Sukunimesi",
-  "lastNameLabel": "Sukunimi",
-  "lastNameLengthValidation": "Sukunimen on oltava 2–64 merkkiä pitkä.",
-  "nameHint": "Nimesi",
-  "nameLabel": "Nimi",
-  "nameLengthValidation": "Nimen on oltava vähintään 2 merkkiä pitkä.",
   "navActivities": "Tilastot",
-  "navAddTrip": "Lisää matka",
   "navBalances": "Saldot",
   "navExpenses": "Kulut",
   "navFriends": "Ystävät",
   "navHome": "Koti",
   "navProfile": "Profiili",
-  "navRandom": "Satunnainen",
-  "netLabel": "Nettosaldo",
   "newPasswordLabel": "Uusi salasana",
-  "nicknameHint": "Miten ystävät näkevät sinut",
-  "nicknameLabel": "Lempinimi",
-  "nicknameLengthValidation": "Lempinimen on oltava vähintään 2 merkkiä pitkä.",
   "noAccountQuestion": "Eikö sinulla ole vielä tiliä?",
   "noBalancesYet": "Saldoja ei ole vielä.",
   "noChangesToSave": "Ei muutoksia tallennettavaksi.",
-  "noDirectExpenseLink": "Suoraa yksittäisen kulun linkkiä ei löytynyt. Tämä maksu lasketaan matkan kokonaissaldosta.",
-  "noExpenseImpactForMember": "Tästä ei aiheudu kustannuksia kyseiselle jäsenelle.",
-  "noExpensesByUserYet": "{name}:lle ei ole vielä kuluja.",
   "noExpensesYet": "Kuluja ei ole vielä.",
-  "noExtraUsersToAdd": "Lisäkäyttäjiä ei tarvitse lisätä.",
   "noInternetDeleteQueued": "Ei internetiä. Poista jonosta.",
   "noInternetExpenseQueued": "Ei internetiä. Kulu jonossa.",
   "noInternetUpdateQueued": "Ei internet-yhteyttä. Päivitys jonossa.",
-  "noMatchingRows": "Ei vastaavia rivejä.",
-  "noMembersFound": "Jäseniä ei löytynyt.",
   "noNewMembersAdded": "Nämä henkilöt ovat jo jäseniä tai heillä on odottavia kutsuja.",
-  "noNotePlaceholder": "Ei huomautuksia",
   "notificationsToday": "Tänään",
   "notificationsEmptyBody": "Täältä näkyvät päivitykset matkoista, kuluista ja ystävistä.",
   "notificationsCached": "Offline — tallennettujen ilmoitusten näyttäminen.",
@@ -596,21 +324,10 @@
   },
   "notificationsUnread": "Lukematon",
   "noNotificationsYet": "Ilmoituksia ei ole vielä.",
-  "noParticipantData": "Ei osallistujatietoja.",
-  "noParticipantsSelected": "Osallistujia ei ole valittu.",
-  "noPaymentRowsInTrip": "Tällä matkalla ei ole maksurivejä.",
-  "noPaymentsNeeded": "Maksuja ei tarvita.",
   "noPicksYet": "Ei valintoja vielä.",
-  "noSettlementActivityForMember": "Tälle jäsenelle ei ole maksutapahtumia.",
-  "noSettlementRowsYet": "Maksurivejä ei ole vielä.",
   "noSettlements": "Ei velkojen tasauksia",
-  "noTransferNeededForFilter": "Valitulle suodattimelle ei tarvita siirtoa.",
-  "noTransferRowsToShow": "Näytettäviä tilisiirtoja ei ole.",
   "noTripDataLoaded": "Matkan tietoja ei ole ladattu.",
-  "noTripsYet": "Matkanne eivät ole vielä alkaneet.",
-  "noUsersFoundYet": "Käyttäjiä ei vielä löytynyt.",
   "notSetValue": "Ei määritetty",
-  "notYetConfirmedTitle": "Ei vielä vahvistettu",
   "noteHint": "Illallinen, taksi, liput...",
   "noteLabel": "Huomautus",
   "noteMustBeMaxChars": "Muistiinpanon pituus saa olla enintään {max} merkkiä.",
@@ -633,9 +350,6 @@
   "notificationFriendInviteAcceptedTitle": "Kutsu hyväksytty",
   "notificationFriendInviteAcceptedBody": "{name} on hyväksynyt ystäväkutsusi.",
   "notificationFriendInviteAcceptedBodyGeneric": "Ystäväsi kutsu on hyväksytty.",
-  "notificationFriendInviteRejectedTitle": "Kutsu hylätty",
-  "notificationFriendInviteRejectedBody": "{name} on hylännyt ystäväkutsusi.",
-  "notificationFriendInviteRejectedBodyGeneric": "Ystäväsi kutsu hylättiin.",
   "notificationTripAddedTitle": "Lisätty matkaan",
   "notificationTripAddedBody": "{name} lisäsi sinut matkalle ”{trip}”.",
   "notificationTripAddedBodyNoActor": "Sinut on lisätty matkalle ”{trip}”.",
@@ -685,34 +399,21 @@
   "offlineQueuePendingChanges": "Offline-jono: {count, plural, one{{count} odottava muutos} other{{count} odottavaa muutosta}}",
   "syncAllSynced": "Kaikki synkronoitu",
   "syncChangesWaiting": "{count} odottaa synkronointia",
-  "syncFailedTapToRetry": "Synkronointi epäonnistui, napauta yrittääksesi uudelleen",
   "offlineQueueStatus": "Offline-jono",
   "offlineStatus": "Offline",
   "onlineStatus": "Verkossa",
   "onlyCreatorCanFinishTrip": "Vain matkan luoja voi päättää matkan.",
   "openLabel": "Avaa",
   "openReceiptAction": "Avaa kuitti",
-  "openSettlements": "Avaa velkojen tasaukset",
-  "overviewTitle": "Yleiskatsaus",
-  "owesLabel": "Velkaa",
   "paidByLabel": "Maksaja",
   "paidLabel": "Maksettu",
-  "paidOwesLine": "Maksettu {paid}  -  Velkaa {owes}",
-  "participantsEmptyMeansAll": "Osallistujat (tyhjä = kaikki jäsenet)",
-  "participantsTitle": "Osallistujat",
   "passwordLabel": "Salasana",
-  "passwordComplexityHelper": "Käytä vähintään yhtä isoa kirjainta, yhtä numeroa ja yhtä symbolia.",
   "passwordComplexityValidation": "Salasanan on sisällettävä 1 iso kirjain, 1 numero ja 1 erikoismerkki.",
   "passwordMinLength": "Salasanan on oltava vähintään 8 merkkiä pitkä.",
   "passwordMinLengthShort": "Salasanan on oltava vähintään 6 merkkiä pitkä.",
-  "passwordResetComingSoon": "Salasanan nollaus tulossa pian.",
   "passwordsDoNotMatch": "Salasanat eivät täsmää.",
   "payerName": "{name} (maksaja)",
-  "pendingLabel": "Odottaa",
-  "pendingPaymentsSubtitle": "Maksut odottavat edelleen lopullista vahvistusta.",
   "percentLabel": "Prosentti",
-  "percentSplitMustBe100": "Jakosuhteiden summan on oltava tarkalleen 100 %.",
-  "percentWithValue": "{value}",
   "percentagesLabel": "Prosenttiosuudet",
   "pickAtLeastOneParticipant": "Valitse vähintään yksi osallistuja.",
   "pickMembersGenerateTurn": "Valitse osallistujat ja arvo seuraava henkilö.",
@@ -721,7 +422,6 @@
   "profileRefreshCachedData": "Profiilia ei voitu päivittää. Näytetään välimuistissa olevia tietoja.",
   "profileTitle": "Profiili",
   "profileUpdated": "Profiili päivitetty.",
-  "uploadAvatarAction": "Lataa avatar",
   "takePhotoAction": "Ota kuva",
   "chooseFromLibraryAction": "Valitse kirjastosta",
   "removeAvatarAction": "Poista avatar",
@@ -738,101 +438,44 @@
   "queueUpdateExpenseWithId": "Jonossa: päivitä kulu #{id}",
   "queuedChange": "Jonossa oleva muutos",
   "queuedChangesTitle": "Jonossa olevat muutokset ({count})",
-  "queuedCountLabel": "Jonossa ({count})",
   "randomCycleDrawLeft": "Sykli {cycleNo}, piirrä {drawNo} – jäljellä {remaining}",
   "receiptFallbackName": "kuitti",
   "receiptLinkInvalid": "Kuitilinkki on virheellinen.",
-  "receiptOptionalLabel": "Kuitti (valinnainen)",
   "recentPicksTitle": "Viimeisimmät arvonnat",
-  "reloadProfile": "Päivitä profiili",
-  "rememberMe": "Muista minut",
-  "removeCurrentReceipt": "Poista nykyinen kuitti",
   "repeatNewPasswordLabel": "Toista uusi salasana",
   "repeatPasswordLabel": "Toista salasana",
   "requestFailedTryAgain": "Pyyntö epäonnistui. Yritä uudelleen.",
   "retryAction": "Yritä uudelleen",
-  "rowsLabel": "Rivit",
   "backToLoginAction": "Takaisin kirjautumissivulle",
   "saveAction": "Tallenna",
   "saveCredentialsButton": "Tallenna tunnistetiedot",
-  "saveProfileButton": "Tallenna profiili",
   "sendResetLinkButton": "Lähetä nollauslinkki",
-  "searchUsersHint": "Hae henkilöitä nimen tai sähköpostiosoitteen perusteella",
   "selectedPeopleLabel": "Valitut henkilöt",
-  "noSearchMatches": "Vastaavia käyttäjiä ei löytynyt.",
   "savingButton": "Tallennetaan...",
   "selectAtLeastTwoMembers": "Valitse vähintään kaksi jäsentä.",
-  "selectMembersHint": "Valitse jäsenet",
-  "selectedFileLabel": "Valittu: {name}",
   "selectedLabel": "Valittu",
-  "selectedUserFallback": "Valittu käyttäjä",
   "settings": "Asetukset",
-  "settleUpAction": "Tasaa velat",
   "settledLabel": "Tasattu",
   "settledStatus": "Tasattu",
-  "settlementActivitySubtitle": "Tähän jäseneen liittyvät siirrot.",
-  "settlementActivityTitle": "Maksujen käsittely",
-  "settlementCompletedTitle": "Maksu suoritettu",
-  "settlementConfirmedProgress": "{confirmed} / {total} vahvistettu",
-  "settlementCountLabel": "Velkojen tasaukset: {count}",
-  "settlementImpactTitle": "Vaikutus maksuliikenteeseen",
-  "settlementImpactWithFilter": "Vaikutus sovitteluun: {name}",
-  "settlementInProgress": "Maksun käsittely käynnissä",
-  "settlementInProgressTitle": "Maksun käsittely käynnissä",
-  "settlementLabel": "Velkojen tasaus",
-  "settlementOverviewArchivedSubtitle": "Matka on arkistoitu. Kaikki maksut on suoritettu.",
-  "settlementOverviewInProgressSubtitle": "Seuraa maksuvahvistuksia.",
-  "settlementOverviewPreviewSubtitle": "Esikatsele siirrot matkan päättymistä varten.",
-  "settlementPreview": "Maksun ennakkonäkymä",
-  "settlementPreviewTitle": "Maksun ennakkonäkymä",
-  "settlementProgressTripArchived": "Matka arkistoitu",
-  "settlementWithId": "Maksutapahtuma nro {id}",
   "settlements": "Velkojen tasaukset",
-  "settlementsAlreadyCompletedSubtitle": "Maksut on jo suoritettu.",
-  "settlementsDone": "Maksut suoritettu",
   "settlingStatus": "Maksujen selvittäminen",
   "shareUnit": "osuus",
   "sharesLabel": "Osuudet",
-  "sharesMustBePositiveIntegers": "Osuuksien määrän on oltava positiivinen kokonaisluku.",
-  "sharesWithValue": "Osuudet: {value}",
-  "showActiveTrips": "Näytä aktiiviset matkat",
   "signUpButton": "Rekisteröidy",
-  "splitBreakdownSubtitle": "Kulujen jakautuminen",
   "splitBreakdownTitle": "Jakautumisen erittely",
   "splitHintEqual": "Jaa summa tasan valittujen osallistujien kesken.",
-  "splitHintExact": "Syötä jokaiselle osallistujalle tarkka summa. Summan on vastattava kokonaissummaa.",
-  "splitHintPercent": "Syötä prosenttiosuus jokaiselle osallistujalle. Summan on oltava 100 %.",
-  "splitHintShares": "Syötä jakoyksiköt (1, 2, 3...). Kustannukset jaetaan suhteellisesti.",
   "splitLabel": "Jaa",
-  "splitLabelValue": "Split: {value}",
-  "splitModeEqual": "Tasa-arvoinen jako ({target})",
-  "splitModeExact": "Tarkat summat ({target})",
   "splitModeLabel": "Jaettu tila",
-  "splitModePercent": "Prosenttiosuudet ({target})",
-  "splitModeShares": "Osuudet ({target})",
   "statusConfirmed": "Vahvistettu",
   "statusPending": "Odottaa",
   "statusSent": "Lähetetty",
-  "statusSuggested": "Ehdotettu",
-  "statusWithValue": "Tila: {status}",
-  "suggestedTransferDirections": "Ehdotetut maksusuunnat",
-  "suggestedTransferFromExpense": "Ehdotettu siirto kuluista",
   "suggestedTransferRows": "{count, plural, one{{count} ehdotettu tilisiirto} other{{count} ehdotettua tilisiirtoa}}",
-  "suggestedTransfersSubtitle": "Odotetut maksaja- ja vastaanottajarivit.",
-  "suggestedTransfersTitle": "Ehdotetut siirrot",
-  "summarySettledUp": "Tasattu",
-  "summaryYouAreOwed": "Muut ovat sinulle velkaa",
-  "summaryYouOwe": "Olet velkaa",
-  "syncAction": "Synkronointi",
   "syncNowAction": "Synkronoi nyt",
   "syncingStatus": "Synkronointi",
-  "tapToViewDetails": "Napauta nähdäksesi yksityiskohdat",
   "themeModeDark": "Tumma",
-  "themeModeDarkSubtitle": "Pehmeä tumma (ei puhdasta mustaa)",
   "themeModeLight": "Vaalea",
   "themeModeSystem": "Järjestelmä",
   "themeModeSystemSubtitle": "Käytä laitteen ulkoasua",
-  "toDirection": "{name}:lle",
   "totalLabel": "Yhteensä",
   "travelerFallbackName": "Matkustaja",
   "tripAlreadyClosed": "Matka on jo päättynyt.",
@@ -848,9 +491,7 @@
   "tripNameHint": "Hiihtomatka Itävaltaan",
   "tripNameLabel": "Matkan nimi",
   "tripNameLengthValidation": "Matkan nimen on oltava vähintään 2 merkkiä pitkä.",
-  "tripSnapshotTitle": "Matkan tilannekatsaus",
   "tripTitleShort": "Matka",
-  "tripStatusWithValue": "Matkan tila: {status}",
   "tripWithId": "Matka nro {id}",
   "unexpectedErrorLoadingProfile": "Odottamaton virhe profiilin lataamisessa",
   "unexpectedErrorLoadingTripData": "Odottamaton virhe matkatietojen lataamisessa",
@@ -858,26 +499,11 @@
   "unexpectedErrorSavingChanges": "Odottamaton virhe muutosten tallennuksessa",
   "unexpectedErrorSavingCredentials": "Odottamaton virhe tunnistetietojen tallennuksessa",
   "unexpectedErrorUpdatingProfile": "Odottamaton virhe profiilin päivittämisessä",
-  "unknownError": "Tuntematon virhe",
   "unknownLabel": "Tuntematon",
-  "unreadLabel": "Lukematon",
   "unreadUpdates": "{count, plural, one{{count} lukematon päivitys} other{{count} lukematonta päivitystä}}",
   "missingTripRouteArgument": "Matkan reittiparametri puuttuu.",
-  "userIdLabel": "Käyttäjätunnus: {id}",
-  "userPaidOwesNetLine": "Maksettu {paid}  -  Velkaa {owes}  -  Netto {net}",
   "userWithId": "Käyttäjä {id}",
-  "valueLabel": "Arvo",
-  "viewAllTrips": "Näytä kaikki matkat",
-  "viewByPersonTitle": "Näytä henkilön mukaan",
-  "whoOwesWhatSubtitle": "Kuka maksoi ja kuka on velkaa.",
-  "whoOwesWhatTitle": "Kuka on velkaa mitäkin",
-  "whoOwesWhatWithFilter": "Kuka on velkaa mitäkin: {name}",
-  "whyPaymentExistsSubtitle": "Tähän siirtoon vaikuttavat kulurivit.",
-  "whyPaymentExistsTitle": "Miksi tämä maksu on olemassa",
   "youLabel": "Sinä",
-  "youSettledForExpense": "Olet maksanut osuutesi tästä kulusta.",
-  "youShouldPay": "Sinun pitäisi maksaa. {amount}",
-  "youShouldReceive": "Sinun tulee saada {amount}",
   "yourShare": "Oma osuus",
   "yourTrips": "Matkanne",
   "homeYourActiveTrips": "Aktiiviset matkasi",
@@ -909,8 +535,6 @@
   "quickSplitYourPart": "osuutesi {amount}",
   "quickSplitAddToTrip": "Lisää matkaan",
   "quickSplitAddToTripHint": "Muuttuu matkan kuluksi",
-  "quickSplitAddToTripOnlyPayer": "Vain maksaja voi lisätä sen matkaan.",
-  "quickSplitNoActiveTrip": "Sinulla ei ole aktiivista matkaa.",
   "quickSplitStillListed": "Lisätty matkaan, mutta näkyy yhä pikajaoissa.",
   "quickSplitDeleteTitle": "Poistetaanko pikajako?",
   "quickSplitDeleteMessage": "Se katoaa kaikilta osallisilta.",
@@ -920,27 +544,12 @@
   "quickSplitsOffline": "Pikajaot tarvitsevat internetin.",
   "quickSplitsShowMore": "Näytä lisää",
   "receiptButtonTooltip": "Skannaa tai valitse kuitti",
-  "scanReceiptAction": "Skannaa kuitti",
   "homeYourArchivedTrips": "Arkistoidut matkasi",
-  "authIntroSplitSmarter": "Jaa älykkäämmin.",
-  "authIntroTravelFree": "Matkusta vapaasti.",
-  "authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo": "Seuraa jaettavia kustannuksia eri valuutoissa ja selvitä tilit välittömästi – ilman hankalia velkakirjoja.",
-  "authIntroPlanTogether": "Suunnittele yhdessä.",
-  "authIntroPayClearly": "Maksaminen on tehtävä selkeästi.",
-  "authIntroCreateTripsSecondsAddFriendsKeepEveryExpense": "Luo matkoja sekunneissa, lisää ystäviä ja pidä kaikki kulut läpinäkyvinä kaikille.",
-  "authIntroSettleFast": "Hoida asia nopeasti.",
-  "authIntroStayFriends": "Pysytään ystävinä.",
-  "authIntroFromSharedDinnersFullTripsSplytoKeepsBalances": "Yhteisistä illallisista kokonaisiin matkoihin – Splyto pitää tilit tasapainossa ja huolehtii stressittömästä kokemuksesta.",
   "authIntroAppleSignFailedPleaseTryAgain": "Apple-kirjautuminen epäonnistui. Yritä uudelleen.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Google-kirjautuminen epäonnistui. Yritä uudelleen.",
   "authIntroCreateAccount": "Luo tili.",
-  "authIntroChooseSign": "Valitse, miten haluat rekisteröityä.",
   "authIntroContinueGoogle": "Jatka Googlen avulla",
   "authIntroContinueApple": "Jatka Apple-palvelussa",
-  "authIntroBack": "Takaisin",
-  "authIntroSplitSettled": "Jako vahvistettu",
-  "authIntroParis3Friends": "Pariisi · 3 ystävää",
-  "authIntroGetStarted": "Aloita",
   "authIntroAlreadyHaveAccount": "Onko sinulla jo tili? ",
   "authIntroSignIn": "Kirjaudu sisään",
   "authIntroSignUpWithEmail": "Rekisteröidy sähköpostilla",
@@ -967,30 +576,18 @@
   "profileEmailSendVerification": "Lähetä linkki",
   "profileEmailVerificationSent": "Vahvistusviesti lähetetty. Tarkista saapuneet viestit.",
   "profileAccountSectionTitle": "TILI",
-  "profileAccountSettings": "Tilin asetukset",
   "profileChangePhoto": "Vaihda profiilikuva",
   "profileAppearance": "Ulkoasu",
-  "profileThemeDisplayMode": "Teema ja näyttötila",
   "profileLanguage": "Kieli",
-  "profileDisplayLanguage": "Näytön kieli",
-  "profileNotificationsSectionHeading": "ILMOITUKSET",
   "profileAppBanners": "Sovelluksen sisäiset bannerit",
   "profileShowNewNotificationBannersInsideApp": "Näytä uudet ilmoitusbannerit sovelluksen sisällä",
   "profilePushNotificationsTitle": "Push-ilmoitukset",
   "profilePhoneNotificationsExpensesFriendsTripsSettlements": "Puhelimen ilmoitukset kuluista, ystävistä, matkoista ja tilityksistä",
-  "profileSupportSectionHeading": "TUKI",
   "profileContactUs": "Ota yhteyttä",
-  "profileReportBugSuggestion": "Ilmoita virheestä / Ehdotus",
   "profileRateSplyto": "Arvostele Splyto",
-  "profileLeaveStoreRating": "Jätä arvostelu kaupasta",
-  "profileSecuritySectionHeading": "TURVALLISUUS",
   "profileAccountAndSecurity": "Tili ja turvallisuus",
   "profileHelpTitle": "Ohje",
   "profileChangePassword": "Vaihda salasana",
-  "profileUpdateAccountPassword": "Päivitä tilin salasana",
-  "profileDangerZoneSectionHeading": "VAARALUOKKA",
-  "profileManageAccountAccess": "Hallitse tilin käyttöoikeuksia",
-  "profileMadeWithLabel": "Toteutettu",
   "profileStoreRatingActionWillConnectedNextStep": "Arvostelutoiminto liitetään mukaan seuraavassa vaiheessa.",
   "profileFailedSaveNotificationSettings": "Ilmoitusasetusten tallentaminen epäonnistui.",
   "profilePushNotificationsSectionTitle": "PUSH-ILMOITUKSET",
@@ -998,39 +595,21 @@
   "profileInAppTripMemberAddedTitle": "Jäsen lisätty matkalle",
   "profileInAppAutoSettlementReminderTitle": "Automaattinen maksumuistutus",
   "profileExpenseUpdates": "Kulujen päivitykset",
-  "profileExpenseAddedBannersInsideApp": "Sovelluksen sisällä näkyvät kulujen lisäysbannerit",
   "profileExpenseAddedNotificationsPhone": "Kulujen lisäysilmoitukset puhelimeen",
   "profileFriendInvites": "Ystävä kutsuu",
-  "profileFriendInvitesBannersInsideApp": "Ystäväpyyntö- ja vastausbannerit sovelluksen sisällä",
   "profileFriendRequestResponseNotifications": "Ystäväpyyntö- ja vastausilmoitukset",
   "profileTripUpdates": "Matkan päivitykset",
-  "profileTripUpdatesBannersInsideApp": "Matkan elinkaaren ja jäsenten tilan bannerit sovelluksen sisällä",
-  "profileTripLifecycleMemberStatusChanges": "Matkan elinkaari ja jäsenen tilan muutokset",
   "profileSettlementUpdates": "Maksujen käsittelyn päivitykset",
-  "profileSettlementUpdatesBannersInsideApp": "Sovelluksen sisällä näkyvät lähetetyt ja vahvistetut maksubannerit",
-  "profileMarkedSentConfirmedPaymentUpdates": "Merkitty lähetetyiksi ja vahvistetuiksi maksupäivitykset",
   "profileRemoveImage": "Poista kuva",
-  "profileAddDetailsAttachScreenshotBeforeSending": "Lisää yksityiskohdat tai liitä kuvakaappaus ennen lähettämistä",
-  "profileCouldNotOpenWebsite": "Verkkosivustoa ei voitu avata.",
-  "profileOpenWebsiteQuestion": "Avaa verkkosivusto?",
-  "profileOpenPortfolioAction": "Avaa portfolio.egm.lv",
-  "profileImageFormatNotSupportedDevicePleaseChooseJpg": "Tätä kuvamuotoa ei tueta tällä laitteella. Valitse JPG tai PNG.",
   "profileEditSetValidEmailEditProfileChangingPassword": "Salasanan vaihtamiseen tarvitaan voimassa oleva tilin sähköpostiosoite. Ota yhteyttä tukeen, jos sähköpostiosoitteesi puuttuu tai on virheellinen.",
-  "profileEditDeletionLinkSentEmail": "Poistolinkki on lähetetty sähköpostiisi.",
   "profileEditCouldNotSendDeletionLinkTryAgain": "Poistolinkkiä ei voitu lähettää. Yritä uudelleen.",
-  "profileEditEnterCurrentPasswordChangeEmail": "Syötä nykyinen salasana, jos haluat muuttaa sähköpostiosoitetta.",
-  "profileEditVerificationWasSentNewEmailSecurityNoticeWas": "Vahvistus on lähetetty uuteen sähköpostiosoitteeseen. Turvallisuusilmoitus on lähetetty nykyiseen sähköpostiosoitteeseesi.",
   "profileEditOverviewCurrency": "Valuuttasi",
   "profileEditPaymentMethod": "Maksutapa",
   "profileEditBankTransferRevolutPaypalMe": "Pankkisiirto, Revolut, PayPal.me",
-  "profileEditEnterPasswordOptionalGoogleApple": "Syötä salasanasi (valinnainen Google/Apple)",
-  "profileEditSendDeletionLinkEmail": "Lähetä poistolinkki sähköpostitse",
   "profileEditBackProfile": "Takaisin profiiliin",
-  "profileEditSetValidEmailProfileChangingPassword": "Määritä profiiliin voimassa oleva sähköpostiosoite ennen salasanan vaihtamista.",
   "profileEditPasswordUpdated": "Salasana päivitetty.",
   "profileEditFailedUpdatePassword": "Salasanan päivitys epäonnistui.",
   "profileEditEmail": "Tili: {email}",
-  "profileEditPrimary": "Ensisijainen",
   "profileEditSearchCurrency": "Hae valuutta",
   "profileEditNoCurrenciesFound": "Valuuttoja ei löytynyt",
   "profileEditOverviewTotalsConvertedCurrency": "Osuutesi etusivulla lasketaan yhteen myös tässä valuutassa, ja uudet matkat alkavat siinä.",
@@ -1042,7 +621,6 @@
   "profileEditRevtagRevolutMe": "Revtag / revolut.me",
   "profileEditPaypalMeLink": "paypal.me-linkki",
   "profileEditChoosePaymentMethod": "Valitse maksutapa",
-  "profileEditTapChange": "Napauta muuttaaksesi",
   "profileEditUkTransfersSortCode6DigitsNumber8": "Yhdistyneessä kuningaskunnassa suoritettavissa tilisiirroissa pankkitunnuksen on oltava 6-numeroinen ja tilinumero 8-numeroinen.",
   "profileEditPaymentInfo": "Maksutiedot",
   "profileEditSaveDetails": "Tallenna tiedot",
@@ -1070,7 +648,6 @@
   "profileEditRevolutMe": "Revolut.me",
   "imageCropperAdjustAvatar": "Muokkaa avataria",
   "imageCropperAdjustTripImage": "Mukauta matkan kuvaa",
-  "receiptCropHint": "Vedä reunoja niin, että koko kuitti mahtuu rajaukseen.",
   "imageCropRotate": "Kierrä kuvaa",
   "imageCropReset": "Nollaa rajaus",
   "imageCropEditAction": "Muokkaa rajausta",
@@ -1221,14 +798,12 @@
   "shellYesAction": "Kyllä",
   "shellOnlyTripCreatorCanDelete": "Vain matkan luoja voi poistaa tämän matkan.",
   "shellOnlyActiveTripsCanDelete": "Vain aktiiviset matkat voidaan poistaa.",
-  "shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded": "Poistaako ”{tripLabel}”? Tämä on sallittua vain ennen kuin kuluja on lisätty.",
   "shellTripDeleted": "Matka on poistettu.",
   "shellFailedToDeleteTrip": "Matkan poistaminen epäonnistui.",
   "shellFailedToLoadNotifications": "Ilmoitusten lataaminen epäonnistui.",
   "shellNewNotificationTitle": "Uusi ilmoitus: {title}",
   "shellFailedToUpdateNotifications": "Ilmoitusten päivittäminen epäonnistui.",
   "shellMarkAllAsReadAction": "Merkitse kaikki luetuiksi",
-  "shellNewSection": "Uusi",
   "shellEarlierSection": "Aiemmin",
   "shellShowMoreEarlierAction": "Näytä lisää aikaisempia",
   "shellLoadingMore": "Ladataan lisää...",
@@ -1239,8 +814,6 @@
   "shellYesterday": "Eilen",
   "shellInviteAlreadyMemberOpenTripNow": "Olet jo jäsenenä matkalla ”{tripName}”. Haluatko avata tämän matkan nyt?\n\nKutsunut: {inviterName}",
   "shellInviteJoinTripQuestion": "Haluatko liittyä matkaan ”{tripName}”?\n\nKutsunut: {inviterName}",
-  "tripsSelectedImage": "Valittu kuva: {arg1}",
-  "tripsTripImageAlreadySet": "Matkan kuva on jo asetettu.",
   "tripsTripCreatedButImageUploadFailed": "Matka luotu, mutta kuvan lataus epäonnistui.",
   "tripsTripCreatedButImageUploadFailedWithReason": "Matka luotu, mutta kuvan lataus epäonnistui: {arg1}",
   "@tripsTripCreatedButImageUploadFailedWithReason": {
@@ -1248,18 +821,8 @@
       "arg1": {}
     }
   },
-  "tripsJoinTripViaInvite": "Liity matkalle kutsun kautta",
-  "tripsTotalTrips": "Matkien kokonaismäärä",
-  "tripsTotalSpent": "Kokonaiskulut",
-  "tripsMixedCurrencies": "Eri valuutat",
-  "tripsShowActive": "Näytä aktiiviset",
-  "tripsSeeAll": "Katso kaikki",
-  "tripsGridView": "Ruudukkonäkymä",
-  "tripsListView": "Luettelonäkymä",
-  "tripsAddNewTrip": "Lisää uusi matka",
   "tripsLoadMore": "Lataa lisää",
   "tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded": "Poistaako ”{arg1}”? Tämä on sallittua vain ennen kuin kuluja on lisätty.",
-  "tripsTripDates": "Matkan päivämäärät",
   "tripsFrom": "Lähde:",
   "tripsSelectDate": "Valitse päivämäärä",
   "tripsTo": "To",
@@ -1267,68 +830,28 @@
   "tripsSelectStartDate": "Valitse, milloin matka alkaa.",
   "tripsEndDateOptional": "Valinnainen",
   "tripsClearEndDate": "Poista päättymispäivä",
-  "tripsTripEndDateMustBeOnOrAfterStartDate": "Matkan päättymispäivän on oltava alkamispäivänä tai sen jälkeen.",
-  "tripsTripPeriodFormatIsInvalidPleasePickDatesAgain": "Matkan keston muoto on virheellinen. Valitse päivämäärät uudelleen.",
-  "tripsYouAreAlreadyAMemberOfThisTrip": "Olet jo tämän matkan jäsen.",
-  "tripsJoinedTripSuccessfully": "Liityit matkaan onnistuneesti.",
-  "tripsFailedToJoinTripFromInvite": "Matkan liittymistä kutsusta ei onnistunut.",
-  "tripsJoinTrip": "Liity matkalle",
-  "tripsPasteInviteLinkOrInviteToken": "Liitä kutsulinkki tai kutsutunnus.",
-  "tripsHttpsInviteNorthSeaAbc123def4": "https://.../?invite=north-sea-abc123def4",
-  "tripsEnterAValidInviteLinkOrToken": "Syötä kelvollinen kutsulinkki tai tunnus.",
-  "tripsClipboardIsEmpty": "Leikepöytä on tyhjä.",
-  "tripsPaste": "Liitä",
-  "tripsJoin": "Liity mukaan",
   "workspaceTripMembers": "Matkan osallistujat",
   "workspaceFailedToLoadFriends": "Ystävien lataaminen epäonnistui.",
-  "workspaceFailedToGenerateInviteLink": "Kutsulinkin luominen epäonnistui.",
-  "workspaceInviteLink": "Kutsulinkki",
-  "workspaceGeneratingInviteLink": "Kutsulinkkiä luodaan...",
-  "workspaceInviteLinkUnavailable": "Kutsulinkki ei ole käytettävissä.",
-  "workspaceCopyInviteLink": "Kopioi kutsulinkki",
-  "workspaceInviteLinkCopied": "Kutsulinkki kopioitu.",
-  "workspaceExpiresUtc": "Vanhenee: {arg1} UTC",
   "workspaceNoFriendsAvailableAddFriendsFirst": "Ystäviä ei ole saatavilla. Lisää ensin ystäviä.",
   "workspaceSettle": "Selvitä",
   "workspaceOwesToTheGroup": "Velka ryhmälle",
-  "workspaceGetsBackFromGroup": "Saa rahaa takaisin ryhmältä",
-  "workspaceShowingTop4ByBalanceDifference": "Näytetään 4 parasta saldon eron mukaan.",
   "workspaceOpenFlow": "Yksityiskohdat",
-  "workspaceFriend": "Ystävä",
-  "workspaceSettlementTransfer": "Maksun siirto",
-  "workspaceCompleted": "Valmis",
-  "workspaceWaitingForConfirmation": "Odotetaan vahvistusta",
-  "workspaceWaitingForPayment": "Maksua odotetaan",
-  "workspaceActionNeeded": "Toimenpide vaaditaan",
-  "workspacePaymentSToMarkAsSentToConfirmAsReceived": "Lähetetyiksi merkittäviä maksuja: {arg1}; vastaanotetuiksi vahvistettavia maksuja: {arg2}.",
   "workspaceReadyToSettle": "Valmis maksamaan",
-  "workspaceAllMembersAreReadyYouCanStartSettlements": "Kaikki jäsenet ovat valmiina. Voit aloittaa maksujen käsittelyn.",
-  "workspaceWaitingForEveryoneToMarkReady": "Odotetaan, että kaikki merkitsevät olevansa valmiina.",
   "workspaceIMReady": "Olen valmis",
-  "workspaceConfirmThatYouAddedAllYourExpenses": "Varmista, että olet lisännyt kaikki kulusi.",
-  "workspaceFinishButtonUnlocksOnceEveryoneMarksReady": "Lopeta-painike avautuu, kun kaikki ovat merkinneet olevansa valmiita.",
   "workspaceGetsBackFromTheGroup": "Saa rahaa takaisin ryhmältä",
   "workspaceSettledWithTheGroup": "Sovittu ryhmän kanssa",
-  "workspaceTotalPaid": "Maksettu yhteensä",
-  "workspaceTotalOwes": "Velkasumma",
-  "workspaceTransactionHistory": "Tapahtumahistoria",
-  "workspaceNoTransactionsYetForThisMember": "Tälle jäsenelle ei ole vielä tehty tapahtumia.",
-  "workspaceSettlements": "Maksut: {arg1}",
   "workspaceAllMembersMustMarkReadyBeforeStartingSettlements": "Kaikkien jäsenten on merkittävä olevansa valmiina ennen maksujen selvittämisen aloittamista.",
   "workspaceYouMarkedYourselfReadyToSettle": "Olet merkinnyt itsesi valmiiksi maksamaan.",
   "workspaceReadyToSettleMarkRemoved": "Merkintä ”valmis maksettavaksi” on poistettu.",
   "workspaceReminderSent": "Muistutus lähetetty.",
-  "workspaceInviteLinkOrAddFromFriends": "Kutsu linkillä tai lisää ystävien joukosta",
   "workspaceOnlyTripCreatorCanEditThisTrip": "Vain matkan luoja voi muokata tätä matkaa.",
   "workspaceTripUpdated": "Matka päivitetty.",
   "workspaceFailedToUpdateTrip": "Matkan päivittäminen epäonnistui.",
-  "workspaceNoMembersSelectedYet": "Jäseniä ei ole vielä valittu.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Ei internetiä. Kulu tallennetaan ilman kuittikuvaa.",
   "workspaceRandomPicker": "Arvonta",
   "workspaceCurrency": "Valuutta",
   "workspaceCategory": "Luokka",
   "workspaceCustomCategory": "Mukautettu luokka",
-  "workspaceCategoryName": "Luokan nimi",
   "workspaceApartmentRentParkingEtc": "Asunnon vuokra, pysäköinti jne.",
   "workspaceEnterACustomCategory": "Syötä mukautettu luokka.",
   "workspacePickAnExpenseCategory": "Valitse kululuokka.",
@@ -1336,13 +859,6 @@
   "workspaceCategoryMustBeUpTo64Characters": "Luokan pituus saa olla enintään 64 merkkiä.",
   "workspacePercentageSplitMustTotal100": "Prosentuaalisen jaon summan on oltava 100 %.",
   "workspaceSharesMustBeGreaterThan0ForAllParticipants": "Jokaisen osallistujan osuuksien määrän on oltava suurempi kuin 0.",
-  "workspaceTotalAmount": "Kokonaissumma",
-  "workspaceOriginal": "Alkuperäinen",
-  "workspaceTotalCost": "Kokonaiskustannukset",
-  "workspaceStarted": "Käynnistetty {arg1}",
-  "workspaceEnded": "Päättynyt {arg1}",
-  "workspaceArchivedTrip": "Arkistoitu matka",
-  "workspaceActiveTrip": "Aktiivinen matka",
   "workspaceMemberProfile": "Jäsenprofiili",
   "workspaceTripOwner": "Matkan järjestäjä",
   "workspaceMember": "Jäsen",
@@ -1363,12 +879,7 @@
   "workspaceCommonTrips": "Yhteiset matkat",
   "workspaceLoadingCommonTrips": "Ladataan yhteisiä matkoja…",
   "workspaceNoCommonTripsFoundYet": "Yhteisiä matkoja ei vielä löytynyt.",
-  "workspaceCouldNotLoadAllCommonTripsShowingCurrentOne": "Kaikkia yhteisiä matkoja ei voitu ladata. Näytetään nykyinen matka.",
-  "workspaceMembers": "jäsenet",
-  "workspaceExpense": "Kulut",
-  "workspacePaid": "maksettu",
   "workspaceLoadingMoreExpenses": "Ladataan lisää kuluja...",
-  "workspaceScrollDownToLoadMore": "Vieritä alaspäin ladataksesi lisää",
   "workspaceTripFinished": "Matka päättynyt",
   "workspaceSettlementsAreUnlockedForThisTrip": "Maksut on avattu tälle matkalle.",
   "workspaceFinishTripToStartSettlements": "Lopeta matka, jotta maksujen selvitys voi alkaa.",
@@ -1388,22 +899,7 @@
   "workspaceWaitingForTheOtherMemberToCompleteTheNextStep": "Odotetaan, että toinen jäsen suorittaa seuraavan vaiheen.",
   "workspaceSendReminder": "Lähetä muistutus",
   "workspaceInProgress": "Käynnissä",
-  "workspaceTimeUnknown": "Aika tuntematon",
-  "workspaceRemind": "Muistutus",
-  "workspaceYourPosition": "Sinun kantasi",
-  "workspaceRecentActivity": "Viimeaikainen toiminta",
   "workspaceNoRecentActivityYet": "Ei vielä viimeaikaista toimintaa.",
-  "workspaceAddAtLeastOneMemberToStartSplittingExpenses": "Lisää vähintään yksi jäsen, jotta voit aloittaa kulujen jakamisen.",
-  "workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses": "Merkitse itsesi valmiiksi maksamaan, kun olet lisännyt kaikki kulusi.",
-  "workspaceWaitingForMemberSToMarkReady": "Osallistujat, jotka eivät vielä ole valmiita: {arg1}.",
-  "workspaceAllMembersAreReadyYouCanFinishTheTripAnd": "Kaikki jäsenet ovat valmiina. Voit päättää matkan ja aloittaa maksujen selvityksen.",
-  "workspaceAllMembersAreReadyWaitingForTheTripOwnerTo": "Kaikki jäsenet ovat valmiina. Odotetaan matkan järjestäjän aloittavan maksujen käsittelyn.",
-  "workspaceSettlementInProgressConfirmed": "Maksun käsittely käynnissä: {arg1} / {arg2} vahvistettu.",
-  "workspaceNoActionsPendingThisTripIsSettled": "Ei odottavia toimia. Tämä matka on selvitetty.",
-  "workspaceNoActionsNeededRightNow": "Tällä hetkellä ei tarvita mitään toimia.",
-  "workspaceYouShouldReceive": "Sinun pitäisi saada {arg1}.",
-  "workspaceYouShouldPay": "Sinun tulisi maksaa {arg1}.",
-  "workspaceYouAreCurrentlySettledInThisTrip": "Olet tällä hetkellä mukana tässä matkassa.",
   "workspaceUnknownTime": "Tuntematon aika",
   "workspaceJustNow": "Juuri nyt",
   "workspaceMinAgo": "{arg1} min sitten",
@@ -1419,32 +915,17 @@
   "friendsMoreActions": "Lisää toimintoja",
   "friendsThisFriendHasNotAddedPayoutDetailsYet": "Tämä ystävä ei ole vielä lisännyt maksutietoja.",
   "friendsCouldNotLoadCommonTripsRightNow": "Yhteisiä matkoja ei voitu ladata juuri nyt.",
-  "friendsFinished": "Valmis",
-  "friendsTrip": "Matka #{arg1}",
   "friendsMembers": "Jäsenet: {arg1}",
-  "friendsNoDate": "Ei päivämäärää",
-  "friendsIncomingRequests": "SAAPUVAT PYYNNÖT",
-  "friendsSentInvites": "LÄHETETYT KUTSUT",
-  "friendsMyFriends": "YSTÄVÄNI",
   "friendsRequests": "Pyynnöt",
-  "friendsIncoming": "Saapuvat",
   "friendsIncomingRequestSubtitle": "haluaa olla ystävä",
   "friendsOutgoingInviteSubtitle": "Kutsu lähetetty",
   "friendsNoPendingActivity": "Ei ystäväpyyntöjä",
-  "friendsInviteSentTo": "Kutsu lähetetty {arg1}:lle.",
-  "friendsNoIncomingRequests": "Ei saapuvia pyyntöjä",
   "friendsDecline": "Hylkää",
   "friendsAccept": "Hyväksy",
-  "friendsNoSentInvites": "Ei lähetettyjä kutsuja",
   "friendsNoFriendsYet": "Ei vielä ystäviä",
-  "friendsScrollDownToLoadMoreFriends": "Vieritä alaspäin ladataksesi lisää ystäviä.",
   "friendsUser": "Käyttäjä",
-  "friendsSearchUsers": "Käyttäjien haku",
-  "friendsFindByNameOrEmailAndSendInvite": "Etsi nimen tai sähköpostiosoitteen perusteella ja lähetä kutsu",
   "friendsScanQr": "Skannaa QR-koodi",
-  "friendsScanAnotherUserToAddFriend": "Skannaa toinen käyttäjä lisätäksesi hänet ystäväksi",
   "friendsMyQr": "Oma QR-koodi",
-  "friendsShowOrShareYourQrCode": "Näytä tai jaa QR-koodisi",
   "friendsScanFriendQrTitle": "Skannaa ystävän QR-koodi",
   "friendsPlaceFriendQrInsideFrame": "Sijoita ystävän QR-koodi kehyksen sisään",
   "friendsHoldFriendQrInsideFrame": "Pidä QR-koodi kehyksen sisällä",
@@ -1452,7 +933,6 @@
   "friendsConfirmSendFriendInviteText": "{arg1} saa ystäväpyyntösi.",
   "friendsConfirmAcceptFriendRequestText": "Hyväksytkö {arg1}:n ystäväpyynnön?",
   "friendsMyFriendQrTitle": "My Friend QR",
-  "friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode": "Skannaa tämä QR-koodi tai jaa linkki lisätäksesi minut Splytoon.",
   "friendsAddMeOnTripSplitFriends": "Lisää minut Splytoon.",
   "friendsTripSplitFriendCode": "Splyto-ystävälinkki",
   "shareAction": "Jaa",
@@ -1464,40 +944,16 @@
   "friendsFailedToProcessFriendQr": "Ystävän QR-koodin käsittely epäonnistui.",
   "friendsCouldNotLoadYourUserProfile": "Käyttäjäprofiiliasi ei voitu ladata.",
   "friendsMyProfile": "Oma profiili",
-  "friendsUnexpectedErrorLoadingFriends": "Ystävien lataamisessa tapahtui odottamaton virhe.",
   "friendsFriendAdded": "Ystävä lisätty.",
   "friendsRequestDeclined": "Pyyntö hylätty.",
   "friendsFailedToUpdateRequest": "Pyynnön päivittäminen epäonnistui.",
-  "friendsCancelInvite": "Peruuta kutsu",
-  "friendsCancelInviteTo": "Peruutetaanko kutsu {arg1}:lle?",
   "friendsKeep": "Säilytä",
   "friendsInviteToCancelled": "Kutsu {arg1}:een peruutettu.",
   "friendsFailedToCancelInvite": "Kutsun peruuttaminen epäonnistui.",
-  "analyticsOther": "Muu",
-  "analyticsSelectATripForAnalytics": "Valitse matka analytiikkaa varten",
-  "analyticsMembers": "{arg1} • Jäsenet: {arg2} • {arg3} • {arg4}",
   "analyticsDailySpending": "Päivittäiset menot",
-  "analyticsMyDaily": "Päivittäiset kuluni",
-  "analyticsGroupDaily": "Ryhmän päivittäiset kulut",
-  "analyticsByMember": "Osallistujittain",
-  "analyticsShowLess": "Näytä vähemmän",
   "analyticsByCategory": "Luokittain",
-  "analyticsQuickInsights": "Pikakatsaus",
-  "analyticsBiggestExpense": "Suurin kulu: {arg1} ({arg2})",
-  "analyticsTopSpender": "Eniten kuluttanut: {arg1} ({arg2})",
-  "analyticsHighestGroupDay": "Ryhmän ennätyspäivä: {arg1} ({arg2})",
-  "analyticsNoDates": "Ei päivämääriä",
-  "friendsSearchFailedTryAgain": "Haku epäonnistui. Yritä uudelleen.",
-  "friendsFailedToSendInvite": "Kutsun lähettäminen epäonnistui.",
   "friendsAddFriend": "Lisää ystävä",
-  "friendsSearchByNameOrEmail": "Hae nimen tai sähköpostiosoitteen perusteella",
-  "friendsTypeAtLeast2CharactersToSearch": "Kirjoita hakua varten vähintään 2 merkkiä.",
-  "friendsNoUsersFound": "Käyttäjiä ei löytynyt",
   "friendsInviteAction": "Kutsu",
-  "workspacePaidForGroup": "Maksettu ryhmä",
-  "workspacePaidForGroupDate": "Maksettu ryhmä • {arg1}",
-  "workspaceShareOfExpense": "Kustannusten jakaminen",
-  "workspaceShareOfExpenseDate": "Kustannusten jakaminen • {arg1}",
   "paymentHolderNameCopied": "Käyttäjän nimi kopioitu.",
   "paymentIbanCopied": "IBAN kopioitu.",
   "paymentSwiftCopied": "SWIFT kopioitu.",
@@ -1525,7 +981,6 @@
   "paymentNotReceivedTitle": "Maksua ei ole vastaanotettu",
   "paymentNotReceivedText": "Merkitäänkö {arg1}-maksu {arg2}:lta vastaanottamattomaksi?",
   "paymentMarkedNotReceived": "Maksu on merkitty vastaanottamattomaksi.",
-  "paymentActivityTitle": "Maksutoiminta",
   "paymentOpenRequestsCount": "Avoimet maksupyynnöt: {arg1}",
   "paymentAwaitingConfirmationCount": "Vahvistusta odottavat maksut: {arg1}",
   "paymentRecordedPaymentsTitle": "Kirjatut maksut",
@@ -1549,7 +1004,6 @@
   "paymentRequestDeclineText": "Hylätäänkö henkilön {arg2} lähettämä maksupyyntö, jonka summa on {arg1}? Hänelle lähetetään ilmoitus.",
   "paymentRequestDeclined": "Maksupyyntö hylätty.",
   "paymentPendingBeforeFinish": "Selvitä avoimet maksupyynnöt ja vahvistamattomat maksut ennen lopullista tilitystä.",
-  "paymentFinishBlockedByPending": "Maali avautuu, kun maksupyynnöt ja vahvistamattomat maksut on ratkaistu.",
   "notificationPaymentRequestedTitle": "Maksua pyydetty",
   "notificationPaymentRequestedBody": "{arg1} pyysi sinulta {arg2}.",
   "notificationPaymentRequestedBodyGeneric": "Olet saanut maksupyynnön.",
@@ -1577,8 +1031,6 @@
   "quickStartTitle": "Pikaopas",
   "quickStartCreateTitle": "Yksin tai ystävien kanssa",
   "quickStartCreateBody": "Luo matka itsellesi tai ryhmälle. Lisää ystäviä linkillä tai QR-koodilla ja kutsu heidät mukaan.",
-  "quickStartInviteTitle": "Matkusta yhdessä tai yksin",
-  "quickStartInviteBody": "Kutsu ystäviä mukaan matkallesi tai aloita henkilökohtainen matka yksin.",
   "quickStartExpenseTitle": "Kulut monissa valuutoissa",
   "quickStartExpenseBody": "Valitse, kuka maksoi ja miten kulu jaetaan. Muut valuutat muunnetaan ostopäivän kurssilla, vaikka lisäisit ne myöhemmin.",
   "quickStartSettleTitle": "Selvitä maksut helposti",
@@ -1594,8 +1046,6 @@
   "quickStartSkip": "Ohita",
   "quickStartCreateAction": "Luo matka",
   "quickStartSignUpAction": "Rekisteröidy",
-  "quickStartClose": "Sulje Pikaopas",
-  "quickStartSubtitle": "Katso, miten matkat ja kulut toimivat",
   "quickStartStep": "Vaihe {step} / {total}",
   "@quickStartStep": {
     "placeholders": {
@@ -1609,8 +1059,6 @@
   },
   "workspaceTripTotal": "Matkan kokonaissumma",
   "workspacePersonalTotal": "Kokonaiskulut",
-  "workspaceBalanceEven": "Saldosi on tasattu",
-  "workspaceBalanceOwe": "Olet velkaa {amount}",
   "workspaceBalanceReceive": "Saat takaisin {amount}",
   "workspaceMemberCount": "Jäsenet: {count}",
   "workspaceSearchExpenses": "Hae kuluja",
@@ -1624,17 +1072,9 @@
   "workspaceLoadMoreExpenses": "Lataa lisää kuluja",
   "workspaceOriginalExpenseAmount": "Alkuperäinen summa: {amount}",
   "workspaceCommentCount": "Kommentit: {count}",
-  "workspaceExpenseActions": "Kulujen käsittely",
   "workspaceLoadErrorTitle": "Tätä matkaa ei voitu ladata",
   "workspaceCachedWarning": "Tallennettujen tietojen näyttäminen. Tiedot voivat olla vanhentuneita.",
   "workspaceActivityTab": "Toiminta",
-  "@workspaceBalanceOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "@workspaceBalanceReceive": {
     "placeholders": {
       "amount": {
@@ -1666,7 +1106,6 @@
   "workspaceLoadingTrip": "Matkan lataaminen",
   "workspaceRefreshFailed": "Päivitys epäonnistui",
   "expenseDetailsTitle": "Kulutiedot",
-  "expenseQuickCategories": "Pikaluokat",
   "expenseReceiptUploading": "Ladataan kuittia…",
   "expenseReceiptUploadOnSave": "Kuitti ladataan, kun tallennat.",
   "expenseCommentsLoadFailed": "Kommentteja ei voitu ladata. Yritä uudelleen.",
@@ -1682,24 +1121,6 @@
   },
   "balanceEmptyBody": "Saldot näkyvät, kun kulut on lisätty.",
   "balanceAfterPayments": "Saldot sisältävät vahvistetut maksut.",
-  "balanceExpenseShare": "Kulujen jakaminen",
-  "balanceHistoryScope": "Kirjatut kulut ja vahvistetut maksut. Tämä luettelo ei välttämättä sisällä koko matkahistoriaa.",
-  "balancePaymentTo": "Maksu {name}:lle",
-  "@balancePaymentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "balancePaymentFrom": "Maksu lähettäjältä {name}",
-  "@balancePaymentFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settlementEmptyActive": "Merkitse kaikki valmiiksi ennen lopullisten tilitysten aloittamista.",
   "settlementEmptyClosed": "Tälle matkalle ei ole lueteltu yhtään rahansiirtoa.",
   "settlementConfirmedCount": "{count} / {total} siirtoa vahvistettu",
@@ -1726,20 +1147,11 @@
   },
   "settlementMemberReady": "Valmis",
   "settlementMemberNotReady": "Ei valmis",
-  "settlementSuggested": "Ehdotettu siirto",
   "activityLoadFailed": "Toimintaa ei voitu päivittää. Näkyvät merkinnät voivat olla vanhentuneita.",
   "activityMember": "Matkan osallistuja",
   "friendsEmptyBody": "Etsi ystävä nimen tai sähköpostiosoitteen perusteella tai käytä QR-koodia.",
   "friendsDeclineAction": "Hylkää",
   "friendsLoading": "Ystävien lataaminen",
-  "friendsCommonTripsCount": "Jaetut matkat: {count}",
-  "@friendsCommonTripsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "memberActivityScope": "Perustuu syötettyihin kuluihin; tämä ei välttämättä kata koko matkaa.",
   "sharedTripsLoadedLimit": "Näytetään enintään 20 jaettua matkaa.",
   "memberRemoveTitle": "Poistetaanko jäsen?",
@@ -1768,7 +1180,6 @@
   "analyticsYourSpending": "Omat kulut",
   "analyticsActiveArchived": "Aktiiviset ja arkistoidut matkat",
   "analyticsTrips": "Matkan",
-  "analyticsAveragePerTrip": "Keskimääräinen matkaa kohti",
   "analyticsPaidByMember": "Jäsen maksaa",
   "analyticsYouPaid": "Sinä maksoit.",
   "analyticsYouGetBack": "Saat takaisin",
@@ -1800,7 +1211,6 @@
   "inviteTripMembersAction": "Kutsu jäseniä",
   "tripCoverPhoto": "Kansikuva",
   "tripInviteLaterHint": "Voit kutsua ihmisiä matkan luomisen jälkeen.",
-  "inviteClipboardFailed": "Leikepöytää ei voitu käyttää. Yritä uudelleen.",
   "friendInviteToTrip": "Kutsu matkalle",
   "friendChooseTrip": "Valitse matka",
   "friendNoInvitableTrips": "Käytettävissä olevia matkoja ei ole. Voit kutsua ystäviä hallinnoimiisi aktiivisiin ryhmämatkoihin, elleivät he ole jo jäseniä tai heillä ole odottavaa kutsua.",
@@ -1811,7 +1221,6 @@
   "profileContactEmailAction": "Kirjoita sähköpostiviesti",
   "profileContactEmailUnavailable": "Sähköpostisovellusta ei voitu avata. Kopioi osoite ja kirjoita meille sähköpostisovelluksestasi.",
   "profilePrivacyPolicy": "Tietosuojakäytäntö",
-  "privacyLoadFailed": "Tietosuojakäytäntöä ei voitu ladata. Yritä uudelleen.",
   "addReceiptAction": "Lisää kuitti",
   "receiptPickFailed": "Kuittia ei voitu ladata. Yritä uudelleen.",
   "receiptPdfUnreadable": "Tätä PDF-tiedostoa ei voitu avata. Se voi olla vioittunut tai salasanasuojattu.",
@@ -1829,7 +1238,6 @@
   "removeReceiptAction": "Poista kuitti",
   "restoreReceiptAction": "Palauta edellinen kuitti",
   "expenseSplitBetween": "Jaa seuraavasti",
-  "expenseEditParticipants": "Valitse osallistujat",
   "expenseCustomSplit": "Mukautettu jakaminen",
   "expenseAdjustmentsLabel": "Oikaisut",
   "expenseAdjustmentFieldLabel": "+ tai −",
@@ -1840,7 +1248,6 @@
   "expenseRemoveItem": "Poista tuote",
   "expenseItemName": "Tuote",
   "expenseItemExtra": "Vero tai juomaraha",
-  "expenseItemExtraHint": "Jaetaan suhteessa kunkin tuotteisiin.",
   "expenseItemsPeople": "Henkilöt",
   "expenseItemsEntered": "Syötetty kuitista",
   "expenseItemsEnteredOf": "{entered} / {total}",
@@ -1856,11 +1263,9 @@
   "expenseItemsOfQty": "{count}/{total}",
   "expenseItemsSharedWith": "Jaettu: {names}",
   "expenseItemsNotAssigned": "Ei vielä jaettu",
-  "expenseItemsNextPerson": "Seuraava henkilö",
   "expenseItemsAllAssigned": "Kaikki tuotteet jaettu · {total}",
   "expenseItemsExtraShort": "Osuuksien mukaan",
   "expenseItemShared": "Jaettu",
-  "expenseItemsInvalid": "Jokaisella tuotteella on oltava nimi, summa ja vähintään yksi henkilö.",
   "expenseItemsTotal": "Tuotteet yhteensä: {total}",
   "expenseItemsMustMatchTotal": "Tuotteiden summan on oltava {total}.",
   "tripGuestAddAction": "Lisää henkilö ilman sovellusta",
@@ -1903,12 +1308,6 @@
   "homeTripShareFailed": "Matkaa ei voitu jakaa. Yritä uudelleen.",
   "settleStillToReceive": "Vielä saamatta",
   "settleStillToPay": "Vielä maksamatta",
-  "settleEstimateCaption": "Arvio perustuu nykyisiin kuluihin. Summat voivat muuttua ennen matkan päättymistä.",
-  "settleOutstandingCaption": "Odotetaan maksua tai vahvistusta.",
-  "settleWaitingForYou": "Odotamme, että merkitset olevasi valmis.",
-  "settleWhoPaysWhom": "Kuka maksaa kenelle",
-  "settlePreviewCaption": "Esikatselu · viimeistellään matkan päättyessä",
-  "settleOpenPaymentCaption": "Avaa maksu nähdäksesi yksityiskohdat ja käytettävissä olevat toiminnot.",
   "settleStepReady": "Valmiit",
   "settleStepTripEnds": "Matka päättyy",
   "settleStepPay": "Maksu",
@@ -1998,7 +1397,6 @@
   "travelMapDeleteConfirm": "Poistetaanko tämä vierailu yksityiseltä kartaltasi?",
   "travelMapFit": "Näytä kaikki paikat",
   "travelMapSaved": "Käy tallennetussa",
-  "travelMapVisited": "Käyty",
   "travelMapLimit": "Karttasi on saavuttanut 1 000 käyntiä. Poista vanha käynti ennen uuden lisäämistä.",
   "travelMapCounts": "{countries, plural, one{{countries} maa} other{{countries} maata}} · {cities, plural, one{{cities} kaupunki} other{{cities} kaupunkia}}",
   "@travelMapCounts": {
@@ -2124,12 +1522,9 @@
   "activityEventPaymentCancelled": "peruutti maksutapahtuman",
   "activityEventPaymentNotReceived": "merkitsi maksun vastaanottamattomaksi",
   "activityEventUnknown": "teki muutoksen",
-  "privacyEnglishFallback": "Tietosuojakäytäntö on tällä hetkellä saatavilla englanniksi.",
   "activityRoleAdmin": "Järjestelmänvalvoja",
   "accountDeleteTitle": "Poista tili",
   "accountDeleteIntro": "Vahvista poistaminen sähköpostitse. Vahvistuksen jälkeen sitä ei voi perua.",
-  "accountDeleteConsequences": "Poisto on lopullinen. Profiilisi anonymisoidaan ja pääsy tilillesi poistetaan. Jaetut matka- ja kulutiedot säilytetään muiden jäsenten käyttöön.",
-  "accountDeleteReasonsTitle": "Mitä olisimme voineet tehdä paremmin?",
   "accountDeleteReasonsHint": "Syy (vapaaehtoinen)",
   "accountDeleteReasonNotUsing": "En enää tarvitse Splytoa matkoillani",
   "accountDeleteReasonAnotherWay": "Hallinnoin jaettuja kuluja toisella tavalla",
@@ -2137,7 +1532,6 @@
   "accountDeleteReasonTechnical": "Olen kohdannut virheitä tai teknisiä ongelmia",
   "accountDeleteReasonPrivacy": "Haluaisin poistaa tilitietoni",
   "accountDeleteReasonOther": "Haluan poistaa tilini muusta syystä",
-  "accountDeleteEmailStep": "Seuraava vaihe on vahvistus sähköpostitse.",
   "accountDeletePasswordHint": "Syötä nykyinen Splyto-salasanasi pyytääksesi vahvistussähköpostia. Tilisi on edelleen aktiivinen.",
   "accountDeleteInboxTitle": "Vielä yksi vaihe sähköpostilaatikossasi",
   "accountDeleteSentBody": "Vahvistuslinkki lähetetty osoitteeseen {email}.",
@@ -2150,7 +1544,6 @@
       }
     }
   },
-  "friendsShowMore": "Näytä lisää",
   "tripReportTitle": "Matkaraportti",
   "tripReportDetailedTitle": "Yksityiskohtainen matkaraportti",
   "tripReportDates": "Päivät",
@@ -2260,8 +1653,6 @@
   "receiptAiTotalsMismatch": "Summat eivät täsmää, tarkista tuotteet.",
   "receiptAiCheckItems": "Joitakin rivejä oli vaikea lukea, tarkista ne.",
   "receiptAiNoticeTitle": "Luetaanko kuitti tekoälyllä?",
-  "receiptAiNoticeBody": "Kuitin kuva lähetetään OpenAI:lle tuotteiden lukemista varten. Vain kuva lähetetään, ei nimeäsi, sähköpostiasi tai matkaasi. Tarkistat kaiken ennen tallentamista. Lisää tietosuojakäytännössä.",
-  "receiptAiNoticeContinue": "Jatka",
   "expenseItemsAddFirst": "Lisää ensin tuotteet ja valitse sitten, kuka otti mitäkin.",
   "quickSplitFromAction": "Pikajaosta",
   "quickSplitFromTitle": "Lisää pikajako",
@@ -2300,7 +1691,6 @@
   "yearSummarySeasonNotice": "Edellisen vuoden yhteenveto on saatavilla 1. tammikuuta–31. maaliskuuta.",
   "expenseItemsClearAll": "Poista kaikki tuotteet",
   "receiptRetakePhoto": "Ota uudelleen",
-  "receiptUsePhoto": "Käytä kuvaa",
   "expenseSplitPersonal": "Henkilökohtainen",
   "expenseSplitPersonalHint": "Vain maksajalle. Ei kuulu matkan kokonaissummaan eikä velkoihin.",
   "expenseFilterOnlyPersonal": "Vain henkilökohtaiset",
@@ -2310,7 +1700,6 @@
   "expenseLockedExplain": "Vain sen lisännyt henkilö voi avata sen.",
   "expensePersonalDetailsNote": "Henkilökohtainen: ei kuulu matkan kokonaissummaan eikä velkoihin. Muut näkevät vain summan.",
   "workspacePersonalSpentLine": "Henkilökohtaiset {personal} · Yhteensä käytetty {total}",
-  "analyticsPersonalLine": "Henkilökohtaiset kulut {amount}",
   "analyticsNoType": "Ei tyyppiä",
   "memberStillToSettle": "Vielä selvitettävää",
   "memberSettlePaysYou": "Maksaa sinulle",

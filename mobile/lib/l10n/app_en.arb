@@ -70,45 +70,10 @@
       "count": {}
     }
   },
-  "@breakdownConfirmedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownPendingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSentCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSuggestedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@createdByLine": {
     "placeholders": {
       "creator": {},
       "date": {}
-    }
-  },
-  "@currentEmailLabel": {
-    "placeholders": {
-      "email": {}
-    }
-  },
-  "@directlyExplainedByExpenses": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@exactAmountWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@exactSplitMustMatchTotal": {
@@ -116,65 +81,14 @@
       "amount": {}
     }
   },
-  "@expenseIdDate": {
-    "placeholders": {
-      "date": {},
-      "id": {}
-    }
-  },
-  "@expenseImpactLine": {
-    "placeholders": {
-      "date": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
-  "@expenseWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
   "@expensesCount": {
     "placeholders": {
       "count": {}
     }
   },
-  "@forParticipants": {
-    "placeholders": {
-      "participants": {}
-    }
-  },
-  "@fromDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@fromToLine": {
-    "placeholders": {
-      "from": {},
-      "to": {}
-    }
-  },
-  "@helloUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@memberToPaySummary": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {},
-      "waiting": {}
-    }
-  },
   "@moreCount": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@noExpensesByUserYet": {
-    "placeholders": {
-      "name": {}
     }
   },
   "@noteMustBeMaxChars": {
@@ -192,20 +106,9 @@
       "count": {}
     }
   },
-  "@paidOwesLine": {
-    "placeholders": {
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@payerName": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@percentWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@pickedCycleCompleted": {
@@ -238,11 +141,6 @@
       "count": {}
     }
   },
-  "@queuedCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@randomCycleDrawLeft": {
     "placeholders": {
       "cycleNo": {},
@@ -250,85 +148,14 @@
       "remaining": {}
     }
   },
-  "@selectedFileLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementConfirmedProgress": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {}
-    }
-  },
-  "@settlementCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@settlementImpactWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@sharesWithValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitLabelValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitModeEqual": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeExact": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModePercent": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeShares": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@statusWithValue": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "@suggestedTransferRows": {
     "placeholders": {
       "count": {}
     }
   },
-  "@toDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@tripCreated": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@tripStatusWithValue": {
-    "placeholders": {
-      "status": {}
     }
   },
   "@tripWithId": {
@@ -341,49 +168,16 @@
       "count": {}
     }
   },
-  "@userIdLabel": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@userPaidOwesNetLine": {
-    "placeholders": {
-      "net": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@userWithId": {
     "placeholders": {
       "id": {}
     }
   },
-  "@whoOwesWhatWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@youShouldPay": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@youShouldReceive": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "accountSectionTitle": "Account",
   "activeStatus": "Active",
-  "activeTripPlural": "active trips",
-  "activeTripSingle": "active trip",
   "activeTrips": "Active trips",
-  "activitiesComingSoon": "Activities section coming soon.",
   "addAction": "Add",
   "addExpenseTitle": "Add expense",
   "addExpensesAction": "Add expenses",
-  "addMembersAction": "Add members",
-  "addTripMembersTitle": "Invite trip members",
   "addedMembersCount": "{count, plural, one{{count} invitation sent.} other{{count} invitations sent.}}",
   "tripInvitationDeclined": "Trip invitation declined.",
   "tripInviteAction": "Invite",
@@ -392,42 +186,27 @@
   "tripInvitationRevoke": "Cancel invitation",
   "tripInvitationRevokeFailed": "Could not cancel invitation. Try again.",
   "tripInvitationBody": "You have been invited to a trip. Open the invitation to respond.",
-  "allCaughtUp": "All caught up",
   "allFilter": "All",
-  "allMembersLabel": "All members",
-  "allPaymentsConfirmed": "All payments are confirmed.",
   "allTrips": "All trips",
-  "amountHint": "12.50",
   "amountLabel": "Amount",
   "amountMustBeGreaterThanZero": "Amount must be greater than 0.",
   "appearance": "Appearance",
   "archivedStatus": "Archived",
   "authSubtitleLogin": "Split travel expenses with friends",
   "authSubtitleRegister": "Create account and start splitting trips",
-  "breakdownConfirmedCount": "confirmed: {count}",
-  "breakdownPendingCount": "pending: {count}",
-  "breakdownSentCount": "sent: {count}",
-  "breakdownSuggestedCount": "suggested: {count}",
   "cancelAction": "Cancel",
-  "changeEmailWithPasswordHelper": "Enter your password to change email.",
   "chooseReceiptFile": "Choose receipt file",
   "completeAccountSetupDescription": "Set your email and password to complete your account.",
   "completeAccountSetupTitle": "Complete account setup",
   "confirmReceivedAction": "Confirm received",
   "confirmedAllSettlementsArchived": "All settlements confirmed. Trip archived.",
   "confirmedAsReceived": "Confirmed as received.",
-  "confirmedLabel": "Confirmed",
   "couldNotOpenReceiptLink": "Could not open receipt link.",
   "createAction": "Create",
-  "createFirstTripHint": "Create your first trip to get started.",
   "createNewTripTitle": "Create new trip",
   "createTripAction": "Create trip",
-  "createTripFirst": "Create a trip first.",
   "createdByLine": "{date}  -  Created by {creator}",
-  "creatorMustFinishTripFirst": "Trip creator must finish the trip to start settlement confirmation.",
-  "currentEmailLabel": "Current email: {email}",
   "currentReceiptAttached": "Current receipt is attached.",
-  "dateFormatHint": "YYYY-MM-DD",
   "dateLabel": "Date",
   "dateMustMatchFormat": "Date must match YYYY-MM-DD.",
   "dateUnknown": "Date unknown",
@@ -436,7 +215,6 @@
   "deleteExpenseTitle": "Delete expense",
   "editExpenseConfirmTitle": "Save expense changes?",
   "editExpenseConfirmText": "This will update balances for everyone in the trip.",
-  "directlyExplainedByExpenses": "Directly explained by expenses: {amount}",
   "doneStatus": "Done",
   "editAction": "Edit",
   "editExpenseTitle": "Edit expense",
@@ -447,16 +225,10 @@
   "enterValidExactAmounts": "Enter valid exact amounts for all participants.",
   "enterValidPercentages": "Enter valid percentages for all participants.",
   "equalSplitLabel": "Equal split",
-  "exactAmountWithValue": "Exact: {value}",
   "exactAmountsLabel": "Exact amounts",
   "exactSplitMustMatchTotal": "Exact split must sum to {amount}.",
   "expenseAdded": "Expense added.",
-  "expenseBreakdownSubtitle": "How this member is affected by each expense.",
-  "expenseBreakdownTitle": "Expense breakdown",
   "expenseDeleted": "Expense deleted.",
-  "expenseIdDate": "Expense #{id}  -  {date}",
-  "expenseImpactLine": "{date}  -  Paid {paid}  -  Owes {owes}",
-  "expenseReactionsTitle": "Reactions",
   "expenseCommentsTitle": "Comments",
   "expenseNoComments": "No comments yet.",
   "expenseAddCommentHint": "Add a comment...",
@@ -465,12 +237,9 @@
   "expenseMentionMembersLabel": "Trip members to mention",
   "expenseDeleteCommentTitle": "Delete comment?",
   "expenseUpdated": "Expense updated.",
-  "expenseWithId": "Expense #{id}",
   "expensesCount": "{count, plural, one{{count} expense} other{{count} expenses}}",
   "expensesLabel": "Expenses",
   "failedToCreateTrip": "Failed to create trip.",
-  "failedToLoadUsersDirectory": "Failed to load users directory.",
-  "filterSettlementByMemberSubtitle": "Filter settlements by member",
   "finishSoloTripConfirmationText": "Finish this trip and move it to your archive? Your expenses will remain available to view.",
   "soloTripArchived": "Trip finished and archived.",
   "finishTripSyncPending": "Sync your pending changes before finishing this trip.",
@@ -478,34 +247,23 @@
   "finishTripConfirmationText": "Finish this trip and start settlements?",
   "finishTripStartSettlementsAction": "Finish and start settlements",
   "finishTripTitle": "Finish trip",
-  "forParticipants": "For: {participants}",
   "forgotPassword": "Forgot password?",
   "profileSetPassword": "Set password",
   "profileManagePassword": "Set or change password",
   "profilePasswordByEmail": "Set password by email",
   "passwordEmailBackToProfile": "Back to profile",
-  "forgotPasswordSubtitle": "Enter your email and we will send a password reset link.",
   "forgotPasswordSuccessMessage": "If an account with this email exists, we have sent a password reset link.",
   "passwordResetSentTitle": "Check your inbox",
   "passwordResetSentHint": "The link is valid for 1 hour. If you don't see the email, check your spam folder.",
   "forgotPasswordTitle": "Reset password",
-  "friendsProgressSubtitle": "Each member and their confirmation state.",
-  "friendsProgressTitle": "Friends progress",
-  "friendsSectionComingSoon": "Friends section coming soon.",
-  "fromDirection": "From {name}",
-  "fromToLine": "{from} to {to}",
   "generateTurnAction": "Generate turn",
   "hasAccountQuestion": "Already have an account?",
-  "helloUser": "Hi, {name}!",
   "iSentAction": "I sent",
   "invalidEmailFormat": "Invalid email format.",
   "languageAction": "Language",
   "languageEnglish": "English",
-  "languageLatvian": "Latvian",
-  "languageSpanish": "Spanish",
   "languageSystem": "System",
   "languageSystemSubtitle": "Use device language",
-  "leaveEmptyKeepPasswordHelper": "Leave empty to keep current password.",
   "logInButton": "Log in",
   "logOutButton": "Log out",
   "logoutFromDeviceQuestion": "Log out from this device?",
@@ -523,56 +281,26 @@
   "settlementMarkedNotReceived": "Marked as not received.",
   "confirmSettlementReceivedConfirmTitle": "Confirm received?",
   "confirmSettlementReceivedConfirmText": "Confirm only after the money is visible in your account. This action may complete the settlement.",
-  "memberSummariesSubtitle": "Current balance state for both sides.",
-  "memberSummariesTitle": "Member summaries",
-  "memberToPaySummary": "To pay {total}  -  confirmed {confirmed}  -  waiting {waiting}",
-  "membersImpactSubtitle": "Estimated payment impact per member.",
-  "membersImpactTitle": "Members impact",
-  "membersIncludedInExpense": "Members included",
   "membersLabel": "Members",
   "moreCount": "+{count} more",
-  "myFilter": "My",
-  "myImpactTitle": "My impact",
-  "firstNameHint": "Your first name",
-  "firstNameLabel": "First name",
-  "firstNameLengthValidation": "First name must be 2-64 characters.",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Full name",
   "fullNameValidation": "Enter first and last name (at least 2 characters each).",
-  "lastNameHint": "Your last name",
-  "lastNameLabel": "Last name",
-  "lastNameLengthValidation": "Last name must be 2-64 characters.",
-  "nameHint": "Your name",
-  "nameLabel": "Name",
-  "nameLengthValidation": "Name must be at least 2 characters.",
   "navActivities": "Analytics",
-  "navAddTrip": "Add trip",
   "navBalances": "Balances",
   "navExpenses": "Expenses",
   "navFriends": "Friends",
   "navHome": "Home",
   "navProfile": "Profile",
-  "navRandom": "Random",
-  "netLabel": "Net",
   "newPasswordLabel": "New password",
-  "nicknameHint": "How friends will see you",
-  "nicknameLabel": "Nickname",
-  "nicknameLengthValidation": "Nickname must be at least 2 characters.",
   "noAccountQuestion": "No account yet?",
   "noBalancesYet": "No balances yet.",
   "noChangesToSave": "No changes to save.",
-  "noDirectExpenseLink": "No direct single-expense link found. This settlement is calculated from full trip balance.",
-  "noExpenseImpactForMember": "No expense impact for this member.",
-  "noExpensesByUserYet": "No expenses for {name} yet.",
   "noExpensesYet": "No expenses yet.",
-  "noExtraUsersToAdd": "No extra users to add.",
   "noInternetDeleteQueued": "No internet. Delete queued.",
   "noInternetExpenseQueued": "No internet. Expense queued.",
   "noInternetUpdateQueued": "No internet. Update queued.",
-  "noMatchingRows": "No matching rows.",
-  "noMembersFound": "No members found.",
   "noNewMembersAdded": "These people are already members or have pending invitations.",
-  "noNotePlaceholder": "No note",
   "notificationsToday": "Today",
   "notificationsEmptyBody": "Updates about trips, expenses and friends will appear here.",
   "notificationsCached": "Offline — showing saved notifications.",
@@ -596,21 +324,10 @@
   },
   "notificationsUnread": "Unread",
   "noNotificationsYet": "No notifications yet.",
-  "noParticipantData": "No participant data.",
-  "noParticipantsSelected": "No participants selected.",
-  "noPaymentRowsInTrip": "No payment rows in this trip.",
-  "noPaymentsNeeded": "No payments needed.",
   "noPicksYet": "No picks yet.",
-  "noSettlementActivityForMember": "No settlement activity for this member.",
-  "noSettlementRowsYet": "No settlement rows yet.",
   "noSettlements": "No settlements",
-  "noTransferNeededForFilter": "No transfer needed for selected filter.",
-  "noTransferRowsToShow": "No transfer rows to show.",
   "noTripDataLoaded": "No trip data loaded.",
-  "noTripsYet": "No trips yet.",
-  "noUsersFoundYet": "No users found yet.",
   "notSetValue": "Not set",
-  "notYetConfirmedTitle": "Not yet confirmed",
   "noteHint": "Dinner, taxi, tickets...",
   "noteLabel": "Note",
   "noteMustBeMaxChars": "Note must be at most {max} chars.",
@@ -685,9 +402,6 @@
   "notificationFriendInviteAcceptedTitle": "Invite accepted",
   "notificationFriendInviteAcceptedBody": "{name} accepted your friend invite.",
   "notificationFriendInviteAcceptedBodyGeneric": "Your friend invite was accepted.",
-  "notificationFriendInviteRejectedTitle": "Invite declined",
-  "notificationFriendInviteRejectedBody": "{name} declined your friend invite.",
-  "notificationFriendInviteRejectedBodyGeneric": "Your friend invite was declined.",
   "notificationTripAddedTitle": "Added to trip",
   "notificationTripAddedBody": "{name} added you to trip \"{trip}\".",
   "notificationTripAddedBodyNoActor": "You were added to trip \"{trip}\".",
@@ -764,34 +478,21 @@
   "offlineQueuePendingChanges": "Offline queue: {count, plural, one{{count} pending change} other{{count} pending changes}}",
   "syncAllSynced": "All synced",
   "syncChangesWaiting": "{count} waiting to sync",
-  "syncFailedTapToRetry": "Sync failed, tap to retry",
   "offlineQueueStatus": "Offline queue",
   "offlineStatus": "Offline",
   "onlineStatus": "Online",
   "onlyCreatorCanFinishTrip": "Only trip creator can finish the trip.",
   "openLabel": "Open",
   "openReceiptAction": "Open receipt",
-  "openSettlements": "Open settlements",
-  "overviewTitle": "Overview",
-  "owesLabel": "Owes",
   "paidByLabel": "Paid by",
   "paidLabel": "Paid",
-  "paidOwesLine": "Paid {paid}  -  Owes {owes}",
-  "participantsEmptyMeansAll": "Participants (empty = all members)",
-  "participantsTitle": "Participants",
   "passwordLabel": "Password",
-  "passwordComplexityHelper": "Use at least 1 uppercase letter, 1 number and 1 symbol.",
   "passwordComplexityValidation": "Password must include 1 uppercase letter, 1 number and 1 symbol.",
   "passwordMinLength": "Password must be at least 8 characters.",
   "passwordMinLengthShort": "Password must be at least 6 characters.",
-  "passwordResetComingSoon": "Password reset coming soon.",
   "passwordsDoNotMatch": "Passwords do not match.",
   "payerName": "{name} (payer)",
-  "pendingLabel": "Pending",
-  "pendingPaymentsSubtitle": "Payments still waiting for full confirmation.",
   "percentLabel": "Percent",
-  "percentSplitMustBe100": "Percent split must sum to exactly 100%.",
-  "percentWithValue": "{value}",
   "percentagesLabel": "Percentages",
   "pickAtLeastOneParticipant": "Pick at least one participant.",
   "pickMembersGenerateTurn": "Pick members and generate a turn.",
@@ -800,7 +501,6 @@
   "profileRefreshCachedData": "Could not refresh profile. Showing cached data.",
   "profileTitle": "Profile",
   "profileUpdated": "Profile updated.",
-  "uploadAvatarAction": "Upload avatar",
   "takePhotoAction": "Take a picture",
   "chooseFromLibraryAction": "Choose from Library",
   "removeAvatarAction": "Remove avatar",
@@ -817,101 +517,44 @@
   "queueUpdateExpenseWithId": "Queued: update expense #{id}",
   "queuedChange": "Queued change",
   "queuedChangesTitle": "Queued changes ({count})",
-  "queuedCountLabel": "Queued ({count})",
   "randomCycleDrawLeft": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
   "receiptFallbackName": "receipt",
   "receiptLinkInvalid": "Receipt link is invalid.",
-  "receiptOptionalLabel": "Receipt (optional)",
   "recentPicksTitle": "Recent picks",
-  "reloadProfile": "Reload profile",
-  "rememberMe": "Remember me",
-  "removeCurrentReceipt": "Remove current receipt",
   "repeatNewPasswordLabel": "Repeat new password",
   "repeatPasswordLabel": "Repeat password",
   "requestFailedTryAgain": "Request failed. Try again.",
   "retryAction": "Retry",
-  "rowsLabel": "Rows",
   "backToLoginAction": "Back to login",
   "saveAction": "Save",
   "saveCredentialsButton": "Save credentials",
-  "saveProfileButton": "Save profile",
   "sendResetLinkButton": "Send reset link",
-  "searchUsersHint": "Search people by name or email",
   "selectedPeopleLabel": "Selected people",
-  "noSearchMatches": "No matching users found.",
   "savingButton": "Saving...",
   "selectAtLeastTwoMembers": "Select at least two members.",
-  "selectMembersHint": "Select members",
-  "selectedFileLabel": "Selected: {name}",
   "selectedLabel": "Selected",
-  "selectedUserFallback": "Selected user",
   "settings": "Settings",
-  "settleUpAction": "Settle up",
   "settledLabel": "Settled",
   "settledStatus": "Settled",
-  "settlementActivitySubtitle": "Transfers linked to this member.",
-  "settlementActivityTitle": "Settlement activity",
-  "settlementCompletedTitle": "Settlement completed",
-  "settlementConfirmedProgress": "{confirmed}/{total} confirmed",
-  "settlementCountLabel": "{count} settlements",
-  "settlementImpactTitle": "Settlement impact",
-  "settlementImpactWithFilter": "Settlement impact: {name}",
-  "settlementInProgress": "Settlement in progress",
-  "settlementInProgressTitle": "Settlement in progress",
-  "settlementLabel": "Settlement",
-  "settlementOverviewArchivedSubtitle": "Trip archived. All settlements completed.",
-  "settlementOverviewInProgressSubtitle": "Track settlement confirmations.",
-  "settlementOverviewPreviewSubtitle": "Preview transfers for when trip finishes.",
-  "settlementPreview": "Settlement preview",
-  "settlementPreviewTitle": "Settlement preview",
-  "settlementProgressTripArchived": "Trip archived",
-  "settlementWithId": "Settlement #{id}",
   "settlements": "Settlements",
-  "settlementsAlreadyCompletedSubtitle": "Settlements already completed.",
-  "settlementsDone": "Settlements done",
   "settlingStatus": "Settling",
   "shareUnit": "share",
   "sharesLabel": "Shares",
-  "sharesMustBePositiveIntegers": "Shares must be positive whole numbers.",
-  "sharesWithValue": "Shares: {value}",
-  "showActiveTrips": "Show active trips",
   "signUpButton": "Sign up",
-  "splitBreakdownSubtitle": "How the expense is split",
   "splitBreakdownTitle": "Split breakdown",
   "splitHintEqual": "Split equally between selected participants.",
-  "splitHintExact": "Enter exact amount for each participant. Sum must match total.",
-  "splitHintPercent": "Enter percentage for each participant. Sum must be 100%.",
-  "splitHintShares": "Enter share units (1, 2, 3...). Cost is split proportionally.",
   "splitLabel": "Split",
-  "splitLabelValue": "Split: {value}",
-  "splitModeEqual": "Equal split ({target})",
-  "splitModeExact": "Exact amounts ({target})",
   "splitModeLabel": "Split mode",
-  "splitModePercent": "Percentages ({target})",
-  "splitModeShares": "Shares ({target})",
   "statusConfirmed": "Confirmed",
   "statusPending": "Pending",
   "statusSent": "Sent",
-  "statusSuggested": "Suggested",
-  "statusWithValue": "Status: {status}",
-  "suggestedTransferDirections": "Suggested transfer directions",
-  "suggestedTransferFromExpense": "Suggested transfer from expense",
   "suggestedTransferRows": "{count, plural, one{{count} suggested transfer row} other{{count} suggested transfer rows}}",
-  "suggestedTransfersSubtitle": "Expected payer -> receiver rows.",
-  "suggestedTransfersTitle": "Suggested transfers",
-  "summarySettledUp": "Settled up",
-  "summaryYouAreOwed": "They owe you",
-  "summaryYouOwe": "You owe",
-  "syncAction": "Sync",
   "syncNowAction": "Sync now",
   "syncingStatus": "Syncing",
-  "tapToViewDetails": "Tap to view details",
   "themeModeDark": "Dark",
-  "themeModeDarkSubtitle": "Soft dark (not pure black)",
   "themeModeLight": "Light",
   "themeModeSystem": "System",
   "themeModeSystemSubtitle": "Use device appearance",
-  "toDirection": "To {name}",
   "totalLabel": "Total",
   "travelerFallbackName": "Traveler",
   "tripAlreadyClosed": "Trip already closed.",
@@ -927,9 +570,7 @@
   "tripNameHint": "Austria ski trip",
   "tripNameLabel": "Trip name",
   "tripNameLengthValidation": "Trip name must be at least 2 characters.",
-  "tripSnapshotTitle": "Trip snapshot",
   "tripTitleShort": "Trip",
-  "tripStatusWithValue": "Trip status: {status}",
   "tripWithId": "Trip #{id}",
   "unexpectedErrorLoadingProfile": "Unexpected error loading profile",
   "unexpectedErrorLoadingTripData": "Unexpected error loading trip data",
@@ -937,26 +578,11 @@
   "unexpectedErrorSavingChanges": "Unexpected error saving changes",
   "unexpectedErrorSavingCredentials": "Unexpected error saving credentials",
   "unexpectedErrorUpdatingProfile": "Unexpected error updating profile",
-  "unknownError": "Unknown error",
   "unknownLabel": "Unknown",
-  "unreadLabel": "Unread",
   "unreadUpdates": "{count, plural, one{{count} unread update} other{{count} unread updates}}",
   "missingTripRouteArgument": "Missing trip route argument.",
-  "userIdLabel": "User ID: {id}",
-  "userPaidOwesNetLine": "Paid {paid}  -  Owes {owes}  -  Net {net}",
   "userWithId": "User {id}",
-  "valueLabel": "Value",
-  "viewAllTrips": "View all trips",
-  "viewByPersonTitle": "View by person",
-  "whoOwesWhatSubtitle": "Who paid and who owes.",
-  "whoOwesWhatTitle": "Who owes what",
-  "whoOwesWhatWithFilter": "Who owes what: {name}",
-  "whyPaymentExistsSubtitle": "Expense rows contributing to this transfer.",
-  "whyPaymentExistsTitle": "Why this payment exists",
   "youLabel": "You",
-  "youSettledForExpense": "You settled for this expense.",
-  "youShouldPay": "You should pay {amount}",
-  "youShouldReceive": "You should receive {amount}",
   "yourShare": "Your share",
   "@yourShare": {
     "description": "Label for the user's own share of the spending. A noun phrase, not a sentence."
@@ -1027,8 +653,6 @@
   },
   "quickSplitAddToTrip": "Add to a trip",
   "quickSplitAddToTripHint": "Becomes a trip expense",
-  "quickSplitAddToTripOnlyPayer": "Only the person who paid can add it to a trip.",
-  "quickSplitNoActiveTrip": "You have no active trip.",
   "quickSplitStillListed": "Added to the trip, but it's still in Quick splits.",
   "quickSplitDeleteTitle": "Delete quick split?",
   "quickSplitDeleteMessage": "It disappears for everyone in it.",
@@ -1038,27 +662,12 @@
   "quickSplitsOffline": "Quick splits need internet.",
   "quickSplitsShowMore": "Show more",
   "receiptButtonTooltip": "Scan or pick a receipt",
-  "scanReceiptAction": "Scan receipt",
   "homeYourArchivedTrips": "Your archived trips",
-  "authIntroSplitSmarter": "Split smarter.",
-  "authIntroTravelFree": "Travel free.",
-  "authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo": "Track shared costs across currencies and settle up instantly - no awkward IOUs.",
-  "authIntroPlanTogether": "Plan together.",
-  "authIntroPayClearly": "Pay clearly.",
-  "authIntroCreateTripsSecondsAddFriendsKeepEveryExpense": "Create trips in seconds, add friends, and keep every expense transparent for everyone.",
-  "authIntroSettleFast": "Settle fast.",
-  "authIntroStayFriends": "Stay friends.",
-  "authIntroFromSharedDinnersFullTripsSplytoKeepsBalances": "From shared dinners to full trips, Splyto keeps balances fair and stress-free.",
   "authIntroAppleSignFailedPleaseTryAgain": "Apple sign-in failed. Please try again.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Google sign-in failed. Please try again.",
   "authIntroCreateAccount": "Create your account.",
-  "authIntroChooseSign": "Choose how you want to sign up.",
   "authIntroContinueGoogle": "Continue with Google",
   "authIntroContinueApple": "Continue with Apple",
-  "authIntroBack": "Back",
-  "authIntroSplitSettled": "Split settled",
-  "authIntroParis3Friends": "Paris · 3 friends",
-  "authIntroGetStarted": "Get started",
   "authIntroAlreadyHaveAccount": "Already have an account? ",
   "authIntroSignIn": "Sign in",
   "authIntroSignUpWithEmail": "Sign up with email",
@@ -1085,30 +694,18 @@
   "profileEmailSendVerification": "Send link",
   "profileEmailVerificationSent": "Verification email sent. Check your inbox.",
   "profileAccountSectionTitle": "ACCOUNT",
-  "profileAccountSettings": "Account settings",
   "profileChangePhoto": "Change profile photo",
   "profileAppearance": "Appearance",
-  "profileThemeDisplayMode": "Theme & display mode",
   "profileLanguage": "Language",
-  "profileDisplayLanguage": "Display language",
-  "profileNotificationsSectionHeading": "NOTIFICATIONS",
   "profileAppBanners": "In-app banners",
   "profileShowNewNotificationBannersInsideApp": "Show new notification banners inside app",
   "profilePushNotificationsTitle": "Push notifications",
   "profilePhoneNotificationsExpensesFriendsTripsSettlements": "Phone notifications for expenses, friends, trips and settlements",
-  "profileSupportSectionHeading": "SUPPORT",
   "profileContactUs": "Contact us",
-  "profileReportBugSuggestion": "Report bug / Suggestion",
   "profileRateSplyto": "Rate Splyto",
-  "profileLeaveStoreRating": "Leave a store rating",
-  "profileSecuritySectionHeading": "SECURITY",
   "profileAccountAndSecurity": "Account and security",
   "profileHelpTitle": "Help",
   "profileChangePassword": "Change password",
-  "profileUpdateAccountPassword": "Update account password",
-  "profileDangerZoneSectionHeading": "DANGER ZONE",
-  "profileManageAccountAccess": "Manage account access",
-  "profileMadeWithLabel": "Made with",
   "profileStoreRatingActionWillConnectedNextStep": "Store rating action will be connected in the next step.",
   "profileFailedSaveNotificationSettings": "Failed to save notification settings.",
   "profilePushNotificationsSectionTitle": "PUSH NOTIFICATIONS",
@@ -1116,39 +713,21 @@
   "profileInAppTripMemberAddedTitle": "Member added to trip",
   "profileInAppAutoSettlementReminderTitle": "Automatic settlement reminder",
   "profileExpenseUpdates": "Expense updates",
-  "profileExpenseAddedBannersInsideApp": "Expense added banners inside app",
   "profileExpenseAddedNotificationsPhone": "Expense added notifications to phone",
   "profileFriendInvites": "Friend invites",
-  "profileFriendInvitesBannersInsideApp": "Friend request and response banners inside app",
   "profileFriendRequestResponseNotifications": "Friend request and response notifications",
   "profileTripUpdates": "Trip updates",
-  "profileTripUpdatesBannersInsideApp": "Trip lifecycle and member status banners inside app",
-  "profileTripLifecycleMemberStatusChanges": "Trip lifecycle and member status changes",
   "profileSettlementUpdates": "Settlement updates",
-  "profileSettlementUpdatesBannersInsideApp": "Marked sent and confirmed payment banners inside app",
-  "profileMarkedSentConfirmedPaymentUpdates": "Marked sent and confirmed payment updates",
   "profileRemoveImage": "Remove image",
-  "profileAddDetailsAttachScreenshotBeforeSending": "Add details or attach screenshot before sending",
-  "profileCouldNotOpenWebsite": "Could not open website.",
-  "profileOpenWebsiteQuestion": "Open website?",
-  "profileOpenPortfolioAction": "Open portfolio.egm.lv",
-  "profileImageFormatNotSupportedDevicePleaseChooseJpg": "This image format is not supported on this device. Please choose JPG or PNG.",
   "profileEditSetValidEmailEditProfileChangingPassword": "A valid account email is required to change your password. Contact support if your email is missing or incorrect.",
-  "profileEditDeletionLinkSentEmail": "Deletion link sent to your email.",
   "profileEditCouldNotSendDeletionLinkTryAgain": "Could not send deletion link. Please try again.",
-  "profileEditEnterCurrentPasswordChangeEmail": "Enter current password to change email.",
-  "profileEditVerificationWasSentNewEmailSecurityNoticeWas": "Verification was sent to the new email. Security notice was sent to your current email.",
   "profileEditOverviewCurrency": "Your currency",
   "profileEditPaymentMethod": "Payment method",
   "profileEditBankTransferRevolutPaypalMe": "Bank transfer, Revolut, PayPal.me",
-  "profileEditEnterPasswordOptionalGoogleApple": "Enter your password (optional for Google/Apple)",
-  "profileEditSendDeletionLinkEmail": "Send deletion link to email",
   "profileEditBackProfile": "Back to profile",
-  "profileEditSetValidEmailProfileChangingPassword": "Set a valid email in profile before changing password.",
   "profileEditPasswordUpdated": "Password updated.",
   "profileEditFailedUpdatePassword": "Failed to update password.",
   "profileEditEmail": "Account: {email}",
-  "profileEditPrimary": "Primary",
   "profileEditSearchCurrency": "Search currency",
   "profileEditNoCurrenciesFound": "No currencies found",
   "profileEditOverviewTotalsConvertedCurrency": "Your share on Home is also totalled in this currency, and new trips start in it.",
@@ -1160,7 +739,6 @@
   "profileEditRevtagRevolutMe": "Revtag / revolut.me",
   "profileEditPaypalMeLink": "paypal.me link",
   "profileEditChoosePaymentMethod": "Choose payment method",
-  "profileEditTapChange": "Tap to change",
   "profileEditUkTransfersSortCode6DigitsNumber8": "For UK transfers, sort code must be 6 digits and account number 8 digits.",
   "profileEditPaymentInfo": "Payment info",
   "profileEditSaveDetails": "Save details",
@@ -1188,7 +766,6 @@
   "profileEditRevolutMe": "Revolut.me",
   "imageCropperAdjustAvatar": "Adjust avatar",
   "imageCropperAdjustTripImage": "Adjust trip image",
-  "receiptCropHint": "Drag the edges to frame the whole receipt.",
   "imageCropRotate": "Rotate photo",
   "imageCropReset": "Reset crop",
   "imageCropEditAction": "Edit crop",
@@ -1339,14 +916,12 @@
   "shellYesAction": "Yes",
   "shellOnlyTripCreatorCanDelete": "Only trip creator can delete this trip.",
   "shellOnlyActiveTripsCanDelete": "Only active trips can be deleted.",
-  "shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded": "Delete \"{tripLabel}\"? This is allowed only before any expenses are added.",
   "shellTripDeleted": "Trip deleted.",
   "shellFailedToDeleteTrip": "Failed to delete trip.",
   "shellFailedToLoadNotifications": "Failed to load notifications.",
   "shellNewNotificationTitle": "New notification: {title}",
   "shellFailedToUpdateNotifications": "Failed to update notifications.",
   "shellMarkAllAsReadAction": "Mark all as read",
-  "shellNewSection": "New",
   "shellEarlierSection": "Earlier",
   "shellShowMoreEarlierAction": "Show more earlier",
   "shellLoadingMore": "Loading more...",
@@ -1357,8 +932,6 @@
   "shellYesterday": "Yesterday",
   "shellInviteAlreadyMemberOpenTripNow": "You are already a member of \"{tripName}\". Open this trip now?\n\nInvited by: {inviterName}",
   "shellInviteJoinTripQuestion": "Do you want to join trip \"{tripName}\"?\n\nInvited by: {inviterName}",
-  "tripsSelectedImage": "Selected image: {arg1}",
-  "tripsTripImageAlreadySet": "Trip image already set.",
   "tripsTripCreatedButImageUploadFailed": "Trip created, but image upload failed.",
   "tripsTripCreatedButImageUploadFailedWithReason": "Trip created, but image upload failed: {arg1}",
   "@tripsTripCreatedButImageUploadFailedWithReason": {
@@ -1366,18 +939,8 @@
       "arg1": {}
     }
   },
-  "tripsJoinTripViaInvite": "Join trip via invite",
-  "tripsTotalTrips": "Total trips",
-  "tripsTotalSpent": "Total spent",
-  "tripsMixedCurrencies": "Mixed currencies",
-  "tripsShowActive": "Show active",
-  "tripsSeeAll": "See all",
-  "tripsGridView": "Grid view",
-  "tripsListView": "List view",
-  "tripsAddNewTrip": "Add new trip",
   "tripsLoadMore": "Load more",
   "tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded": "Delete \"{arg1}\"? This is allowed only before any expenses are added.",
-  "tripsTripDates": "Trip dates",
   "tripsFrom": "From",
   "tripsSelectDate": "Select date",
   "tripsTo": "To",
@@ -1385,68 +948,28 @@
   "tripsSelectStartDate": "Choose when the trip starts.",
   "tripsEndDateOptional": "Optional",
   "tripsClearEndDate": "Remove end date",
-  "tripsTripEndDateMustBeOnOrAfterStartDate": "Trip end date must be on or after start date.",
-  "tripsTripPeriodFormatIsInvalidPleasePickDatesAgain": "Trip period format is invalid. Please pick dates again.",
-  "tripsYouAreAlreadyAMemberOfThisTrip": "You are already a member of this trip.",
-  "tripsJoinedTripSuccessfully": "Joined trip successfully.",
-  "tripsFailedToJoinTripFromInvite": "Failed to join trip from invite.",
-  "tripsJoinTrip": "Join trip",
-  "tripsPasteInviteLinkOrInviteToken": "Paste invite link or invite token.",
-  "tripsHttpsInviteNorthSeaAbc123def4": "https://.../?invite=north-sea-abc123def4",
-  "tripsEnterAValidInviteLinkOrToken": "Enter a valid invite link or token.",
-  "tripsClipboardIsEmpty": "Clipboard is empty.",
-  "tripsPaste": "Paste",
-  "tripsJoin": "Join",
   "workspaceTripMembers": "Trip members",
   "workspaceFailedToLoadFriends": "Failed to load friends.",
-  "workspaceFailedToGenerateInviteLink": "Failed to generate invite link.",
-  "workspaceInviteLink": "Invite link",
-  "workspaceGeneratingInviteLink": "Generating invite link...",
-  "workspaceInviteLinkUnavailable": "Invite link unavailable.",
-  "workspaceCopyInviteLink": "Copy invite link",
-  "workspaceInviteLinkCopied": "Invite link copied.",
-  "workspaceExpiresUtc": "Expires: {arg1} UTC",
   "workspaceNoFriendsAvailableAddFriendsFirst": "No friends available. Add friends first.",
   "workspaceSettle": "Settle",
   "workspaceOwesToTheGroup": "Owes to the group",
-  "workspaceGetsBackFromGroup": "Gets back from group",
-  "workspaceShowingTop4ByBalanceDifference": "Showing top 4 by balance difference.",
   "workspaceOpenFlow": "Details",
-  "workspaceFriend": "Friend",
-  "workspaceSettlementTransfer": "Settlement transfer",
-  "workspaceCompleted": "Completed",
-  "workspaceWaitingForConfirmation": "Waiting for confirmation",
-  "workspaceWaitingForPayment": "Waiting for payment",
-  "workspaceActionNeeded": "Action needed",
-  "workspacePaymentSToMarkAsSentToConfirmAsReceived": "{arg1} payment(s) to mark as sent, {arg2} to confirm as received.",
   "workspaceReadyToSettle": "Ready to settle",
-  "workspaceAllMembersAreReadyYouCanStartSettlements": "All members are ready. You can start settlements.",
-  "workspaceWaitingForEveryoneToMarkReady": "Waiting for everyone to mark ready.",
   "workspaceIMReady": "I'm ready",
-  "workspaceConfirmThatYouAddedAllYourExpenses": "Confirm that you added all your expenses.",
-  "workspaceFinishButtonUnlocksOnceEveryoneMarksReady": "Finish button unlocks once everyone marks ready.",
   "workspaceGetsBackFromTheGroup": "Gets back from the group",
   "workspaceSettledWithTheGroup": "Settled with the group",
-  "workspaceTotalPaid": "Total Paid",
-  "workspaceTotalOwes": "Total Owes",
-  "workspaceTransactionHistory": "Transaction history",
-  "workspaceNoTransactionsYetForThisMember": "No transactions yet for this member.",
-  "workspaceSettlements": "Settlements: {arg1}",
   "workspaceAllMembersMustMarkReadyBeforeStartingSettlements": "All members must mark ready before starting settlements.",
   "workspaceYouMarkedYourselfReadyToSettle": "You marked yourself ready to settle.",
   "workspaceReadyToSettleMarkRemoved": "Ready-to-settle mark removed.",
   "workspaceReminderSent": "Reminder sent.",
-  "workspaceInviteLinkOrAddFromFriends": "Invite link or add from friends",
   "workspaceOnlyTripCreatorCanEditThisTrip": "Only trip creator can edit this trip.",
   "workspaceTripUpdated": "Trip updated.",
   "workspaceFailedToUpdateTrip": "Failed to update trip.",
-  "workspaceNoMembersSelectedYet": "No members selected yet.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "No internet. Expense will be saved without receipt image.",
   "workspaceRandomPicker": "Random picker",
   "workspaceCurrency": "Currency",
   "workspaceCategory": "Category",
   "workspaceCustomCategory": "Custom category",
-  "workspaceCategoryName": "Category name",
   "workspaceApartmentRentParkingEtc": "Apartment rent, parking, etc.",
   "workspaceEnterACustomCategory": "Enter a custom category.",
   "workspacePickAnExpenseCategory": "Pick an expense category.",
@@ -1454,13 +977,6 @@
   "workspaceCategoryMustBeUpTo64Characters": "Category must be up to 64 characters.",
   "workspacePercentageSplitMustTotal100": "Percentage split must total 100%.",
   "workspaceSharesMustBeGreaterThan0ForAllParticipants": "Shares must be greater than 0 for all participants.",
-  "workspaceTotalAmount": "Total amount",
-  "workspaceOriginal": "Original",
-  "workspaceTotalCost": "Total cost",
-  "workspaceStarted": "Started {arg1}",
-  "workspaceEnded": "Ended {arg1}",
-  "workspaceArchivedTrip": "Archived trip",
-  "workspaceActiveTrip": "Active trip",
   "workspaceMemberProfile": "Member profile",
   "workspaceTripOwner": "Trip owner",
   "workspaceMember": "Member",
@@ -1481,12 +997,7 @@
   "workspaceCommonTrips": "Common trips",
   "workspaceLoadingCommonTrips": "Loading common trips...",
   "workspaceNoCommonTripsFoundYet": "No common trips found yet.",
-  "workspaceCouldNotLoadAllCommonTripsShowingCurrentOne": "Could not load all common trips. Showing current one.",
-  "workspaceMembers": "members",
-  "workspaceExpense": "Expense",
-  "workspacePaid": "paid",
   "workspaceLoadingMoreExpenses": "Loading more expenses...",
-  "workspaceScrollDownToLoadMore": "Scroll down to load more",
   "workspaceTripFinished": "Trip finished",
   "workspaceSettlementsAreUnlockedForThisTrip": "Settlements are unlocked for this trip.",
   "workspaceFinishTripToStartSettlements": "Finish trip to start settlements.",
@@ -1506,22 +1017,7 @@
   "workspaceWaitingForTheOtherMemberToCompleteTheNextStep": "Waiting for the other member to complete the next step.",
   "workspaceSendReminder": "Send reminder",
   "workspaceInProgress": "In progress",
-  "workspaceTimeUnknown": "Time unknown",
-  "workspaceRemind": "Remind",
-  "workspaceYourPosition": "Your position",
-  "workspaceRecentActivity": "Recent activity",
   "workspaceNoRecentActivityYet": "No recent activity yet.",
-  "workspaceAddAtLeastOneMemberToStartSplittingExpenses": "Add at least one member to start splitting expenses.",
-  "workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses": "Mark yourself ready to settle after adding all your expenses.",
-  "workspaceWaitingForMemberSToMarkReady": "Waiting for {arg1} member(s) to mark ready.",
-  "workspaceAllMembersAreReadyYouCanFinishTheTripAnd": "All members are ready. You can finish the trip and start settlements.",
-  "workspaceAllMembersAreReadyWaitingForTheTripOwnerTo": "All members are ready. Waiting for the trip owner to start settlements.",
-  "workspaceSettlementInProgressConfirmed": "Settlement in progress: {arg1}/{arg2} confirmed.",
-  "workspaceNoActionsPendingThisTripIsSettled": "No actions pending. This trip is settled.",
-  "workspaceNoActionsNeededRightNow": "No actions needed right now.",
-  "workspaceYouShouldReceive": "You should receive {arg1}.",
-  "workspaceYouShouldPay": "You should pay {arg1}.",
-  "workspaceYouAreCurrentlySettledInThisTrip": "You are currently settled in this trip.",
   "workspaceUnknownTime": "Unknown time",
   "workspaceJustNow": "Just now",
   "workspaceMinAgo": "{arg1} min ago",
@@ -1537,32 +1033,17 @@
   "friendsMoreActions": "More actions",
   "friendsThisFriendHasNotAddedPayoutDetailsYet": "This friend has not added payout details yet.",
   "friendsCouldNotLoadCommonTripsRightNow": "Could not load common trips right now.",
-  "friendsFinished": "Finished",
-  "friendsTrip": "Trip #{arg1}",
   "friendsMembers": "{arg1} members",
-  "friendsNoDate": "No date",
-  "friendsIncomingRequests": "INCOMING REQUESTS",
-  "friendsSentInvites": "SENT INVITES",
-  "friendsMyFriends": "MY FRIENDS",
   "friendsRequests": "Requests",
-  "friendsIncoming": "Incoming",
   "friendsIncomingRequestSubtitle": "wants to be friends",
   "friendsOutgoingInviteSubtitle": "Invite sent",
   "friendsNoPendingActivity": "No friend requests",
-  "friendsInviteSentTo": "Invite sent to {arg1}.",
-  "friendsNoIncomingRequests": "No incoming requests",
   "friendsDecline": "Decline",
   "friendsAccept": "Accept",
-  "friendsNoSentInvites": "No sent invites",
   "friendsNoFriendsYet": "No friends yet",
-  "friendsScrollDownToLoadMoreFriends": "Scroll down to load more friends.",
   "friendsUser": "User",
-  "friendsSearchUsers": "Search users",
-  "friendsFindByNameOrEmailAndSendInvite": "Find by name or email and send invite",
   "friendsScanQr": "Scan QR",
-  "friendsScanAnotherUserToAddFriend": "Scan another user to add friend",
   "friendsMyQr": "My QR",
-  "friendsShowOrShareYourQrCode": "Show or share your QR code",
   "friendsScanFriendQrTitle": "Scan Friend QR",
   "friendsPlaceFriendQrInsideFrame": "Place friend QR code inside the frame",
   "friendsHoldFriendQrInsideFrame": "Hold QR inside the frame",
@@ -1570,7 +1051,6 @@
   "friendsConfirmSendFriendInviteText": "{arg1} will receive your friend request.",
   "friendsConfirmAcceptFriendRequestText": "Accept {arg1}'s friend request?",
   "friendsMyFriendQrTitle": "My Friend QR",
-  "friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode": "Scan this QR or share the link to add me on Splyto.",
   "friendsAddMeOnTripSplitFriends": "Add me on Splyto.",
   "friendsTripSplitFriendCode": "Splyto friend link",
   "shareAction": "Share",
@@ -1582,40 +1062,16 @@
   "friendsFailedToProcessFriendQr": "Failed to process friend QR.",
   "friendsCouldNotLoadYourUserProfile": "Could not load your user profile.",
   "friendsMyProfile": "My profile",
-  "friendsUnexpectedErrorLoadingFriends": "Unexpected error loading friends.",
   "friendsFriendAdded": "Friend added.",
   "friendsRequestDeclined": "Request declined.",
   "friendsFailedToUpdateRequest": "Failed to update request.",
-  "friendsCancelInvite": "Cancel invite",
-  "friendsCancelInviteTo": "Cancel invite to {arg1}?",
   "friendsKeep": "Keep",
   "friendsInviteToCancelled": "Invite to {arg1} cancelled.",
   "friendsFailedToCancelInvite": "Failed to cancel invite.",
-  "analyticsOther": "Other",
-  "analyticsSelectATripForAnalytics": "Select a trip for analytics",
-  "analyticsMembers": "{arg1} • {arg2} members • {arg3} • {arg4}",
   "analyticsDailySpending": "Daily spending",
-  "analyticsMyDaily": "My daily",
-  "analyticsGroupDaily": "Group daily",
-  "analyticsByMember": "By Member",
-  "analyticsShowLess": "Show less",
   "analyticsByCategory": "By Category",
-  "analyticsQuickInsights": "Quick insights",
-  "analyticsBiggestExpense": "Biggest expense: {arg1} ({arg2})",
-  "analyticsTopSpender": "Top spender: {arg1} ({arg2})",
-  "analyticsHighestGroupDay": "Highest group day: {arg1} ({arg2})",
-  "analyticsNoDates": "No dates",
-  "friendsSearchFailedTryAgain": "Search failed. Try again.",
-  "friendsFailedToSendInvite": "Failed to send invite.",
   "friendsAddFriend": "Add friend",
-  "friendsSearchByNameOrEmail": "Search by name or email",
-  "friendsTypeAtLeast2CharactersToSearch": "Type at least 2 characters to search.",
-  "friendsNoUsersFound": "No users found",
   "friendsInviteAction": "Invite",
-  "workspacePaidForGroup": "Paid for group",
-  "workspacePaidForGroupDate": "Paid for group • {arg1}",
-  "workspaceShareOfExpense": "Share of expense",
-  "workspaceShareOfExpenseDate": "Share of expense • {arg1}",
   "paymentHolderNameCopied": "Holder name copied.",
   "paymentIbanCopied": "IBAN copied.",
   "paymentSwiftCopied": "SWIFT copied.",
@@ -1643,7 +1099,6 @@
   "paymentNotReceivedTitle": "Payment not received",
   "paymentNotReceivedText": "Mark the {arg1} payment from {arg2} as not received?",
   "paymentMarkedNotReceived": "Payment marked as not received.",
-  "paymentActivityTitle": "Payment activity",
   "paymentOpenRequestsCount": "{arg1} open payment requests",
   "paymentAwaitingConfirmationCount": "{arg1} payments awaiting confirmation",
   "paymentRecordedPaymentsTitle": "Recorded payments",
@@ -1667,7 +1122,6 @@
   "paymentRequestDeclineText": "Decline the {arg1} request from {arg2}? They will be notified.",
   "paymentRequestDeclined": "Payment request declined.",
   "paymentPendingBeforeFinish": "Resolve open payment requests and unconfirmed payments before final settlement.",
-  "paymentFinishBlockedByPending": "Finish unlocks after payment requests and unconfirmed payments are resolved.",
   "notificationPaymentRequestedTitle": "Payment requested",
   "notificationPaymentRequestedBody": "{arg1} requested {arg2} from you.",
   "notificationPaymentRequestedBodyGeneric": "You received a payment request.",
@@ -1695,8 +1149,6 @@
   "quickStartTitle": "Quick Start",
   "quickStartCreateTitle": "Solo or with friends",
   "quickStartCreateBody": "Create a trip for yourself or a group. Add friends with a link or QR code and invite them in.",
-  "quickStartInviteTitle": "Travel together or solo",
-  "quickStartInviteBody": "Invite friends to share your trip, or start a personal trip on your own.",
   "quickStartExpenseTitle": "Expenses in many currencies",
   "quickStartExpenseBody": "Choose who paid and how to split. Other currencies convert at the rate from the purchase date, even if you add them later.",
   "quickStartSettleTitle": "Settle up easily",
@@ -1712,8 +1164,6 @@
   "quickStartSkip": "Skip",
   "quickStartCreateAction": "Create trip",
   "quickStartSignUpAction": "Sign up",
-  "quickStartClose": "Close Quick Start",
-  "quickStartSubtitle": "See how trips and expenses work",
   "quickStartStep": "Step {step} of {total}",
   "@quickStartStep": {
     "placeholders": {
@@ -1727,8 +1177,6 @@
   },
   "workspaceTripTotal": "Trip total",
   "workspacePersonalTotal": "Total spent",
-  "workspaceBalanceEven": "Your balance is even",
-  "workspaceBalanceOwe": "You owe {amount}",
   "workspaceBalanceReceive": "You get back {amount}",
   "workspaceMemberCount": "{count} members",
   "workspaceSearchExpenses": "Search expenses",
@@ -1745,17 +1193,9 @@
   "workspaceLoadMoreExpenses": "Load more expenses",
   "workspaceOriginalExpenseAmount": "Original amount: {amount}",
   "workspaceCommentCount": "{count} comments",
-  "workspaceExpenseActions": "Expense actions",
   "workspaceLoadErrorTitle": "Could not load this trip",
   "workspaceCachedWarning": "Showing saved data. It may be out of date.",
   "workspaceActivityTab": "Activity",
-  "@workspaceBalanceOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "@workspaceBalanceReceive": {
     "placeholders": {
       "amount": {
@@ -1787,7 +1227,6 @@
   "workspaceLoadingTrip": "Loading trip",
   "workspaceRefreshFailed": "Refresh failed",
   "expenseDetailsTitle": "Expense details",
-  "expenseQuickCategories": "Quick categories",
   "expenseReceiptUploading": "Uploading receipt…",
   "expenseReceiptUploadOnSave": "Receipt will upload when you save.",
   "expenseCommentsLoadFailed": "Could not load comments. Try again.",
@@ -1803,24 +1242,6 @@
   },
   "balanceEmptyBody": "Balances appear after expenses are added.",
   "balanceAfterPayments": "Balances include confirmed payments.",
-  "balanceExpenseShare": "Expense share",
-  "balanceHistoryScope": "Loaded expenses and confirmed payments. This list may not include the entire trip history.",
-  "balancePaymentTo": "Payment to {name}",
-  "@balancePaymentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "balancePaymentFrom": "Payment from {name}",
-  "@balancePaymentFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settlementEmptyActive": "Mark everyone ready before starting final settlements.",
   "settlementEmptyClosed": "No transfers are listed for this trip.",
   "settlementConfirmedCount": "{count} of {total} transfers confirmed",
@@ -1847,20 +1268,11 @@
   },
   "settlementMemberReady": "Ready",
   "settlementMemberNotReady": "Not ready",
-  "settlementSuggested": "Suggested transfer",
   "activityLoadFailed": "Could not refresh activity. Any visible entries may be out of date.",
   "activityMember": "Trip member",
   "friendsEmptyBody": "Find a friend by name or email, or use a QR code.",
   "friendsDeclineAction": "Decline",
   "friendsLoading": "Loading friends",
-  "friendsCommonTripsCount": "Shared trips: {count}",
-  "@friendsCommonTripsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "memberActivityScope": "Based on loaded expenses; this may not cover the whole trip.",
   "sharedTripsLoadedLimit": "Showing up to 20 shared trips.",
   "memberRemoveTitle": "Remove member?",
@@ -1889,7 +1301,6 @@
   "analyticsYourSpending": "Your spending",
   "analyticsActiveArchived": "Active & archived trips",
   "analyticsTrips": "Trips",
-  "analyticsAveragePerTrip": "Average per trip",
   "analyticsPaidByMember": "Paid by member",
   "analyticsYouPaid": "You paid",
   "analyticsYouGetBack": "You get back",
@@ -1921,7 +1332,6 @@
   "inviteTripMembersAction": "Invite members",
   "tripCoverPhoto": "Cover photo",
   "tripInviteLaterHint": "You can invite people after creating the trip.",
-  "inviteClipboardFailed": "Could not access the clipboard. Try again.",
   "friendInviteToTrip": "Invite to trip",
   "friendChooseTrip": "Choose a trip",
   "friendNoInvitableTrips": "No available trips. You can invite friends to active group trips you manage, unless they are already members or have a pending invitation.",
@@ -1932,7 +1342,6 @@
   "profileContactEmailAction": "Write an email",
   "profileContactEmailUnavailable": "Could not open an email app. Copy the address and write to us from your email app.",
   "profilePrivacyPolicy": "Privacy policy",
-  "privacyLoadFailed": "Could not load the privacy policy. Please try again.",
   "addReceiptAction": "Add receipt",
   "receiptPickFailed": "Could not load the receipt. Please try again.",
   "receiptPdfUnreadable": "Could not open this PDF. It may be damaged or protected with a password.",
@@ -1956,7 +1365,6 @@
   "removeReceiptAction": "Remove receipt",
   "restoreReceiptAction": "Restore previous receipt",
   "expenseSplitBetween": "Split between",
-  "expenseEditParticipants": "Choose participants",
   "expenseCustomSplit": "Custom split",
   "expenseAdjustmentsLabel": "Adjustments",
   "expenseAdjustmentFieldLabel": "+ or −",
@@ -1967,7 +1375,6 @@
   "expenseRemoveItem": "Remove item",
   "expenseItemName": "Item",
   "expenseItemExtra": "Tax or tip",
-  "expenseItemExtraHint": "Shared in proportion to each person's items.",
   "expenseItemsPeople": "People",
   "expenseItemsEntered": "Entered from the receipt",
   "expenseItemsEnteredOf": "{entered} of {total}",
@@ -2051,7 +1458,6 @@
     }
   },
   "expenseItemsNotAssigned": "Not assigned yet",
-  "expenseItemsNextPerson": "Next person",
   "expenseItemsAllAssigned": "All items assigned · {total}",
   "@expenseItemsAllAssigned": {
     "placeholders": {
@@ -2062,7 +1468,6 @@
   },
   "expenseItemsExtraShort": "In proportion to items",
   "expenseItemShared": "Shared",
-  "expenseItemsInvalid": "Each item needs a name, an amount and at least one person.",
   "expenseItemsTotal": "Total from items: {total}",
   "@expenseItemsTotal": {
     "placeholders": {
@@ -2126,12 +1531,6 @@
   "homeTripShareFailed": "Could not share the trip. Please try again.",
   "settleStillToReceive": "Still to receive",
   "settleStillToPay": "Still to pay",
-  "settleEstimateCaption": "Estimate based on current expenses. Amounts may change until the trip ends.",
-  "settleOutstandingCaption": "Awaiting payment or confirmation.",
-  "settleWaitingForYou": "Waiting for you to mark ready.",
-  "settleWhoPaysWhom": "Who pays whom",
-  "settlePreviewCaption": "Preview · finalised when the trip ends",
-  "settleOpenPaymentCaption": "Open a payment to view details and available actions.",
   "settleStepReady": "Ready",
   "@settleStepReady": {
     "description": "Step 1 of 3 in the settle-up progress bar: every member has marked themselves ready. Shown as \"1 · Ready\". Not a loan or a status of money."
@@ -2240,7 +1639,6 @@
   "travelMapDeleteConfirm": "Remove this visit from your private map?",
   "travelMapFit": "Show all places",
   "travelMapSaved": "Visit saved",
-  "travelMapVisited": "Visited",
   "travelMapLimit": "Your map has reached 1,000 visits. Remove an old visit before adding another.",
   "travelMapCounts": "{countries, plural, one{1 country} other{{countries} countries}} · {cities, plural, one{1 city} other{{cities} cities}}",
   "@travelMapCounts": {
@@ -2383,12 +1781,9 @@
   "activityEventPaymentCancelled": "cancelled a payment record",
   "activityEventPaymentNotReceived": "marked a payment as not received",
   "activityEventUnknown": "made a change",
-  "privacyEnglishFallback": "The privacy policy is currently available in English.",
   "activityRoleAdmin": "Admin",
   "accountDeleteTitle": "Delete account",
   "accountDeleteIntro": "Confirm deletion by email. Once confirmed, it cannot be undone.",
-  "accountDeleteConsequences": "Deletion is permanent. Your profile is anonymised and account access is removed. Shared trip and expense records are kept for other members.",
-  "accountDeleteReasonsTitle": "What could we have done better?",
   "accountDeleteReasonsHint": "Reason (optional)",
   "accountDeleteReasonNotUsing": "I no longer need Splyto for my trips",
   "accountDeleteReasonAnotherWay": "I manage shared expenses another way",
@@ -2396,7 +1791,6 @@
   "accountDeleteReasonTechnical": "I’ve run into bugs or technical problems",
   "accountDeleteReasonPrivacy": "I’d prefer to remove my account details",
   "accountDeleteReasonOther": "I’m leaving for a different reason",
-  "accountDeleteEmailStep": "The next step is confirmation by email.",
   "accountDeletePasswordHint": "Enter your current Splyto password to request the confirmation email. Your account is still active.",
   "accountDeleteInboxTitle": "One last step in your inbox",
   "accountDeleteSentBody": "Confirmation link sent to {email}.",
@@ -2412,7 +1806,6 @@
       }
     }
   },
-  "friendsShowMore": "Show more",
   "tripReportTitle": "Trip report",
   "tripReportDetailedTitle": "Detailed trip report",
   "tripReportDates": "Dates",
@@ -2567,11 +1960,6 @@
   "receiptAiTotalsMismatch": "Totals don't match, check the items.",
   "receiptAiCheckItems": "Some lines were hard to read, check them.",
   "receiptAiNoticeTitle": "Read the receipt with AI?",
-  "receiptAiNoticeBody": "The receipt photo is sent to OpenAI to read the items. Only the photo is sent, not your name, email or trip. You check everything before saving. More in the Privacy Policy.",
-  "receiptAiNoticeContinue": "Continue",
-  "@receiptAiNoticeBody": {
-    "description": "Shown once per account before the first AI receipt reading."
-  },
   "expenseItemsAddFirst": "Add items first, then pick who had what.",
   "quickSplitFromAction": "From a quick split",
   "@quickSplitFromAction": {
@@ -2619,7 +2007,6 @@
   "yearSummarySeasonNotice": "Your previous year’s summary is available from 1 January to 31 March.",
   "expenseItemsClearAll": "Clear all items",
   "receiptRetakePhoto": "Retake",
-  "receiptUsePhoto": "Use photo",
   "expenseSplitPersonal": "Personal",
   "@expenseSplitPersonal": {
     "description": "Split method for an expense only the payer has; it is not in the trip total or debts."
@@ -2660,15 +2047,6 @@
         "type": "String"
       },
       "total": {
-        "type": "String"
-      }
-    }
-  },
-  "analyticsPersonalLine": "Personal expenses {amount}",
-  "@analyticsPersonalLine": {
-    "description": "Analytics line with the user's personal expenses, which are not in the group figures.",
-    "placeholders": {
-      "amount": {
         "type": "String"
       }
     }

@@ -70,45 +70,10 @@
       "count": {}
     }
   },
-  "@breakdownConfirmedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownPendingCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSentCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@breakdownSuggestedCount": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@createdByLine": {
     "placeholders": {
       "creator": {},
       "date": {}
-    }
-  },
-  "@currentEmailLabel": {
-    "placeholders": {
-      "email": {}
-    }
-  },
-  "@directlyExplainedByExpenses": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@exactAmountWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@exactSplitMustMatchTotal": {
@@ -116,65 +81,14 @@
       "amount": {}
     }
   },
-  "@expenseIdDate": {
-    "placeholders": {
-      "date": {},
-      "id": {}
-    }
-  },
-  "@expenseImpactLine": {
-    "placeholders": {
-      "date": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
-  "@expenseWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
   "@expensesCount": {
     "placeholders": {
       "count": {}
     }
   },
-  "@forParticipants": {
-    "placeholders": {
-      "participants": {}
-    }
-  },
-  "@fromDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@fromToLine": {
-    "placeholders": {
-      "from": {},
-      "to": {}
-    }
-  },
-  "@helloUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@memberToPaySummary": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {},
-      "waiting": {}
-    }
-  },
   "@moreCount": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@noExpensesByUserYet": {
-    "placeholders": {
-      "name": {}
     }
   },
   "@noteMustBeMaxChars": {
@@ -192,20 +106,9 @@
       "count": {}
     }
   },
-  "@paidOwesLine": {
-    "placeholders": {
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@payerName": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@percentWithValue": {
-    "placeholders": {
-      "value": {}
     }
   },
   "@pickedCycleCompleted": {
@@ -238,11 +141,6 @@
       "count": {}
     }
   },
-  "@queuedCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
   "@randomCycleDrawLeft": {
     "placeholders": {
       "cycleNo": {},
@@ -250,85 +148,14 @@
       "remaining": {}
     }
   },
-  "@selectedFileLabel": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementConfirmedProgress": {
-    "placeholders": {
-      "confirmed": {},
-      "total": {}
-    }
-  },
-  "@settlementCountLabel": {
-    "placeholders": {
-      "count": {}
-    }
-  },
-  "@settlementImpactWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@settlementWithId": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@sharesWithValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitLabelValue": {
-    "placeholders": {
-      "value": {}
-    }
-  },
-  "@splitModeEqual": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeExact": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModePercent": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@splitModeShares": {
-    "placeholders": {
-      "target": {}
-    }
-  },
-  "@statusWithValue": {
-    "placeholders": {
-      "status": {}
-    }
-  },
   "@suggestedTransferRows": {
     "placeholders": {
       "count": {}
     }
   },
-  "@toDirection": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@tripCreated": {
     "placeholders": {
       "name": {}
-    }
-  },
-  "@tripStatusWithValue": {
-    "placeholders": {
-      "status": {}
     }
   },
   "@tripWithId": {
@@ -341,49 +168,16 @@
       "count": {}
     }
   },
-  "@userIdLabel": {
-    "placeholders": {
-      "id": {}
-    }
-  },
-  "@userPaidOwesNetLine": {
-    "placeholders": {
-      "net": {},
-      "owes": {},
-      "paid": {}
-    }
-  },
   "@userWithId": {
     "placeholders": {
       "id": {}
     }
   },
-  "@whoOwesWhatWithFilter": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@youShouldPay": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "@youShouldReceive": {
-    "placeholders": {
-      "amount": {}
-    }
-  },
-  "accountSectionTitle": "Konto",
   "activeStatus": "Aktiv",
-  "activeTripPlural": "aktiva resor",
-  "activeTripSingle": "aktiv resa",
   "activeTrips": "Aktiva resor",
-  "activitiesComingSoon": "Avsnittet om aktiviteter kommer snart.",
   "addAction": "Lägg till",
   "addExpenseTitle": "Lägg till utgift",
   "addExpensesAction": "Lägg till utgifter",
-  "addMembersAction": "Lägg till deltagare",
-  "addTripMembersTitle": "Bjud in resedeltagare",
   "addedMembersCount": "{count, plural, one{{count} inbjudan skickad} other{{count} inbjudningar skickade}}.",
   "tripInvitationDeclined": "Reseinbjudan avvisad.",
   "tripInviteAction": "Bjud in",
@@ -392,42 +186,27 @@
   "tripInvitationRevoke": "Avbryt inbjudan",
   "tripInvitationRevokeFailed": "Det gick inte att avboka inbjudan. Försök igen.",
   "tripInvitationBody": "Du har blivit inbjuden till en resa. Öppna inbjudan för att svara.",
-  "allCaughtUp": "Allt är uppdaterat",
   "allFilter": "Alla",
-  "allMembersLabel": "Alla deltagare",
-  "allPaymentsConfirmed": "Alla betalningar bekräftas.",
   "allTrips": "Alla resor",
-  "amountHint": "12.50",
   "amountLabel": "Belopp",
   "amountMustBeGreaterThanZero": "Beloppet måste vara större än 0.",
   "appearance": "Utseende",
   "archivedStatus": "Arkiverat",
   "authSubtitleLogin": "Dela resekostnader med vänner",
   "authSubtitleRegister": "Skapa ett konto och börja dela resekostnader",
-  "breakdownConfirmedCount": "bekräftade: {count}",
-  "breakdownPendingCount": "väntar på: {count}",
-  "breakdownSentCount": "skickat: {count}",
-  "breakdownSuggestedCount": "förslag: {count}",
   "cancelAction": "Avbryt",
-  "changeEmailWithPasswordHelper": "Ange ditt lösenord för att ändra e-postadress.",
   "chooseReceiptFile": "Välj kvittensfil",
   "completeAccountSetupDescription": "Ange din e-postadress och ditt lösenord för att slutföra ditt konto.",
   "completeAccountSetupTitle": "Slutför kontoinställningarna",
   "confirmReceivedAction": "Bekräfta mottagandet",
   "confirmedAllSettlementsArchived": "Alla avräkningar bekräftade. Resan arkiverad.",
   "confirmedAsReceived": "Bekräftat som mottaget.",
-  "confirmedLabel": "Bekräftad",
   "couldNotOpenReceiptLink": "Det gick inte att öppna länken till kvittot.",
   "createAction": "Skapa",
-  "createFirstTripHint": "Skapa din första resa för att komma igång.",
   "createNewTripTitle": "Skapa ny resa",
   "createTripAction": "Skapa resa",
-  "createTripFirst": "Skapa först en resa.",
   "createdByLine": "{date}  -  Skapad av {creator}",
-  "creatorMustFinishTripFirst": "Resans skapare måste avsluta resan för att påbörja bekräftelsen av avräkningen.",
-  "currentEmailLabel": "Aktuell e-postadress: {email}",
   "currentReceiptAttached": "Aktuellt kvitto bifogas.",
-  "dateFormatHint": "YYYY-MM-DD",
   "dateLabel": "Datum",
   "dateMustMatchFormat": "Datumet måste anges i formatet YYYY-MM-DD.",
   "dateUnknown": "Datum okänt",
@@ -436,7 +215,6 @@
   "deleteExpenseTitle": "Ta bort utgift",
   "editExpenseConfirmTitle": "Spara ändringar i utgifterna?",
   "editExpenseConfirmText": "Detta kommer att uppdatera saldon för alla i resan.",
-  "directlyExplainedByExpenses": "Förklaras direkt genom utgifter: {amount}",
   "doneStatus": "Klart",
   "editAction": "Redigera",
   "editExpenseTitle": "Redigera utgift",
@@ -447,16 +225,10 @@
   "enterValidExactAmounts": "Ange giltiga och exakta belopp för alla deltagare.",
   "enterValidPercentages": "Ange giltiga procentandelar för alla deltagare.",
   "equalSplitLabel": "Dela lika",
-  "exactAmountWithValue": "Exakt: {value}",
   "exactAmountsLabel": "Exakta belopp",
   "exactSplitMustMatchTotal": "Den exakta fördelningen måste summera till {amount}.",
   "expenseAdded": "Utgift tillagd.",
-  "expenseBreakdownSubtitle": "Hur denna medlem påverkas av varje utgift.",
-  "expenseBreakdownTitle": "Kostnadsfördelning",
   "expenseDeleted": "Utgiften har raderats.",
-  "expenseIdDate": "Utgift nr {id}  -  {date}",
-  "expenseImpactLine": "{date}  -  Betalt {paid}  -  Skyldig {owes}",
-  "expenseReactionsTitle": "Reaktioner",
   "expenseCommentsTitle": "Kommentarer",
   "expenseNoComments": "Inga kommentarer ännu.",
   "expenseAddCommentHint": "Lägg till en kommentar...",
@@ -465,12 +237,9 @@
   "expenseMentionMembersLabel": "Resemedlemmar att nämna",
   "expenseDeleteCommentTitle": "Ta bort kommentar?",
   "expenseUpdated": "Utgifter uppdaterade.",
-  "expenseWithId": "Utgift nr {id}",
   "expensesCount": "{count, plural, one{{count} utgift} other{{count} utgifter}}",
   "expensesLabel": "Utgifter",
   "failedToCreateTrip": "Det gick inte att skapa resan.",
-  "failedToLoadUsersDirectory": "Det gick inte att ladda användarkatalogen.",
-  "filterSettlementByMemberSubtitle": "Filtrera avräkningar efter medlem",
   "finishSoloTripConfirmationText": "Vill du avsluta denna resa och flytta den till ditt arkiv? Dina utgifter kommer fortfarande att vara tillgängliga att se.",
   "soloTripArchived": "Resan är avslutad och arkiverad.",
   "finishTripSyncPending": "Synkronisera dina väntande ändringar innan du avslutar denna resa.",
@@ -478,34 +247,23 @@
   "finishTripConfirmationText": "Avsluta denna resa och påbörja avräkningen?",
   "finishTripStartSettlementsAction": "Avsluta och påbörja avräkningar",
   "finishTripTitle": "Avsluta resan",
-  "forParticipants": "För: {participants}",
   "forgotPassword": "Har du glömt lösenordet?",
   "profileSetPassword": "Ange lösenord",
   "profileManagePassword": "Ange eller ändra lösenord",
   "profilePasswordByEmail": "Ställ in lösenord via e-post",
   "passwordEmailBackToProfile": "Tillbaka till profilen",
-  "forgotPasswordSubtitle": "Ange din e-postadress så skickar vi en länk för att återställa lösenordet.",
   "forgotPasswordSuccessMessage": "Om det finns ett konto med den här e-postadressen har vi skickat en länk för att återställa lösenordet.",
   "passwordResetSentTitle": "Kolla din inkorg",
   "passwordResetSentHint": "Länken är giltig i 1 timme. Hittar du inte e-postmeddelandet, titta i skräppostmappen.",
   "forgotPasswordTitle": "Återställ lösenord",
-  "friendsProgressSubtitle": "Varje medlem och dennes bekräftelsestatus.",
-  "friendsProgressTitle": "Vännernas framsteg",
-  "friendsSectionComingSoon": "Avsnittet ”Vänner” kommer snart.",
-  "fromDirection": "Från {name}",
-  "fromToLine": "{from} till {to}",
   "generateTurnAction": "Lotta nästa person",
   "hasAccountQuestion": "Har du redan ett konto?",
-  "helloUser": "Hej, {name}!",
   "iSentAction": "Jag skickade",
   "invalidEmailFormat": "Ogiltigt e-postformat.",
   "languageAction": "Språk",
   "languageEnglish": "Engelska",
-  "languageLatvian": "Lettiska",
-  "languageSpanish": "Spanska",
   "languageSystem": "System",
   "languageSystemSubtitle": "Använd enhetens språk",
-  "leaveEmptyKeepPasswordHelper": "Lämna fältet tomt för att behålla det nuvarande lösenordet.",
   "logInButton": "Logga in",
   "logOutButton": "Logga ut",
   "logoutFromDeviceQuestion": "Logga ut från den här enheten?",
@@ -523,56 +281,26 @@
   "settlementMarkedNotReceived": "Markerad som ej mottagen.",
   "confirmSettlementReceivedConfirmTitle": "Bekräftar du mottagandet?",
   "confirmSettlementReceivedConfirmText": "Bekräfta först när pengarna syns på ditt konto. Denna åtgärd kan slutföra avräkningen.",
-  "memberSummariesSubtitle": "Aktuellt saldotillstånd för båda parter.",
-  "memberSummariesTitle": "Medlemsöversikter",
-  "memberToPaySummary": "För att betala {total}  -  bekräftad {confirmed}  -  väntar {waiting}",
-  "membersImpactSubtitle": "Uppskattad betalningspåverkan per medlem.",
-  "membersImpactTitle": "Medlemmarnas inverkan",
-  "membersIncludedInExpense": "Medlemmar som ingår",
   "membersLabel": "Medlemmar",
   "moreCount": "+ {count} fler",
-  "myFilter": "Min",
-  "myImpactTitle": "Min påverkan",
-  "firstNameHint": "Ditt förnamn",
-  "firstNameLabel": "Förnamn",
-  "firstNameLengthValidation": "Förnamnet måste bestå av 2–64 tecken.",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Fullständigt namn",
   "fullNameValidation": "Ange för- och efternamn (minst 2 tecken vardera).",
-  "lastNameHint": "Ditt efternamn",
-  "lastNameLabel": "efternamn",
-  "lastNameLengthValidation": "Efternamnet måste bestå av 2–64 tecken.",
-  "nameHint": "Ditt namn",
-  "nameLabel": "Namnnamn",
-  "nameLengthValidation": "Namnet måste bestå av minst 2 tecken.",
   "navActivities": "Statistik",
-  "navAddTrip": "Lägg till resa",
   "navBalances": "Saldon",
   "navExpenses": "Utgifter",
   "navFriends": "Vänner",
   "navHome": "Hem",
   "navProfile": "Profil",
-  "navRandom": "Slumpmässigt",
-  "netLabel": "Nettosaldo",
   "newPasswordLabel": "Nytt lösenord",
-  "nicknameHint": "Hur dina vänner ser dig",
-  "nicknameLabel": "Smeknamn",
-  "nicknameLengthValidation": "Smeknamnet måste bestå av minst 2 tecken.",
   "noAccountQuestion": "Har du inget konto ännu?",
   "noBalancesYet": "Inga saldon ännu.",
   "noChangesToSave": "Inga ändringar att spara.",
-  "noDirectExpenseLink": "Ingen direkt länk till en enskild utgift hittades. Denna avräkning beräknas utifrån resans totala saldo.",
-  "noExpenseImpactForMember": "Ingen kostnad för denna medlem.",
-  "noExpensesByUserYet": "Inga utgifter för {name} ännu.",
   "noExpensesYet": "Inga utgifter ännu.",
-  "noExtraUsersToAdd": "Inga ytterligare användare att lägga till.",
   "noInternetDeleteQueued": "Inget internet. Ta bort från kö.",
   "noInternetExpenseQueued": "Inget internet. Utgiften i kö.",
   "noInternetUpdateQueued": "Inget internet. Uppdatering i kö.",
-  "noMatchingRows": "Inga matchande rader.",
-  "noMembersFound": "Inga medlemmar hittades.",
   "noNewMembersAdded": "Dessa personer är redan medlemmar eller har inbjudningar som väntar på svar.",
-  "noNotePlaceholder": "Ingen anmärkning",
   "notificationsToday": "Idag",
   "notificationsEmptyBody": "Uppdateringar om resor, utgifter och vänner kommer att visas här.",
   "notificationsCached": "Offline – visar sparade meddelanden.",
@@ -596,21 +324,10 @@
   },
   "notificationsUnread": "Oläst",
   "noNotificationsYet": "Inga meddelanden ännu.",
-  "noParticipantData": "Inga deltagaruppgifter.",
-  "noParticipantsSelected": "Inga deltagare har valts ut.",
-  "noPaymentRowsInTrip": "Inga betalningsrader för denna resa.",
-  "noPaymentsNeeded": "Inga betalningar krävs.",
   "noPicksYet": "Inga val ännu.",
-  "noSettlementActivityForMember": "Ingen avräkningsaktivitet för denna medlem.",
-  "noSettlementRowsYet": "Inga avräkningsrader ännu.",
   "noSettlements": "Inga avräkningar",
-  "noTransferNeededForFilter": "Ingen överföring krävs för det valda filtret.",
-  "noTransferRowsToShow": "Inga överföringsrader att visa.",
   "noTripDataLoaded": "Inga resedata har laddats.",
-  "noTripsYet": "Inga resor ännu.",
-  "noUsersFoundYet": "Inga användare hittades ännu.",
   "notSetValue": "Ej angivet",
-  "notYetConfirmedTitle": "Ännu inte bekräftat",
   "noteHint": "Middag, taxi, biljetter...",
   "noteLabel": "Observera",
   "noteMustBeMaxChars": "Anteckningen får innehålla högst {max} tecken.",
@@ -633,9 +350,6 @@
   "notificationFriendInviteAcceptedTitle": "Inbjudan accepterad",
   "notificationFriendInviteAcceptedBody": "{name} har accepterat din vänförfrågan.",
   "notificationFriendInviteAcceptedBodyGeneric": "Din inbjudan till en vän har godkänts.",
-  "notificationFriendInviteRejectedTitle": "Inbjudan avböjd",
-  "notificationFriendInviteRejectedBody": "{name} har avböjt din vänförfrågan.",
-  "notificationFriendInviteRejectedBodyGeneric": "Din inbjudan till en vän har avvisats.",
   "notificationTripAddedTitle": "Lagt till i resan",
   "notificationTripAddedBody": "{name} har lagt till dig i resan ”{trip}”.",
   "notificationTripAddedBodyNoActor": "Du har lagts till i resan ”{trip}”.",
@@ -685,34 +399,21 @@
   "offlineQueuePendingChanges": "Offlinekö: {count, plural, one{{count} väntande ändring} other{{count} väntande ändringar}}",
   "syncAllSynced": "Allt synkroniserat",
   "syncChangesWaiting": "{count} väntar på synkronisering",
-  "syncFailedTapToRetry": "Synkroniseringen misslyckades, tryck för att försöka igen",
   "offlineQueueStatus": "Offlinekö",
   "offlineStatus": "Offline",
   "onlineStatus": "Online",
   "onlyCreatorCanFinishTrip": "Endast resans skapare kan avsluta resan.",
   "openLabel": "Öppna",
   "openReceiptAction": "Öppna kvitto",
-  "openSettlements": "Öppna avräkningar",
-  "overviewTitle": "Översikt",
-  "owesLabel": "Är skyldig",
   "paidByLabel": "Betalas av",
   "paidLabel": "Betalt",
-  "paidOwesLine": "Betalt {paid} -  Skyldig {owes}",
-  "participantsEmptyMeansAll": "Deltagare (tomt = alla medlemmar)",
-  "participantsTitle": "Deltagare",
   "passwordLabel": "Lösenord",
-  "passwordComplexityHelper": "Använd minst 1 versal, 1 siffra och 1 symbol.",
   "passwordComplexityValidation": "Lösenordet måste innehålla 1 versal, 1 siffra och 1 symbol.",
   "passwordMinLength": "Lösenordet måste bestå av minst 8 tecken.",
   "passwordMinLengthShort": "Lösenordet måste bestå av minst 6 tecken.",
-  "passwordResetComingSoon": "Återställning av lösenord kommer snart.",
   "passwordsDoNotMatch": "Lösenorden stämmer inte överens.",
   "payerName": "{name} (betalare)",
-  "pendingLabel": "Väntar",
-  "pendingPaymentsSubtitle": "Betalningar väntar fortfarande på fullständig bekräftelse.",
   "percentLabel": "Procent",
-  "percentSplitMustBe100": "Procentfördelningen måste summera till exakt 100 %.",
-  "percentWithValue": "{value}",
   "percentagesLabel": "Procentandelar",
   "pickAtLeastOneParticipant": "Välj minst en deltagare.",
   "pickMembersGenerateTurn": "Välj deltagare och lotta nästa person.",
@@ -721,7 +422,6 @@
   "profileRefreshCachedData": "Det gick inte att uppdatera profilen. Visar cachade data.",
   "profileTitle": "Profil",
   "profileUpdated": "Profilen har uppdaterats.",
-  "uploadAvatarAction": "Ladda upp avatar",
   "takePhotoAction": "Ta en bild",
   "chooseFromLibraryAction": "Välj från biblioteket",
   "removeAvatarAction": "Ta bort avatar",
@@ -738,101 +438,44 @@
   "queueUpdateExpenseWithId": "I kö: uppdatera utgift nr {id}",
   "queuedChange": "Ändringar i kö",
   "queuedChangesTitle": "Ändringar i kö ({count})",
-  "queuedCountLabel": "I kö ({count})",
   "randomCycleDrawLeft": "Cykel {cycleNo}, dra {drawNo} – {remaining} kvar",
   "receiptFallbackName": "kvitto",
   "receiptLinkInvalid": "Länken till kvittot är ogiltig.",
-  "receiptOptionalLabel": "Kvitto (valfritt)",
   "recentPicksTitle": "Senaste lottningar",
-  "reloadProfile": "Uppdatera profilen",
-  "rememberMe": "Kom ihåg mig",
-  "removeCurrentReceipt": "Ta bort nuvarande kvitto",
   "repeatNewPasswordLabel": "Upprepa nytt lösenord",
   "repeatPasswordLabel": "Upprepa lösenord",
   "requestFailedTryAgain": "Begäran misslyckades. Försök igen.",
   "retryAction": "Försök igen",
-  "rowsLabel": "Rader",
   "backToLoginAction": "Tillbaka till inloggning",
   "saveAction": "Spara",
   "saveCredentialsButton": "Spara inloggningsuppgifter",
-  "saveProfileButton": "Spara profil",
   "sendResetLinkButton": "Skicka återställningslänk",
-  "searchUsersHint": "Sök efter personer efter namn eller e-postadress",
   "selectedPeopleLabel": "Utvalda personer",
-  "noSearchMatches": "Inga matchande användare hittades.",
   "savingButton": "Sparar...",
   "selectAtLeastTwoMembers": "Välj minst två deltagare.",
-  "selectMembersHint": "Välj deltagare",
-  "selectedFileLabel": "Vald: {name}",
   "selectedLabel": "Utvalda",
-  "selectedUserFallback": "Vald användare",
   "settings": "Inställningar",
-  "settleUpAction": "Gör upp",
   "settledLabel": "Reglerat",
   "settledStatus": "Reglerat",
-  "settlementActivitySubtitle": "Överföringar kopplade till denna medlem.",
-  "settlementActivityTitle": "Avräkningsaktivitet",
-  "settlementCompletedTitle": "Avräkningen är slutförd",
-  "settlementConfirmedProgress": "{confirmed} / {total} bekräftade",
-  "settlementCountLabel": "Avräkningar: {count}",
-  "settlementImpactTitle": "Konsekvenser för avräkningen",
-  "settlementImpactWithFilter": "Konsekvenser för avräkningen: {name}",
-  "settlementInProgress": "Avräkning pågår",
-  "settlementInProgressTitle": "Avräkning pågår",
-  "settlementLabel": "Avräkning",
-  "settlementOverviewArchivedSubtitle": "Resan har arkiverats. Alla avräkningar är slutförda.",
-  "settlementOverviewInProgressSubtitle": "Spåra bekräftelser av betalningar.",
-  "settlementOverviewPreviewSubtitle": "Förhandsgranska överföringar för när resan avslutas.",
-  "settlementPreview": "Förhandsgranskning av avräkningen",
-  "settlementPreviewTitle": "Förhandsgranskning av avräkningen",
-  "settlementProgressTripArchived": "Resan arkiverad",
-  "settlementWithId": "Avräkning nr {id}",
   "settlements": "Avräkningar",
-  "settlementsAlreadyCompletedSubtitle": "Avräkningar redan genomförda.",
-  "settlementsDone": "Avräkningar genomförda",
   "settlingStatus": "Avräkning",
   "shareUnit": "andel",
   "sharesLabel": "Andelar",
-  "sharesMustBePositiveIntegers": "Antalet andelar måste vara ett positivt heltal.",
-  "sharesWithValue": "Andelar: {value}",
-  "showActiveTrips": "Visa aktiva resor",
   "signUpButton": "Registrera dig",
-  "splitBreakdownSubtitle": "Hur kostnaden fördelas",
   "splitBreakdownTitle": "Uppdelning av kostnader",
   "splitHintEqual": "Dela lika mellan de valda deltagarna.",
-  "splitHintExact": "Ange exakt belopp för varje deltagare. Summan måste stämma överens med totalbeloppet.",
-  "splitHintPercent": "Ange procentandel för varje deltagare. Summan måste vara 100 %.",
-  "splitHintShares": "Ange delningsenheter (1, 2, 3...). Kostnaden delas proportionellt.",
   "splitLabel": "Split",
-  "splitLabelValue": "Split: {value}",
-  "splitModeEqual": "Jämn fördelning ({target})",
-  "splitModeExact": "Exakta belopp ({target})",
   "splitModeLabel": "Delat läge",
-  "splitModePercent": "Procenttal ({target})",
-  "splitModeShares": "Andelar ({target})",
   "statusConfirmed": "Bekräftad",
   "statusPending": "Väntar",
   "statusSent": "Sent",
-  "statusSuggested": "Föreslagen",
-  "statusWithValue": "Status: {status}",
-  "suggestedTransferDirections": "Föreslagna betalningsriktningar",
-  "suggestedTransferFromExpense": "Föreslagen överföring från utgifter",
   "suggestedTransferRows": "{count, plural, one{{count} föreslagen överföring} other{{count} föreslagna överföringar}}",
-  "suggestedTransfersSubtitle": "Förväntade rader för betalare -> mottagare.",
-  "suggestedTransfersTitle": "Föreslagna överföringar",
-  "summarySettledUp": "Reglerat",
-  "summaryYouAreOwed": "Andra är skyldiga dig",
-  "summaryYouOwe": "Du är skyldig",
-  "syncAction": "Synkronisering",
   "syncNowAction": "Synkronisera nu",
   "syncingStatus": "Synkronisering",
-  "tapToViewDetails": "Tryck för att visa detaljer",
   "themeModeDark": "Mörkt",
-  "themeModeDarkSubtitle": "Mjuk mörk färg (inte helt svart)",
   "themeModeLight": "Ljust",
   "themeModeSystem": "System",
   "themeModeSystemSubtitle": "Använd enhetens utseende",
-  "toDirection": "Till {name}",
   "totalLabel": "Totalt",
   "travelerFallbackName": "Resenär",
   "tripAlreadyClosed": "Resan är redan avslutad.",
@@ -848,9 +491,7 @@
   "tripNameHint": "Skidresa till Österrike",
   "tripNameLabel": "Resans namn",
   "tripNameLengthValidation": "Resans namn måste bestå av minst 2 tecken.",
-  "tripSnapshotTitle": "Resöversikt",
   "tripTitleShort": "Resan",
-  "tripStatusWithValue": "Resestatus: {status}",
   "tripWithId": "Resan nr {id}",
   "unexpectedErrorLoadingProfile": "Oväntat fel vid inläsning av profil",
   "unexpectedErrorLoadingTripData": "Oväntat fel vid inläsning av resedata",
@@ -858,26 +499,11 @@
   "unexpectedErrorSavingChanges": "Oväntat fel vid sparande av ändringar",
   "unexpectedErrorSavingCredentials": "Oväntat fel vid sparande av inloggningsuppgifter",
   "unexpectedErrorUpdatingProfile": "Oväntat fel vid uppdatering av profil",
-  "unknownError": "Okänt fel",
   "unknownLabel": "Okänt",
-  "unreadLabel": "Oläst",
   "unreadUpdates": "{count, plural, one{{count} oläst uppdatering} other{{count} olästa uppdateringar}}",
   "missingTripRouteArgument": "Argumentet för resrutten saknas.",
-  "userIdLabel": "Användar-ID: {id}",
-  "userPaidOwesNetLine": "Betalt {paid}  -  Skyldig {owes}  -  Netto {net}",
   "userWithId": "Användare {id}",
-  "valueLabel": "Värde",
-  "viewAllTrips": "Visa alla resor",
-  "viewByPersonTitle": "Visa per person",
-  "whoOwesWhatSubtitle": "Vem som har betalat och vem som är skyldig.",
-  "whoOwesWhatTitle": "Vem är skyldig vad",
-  "whoOwesWhatWithFilter": "Vem är skyldig vad: {name}",
-  "whyPaymentExistsSubtitle": "Utgiftsrader som ingår i denna överföring.",
-  "whyPaymentExistsTitle": "Varför denna betalning finns",
   "youLabel": "Du",
-  "youSettledForExpense": "Du har reglerat din del av den här utgiften.",
-  "youShouldPay": "Du bör betala {amount}",
-  "youShouldReceive": "Du bör ta emot {amount}",
   "yourShare": "Din andel",
   "yourTrips": "Dina resor",
   "homeYourActiveTrips": "Dina aktiva resor",
@@ -909,8 +535,6 @@
   "quickSplitYourPart": "din del {amount}",
   "quickSplitAddToTrip": "Lägg till i en resa",
   "quickSplitAddToTripHint": "Blir en utgift i resan",
-  "quickSplitAddToTripOnlyPayer": "Bara den som betalade kan lägga till den i en resa.",
-  "quickSplitNoActiveTrip": "Du har ingen aktiv resa.",
   "quickSplitStillListed": "Tillagd i resan, men finns kvar bland snabbdelningar.",
   "quickSplitDeleteTitle": "Ta bort snabbdelningen?",
   "quickSplitDeleteMessage": "Den försvinner för alla som är med.",
@@ -920,27 +544,12 @@
   "quickSplitsOffline": "Snabbdelningar kräver internet.",
   "quickSplitsShowMore": "Visa fler",
   "receiptButtonTooltip": "Skanna eller välj ett kvitto",
-  "scanReceiptAction": "Skanna kvitto",
   "homeYourArchivedTrips": "Dina arkiverade resor",
-  "authIntroSplitSmarter": "Dela upp på ett smartare sätt.",
-  "authIntroTravelFree": "Res fritt.",
-  "authIntroTrackSharedCostsAcrossCurrenciesSettleInstantlyNo": "Spåra delade kostnader i olika valutor och gör upp räkningen direkt – inga besvärliga skuldsedlar.",
-  "authIntroPlanTogether": "Planera tillsammans.",
-  "authIntroPayClearly": "Betala tydligt.",
-  "authIntroCreateTripsSecondsAddFriendsKeepEveryExpense": "Skapa resor på några sekunder, lägg till vänner och se till att alla utgifter är transparenta för alla.",
-  "authIntroSettleFast": "Avsluta snabbt.",
-  "authIntroStayFriends": "Håll kontakten.",
-  "authIntroFromSharedDinnersFullTripsSplytoKeepsBalances": "Från gemensamma middagar till hela resor – Splyto ser till att avräkningen blir rättvis och stressfri.",
   "authIntroAppleSignFailedPleaseTryAgain": "Inloggning via Apple misslyckades. Försök igen.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Inloggningen via Google misslyckades. Försök igen.",
   "authIntroCreateAccount": "Skapa ditt konto.",
-  "authIntroChooseSign": "Välj hur du vill registrera dig.",
   "authIntroContinueGoogle": "Fortsätt med Google",
   "authIntroContinueApple": "Fortsätt med Apple",
-  "authIntroBack": "Tillbaka",
-  "authIntroSplitSettled": "Delad betalning",
-  "authIntroParis3Friends": "Paris · 3 vänner",
-  "authIntroGetStarted": "Kom igång",
   "authIntroAlreadyHaveAccount": "Har du redan ett konto? ",
   "authIntroSignIn": "Logga in",
   "authIntroSignUpWithEmail": "Registrera dig med e-post",
@@ -967,30 +576,18 @@
   "profileEmailSendVerification": "Skicka länk",
   "profileEmailVerificationSent": "Verifieringsmejl skickat. Kolla din inkorg.",
   "profileAccountSectionTitle": "KONTO",
-  "profileAccountSettings": "Kontoinställningar",
   "profileChangePhoto": "Ändra profilbild",
   "profileAppearance": "Utseende",
-  "profileThemeDisplayMode": "Tema och visningsläge",
   "profileLanguage": "Språk",
-  "profileDisplayLanguage": "Visningsspråk",
-  "profileNotificationsSectionHeading": "MEDDELANDEN",
   "profileAppBanners": "Banners i appen",
   "profileShowNewNotificationBannersInsideApp": "Visa nya meddelandebannrar i appen",
   "profilePushNotificationsTitle": "Push-meddelanden",
   "profilePhoneNotificationsExpensesFriendsTripsSettlements": "Telefonaviseringar för utgifter, vänner, resor och avräkningar",
-  "profileSupportSectionHeading": "SUPPORT",
   "profileContactUs": "Kontakta oss",
-  "profileReportBugSuggestion": "Rapportera fel / Förslag",
   "profileRateSplyto": "Betygsätt Splyto",
-  "profileLeaveStoreRating": "Lämna ett betyg på butiken",
-  "profileSecuritySectionHeading": "SÄKERHET",
   "profileAccountAndSecurity": "Konto och säkerhet",
   "profileHelpTitle": "Hjälp",
   "profileChangePassword": "Ändra lösenord",
-  "profileUpdateAccountPassword": "Uppdatera kontots lösenord",
-  "profileDangerZoneSectionHeading": "FARZON",
-  "profileManageAccountAccess": "Hantera åtkomst till kontot",
-  "profileMadeWithLabel": "Skapad med",
   "profileStoreRatingActionWillConnectedNextStep": "Funktionen för att lämna betyg kommer att kopplas in i nästa steg.",
   "profileFailedSaveNotificationSettings": "Det gick inte att spara meddelandeinställningarna.",
   "profilePushNotificationsSectionTitle": "PUSH-MEDDELANDEN",
@@ -998,39 +595,21 @@
   "profileInAppTripMemberAddedTitle": "Medlem tillagd till resan",
   "profileInAppAutoSettlementReminderTitle": "Automatisk påminnelse om avräkning",
   "profileExpenseUpdates": "Uppdateringar av utgifter",
-  "profileExpenseAddedBannersInsideApp": "Banners för tillagda utgifter i appen",
   "profileExpenseAddedNotificationsPhone": "Meddelanden om tillagda utgifter till telefonen",
   "profileFriendInvites": "Väninbjudningar",
-  "profileFriendInvitesBannersInsideApp": "Banners för vänförfrågningar och svar i appen",
   "profileFriendRequestResponseNotifications": "Meddelanden om vänförfrågningar och svar",
   "profileTripUpdates": "Resuppdateringar",
-  "profileTripUpdatesBannersInsideApp": "Banners om resans livscykel och deltagarnas status i appen",
-  "profileTripLifecycleMemberStatusChanges": "Resans livscykel och förändringar i deltagarnas status",
   "profileSettlementUpdates": "Uppdateringar om avräkning",
-  "profileSettlementUpdatesBannersInsideApp": "Markerade banners för skickade och bekräftade betalningar i appen",
-  "profileMarkedSentConfirmedPaymentUpdates": "Uppdateringar om skickade och bekräftade betalningar",
   "profileRemoveImage": "Ta bort bild",
-  "profileAddDetailsAttachScreenshotBeforeSending": "Lägg till detaljer eller bifoga en skärmdump innan du skickar",
-  "profileCouldNotOpenWebsite": "Det gick inte att öppna webbplatsen.",
-  "profileOpenWebsiteQuestion": "Öppna webbplatsen?",
-  "profileOpenPortfolioAction": "Öppna portfolio.egm.lv",
-  "profileImageFormatNotSupportedDevicePleaseChooseJpg": "Detta bildformat stöds inte på den här enheten. Välj JPG eller PNG.",
   "profileEditSetValidEmailEditProfileChangingPassword": "En giltig e-postadress för kontot krävs för att ändra ditt lösenord. Kontakta supporten om din e-postadress saknas eller är felaktig.",
-  "profileEditDeletionLinkSentEmail": "En länk för borttagning har skickats till din e-postadress.",
   "profileEditCouldNotSendDeletionLinkTryAgain": "Det gick inte att skicka länken för borttagning. Försök igen.",
-  "profileEditEnterCurrentPasswordChangeEmail": "Ange ditt nuvarande lösenord för att ändra e-postadress.",
-  "profileEditVerificationWasSentNewEmailSecurityNoticeWas": "Verifieringsmeddelandet har skickats till den nya e-postadressen. Säkerhetsmeddelandet har skickats till din nuvarande e-postadress.",
   "profileEditOverviewCurrency": "Din valuta",
   "profileEditPaymentMethod": "Betalningssätt",
   "profileEditBankTransferRevolutPaypalMe": "Banköverföring, Revolut, PayPal.me",
-  "profileEditEnterPasswordOptionalGoogleApple": "Ange ditt lösenord (valfritt för Google/Apple)",
-  "profileEditSendDeletionLinkEmail": "Skicka en länk för radering till e-post",
   "profileEditBackProfile": "Tillbaka till profilen",
-  "profileEditSetValidEmailProfileChangingPassword": "Ange en giltig e-postadress i profilen innan du byter lösenord.",
   "profileEditPasswordUpdated": "Lösenordet har uppdaterats.",
   "profileEditFailedUpdatePassword": "Det gick inte att uppdatera lösenordet.",
   "profileEditEmail": "Konto: {email}",
-  "profileEditPrimary": "Primär",
   "profileEditSearchCurrency": "Sök valuta",
   "profileEditNoCurrenciesFound": "Inga valutor hittades",
   "profileEditOverviewTotalsConvertedCurrency": "Din andel på startsidan summeras också i denna valuta, och nya resor börjar i den.",
@@ -1042,7 +621,6 @@
   "profileEditRevtagRevolutMe": "Revtag / revolut.me",
   "profileEditPaypalMeLink": "paypal.me-länk",
   "profileEditChoosePaymentMethod": "Välj betalningssätt",
-  "profileEditTapChange": "Tryck för att ändra",
   "profileEditUkTransfersSortCode6DigitsNumber8": "För överföringar i Storbritannien måste sorteringskoden bestå av 6 siffror och kontonumret av 8 siffror.",
   "profileEditPaymentInfo": "Betalningsinformation",
   "profileEditSaveDetails": "Spara uppgifter",
@@ -1070,7 +648,6 @@
   "profileEditRevolutMe": "Revolut.me",
   "imageCropperAdjustAvatar": "Justera avataren",
   "imageCropperAdjustTripImage": "Justera resebilden",
-  "receiptCropHint": "Dra i kanterna så att hela kvittot kommer med.",
   "imageCropRotate": "Rotera foto",
   "imageCropReset": "Återställ beskärning",
   "imageCropEditAction": "Redigera beskärning",
@@ -1221,14 +798,12 @@
   "shellYesAction": "Ja",
   "shellOnlyTripCreatorCanDelete": "Endast resans skapare kan radera denna resa.",
   "shellOnlyActiveTripsCanDelete": "Endast aktiva resor kan raderas.",
-  "shellDeleteTriplabelAllowedOnlyBeforeAnyExpensesAdded": "Ta bort ”{tripLabel}”? Detta är endast tillåtet innan några utgifter har lagts till.",
   "shellTripDeleted": "Resan har raderats.",
   "shellFailedToDeleteTrip": "Det gick inte att radera resan.",
   "shellFailedToLoadNotifications": "Det gick inte att ladda aviseringarna.",
   "shellNewNotificationTitle": "Nytt meddelande: {title}",
   "shellFailedToUpdateNotifications": "Det gick inte att uppdatera aviseringarna.",
   "shellMarkAllAsReadAction": "Markera alla som lästa",
-  "shellNewSection": "Ny",
   "shellEarlierSection": "Tidigare",
   "shellShowMoreEarlierAction": "Visa fler tidigare",
   "shellLoadingMore": "Laddar mer...",
@@ -1239,8 +814,6 @@
   "shellYesterday": "Igår",
   "shellInviteAlreadyMemberOpenTripNow": "Du är redan medlem i ”{tripName}”. Vill du öppna denna resa nu?\n\nInbjuden av: {inviterName}",
   "shellInviteJoinTripQuestion": "Vill du delta i resan ”{tripName}”?\n\nInbjuden av: {inviterName}",
-  "tripsSelectedImage": "Valad bild: {arg1}",
-  "tripsTripImageAlreadySet": "Resebild redan inställd.",
   "tripsTripCreatedButImageUploadFailed": "Resan har skapats, men bilduppladdningen misslyckades.",
   "tripsTripCreatedButImageUploadFailedWithReason": "Resan har skapats, men bilduppladdningen misslyckades: {arg1}",
   "@tripsTripCreatedButImageUploadFailedWithReason": {
@@ -1248,18 +821,8 @@
       "arg1": {}
     }
   },
-  "tripsJoinTripViaInvite": "Gå med i resan via inbjudan",
-  "tripsTotalTrips": "Totalt antal resor",
-  "tripsTotalSpent": "Totalt spenderat",
-  "tripsMixedCurrencies": "Blandade valutor",
-  "tripsShowActive": "Visa aktiva",
-  "tripsSeeAll": "Visa alla",
-  "tripsGridView": "Rutnätsvy",
-  "tripsListView": "Listvy",
-  "tripsAddNewTrip": "Lägg till ny resa",
   "tripsLoadMore": "Ladda mer",
   "tripsDeleteThisIsAllowedOnlyBeforeAnyExpensesAreAdded": "Ta bort ”{arg1}”? Detta är endast tillåtet innan några utgifter har lagts till.",
-  "tripsTripDates": "Resedatum",
   "tripsFrom": "Från",
   "tripsSelectDate": "Välj datum",
   "tripsTo": "Till",
@@ -1267,68 +830,28 @@
   "tripsSelectStartDate": "Välj när resan börjar.",
   "tripsEndDateOptional": "Valfritt",
   "tripsClearEndDate": "Ta bort slutdatum",
-  "tripsTripEndDateMustBeOnOrAfterStartDate": "Resans slutdatum måste vara på eller efter startdatumet.",
-  "tripsTripPeriodFormatIsInvalidPleasePickDatesAgain": "Formatet för resans tidsperiod är ogiltigt. Välj datum på nytt.",
-  "tripsYouAreAlreadyAMemberOfThisTrip": "Du är redan medlem i denna resa.",
-  "tripsJoinedTripSuccessfully": "Du har anslutit dig till resan.",
-  "tripsFailedToJoinTripFromInvite": "Det gick inte att ansluta sig till resan från inbjudan.",
-  "tripsJoinTrip": "Gå med i resan",
-  "tripsPasteInviteLinkOrInviteToken": "Klistra in inbjudningslänken eller inbjudningstoken.",
-  "tripsHttpsInviteNorthSeaAbc123def4": "https://.../?invite=north-sea-abc123def4",
-  "tripsEnterAValidInviteLinkOrToken": "Ange en giltig inbjudningslänk eller ett giltigt token.",
-  "tripsClipboardIsEmpty": "Urklipp är tomt.",
-  "tripsPaste": "Klistra in",
-  "tripsJoin": "Gå med",
   "workspaceTripMembers": "Resedeltagare",
   "workspaceFailedToLoadFriends": "Det gick inte att ladda vänner.",
-  "workspaceFailedToGenerateInviteLink": "Det gick inte att skapa en inbjudningslänk.",
-  "workspaceInviteLink": "Inbjudningslänk",
-  "workspaceGeneratingInviteLink": "Skapar inbjudningslänk...",
-  "workspaceInviteLinkUnavailable": "Inbjudningslänken är inte tillgänglig.",
-  "workspaceCopyInviteLink": "Kopiera inbjudningslänken",
-  "workspaceInviteLinkCopied": "Inbjudningslänken har kopierats.",
-  "workspaceExpiresUtc": "Giltighetstid: {arg1} UTC",
   "workspaceNoFriendsAvailableAddFriendsFirst": "Inga vänner tillgängliga. Lägg till vänner först.",
   "workspaceSettle": "Avsluta",
   "workspaceOwesToTheGroup": "Skyldig gruppen",
-  "workspaceGetsBackFromGroup": "Ska få pengar tillbaka från gruppen",
-  "workspaceShowingTop4ByBalanceDifference": "Visar de 4 bästa efter saldoskillnad.",
   "workspaceOpenFlow": "Detaljer",
-  "workspaceFriend": "Vän",
-  "workspaceSettlementTransfer": "Överföring av betalning",
-  "workspaceCompleted": "Slutfört",
-  "workspaceWaitingForConfirmation": "Väntar på bekräftelse",
-  "workspaceWaitingForPayment": "Väntar på betalning",
-  "workspaceActionNeeded": "Åtgärd krävs",
-  "workspacePaymentSToMarkAsSentToConfirmAsReceived": "Betalningar att markera som skickade: {arg1}; att bekräfta som mottagna: {arg2}.",
   "workspaceReadyToSettle": "Redo att reglera",
-  "workspaceAllMembersAreReadyYouCanStartSettlements": "Alla deltagare är redo. Du kan påbörja avräkningen.",
-  "workspaceWaitingForEveryoneToMarkReady": "Väntar på att alla ska markera sig som redo.",
   "workspaceIMReady": "Jag är redo",
-  "workspaceConfirmThatYouAddedAllYourExpenses": "Kontrollera att du har lagt till alla dina utgifter.",
-  "workspaceFinishButtonUnlocksOnceEveryoneMarksReady": "Knappen ”Avsluta” låses upp när alla har markerat att de är redo.",
   "workspaceGetsBackFromTheGroup": "Ska få pengar tillbaka från gruppen",
   "workspaceSettledWithTheGroup": "Överenskommet med gruppen",
-  "workspaceTotalPaid": "Totalt betalt",
-  "workspaceTotalOwes": "Totalt belopp att betala",
-  "workspaceTransactionHistory": "Transaktionshistorik",
-  "workspaceNoTransactionsYetForThisMember": "Inga transaktioner ännu för denna medlem.",
-  "workspaceSettlements": "Avräkningar: {arg1}",
   "workspaceAllMembersMustMarkReadyBeforeStartingSettlements": "Alla deltagare måste markera sig som redo innan avräkningen påbörjas.",
   "workspaceYouMarkedYourselfReadyToSettle": "Du har markerat dig själv som redo att betala.",
   "workspaceReadyToSettleMarkRemoved": "Markeringen ”Redo att reglera” har tagits bort.",
   "workspaceReminderSent": "Påminnelse skickad.",
-  "workspaceInviteLinkOrAddFromFriends": "Inbjudningslänk eller lägg till från vänner",
   "workspaceOnlyTripCreatorCanEditThisTrip": "Endast resans skapare kan redigera denna resa.",
   "workspaceTripUpdated": "Resan har uppdaterats.",
   "workspaceFailedToUpdateTrip": "Det gick inte att uppdatera resan.",
-  "workspaceNoMembersSelectedYet": "Inga medlemmar har valts ut ännu.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Inget internet. Utgiften sparas utan bild på kvittot.",
   "workspaceRandomPicker": "Slumpval",
   "workspaceCurrency": "Valuta",
   "workspaceCategory": "Kategori",
   "workspaceCustomCategory": "Anpassad kategori",
-  "workspaceCategoryName": "Kategorinamn",
   "workspaceApartmentRentParkingEtc": "Hyra för lägenhet, parkering m.m.",
   "workspaceEnterACustomCategory": "Ange en anpassad kategori.",
   "workspacePickAnExpenseCategory": "Välj en utgiftskategori.",
@@ -1336,13 +859,6 @@
   "workspaceCategoryMustBeUpTo64Characters": "Kategorin får innehålla upp till 64 tecken.",
   "workspacePercentageSplitMustTotal100": "Procentfördelningen måste summera till 100 %.",
   "workspaceSharesMustBeGreaterThan0ForAllParticipants": "Antalet andelar måste vara större än 0 för varje deltagare.",
-  "workspaceTotalAmount": "Totalt belopp",
-  "workspaceOriginal": "Original",
-  "workspaceTotalCost": "Total kostnad",
-  "workspaceStarted": "Startad {arg1}",
-  "workspaceEnded": "Avslutad {arg1}",
-  "workspaceArchivedTrip": "Arkiverad resa",
-  "workspaceActiveTrip": "Aktiv resa",
   "workspaceMemberProfile": "Medlemsprofil",
   "workspaceTripOwner": "Resans ägare",
   "workspaceMember": "Medlem",
@@ -1363,12 +879,7 @@
   "workspaceCommonTrips": "Gemensamma resor",
   "workspaceLoadingCommonTrips": "Laddar gemensamma resor…",
   "workspaceNoCommonTripsFoundYet": "Inga gemensamma resor hittades ännu.",
-  "workspaceCouldNotLoadAllCommonTripsShowingCurrentOne": "Alla gemensamma resor kunde inte laddas. Den aktuella resan visas.",
-  "workspaceMembers": "medlemmar",
-  "workspaceExpense": "Utgifter",
-  "workspacePaid": "betald",
   "workspaceLoadingMoreExpenses": "Laddar fler utgifter...",
-  "workspaceScrollDownToLoadMore": "Bläddra nedåt för att ladda mer",
   "workspaceTripFinished": "Resan är avslutad",
   "workspaceSettlementsAreUnlockedForThisTrip": "Betalningar är aktiverade för denna resa.",
   "workspaceFinishTripToStartSettlements": "Avsluta resan för att påbörja avräkningen.",
@@ -1388,22 +899,7 @@
   "workspaceWaitingForTheOtherMemberToCompleteTheNextStep": "Väntar på att den andra deltagaren ska slutföra nästa steg.",
   "workspaceSendReminder": "Skicka påminnelse",
   "workspaceInProgress": "Pågår",
-  "workspaceTimeUnknown": "Tid okänd",
-  "workspaceRemind": "Påminnelse",
-  "workspaceYourPosition": "Din ståndpunkt",
-  "workspaceRecentActivity": "Senaste aktivitet",
   "workspaceNoRecentActivityYet": "Ingen aktivitet på senare tid ännu.",
-  "workspaceAddAtLeastOneMemberToStartSplittingExpenses": "Lägg till minst en deltagare för att börja dela på utgifterna.",
-  "workspaceMarkYourselfReadyToSettleAfterAddingAllYourExpenses": "Markera dig som redo att göra upp räkningen efter att du har lagt till alla dina utgifter.",
-  "workspaceWaitingForMemberSToMarkReady": "Deltagare som inte är redo än: {arg1}.",
-  "workspaceAllMembersAreReadyYouCanFinishTheTripAnd": "Alla deltagare är redo. Du kan avsluta resan och påbörja avräkningen.",
-  "workspaceAllMembersAreReadyWaitingForTheTripOwnerTo": "Alla deltagare är redo. Väntar på att resans arrangör ska påbörja avräkningen.",
-  "workspaceSettlementInProgressConfirmed": "Avräkning pågår: {arg1}/{arg2} bekräftat.",
-  "workspaceNoActionsPendingThisTripIsSettled": "Inga åtgärder väntar. Denna resa är avslutad.",
-  "workspaceNoActionsNeededRightNow": "Inga åtgärder behövs just nu.",
-  "workspaceYouShouldReceive": "Du bör få {arg1}.",
-  "workspaceYouShouldPay": "Du bör betala {arg1}.",
-  "workspaceYouAreCurrentlySettledInThisTrip": "Du är för närvarande anmäld till denna resa.",
   "workspaceUnknownTime": "Okänd tid",
   "workspaceJustNow": "Just nu",
   "workspaceMinAgo": "För {arg1} min sedan",
@@ -1419,32 +915,17 @@
   "friendsMoreActions": "Fler åtgärder",
   "friendsThisFriendHasNotAddedPayoutDetailsYet": "Den här vännen har ännu inte lagt till utbetalningsuppgifter.",
   "friendsCouldNotLoadCommonTripsRightNow": "Det gick inte att ladda gemensamma resor just nu.",
-  "friendsFinished": "Klart",
-  "friendsTrip": "Resa nr {arg1}",
   "friendsMembers": "Medlemmar: {arg1}",
-  "friendsNoDate": "Inget datum",
-  "friendsIncomingRequests": "INKOMMANDE FÖRFRÅGNINGAR",
-  "friendsSentInvites": "SKICKADE INBJUDNINGAR",
-  "friendsMyFriends": "MINA VÄNNER",
   "friendsRequests": "Förfrågningar",
-  "friendsIncoming": "Inkommande",
   "friendsIncomingRequestSubtitle": "vill bli vänner",
   "friendsOutgoingInviteSubtitle": "Inbjudan skickad",
   "friendsNoPendingActivity": "Inga vänförfrågningar",
-  "friendsInviteSentTo": "Inbjudan skickad till {arg1}.",
-  "friendsNoIncomingRequests": "Inga inkommande förfrågningar",
   "friendsDecline": "Avvisa",
   "friendsAccept": "Godkänn",
-  "friendsNoSentInvites": "Inga skickade inbjudningar",
   "friendsNoFriendsYet": "Inga vänner ännu",
-  "friendsScrollDownToLoadMoreFriends": "Bläddra nedåt för att ladda fler vänner.",
   "friendsUser": "Användare",
-  "friendsSearchUsers": "Sök efter användare",
-  "friendsFindByNameOrEmailAndSendInvite": "Sök efter namn eller e-postadress och skicka en inbjudan",
   "friendsScanQr": "Skanna QR-koden",
-  "friendsScanAnotherUserToAddFriend": "Skanna en annan användare för att lägga till en vän",
   "friendsMyQr": "Min QR",
-  "friendsShowOrShareYourQrCode": "Visa eller dela din QR-kod",
   "friendsScanFriendQrTitle": "Skanna väns QR-kod",
   "friendsPlaceFriendQrInsideFrame": "Placera vännens QR-kod inuti ramen",
   "friendsHoldFriendQrInsideFrame": "Håll QR-koden inom ramen",
@@ -1452,7 +933,6 @@
   "friendsConfirmSendFriendInviteText": "{arg1} kommer att få din vänförfrågan.",
   "friendsConfirmAcceptFriendRequestText": "Ska {arg1}s vänförfrågan godkännas?",
   "friendsMyFriendQrTitle": "My Friend QR",
-  "friendsOpenFriendsScanQrOnAnotherPhoneAndScanThisCode": "Skanna denna QR-kod eller dela länken för att lägga till mig på Splyto.",
   "friendsAddMeOnTripSplitFriends": "Lägg till mig på Splyto.",
   "friendsTripSplitFriendCode": "Splyto-vänlänk",
   "shareAction": "Dela",
@@ -1464,40 +944,16 @@
   "friendsFailedToProcessFriendQr": "Det gick inte att bearbeta vänens QR-kod.",
   "friendsCouldNotLoadYourUserProfile": "Det gick inte att ladda din användarprofil.",
   "friendsMyProfile": "Min profil",
-  "friendsUnexpectedErrorLoadingFriends": "Oväntat fel vid inläsning av vänner.",
   "friendsFriendAdded": "Vän tillagd.",
   "friendsRequestDeclined": "Begäran avslagen.",
   "friendsFailedToUpdateRequest": "Det gick inte att uppdatera begäran.",
-  "friendsCancelInvite": "Avbryt inbjudan",
-  "friendsCancelInviteTo": "Avbryta inbjudan till {arg1}?",
   "friendsKeep": "Behåll",
   "friendsInviteToCancelled": "Inbjudan till {arg1} har avbrutits.",
   "friendsFailedToCancelInvite": "Det gick inte att avboka inbjudan.",
-  "analyticsOther": "Övrigt",
-  "analyticsSelectATripForAnalytics": "Välj en resa för analys",
-  "analyticsMembers": "{arg1} • Medlemmar: {arg2} • {arg3} • {arg4}",
   "analyticsDailySpending": "Dagliga utgifter",
-  "analyticsMyDaily": "Mina dagliga utgifter",
-  "analyticsGroupDaily": "Gruppens dagliga utgifter",
-  "analyticsByMember": "Per deltagare",
-  "analyticsShowLess": "Visa mindre",
   "analyticsByCategory": "Efter kategori",
-  "analyticsQuickInsights": "Snabba insikter",
-  "analyticsBiggestExpense": "Största utgiften: {arg1} ({arg2})",
-  "analyticsTopSpender": "Största utgiftsansvarig: {arg1} ({arg2})",
-  "analyticsHighestGroupDay": "Gruppens högsta dag: {arg1} ({arg2})",
-  "analyticsNoDates": "Inga datum",
-  "friendsSearchFailedTryAgain": "Sökningen misslyckades. Försök igen.",
-  "friendsFailedToSendInvite": "Det gick inte att skicka inbjudan.",
   "friendsAddFriend": "Lägg till vän",
-  "friendsSearchByNameOrEmail": "Sök efter namn eller e-postadress",
-  "friendsTypeAtLeast2CharactersToSearch": "Skriv minst 2 tecken för att söka.",
-  "friendsNoUsersFound": "Inga användare hittades",
   "friendsInviteAction": "Bjud in",
-  "workspacePaidForGroup": "Betalt för gruppen",
-  "workspacePaidForGroupDate": "Betalt för gruppen • {arg1}",
-  "workspaceShareOfExpense": "Kostnadsdelning",
-  "workspaceShareOfExpenseDate": "Kostnadsdelning • {arg1}",
   "paymentHolderNameCopied": "Innehavarens namn har kopierats.",
   "paymentIbanCopied": "IBAN har kopierats.",
   "paymentSwiftCopied": "SWIFT kopierat.",
@@ -1525,7 +981,6 @@
   "paymentNotReceivedTitle": "Betalning ej mottagen",
   "paymentNotReceivedText": "Markera betalningen {arg1} från {arg2} som ej mottagen?",
   "paymentMarkedNotReceived": "Betalningen har markerats som ej mottagen.",
-  "paymentActivityTitle": "Betalningsaktivitet",
   "paymentOpenRequestsCount": "Öppna betalningsbegäranden: {arg1}",
   "paymentAwaitingConfirmationCount": "Betalningar som väntar på bekräftelse: {arg1}",
   "paymentRecordedPaymentsTitle": "Registrerade betalningar",
@@ -1549,7 +1004,6 @@
   "paymentRequestDeclineText": "Avböja betalningsbegäran på {arg1} från {arg2}? Personen får ett meddelande.",
   "paymentRequestDeclined": "Betalningsförfrågan avvisad.",
   "paymentPendingBeforeFinish": "Lös öppna betalningsförfrågningar och obekräftade betalningar innan den slutliga avräkningen.",
-  "paymentFinishBlockedByPending": "Avslutningen låses upp efter att betalningsförfrågningar och obekräftade betalningar har lösts.",
   "notificationPaymentRequestedTitle": "Betalning begärs",
   "notificationPaymentRequestedBody": "{arg1} har begärt {arg2} från dig.",
   "notificationPaymentRequestedBodyGeneric": "Du har fått en betalningsförfrågan.",
@@ -1577,8 +1031,6 @@
   "quickStartTitle": "Snabbstart",
   "quickStartCreateTitle": "Själv eller med vänner",
   "quickStartCreateBody": "Skapa en resa för dig själv eller en grupp. Lägg till vänner med länk eller QR-kod och bjud in dem.",
-  "quickStartInviteTitle": "Res tillsammans eller på egen hand",
-  "quickStartInviteBody": "Bjud in vänner att dela din resa, eller starta en personlig resa på egen hand.",
   "quickStartExpenseTitle": "Utgifter i många valutor",
   "quickStartExpenseBody": "Välj vem som betalade och hur det delas. Andra valutor räknas om till kursen på köpdatumet, även om du lägger till dem senare.",
   "quickStartSettleTitle": "Gör upp enkelt",
@@ -1594,8 +1046,6 @@
   "quickStartSkip": "Hoppa över",
   "quickStartCreateAction": "Skapa resa",
   "quickStartSignUpAction": "Registrera dig",
-  "quickStartClose": "Stäng snabbstart",
-  "quickStartSubtitle": "Se hur resor och utgifter fungerar",
   "quickStartStep": "Steg {step} av {total}",
   "@quickStartStep": {
     "placeholders": {
@@ -1609,8 +1059,6 @@
   },
   "workspaceTripTotal": "Resans totalsumma",
   "workspacePersonalTotal": "Totalt spenderat",
-  "workspaceBalanceEven": "Ditt saldo är balanserat",
-  "workspaceBalanceOwe": "Du är skyldig {amount}",
   "workspaceBalanceReceive": "Du får tillbaka {amount}",
   "workspaceMemberCount": "Medlemmar: {count}",
   "workspaceSearchExpenses": "Sök efter utgifter",
@@ -1624,17 +1072,9 @@
   "workspaceLoadMoreExpenses": "Ladda fler utgifter",
   "workspaceOriginalExpenseAmount": "Ursprungligt belopp: {amount}",
   "workspaceCommentCount": "Kommentarer: {count}",
-  "workspaceExpenseActions": "Åtgärder rörande utgifter",
   "workspaceLoadErrorTitle": "Det gick inte att ladda denna resa",
   "workspaceCachedWarning": "Visning av sparade uppgifter. Dessa kan vara inaktuella.",
   "workspaceActivityTab": "Aktivitet",
-  "@workspaceBalanceOwe": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
   "@workspaceBalanceReceive": {
     "placeholders": {
       "amount": {
@@ -1666,7 +1106,6 @@
   "workspaceLoadingTrip": "Laddar resa",
   "workspaceRefreshFailed": "Uppdateringen misslyckades",
   "expenseDetailsTitle": "Uppgifter om utgifter",
-  "expenseQuickCategories": "Snabbkategorier",
   "expenseReceiptUploading": "Laddar upp kvittot…",
   "expenseReceiptUploadOnSave": "Kvittot laddas upp när du sparar.",
   "expenseCommentsLoadFailed": "Det gick inte att ladda kommentarerna. Försök igen.",
@@ -1682,24 +1121,6 @@
   },
   "balanceEmptyBody": "Saldon visas efter att utgifter har lagts till.",
   "balanceAfterPayments": "Saldo inkluderar bekräftade betalningar.",
-  "balanceExpenseShare": "Kostnadsdelning",
-  "balanceHistoryScope": "Inlagda utgifter och bekräftade betalningar. Denna lista innehåller eventuellt inte hela resehistoriken.",
-  "balancePaymentTo": "Betalning till {name}",
-  "@balancePaymentTo": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "balancePaymentFrom": "Betalning från {name}",
-  "@balancePaymentFrom": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settlementEmptyActive": "Markera alla som redo innan du påbörjar slutavräkningen.",
   "settlementEmptyClosed": "Inga överföringar anges för denna resa.",
   "settlementConfirmedCount": "{count} av {total} överföringar bekräftade",
@@ -1726,20 +1147,11 @@
   },
   "settlementMemberReady": "Klar",
   "settlementMemberNotReady": "Inte redo",
-  "settlementSuggested": "Föreslagen överföring",
   "activityLoadFailed": "Det gick inte att uppdatera aktiviteten. Eventuella synliga poster kan vara inaktuella.",
   "activityMember": "Resedeltagare",
   "friendsEmptyBody": "Hitta en vän via namn eller e-post, eller använd en QR-kod.",
   "friendsDeclineAction": "Avvisa",
   "friendsLoading": "Laddar vänner",
-  "friendsCommonTripsCount": "Delade resor: {count}",
-  "@friendsCommonTripsCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "memberActivityScope": "Baserat på inlagda utgifter; detta täcker eventuellt inte hela resan.",
   "sharedTripsLoadedLimit": "Visar upp till 20 delade resor.",
   "memberRemoveTitle": "Ta bort medlem?",
@@ -1768,7 +1180,6 @@
   "analyticsYourSpending": "Dina utgifter",
   "analyticsActiveArchived": "Aktiva och arkiverade resor",
   "analyticsTrips": "Resor",
-  "analyticsAveragePerTrip": "Genomsnitt per resa",
   "analyticsPaidByMember": "Betalas av medlemmen",
   "analyticsYouPaid": "Du betalade",
   "analyticsYouGetBack": "Du får tillbaka",
@@ -1800,7 +1211,6 @@
   "inviteTripMembersAction": "Bjud in deltagare",
   "tripCoverPhoto": "Omslagsbild",
   "tripInviteLaterHint": "Du kan bjuda in personer efter att du har skapat resan.",
-  "inviteClipboardFailed": "Det gick inte att komma åt urklipp. Försök igen.",
   "friendInviteToTrip": "Bjud in till resa",
   "friendChooseTrip": "Välj en resa",
   "friendNoInvitableTrips": "Inga tillgängliga resor. Du kan bjuda in vänner till aktiva gruppresor som du administrerar, såvida de inte redan är medlemmar eller har en väntande inbjudan.",
@@ -1811,7 +1221,6 @@
   "profileContactEmailAction": "Skriv ett e-postmeddelande",
   "profileContactEmailUnavailable": "Det gick inte att öppna e-postappen. Kopiera adressen och skriv till oss från din e-postapp.",
   "profilePrivacyPolicy": "Integritetspolicy",
-  "privacyLoadFailed": "Det gick inte att ladda integritetspolicyn. Försök igen.",
   "addReceiptAction": "Lägg till kvitto",
   "receiptPickFailed": "Det gick inte att ladda kvittot. Försök igen.",
   "receiptPdfUnreadable": "Det gick inte att öppna den här PDF-filen. Den kan vara skadad eller lösenordsskyddad.",
@@ -1829,7 +1238,6 @@
   "removeReceiptAction": "Ta bort kvittot",
   "restoreReceiptAction": "Återställ tidigare kvitto",
   "expenseSplitBetween": "Uppdelning mellan",
-  "expenseEditParticipants": "Välj deltagare",
   "expenseCustomSplit": "Anpassad fördelning",
   "expenseAdjustmentsLabel": "Justeringar",
   "expenseAdjustmentFieldLabel": "+ eller −",
@@ -1840,7 +1248,6 @@
   "expenseRemoveItem": "Ta bort artikel",
   "expenseItemName": "Artikel",
   "expenseItemExtra": "Skatt eller dricks",
-  "expenseItemExtraHint": "Delas i proportion till varje persons artiklar.",
   "expenseItemsPeople": "Personer",
   "expenseItemsEntered": "Inmatat från kvittot",
   "expenseItemsEnteredOf": "{entered} av {total}",
@@ -1856,11 +1263,9 @@
   "expenseItemsOfQty": "{count} av {total}",
   "expenseItemsSharedWith": "Delas med {names}",
   "expenseItemsNotAssigned": "Inte fördelat ännu",
-  "expenseItemsNextPerson": "Nästa person",
   "expenseItemsAllAssigned": "Alla artiklar fördelade · {total}",
   "expenseItemsExtraShort": "Efter andel",
   "expenseItemShared": "Delad",
-  "expenseItemsInvalid": "Varje artikel behöver ett namn, ett belopp och minst en person.",
   "expenseItemsTotal": "Summa av artiklar: {total}",
   "expenseItemsMustMatchTotal": "Artiklarna måste bli {total} totalt.",
   "tripGuestAddAction": "Lägg till person utan appen",
@@ -1903,12 +1308,6 @@
   "homeTripShareFailed": "Det gick inte att dela resan. Försök igen.",
   "settleStillToReceive": "Återstår att ta emot",
   "settleStillToPay": "Återstår att betala",
-  "settleEstimateCaption": "Uppskattning baserad på aktuella utgifter. Beloppen kan ändras fram till resans slut.",
-  "settleOutstandingCaption": "Väntar på betalning eller bekräftelse.",
-  "settleWaitingForYou": "Väntar på att du ska markera dig som redo.",
-  "settleWhoPaysWhom": "Vem betalar vem?",
-  "settlePreviewCaption": "Förhandsgranskning · slutförs när resan avslutas",
-  "settleOpenPaymentCaption": "Öppna en betalning för att se detaljer och tillgängliga åtgärder.",
   "settleStepReady": "Redo",
   "settleStepTripEnds": "Resan slutar",
   "settleStepPay": "Betala",
@@ -1998,7 +1397,6 @@
   "travelMapDeleteConfirm": "Vill du ta bort detta besök från din privata karta?",
   "travelMapFit": "Visa alla platser",
   "travelMapSaved": "Besök sparade",
-  "travelMapVisited": "Besökta",
   "travelMapLimit": "Din karta har nått 1 000 besök. Ta bort ett gammalt besök innan du lägger till ett nytt.",
   "travelMapCounts": "{countries, plural, one{{countries} land} other{{countries} länder}} · {cities, plural, one{{cities} stad} other{{cities} städer}}",
   "@travelMapCounts": {
@@ -2124,12 +1522,9 @@
   "activityEventPaymentCancelled": "avbröt en betalningspost",
   "activityEventPaymentNotReceived": "markerade en betalning som ej mottagen",
   "activityEventUnknown": "gjorde en ändring",
-  "privacyEnglishFallback": "Integritetspolicyn finns för närvarande på engelska.",
   "activityRoleAdmin": "Admin",
   "accountDeleteTitle": "Ta bort konto",
   "accountDeleteIntro": "Bekräfta raderingen via e-post. Efter bekräftelsen går den inte att ångra.",
-  "accountDeleteConsequences": "Radering är permanent. Din profil anonymiseras och åtkomsten till kontot tas bort. Delade rese- och utgiftsuppgifter sparas för andra medlemmar.",
-  "accountDeleteReasonsTitle": "Vad kunde vi ha gjort bättre?",
   "accountDeleteReasonsHint": "Anledning (valfritt)",
   "accountDeleteReasonNotUsing": "Jag behöver inte längre Splyto för mina resor",
   "accountDeleteReasonAnotherWay": "Jag hanterar delade utgifter på ett annat sätt",
@@ -2137,7 +1532,6 @@
   "accountDeleteReasonTechnical": "Jag har stött på buggar eller tekniska problem",
   "accountDeleteReasonPrivacy": "Jag vill helst ta bort mina kontouppgifter",
   "accountDeleteReasonOther": "Jag lämnar av en annan anledning",
-  "accountDeleteEmailStep": "Nästa steg är bekräftelse via e-post.",
   "accountDeletePasswordHint": "Ange ditt nuvarande Splyto-lösenord för att begära bekräftelsemejlet. Ditt konto är fortfarande aktivt.",
   "accountDeleteInboxTitle": "Ett sista steg i din inkorg",
   "accountDeleteSentBody": "Bekräftelselänk skickad till {email}.",
@@ -2150,7 +1544,6 @@
       }
     }
   },
-  "friendsShowMore": "Visa fler",
   "tripReportTitle": "Resrapport",
   "tripReportDetailedTitle": "Detaljerad resrapport",
   "tripReportDates": "Datum",
@@ -2260,8 +1653,6 @@
   "receiptAiTotalsMismatch": "Summorna stämmer inte, kontrollera artiklarna.",
   "receiptAiCheckItems": "Vissa rader var svåra att läsa, kontrollera dem.",
   "receiptAiNoticeTitle": "Läsa kvittot med AI?",
-  "receiptAiNoticeBody": "Fotot av kvittot skickas till OpenAI för att läsa artiklarna. Bara fotot skickas, inte ditt namn, din e-post eller din resa. Du kontrollerar allt innan du sparar. Mer i integritetspolicyn.",
-  "receiptAiNoticeContinue": "Fortsätt",
   "expenseItemsAddFirst": "Lägg först till artiklar och välj sedan vem som hade vad.",
   "quickSplitFromAction": "Från en snabbdelning",
   "quickSplitFromTitle": "Lägg till en snabbdelning",
@@ -2300,7 +1691,6 @@
   "yearSummarySeasonNotice": "Din sammanfattning av föregående år är tillgänglig från 1 januari till 31 mars.",
   "expenseItemsClearAll": "Ta bort alla artiklar",
   "receiptRetakePhoto": "Ta om",
-  "receiptUsePhoto": "Använd bild",
   "expenseSplitPersonal": "Personlig",
   "expenseSplitPersonalHint": "Bara för den som betalar. Ingår inte i resans totalsumma eller skulder.",
   "expenseFilterOnlyPersonal": "Bara personliga",
@@ -2310,7 +1700,6 @@
   "expenseLockedExplain": "Bara den som lade till den kan öppna den.",
   "expensePersonalDetailsNote": "Personlig: ingår inte i resans totalsumma eller skulder. Andra ser bara beloppet.",
   "workspacePersonalSpentLine": "Personligt {personal} · Totalt spenderat {total}",
-  "analyticsPersonalLine": "Personliga utgifter {amount}",
   "analyticsNoType": "Ingen typ",
   "memberStillToSettle": "Kvar att göra upp",
   "memberSettlePaysYou": "Betalar dig",
