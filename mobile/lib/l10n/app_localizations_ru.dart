@@ -3059,7 +3059,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get activityMember => 'Участник поездки';
 
   @override
-  String get friendsEmptyBody => 'Найдите друга по имени или эл. почте либо используйте QR-код.';
+  String get friendsEmptyBody => 'Добавьте друзей по QR-коду или отправьте им свою ссылку.';
 
   @override
   String get friendsDeclineAction => 'Отклонить';

@@ -1149,7 +1149,7 @@
   "settlementMemberNotReady": "Noch nicht bereit",
   "activityLoadFailed": "Die Aktivitäten konnten nicht aktualisiert werden. Alle sichtbaren Einträge sind möglicherweise veraltet.",
   "activityMember": "Reiseteilnehmer",
-  "friendsEmptyBody": "Finde einen Freund anhand des Namens oder der E-Mail-Adresse oder verwende einen QR-Code.",
+  "friendsEmptyBody": "Füge Freunde per QR-Code hinzu oder teile deinen Freundeslink.",
   "friendsDeclineAction": "Ablehnen",
   "friendsLoading": "Freunde werden geladen",
   "memberActivityScope": "Basierend auf den hochgeladenen Ausgaben; dies deckt möglicherweise nicht die gesamte Reise ab.",

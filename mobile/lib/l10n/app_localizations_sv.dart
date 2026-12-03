@@ -3045,7 +3045,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get activityMember => 'Resedeltagare';
 
   @override
-  String get friendsEmptyBody => 'Hitta en vän via namn eller e-post, eller använd en QR-kod.';
+  String get friendsEmptyBody => 'Lägg till vänner med en QR-kod eller genom att dela din vänlänk.';
 
   @override
   String get friendsDeclineAction => 'Avvisa';

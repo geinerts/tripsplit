@@ -3045,7 +3045,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get activityMember => 'Reisedeltaker';
 
   @override
-  String get friendsEmptyBody => 'Finn en venn ved navn eller e-post, eller bruk en QR-kode.';
+  String get friendsEmptyBody => 'Legg til venner med en QR-kode eller ved å dele vennelinken din.';
 
   @override
   String get friendsDeclineAction => 'Avslå';

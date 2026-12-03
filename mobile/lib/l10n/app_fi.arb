@@ -1149,7 +1149,7 @@
   "settlementMemberNotReady": "Ei valmis",
   "activityLoadFailed": "Toimintaa ei voitu päivittää. Näkyvät merkinnät voivat olla vanhentuneita.",
   "activityMember": "Matkan osallistuja",
-  "friendsEmptyBody": "Etsi ystävä nimen tai sähköpostiosoitteen perusteella tai käytä QR-koodia.",
+  "friendsEmptyBody": "Lisää ystäviä QR-koodilla tai jakamalla ystävälinkkisi.",
   "friendsDeclineAction": "Hylkää",
   "friendsLoading": "Ystävien lataaminen",
   "memberActivityScope": "Perustuu syötettyihin kuluihin; tämä ei välttämättä kata koko matkaa.",

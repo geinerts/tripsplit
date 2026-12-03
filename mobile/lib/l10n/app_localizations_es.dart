@@ -496,7 +496,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get navFriends => 'Amigos';
 
   @override
-  String get navHome => 'Hogar';
+  String get navHome => 'Inicio';
 
   @override
   String get navProfile => 'Perfil';
@@ -3045,7 +3045,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get activityMember => 'Miembro del viaje';
 
   @override
-  String get friendsEmptyBody => 'Busca a un amigo por nombre o correo, o usa un código QR.';
+  String get friendsEmptyBody => 'Añade amigos con un código QR o compartiendo tu enlace de amigo.';
 
   @override
   String get friendsDeclineAction => 'Rechazar';

@@ -1149,7 +1149,7 @@
   "settlementMemberNotReady": "Не готов",
   "activityLoadFailed": "Не удалось обновить активность. Показанные записи могут быть устаревшими.",
   "activityMember": "Участник поездки",
-  "friendsEmptyBody": "Найдите друга по имени или эл. почте либо используйте QR-код.",
+  "friendsEmptyBody": "Добавьте друзей по QR-коду или отправьте им свою ссылку.",
   "friendsDeclineAction": "Отклонить",
   "friendsLoading": "Загрузка друзей",
   "memberActivityScope": "На основе загруженных расходов; возможно, это не вся поездка.",

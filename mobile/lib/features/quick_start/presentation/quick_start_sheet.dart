@@ -265,14 +265,20 @@ class _QuickStartSheetState extends State<QuickStartSheet> {
                     right: 16,
                     child: Row(
                       children: [
-                        Image.asset(
-                          'assets/branding/logo_full.png',
-                          key: const ValueKey('quick-start-logo'),
-                          height: 30,
-                          fit: BoxFit.contain,
-                          semanticLabel: 'Splyto',
+                        // The logo gives way to a long Skip label ("Überspringen"
+                        // at large text) instead of pushing it off the screen.
+                        Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: Image.asset(
+                              'assets/branding/logo_full.png',
+                              key: const ValueKey('quick-start-logo'),
+                              height: 30,
+                              fit: BoxFit.contain,
+                              semanticLabel: 'Splyto',
+                            ),
+                          ),
                         ),
-                        const Spacer(),
                         TextButton(
                           style: TextButton.styleFrom(
                             foregroundColor: quickStartInk,

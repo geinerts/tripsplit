@@ -5655,10 +5655,10 @@ abstract class AppLocalizations {
   /// **'Trip member'**
   String get activityMember;
 
-  /// No description provided for @friendsEmptyBody.
+  /// Friends tab, empty state body under "No friends yet", above the Add friend button. Friends are added only by QR code or friend link; there is no user search.
   ///
   /// In en, this message translates to:
-  /// **'Find a friend by name or email, or use a QR code.'**
+  /// **'Add friends with a QR code or by sharing your friend link.'**
   String get friendsEmptyBody;
 
   /// No description provided for @friendsDeclineAction.

@@ -1149,7 +1149,7 @@
   "settlementMemberNotReady": "Nog niet klaar",
   "activityLoadFailed": "De activiteit kon niet worden vernieuwd. Eventuele zichtbare vermeldingen zijn mogelijk verouderd.",
   "activityMember": "Reisdeelnemer",
-  "friendsEmptyBody": "Zoek een vriend op naam of e-mailadres, of gebruik een QR-code.",
+  "friendsEmptyBody": "Voeg vrienden toe met een QR-code of deel je vriendenlink.",
   "friendsDeclineAction": "Weigeren",
   "friendsLoading": "Vrienden worden geladen",
   "memberActivityScope": "Gebaseerd op ingevoerde uitgaven; dit dekt mogelijk niet de gehele reis.",

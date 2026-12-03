@@ -15460,18 +15460,18 @@
   "cs:friendsEmptyBody": {
     "locale": "cs",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Vyhledejte přítele podle jména nebo e-mailu, případně použijte QR kód.",
-    "translation": "Vyhledej přítele podle jména nebo e-mailu, případně použij QR kód.",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Vyhledej přítele podle jména nebo e-mailu, případně použij QR kód.",
+    "translation": "Přidej přátele pomocí QR kódu nebo jim pošli svůj odkaz.",
     "date": "2026-12-03",
     "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "Google Cloud Translation back-translation of the new wording, compared with the English source"
+      "catalog completeness and interpolation arguments",
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "Address form unified to the informal \"ty\" (owner decision, 3 December 2026).",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
     "previous_reviews": [
       {
         "locale": "cs",
@@ -15489,6 +15489,22 @@
           "DeepL backtranslation of PRE-REVIEW target wording"
         ],
         "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      },
+      {
+        "locale": "cs",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Vyhledejte přítele podle jména nebo e-mailu, případně použijte QR kód.",
+        "translation": "Vyhledej přítele podle jména nebo e-mailu, případně použij QR kód.",
+        "date": "2026-12-03",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "Google Cloud Translation back-translation of the new wording, compared with the English source"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "Address form unified to the informal \"ty\" (owner decision, 3 December 2026)."
       }
     ]
   },
@@ -32834,19 +32850,37 @@
   "da:friendsEmptyBody": {
     "locale": "da",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Find en ven ved navn eller e-mail, eller brug en QR kode.",
-    "translation": "Find en ven ved navn eller e-mail, eller brug en QR-kode.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Find en ven ved navn eller e-mail, eller brug en QR-kode.",
+    "translation": "Tilføj venner med en QR-kode eller ved at dele dit vennelink.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "da",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Find en ven ved navn eller e-mail, eller brug en QR kode.",
+        "translation": "Find en ven ved navn eller e-mail, eller brug en QR-kode.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "da:friendsDeclineAction": {
     "locale": "da",
@@ -50395,18 +50429,18 @@
   "de:friendsEmptyBody": {
     "locale": "de",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Finden Sie einen Freund anhand des Namens oder der E-Mail-Adresse oder verwenden Sie einen QR-Code.",
-    "translation": "Finde einen Freund anhand des Namens oder der E-Mail-Adresse oder verwende einen QR-Code.",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Finde einen Freund anhand des Namens oder der E-Mail-Adresse oder verwende einen QR-Code.",
+    "translation": "Füge Freunde per QR-Code hinzu oder teile deinen Freundeslink.",
     "date": "2026-12-03",
     "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "Google Cloud Translation back-translation of the new wording, compared with the English source"
+      "catalog completeness and interpolation arguments",
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "Address form unified to the informal \"du\" (owner decision, 3 December 2026).",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
     "previous_reviews": [
       {
         "locale": "de",
@@ -50424,6 +50458,22 @@
           "DeepL backtranslation of PRE-REVIEW target wording"
         ],
         "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      },
+      {
+        "locale": "de",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Finden Sie einen Freund anhand des Namens oder der E-Mail-Adresse oder verwenden Sie einen QR-Code.",
+        "translation": "Finde einen Freund anhand des Namens oder der E-Mail-Adresse oder verwende einen QR-Code.",
+        "date": "2026-12-03",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "Google Cloud Translation back-translation of the new wording, compared with the English source"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "Address form unified to the informal \"du\" (owner decision, 3 December 2026)."
       }
     ]
   },
@@ -56637,17 +56687,35 @@
     "key": "navHome",
     "source": "Home",
     "before": "Hogar",
-    "translation": "Hogar",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
+    "translation": "Inicio",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "Home tab label: \"Hogar\" means household. The catalog already calls this tab \"Inicio\" (profileEditOverviewTotalsConvertedCurrency), as Spanish apps do.",
+    "previous_reviews": [
+      {
+        "locale": "es",
+        "key": "navHome",
+        "source": "Home",
+        "before": "Hogar",
+        "translation": "Hogar",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "established_ui_terminology_retained",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "es:navProfile": {
     "locale": "es",
@@ -67311,19 +67379,37 @@
   "es:friendsEmptyBody": {
     "locale": "es",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
+    "source": "Add friends with a QR code or by sharing your friend link.",
     "before": "Busca a un amigo por nombre o correo, o usa un código QR.",
-    "translation": "Busca a un amigo por nombre o correo, o usa un código QR.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
+    "translation": "Añade amigos con un código QR o compartiendo tu enlace de amigo.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "es",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Busca a un amigo por nombre o correo, o usa un código QR.",
+        "translation": "Busca a un amigo por nombre o correo, o usa un código QR.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "existing_translation_compared",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "es:friendsDeclineAction": {
     "locale": "es",
@@ -83790,19 +83876,37 @@
   "fi:friendsEmptyBody": {
     "locale": "fi",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Etsi ystävä nimeltä tai sähköpostilla tai käytä QR-koodia.",
-    "translation": "Etsi ystävä nimen tai sähköpostiosoitteen perusteella tai käytä QR-koodia.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Etsi ystävä nimen tai sähköpostiosoitteen perusteella tai käytä QR-koodia.",
+    "translation": "Lisää ystäviä QR-koodilla tai jakamalla ystävälinkkisi.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "fi",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Etsi ystävä nimeltä tai sähköpostilla tai käytä QR-koodia.",
+        "translation": "Etsi ystävä nimen tai sähköpostiosoitteen perusteella tai käytä QR-koodia.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "fi:friendsDeclineAction": {
     "locale": "fi",
@@ -100281,19 +100385,37 @@
   "fr:friendsEmptyBody": {
     "locale": "fr",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Trouvez un ami par nom ou par courriel, ou utilisez un code QR.",
-    "translation": "Recherchez un ami par son nom ou son e-mail, ou utilisez un code QR.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Recherchez un ami par son nom ou son e-mail, ou utilisez un code QR.",
+    "translation": "Ajoutez des amis avec un code QR ou en partageant votre lien d’ami.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "fr",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Trouvez un ami par nom ou par courriel, ou utilisez un code QR.",
+        "translation": "Recherchez un ami par son nom ou son e-mail, ou utilisez un code QR.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "fr:friendsDeclineAction": {
     "locale": "fr",
@@ -116774,19 +116896,37 @@
   "it:friendsEmptyBody": {
     "locale": "it",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Trova un amico per nome o per e-mail, o usa un codice QR.",
-    "translation": "Cerca un amico per nome o e-mail, oppure utilizza un codice QR.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Cerca un amico per nome o e-mail, oppure utilizza un codice QR.",
+    "translation": "Aggiungi amici con un codice QR o condividendo il tuo link amico.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "it",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Trova un amico per nome o per e-mail, o usa un codice QR.",
+        "translation": "Cerca un amico per nome o e-mail, oppure utilizza un codice QR.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "it:friendsDeclineAction": {
     "locale": "it",
@@ -133210,19 +133350,37 @@
   "lv:friendsEmptyBody": {
     "locale": "lv",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
+    "source": "Add friends with a QR code or by sharing your friend link.",
     "before": "Atrodi draugu pēc vārda vai e-pasta vai izmanto QR kodu.",
-    "translation": "Atrodi draugu pēc vārda vai e-pasta vai izmanto QR kodu.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
+    "translation": "Pievieno draugus ar QR kodu vai nosūtot savu drauga saiti.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "lv",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Atrodi draugu pēc vārda vai e-pasta vai izmanto QR kodu.",
+        "translation": "Atrodi draugu pēc vārda vai e-pasta vai izmanto QR kodu.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "existing_translation_compared",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "lv:friendsDeclineAction": {
     "locale": "lv",
@@ -149664,19 +149822,37 @@
   "nb:friendsEmptyBody": {
     "locale": "nb",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Finn en venn på navn eller e-post, eller bruk en QR-kode.",
-    "translation": "Finn en venn ved navn eller e-post, eller bruk en QR-kode.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Finn en venn ved navn eller e-post, eller bruk en QR-kode.",
+    "translation": "Legg til venner med en QR-kode eller ved å dele vennelinken din.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "nb",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Finn en venn på navn eller e-post, eller bruk en QR-kode.",
+        "translation": "Finn en venn ved navn eller e-post, eller bruk en QR-kode.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "nb:friendsDeclineAction": {
     "locale": "nb",
@@ -166143,19 +166319,37 @@
   "nl:friendsEmptyBody": {
     "locale": "nl",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Vind een vriend op naam of e-mail, of gebruik een QR-code.",
-    "translation": "Zoek een vriend op naam of e-mailadres, of gebruik een QR-code.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Zoek een vriend op naam of e-mailadres, of gebruik een QR-code.",
+    "translation": "Voeg vrienden toe met een QR-code of deel je vriendenlink.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "nl",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Vind een vriend op naam of e-mail, of gebruik een QR-code.",
+        "translation": "Zoek een vriend op naam of e-mailadres, of gebruik een QR-code.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "nl:friendsDeclineAction": {
     "locale": "nl",
@@ -182609,19 +182803,37 @@
   "pl:friendsEmptyBody": {
     "locale": "pl",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Znajdź przyjaciela po imieniu lub e-mailu, lub użyj kodu QR.",
-    "translation": "Znajdź znajomego po imieniu lub adresie e-mail albo skorzystaj z kodu QR.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Znajdź znajomego po imieniu lub adresie e-mail albo skorzystaj z kodu QR.",
+    "translation": "Dodaj znajomych za pomocą kodu QR lub wyślij im swój link.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "pl",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Znajdź przyjaciela po imieniu lub e-mailu, lub użyj kodu QR.",
+        "translation": "Znajdź znajomego po imieniu lub adresie e-mail albo skorzystaj z kodu QR.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "pl:friendsDeclineAction": {
     "locale": "pl",
@@ -200883,18 +201095,18 @@
   "pt:friendsEmptyBody": {
     "locale": "pt",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Encontre um amigo pelo nome ou e-mail, ou utilize um código QR.",
-    "translation": "Encontra um amigo pelo nome ou e-mail, ou usa um código QR.",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Encontra um amigo pelo nome ou e-mail, ou usa um código QR.",
+    "translation": "Adiciona amigos com um código QR ou partilhando o teu link de amigo.",
     "date": "2026-12-03",
     "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "Google Cloud Translation back-translation of the new wording, compared with the English source"
+      "catalog completeness and interpolation arguments",
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
     "status": "ai_reviewed",
     "method": "contextual_ai_revision",
-    "note": "Address form unified to the informal \"tu\" (owner decision, 3 December 2026).",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
     "previous_reviews": [
       {
         "locale": "pt",
@@ -200912,6 +201124,22 @@
           "DeepL backtranslation of PRE-REVIEW target wording"
         ],
         "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      },
+      {
+        "locale": "pt",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Encontre um amigo pelo nome ou e-mail, ou utilize um código QR.",
+        "translation": "Encontra um amigo pelo nome ou e-mail, ou usa um código QR.",
+        "date": "2026-12-03",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "Google Cloud Translation back-translation of the new wording, compared with the English source"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_revision",
+        "note": "Address form unified to the informal \"tu\" (owner decision, 3 December 2026)."
       }
     ]
   },
@@ -218214,19 +218442,37 @@
   "sv:friendsEmptyBody": {
     "locale": "sv",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Hitta en vän med namn eller e-post, eller använd en QR-kod.",
-    "translation": "Hitta en vän via namn eller e-post, eller använd en QR-kod.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Hitta en vän via namn eller e-post, eller använd en QR-kod.",
+    "translation": "Lägg till vänner med en QR-kod eller genom att dela din vänlänk.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "sv",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Hitta en vän med namn eller e-post, eller använd en QR-kod.",
+        "translation": "Hitta en vän via namn eller e-post, eller använd en QR-kod.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "sv:friendsDeclineAction": {
     "locale": "sv",
@@ -234841,19 +235087,37 @@
   "uk:friendsEmptyBody": {
     "locale": "uk",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
-    "before": "Знайдіть друг за назвою або електронною поштою, або скористайтесь QR-кодом.",
-    "translation": "Знайдіть друга за іменем або електронною адресою, або скористайтеся QR-кодом.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
+    "source": "Add friends with a QR code or by sharing your friend link.",
+    "before": "Знайдіть друга за іменем або електронною адресою, або скористайтеся QR-кодом.",
+    "translation": "Додайте друзів за QR-кодом або надішліть їм своє посилання.",
+    "date": "2026-12-03",
     "checks": [
       "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+    "status": "ai_reviewed",
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "uk",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Знайдіть друг за назвою або електронною поштою, або скористайтесь QR-кодом.",
+        "translation": "Знайдіть друга за іменем або електронною адресою, або скористайтеся QR-кодом.",
+        "status": "automated_reviewed",
+        "date": "2026-11-02",
+        "method": "deepl_revision",
+        "checks": [
+          "catalog completeness and interpolation arguments",
+          "literal numbers, URLs and product names",
+          "DeepL forward comparison of English source",
+          "DeepL backtranslation of PRE-REVIEW target wording"
+        ],
+        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
+      }
+    ]
   },
   "uk:friendsDeclineAction": {
     "locale": "uk",
@@ -377660,19 +377924,37 @@
   "ru:friendsEmptyBody": {
     "locale": "ru",
     "key": "friendsEmptyBody",
-    "source": "Find a friend by name or email, or use a QR code.",
+    "source": "Add friends with a QR code or by sharing your friend link.",
     "before": "Найдите друга по имени или эл. почте либо используйте QR-код.",
-    "translation": "Найдите друга по имени или эл. почте либо используйте QR-код.",
-    "date": "2026-12-02",
+    "translation": "Добавьте друзей по QR-коду или отправьте им свою ссылку.",
+    "date": "2026-12-03",
     "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+      "catalog completeness and interpolation arguments",
+      "contextual AI review against English source and screen usage",
+      "screen render check at 375 pt width, text size 100% and 130% (de, fi, nl, pl)"
     ],
     "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+    "method": "contextual_ai_revision",
+    "note": "English source changed: friends are added only by QR code or friend link since 2026-11-19; the old text still offered search by name or email.",
+    "previous_reviews": [
+      {
+        "locale": "ru",
+        "key": "friendsEmptyBody",
+        "source": "Find a friend by name or email, or use a QR code.",
+        "before": "Найдите друга по имени или эл. почте либо используйте QR-код.",
+        "translation": "Найдите друга по имени или эл. почте либо используйте QR-код.",
+        "date": "2026-12-02",
+        "checks": [
+          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
+          "Splyto glossary terms (glossary.json)",
+          "contextual AI read-through of the current wording against the English source and screen usage",
+          "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
+        ],
+        "status": "ai_reviewed",
+        "method": "contextual_ai_review",
+        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
+      }
+    ]
   },
   "ru:friendsDeclineAction": {
     "locale": "ru",

@@ -1149,7 +1149,7 @@
   "settlementMemberNotReady": "Ikke klar",
   "activityLoadFailed": "Kunne ikke oppdatere aktiviteten. Eventuelle synlige oppføringer kan være utdaterte.",
   "activityMember": "Reisedeltaker",
-  "friendsEmptyBody": "Finn en venn ved navn eller e-post, eller bruk en QR-kode.",
+  "friendsEmptyBody": "Legg til venner med en QR-kode eller ved å dele vennelinken din.",
   "friendsDeclineAction": "Avslå",
   "friendsLoading": "Laster inn venner",
   "memberActivityScope": "Basert på registrerte utgifter; dette dekker kanskje ikke hele turen.",

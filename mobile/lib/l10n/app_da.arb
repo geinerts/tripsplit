@@ -1149,7 +1149,7 @@
   "settlementMemberNotReady": "Ikke klar",
   "activityLoadFailed": "Det var ikke muligt at opdatere aktiviteten. Eventuelle synlige poster kan være forældede.",
   "activityMember": "Rejsedeltager",
-  "friendsEmptyBody": "Find en ven ved navn eller e-mail, eller brug en QR-kode.",
+  "friendsEmptyBody": "Tilføj venner med en QR-kode eller ved at dele dit vennelink.",
   "friendsDeclineAction": "Afvis",
   "friendsLoading": "Indlæser venner",
   "memberActivityScope": "Baseret på indtastede udgifter; dette dækker muligvis ikke hele rejsen.",

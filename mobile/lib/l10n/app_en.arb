@@ -1270,7 +1270,10 @@
   "settlementMemberNotReady": "Not ready",
   "activityLoadFailed": "Could not refresh activity. Any visible entries may be out of date.",
   "activityMember": "Trip member",
-  "friendsEmptyBody": "Find a friend by name or email, or use a QR code.",
+  "friendsEmptyBody": "Add friends with a QR code or by sharing your friend link.",
+  "@friendsEmptyBody": {
+    "description": "Friends tab, empty state body under \"No friends yet\", above the Add friend button. Friends are added only by QR code or friend link; there is no user search."
+  },
   "friendsDeclineAction": "Decline",
   "friendsLoading": "Loading friends",
   "memberActivityScope": "Based on loaded expenses; this may not cover the whole trip.",

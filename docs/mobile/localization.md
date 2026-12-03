@@ -83,6 +83,13 @@ left over from removed or redesigned screens. Their ledger records were removed
 too; Git history keeps them. Before adding a message, check that the code uses
 it; `check_localization_structure.py` does not detect unused keys.
 
+On 3 December 2026 the main screens were rendered in German, Finnish, Dutch and
+Polish at 100%, 130% and 200% text size (see
+[the long-language check](localization-review/long-languages-check-2026-12-03.md)).
+Bottom bar labels no longer break inside a word, the Quick Start logo gives way to
+a long Skip label, the Spanish Home tab is "Inicio", and the empty Friends text no
+longer offers search by name or email.
+
 ## Traceable AI review
 
 See [the review workflow](localization-review/README.md),

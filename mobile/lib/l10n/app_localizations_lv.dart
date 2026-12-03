@@ -3052,7 +3052,7 @@ class AppLocalizationsLv extends AppLocalizations {
   String get activityMember => 'Ceļojuma dalībnieks';
 
   @override
-  String get friendsEmptyBody => 'Atrodi draugu pēc vārda vai e-pasta vai izmanto QR kodu.';
+  String get friendsEmptyBody => 'Pievieno draugus ar QR kodu vai nosūtot savu drauga saiti.';
 
   @override
   String get friendsDeclineAction => 'Noraidīt';

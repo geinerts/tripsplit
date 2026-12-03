@@ -108,9 +108,8 @@ class AppBottomNavBar extends StatelessWidget {
                                               : colors.onSurfaceVariant,
                                         ),
                                         const SizedBox(height: 6),
-                                        Text(
+                                        _NavLabel(
                                           labels[item.index],
-                                          textAlign: TextAlign.center,
                                           style: Theme.of(context)
                                               .textTheme
                                               .labelSmall
@@ -234,9 +233,8 @@ class AppBottomNavBar extends StatelessWidget {
                                                   ? 6
                                                   : 4,
                                             ),
-                                            Text(
+                                            _NavLabel(
                                               labels[item.index],
-                                              textAlign: TextAlign.center,
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .labelSmall
@@ -284,9 +282,8 @@ class AppBottomNavBar extends StatelessWidget {
       children: [
         _buildExpenseIcon(context),
         const SizedBox(height: 6),
-        Text(
+        _NavLabel(
           label,
-          textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
             color: Theme.of(context).colorScheme.primary,
             fontWeight: FontWeight.w600,
@@ -345,6 +342,30 @@ class AppBottomNavBar extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// A tab label that never breaks inside a word. Each word gets its own line
+/// ("Strona główna" becomes two lines), and a word wider than the tab, such as
+/// the Dutch "Statistieken" or a large text size, shrinks just enough to fit
+/// instead of wrapping as "Statistieke / n".
+class _NavLabel extends StatelessWidget {
+  const _NavLabel(this.label, {required this.style});
+
+  final String label;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        label.trim().split(RegExp(r'\s+')).join('\n'),
+        textAlign: TextAlign.center,
+        softWrap: false,
+        style: style,
       ),
     );
   }
