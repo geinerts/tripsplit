@@ -1,6 +1,6 @@
 // The signed-in frame: sidebar by role, topbar clock and user search.
-import { navigate } from './core/router.js?v=27';
-import { can, state } from './core/state.js?v=27';
+import { navigate } from './core/router.js?v=28';
+import { can, state } from './core/state.js?v=28';
 
 function updateClock() {
   const el = document.getElementById('topbar-time');
