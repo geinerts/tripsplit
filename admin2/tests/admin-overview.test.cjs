@@ -32,9 +32,14 @@ async function openPanel(browser, width) {
         admin_panel_session_check: { ok: true, authenticated: true, full_auth: true,
           user: { id: 1, username: 'owner', role: 'superadmin', totp_enabled: true } },
         admin_panel_user_search: { ok: true, users, total: 2, premium_for_everyone: false },
-        admin_panel_dashboard: { ok: true, stats: { growth, recent_incidents: [],
+        admin_panel_dashboard: { ok: true, stats: { growth,
           // All-time counts include old failures; the card uses only the last 7 days.
           push_queue: { sent: 120, failed: 4 }, push_failures_7d: { failed: 1, dead: 0, days: 7 } } },
+        admin_panel_sentry_summary: { ok: true, configured: true, available: true, issues_24h: 3, new_24h: 2, new_complete: true,
+          link: 'https://splyto.sentry.io/issues/?query=is%3Aunresolved&statsPeriod=24h',
+          issues: [{ title: `StateError ${hostile}`, culprit: 'workspace_page.dart', level: 'error', events: 5, users: 2,
+            first_seen: '2026-11-12 06:00:00', last_seen: '2026-11-12 07:30:00', link: 'https://splyto.sentry.io/issues/42/' },
+          { title: 'Timeout', culprit: '', level: 'warning', events: 1, users: 1, first_seen: null, last_seen: null, link: null }] },
         admin_panel_audit_log: { ok: true, log: [], total: 0 },
         admin_panel_app_events: { ok: true, events: [], total: 0 },
         admin_panel_user_detail: { ok: true, user: users[0], trips: [{ id: 3, name: 'Rome', status: 'active', members_count: 3 }],
@@ -91,6 +96,21 @@ for (const width of [1280, 390]) {
       assert.ok(attention.includes('Security limits not working: upload_daily_usage'), attention);
       assert.ok(attention.includes('Push notifications in the last 7 days: 1 failed, 0 dead'), attention);
       assert.ok(!attention.includes('4 failed'), attention);
+      assert.ok(attention.includes('Sentry: 2 new issues in the last 24 hours'), attention);
+      assert.ok(attention.includes('Also checked: push, scheduled jobs, disk, security limits, AI budget, Sentry.'), attention);
+
+      // Sentry card: titles are text, links open sentry.io in a new tab; no incidents remain.
+      const sentry = page.locator('.table-card', { hasText: 'Sentry · last 24 hours' });
+      assert.ok((await sentry.textContent()).includes(`StateError ${hostile}`));
+      assert.ok((await sentry.textContent()).includes('3 unresolved issues with events, 2 new'));
+      assert.equal(await sentry.locator('.data-row').count(), 2);
+      assert.equal(await sentry.locator('.data-row a').count(), 1);
+      assert.equal(await sentry.locator('.data-row a').getAttribute('href'), 'https://splyto.sentry.io/issues/42/');
+      assert.equal(await sentry.locator('.data-row a').getAttribute('target'), '_blank');
+      assert.equal(await sentry.locator('.data-row a').getAttribute('rel'), 'noopener noreferrer');
+      assert.equal(await page.evaluate(() => window.xss), undefined);
+      assert.equal(await page.locator('#nav-incidents, #topbar-status').count(), 0);
+      assert.ok(!requests.some(r => r.action.includes('incident')));
       assert.equal(await page.locator('.nav-item.active').getAttribute('data-view'), 'dashboard');
 
       // Growth: three 30-day charts with a hover tooltip and a table view.

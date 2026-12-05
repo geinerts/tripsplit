@@ -142,6 +142,13 @@ define('UPLOAD_USER_MAX_BYTES_PER_DAY', env_int('TRIP_UPLOAD_USER_MAX_BYTES_PER_
 define('UPLOAD_TRIP_MAX_FILES_PER_DAY', env_int('TRIP_UPLOAD_TRIP_MAX_FILES_PER_DAY', 300));
 define('UPLOAD_TRIP_MAX_BYTES_PER_DAY', env_int('TRIP_UPLOAD_TRIP_MAX_BYTES_PER_DAY', 1_073_741_824)); // 1 GB
 
+// Read-only Sentry summary on the ops Today page (docs/api/admin-panel-users.md).
+// The token needs only the event:read scope; without it the card says Sentry is not connected.
+define('SENTRY_API_TOKEN', env_string('TRIP_SENTRY_API_TOKEN', ''));
+define('SENTRY_ORG', env_string('TRIP_SENTRY_ORG', ''));
+define('SENTRY_PROJECT_ID', env_string('TRIP_SENTRY_PROJECT_ID', ''));
+define('SENTRY_API_BASE', env_string('TRIP_SENTRY_API_BASE', 'https://sentry.io'));
+
 // AI receipt reading (docs/api/receipt-scan.md). Budgets are micro-USD.
 define('OPENAI_API_KEY', env_string('TRIP_OPENAI_API_KEY', ''));
 define('RECEIPT_AI_MODEL', env_string('TRIP_RECEIPT_AI_MODEL', 'gpt-5.4-mini-2026-03-17'));

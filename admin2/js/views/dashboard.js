@@ -1,9 +1,9 @@
-import { get } from '../core/api.js?v=26';
-import { actionAttrs, html } from '../core/html.js?v=26';
-import { registerView } from '../core/router.js?v=26';
-import { can } from '../core/state.js?v=26';
-import { formatBytes, sevBadge, statusBadge, timeAgo } from '../core/ui.js?v=26';
-import { describeAudit, describeEvent } from './logs.js?v=26';
+import { get } from '../core/api.js?v=27';
+import { actionAttrs, html } from '../core/html.js?v=27';
+import { registerView } from '../core/router.js?v=27';
+import { can } from '../core/state.js?v=27';
+import { formatBytes, timeAgo } from '../core/ui.js?v=27';
+import { describeAudit, describeEvent } from './logs.js?v=27';
 
 // Monthly totals of feature use (docs/api/feature-usage-counters.md), not people.
 export function renderFeatureUsage(usage) {
@@ -161,11 +161,16 @@ function renderGrowth(days) {
 
 const optional = promise => promise.catch(() => null);
 
-// Each item: [tone, text, view to open]. Only checks the admin's role can see.
-function attentionItems(stats, health, features) {
+// Each item: [tone, text, view to open, external link]. Only checks the admin's role can see.
+function attentionItems(stats, health, features, sentry) {
   const items = [];
-  const incidents = stats.open_incidents ?? 0;
-  if (incidents) items.push(['red', `${incidents} open incident${incidents === 1 ? '' : 's'}`, 'incidents']);
+  if (sentry?.configured && sentry.available === false) {
+    items.push(['amber', sentry.error === 'token_rejected' ? 'Sentry rejected the token'
+      : sentry.error === 'settings_invalid' ? 'Sentry settings are invalid' : 'Sentry could not be checked', null]);
+  } else if (sentry?.available && sentry.new_24h) {
+    const n = sentry.new_24h;
+    items.push(['amber', `Sentry: ${n}${sentry.new_complete ? '' : '+'} new issue${n === 1 ? '' : 's'} in the last 24 hours`, null, sentry.link]);
+  }
 
   if (health?.ok) {
     for (const job of health.jobs || []) {
@@ -197,9 +202,44 @@ function attentionItems(stats, health, features) {
   return items;
 }
 
-function checkedList(health, features) {
-  return ['incidents', 'push', health?.ok ? 'scheduled jobs, disk, security limits' : null, features?.ok ? 'AI budget' : null]
-    .filter(Boolean).join(', ');
+function checkedList(health, features, sentry) {
+  return ['push', health?.ok ? 'scheduled jobs, disk, security limits' : null, features?.ok ? 'AI budget' : null,
+    sentry?.available ? 'Sentry' : null].filter(Boolean).join(', ');
+}
+
+// Opens Sentry in a new tab; the server returns only sentry.io links.
+function sentryLink(href, label, cls) {
+  return href ? html`<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
+}
+
+function sentryCard(sentry) {
+  if (!sentry) return '';
+  const header = html`<div class="table-card-header">
+      <div class="table-card-title">🐞 Sentry · last 24 hours</div>
+      ${sentryLink(sentry.link, 'Open Sentry →', 'table-card-link')}
+    </div>`;
+  if (!sentry.configured) {
+    return html`<div class="table-card">${header}
+      <div class="empty-state pad-24">Sentry is not connected. Add a read-only token on the server (docs/api/admin-panel-users.md).</div></div>`;
+  }
+  if (!sentry.available) {
+    return html`<div class="table-card">${header}<div class="empty-state pad-24">Sentry could not be checked.</div></div>`;
+  }
+  const rows = (sentry.issues || []).map(issue => html`
+    <div class="data-row">
+      <div class="data-row-top">
+        <span class="data-row-title">${issue.title}</span>
+        ${sentryLink(issue.link, 'Open', 'btn btn-ghost btn-sm')}
+      </div>
+      <div class="data-row-meta">${issue.culprit ? html`<span>${issue.culprit}</span><span>·</span>` : ''}
+        <span>${issue.events} event${issue.events === 1 ? '' : 's'}, ${issue.users} user${issue.users === 1 ? '' : 's'}</span>
+        ${issue.last_seen ? html`<span>·</span><span>last ${timeAgo(issue.last_seen)}</span>` : ''}</div>
+    </div>`);
+  const count = sentry.issues_24h ?? 0;
+  return html`<div class="table-card">${header}
+    ${rows.length ? html`<div class="data-row-meta pad-row">${count} unresolved issue${count === 1 ? '' : 's'} with events, ${sentry.new_24h ?? 0}${sentry.new_complete ? '' : '+'} new</div>${rows}`
+      : html`<div class="empty-state pad-24">No unresolved issues in the last 24 hours.</div>`}
+  </div>`;
 }
 
 function attentionCard(items, checked) {
@@ -210,9 +250,10 @@ function attentionCard(items, checked) {
   }
   return html`<section class="attention" aria-labelledby="attention-title">
     <h2 id="attention-title">Needs attention (${items.length})</h2>
-    <ul>${items.map(([tone, text, view]) => html`<li>
+    <ul>${items.map(([tone, text, view, href]) => html`<li>
       <span class="attention-dot bg-${tone}"></span><span class="flex-fill">${text}</span>
-      ${view ? html`<button type="button" class="btn btn-ghost btn-sm" ${actionAttrs('navigate', view)}>Open</button>` : ''}
+      ${view ? html`<button type="button" class="btn btn-ghost btn-sm" ${actionAttrs('navigate', view)}>Open</button>`
+        : sentryLink(href, 'Open', 'btn btn-ghost btn-sm')}
     </li>`)}</ul>
     <p class="text-muted small">Also checked: ${checked}.</p>
   </section>`;
@@ -232,26 +273,16 @@ registerView('dashboard', {
   title: 'Today',
   async render() {
     const ops = can('superadmin', 'admin', 'ops');
-    const [dashRes, auditRes, eventsRes, health, features] = await Promise.all([
+    const [dashRes, auditRes, eventsRes, health, features, sentry] = await Promise.all([
       get('admin_panel_dashboard'),
       ops ? optional(get('admin_panel_audit_log', { limit: 8, offset: 0 })) : null,
       ops ? optional(get('admin_panel_app_events', { limit: 8, offset: 0 })) : null,
       ops ? optional(get('admin_panel_system_health')) : null,
       can('superadmin', 'admin') ? optional(get('admin_panel_features')) : null,
+      ops ? optional(get('admin_panel_sentry_summary')).then(res => (res?.ok ? res : null)) : null,
     ]);
     if (!dashRes.ok) return html`<div class="empty-state">Failed to load stats.</div>`;
     const s = dashRes.stats || {};
-
-    const incidents = (s.recent_incidents || []).map(inc => html`
-      <div class="data-row clickable" ${actionAttrs('navigate', 'incidents')}>
-        <div class="data-row-top">
-          <span class="inc-dot ${inc.severity}"></span>
-          <span class="data-row-title">${inc.title}</span>
-          ${sevBadge(inc.severity)}
-          ${statusBadge(inc.status)}
-        </div>
-        <div class="data-row-meta"><span>${inc.admin_username}</span><span>·</span>${timeAgo(inc.created_at)}</div>
-      </div>`);
 
     const events = (eventsRes?.ok ? eventsRes.events || [] : []).map(e => feedItem({
       who: e.username || 'Deleted user', text: describeEvent(e), code: e.event_type, time: e.created_at }));
@@ -259,16 +290,10 @@ registerView('dashboard', {
       who: e.admin_username, text: describeAudit(e), code: e.action, time: e.created_at }));
 
     return html`
-      ${attentionCard(attentionItems(s, health, features), checkedList(health, features))}
+      ${attentionCard(attentionItems(s, health, features, sentry), checkedList(health, features, sentry))}
       <div class="dashboard-grid">
         <div>
-          <div class="table-card">
-            <div class="table-card-header">
-              <div class="table-card-title">🚨 Open incidents</div>
-              <span class="table-card-link" ${actionAttrs('navigate', 'incidents')}>All incidents →</span>
-            </div>
-            ${incidents.length ? incidents : html`<div class="empty-state pad-24">No open incidents</div>`}
-          </div>
+          ${sentryCard(sentry)}
           ${ops ? html`<div class="activity-card">
             <div class="activity-header split"><span>⚡ App activity</span>
               <span class="table-card-link" ${actionAttrs('navigate', 'app-events')}>All →</span></div>

@@ -16,7 +16,6 @@ function admin_panel_dashboard_action(): void
     $exp     = table_name('expenses');
     $settle  = table_name('settlements');
     $push    = table_name('push_queue');
-    $inc     = table_name('admin_incidents');
 
     $stats = [];
 
@@ -47,22 +46,6 @@ function admin_panel_dashboard_action(): void
     $stats['push_queue'] = $pushStats;
     // Today's card warns only about recent failures; old ones stay on the Push page.
     $stats['push_failures_7d'] = admin_recent_push_failures($pdo, gmdate('Y-m-d H:i:s'));
-
-    // Open incidents
-    $stmt = $pdo->query("SELECT COUNT(*) FROM {$inc} WHERE status != 'resolved'");
-    $stats['open_incidents'] = (int) $stmt->fetchColumn();
-
-    // Recent open incidents
-    $stmt = $pdo->query("
-        SELECT id, title, severity, status, created_at, admin_username
-        FROM {$inc}
-        WHERE status != 'resolved'
-        ORDER BY
-          FIELD(severity,'critical','high','medium','low'),
-          created_at DESC
-        LIMIT 5
-    ");
-    $stats['recent_incidents'] = $stmt->fetchAll();
 
     $stats['account_deletion_feedback'] = account_deletion_feedback_summary($pdo);
     $stats['feature_usage'] = feature_usage_summary($pdo);

@@ -1,11 +1,11 @@
 // Premium is an expiring, audited grant, independent from paid subscriptions
 // (docs/api/trip-premium.md). Changes need verified 2FA and the X-Premium-CSRF token.
-import { API, get } from '../core/api.js?v=26';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=26';
-import { registerActions, registerView } from '../core/router.js?v=26';
-import { can, state } from '../core/state.js?v=26';
-import { modal, sectionTabs, toast } from '../core/ui.js?v=26';
-import { openUserDetail } from './users.js?v=26';
+import { API, get } from '../core/api.js?v=27';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=27';
+import { registerActions, registerView } from '../core/router.js?v=27';
+import { can, state } from '../core/state.js?v=27';
+import { modal, sectionTabs, toast } from '../core/ui.js?v=27';
+import { openUserDetail } from './users.js?v=27';
 
 function premiumDate(value) {
   if (!value) return '-';

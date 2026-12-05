@@ -1,10 +1,9 @@
-// System health, push queue and incidents.
-import { get, post } from '../core/api.js?v=26';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=26';
-import { navigate, registerActions, registerView } from '../core/router.js?v=26';
-import { can } from '../core/state.js?v=26';
-import { formatBytes, modal, relTime, sectionTabs, sevBadge, statusBadge, timeAgo, toast } from '../core/ui.js?v=26';
-import { pollIncidents } from '../shell.js?v=26';
+// System health and the push queue.
+import { get, post } from '../core/api.js?v=27';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=27';
+import { navigate, registerActions, registerView } from '../core/router.js?v=27';
+import { can } from '../core/state.js?v=27';
+import { formatBytes, relTime, sectionTabs, statusBadge, toast } from '../core/ui.js?v=27';
 
 // ── System health (api/lib/helpers/helper_ops_status.php) ─────────────────────
 
@@ -147,106 +146,4 @@ async function retryPush(queueId) {
   else toast(res.error || 'Failed', 'error');
 }
 
-// ── Incidents ─────────────────────────────────────────────────────────────────
-
-registerView('incidents', {
-  title: 'Incidents',
-  async render() {
-    return html`
-      <div class="section-header">
-        <div class="section-title">Active incidents</div>
-        ${can('superadmin','admin','ops')
-          ? html`<button class="btn btn-primary btn-sm" id="new-inc-btn">+ New incident</button>` : ''}
-      </div>
-      <div id="incidents-list"><div class="loading-state"><span class="spinner"></span></div></div>
-    `;
-  },
-  init() {
-    loadIncidents();
-    document.getElementById('new-inc-btn')?.addEventListener('click', showNewIncidentModal);
-  },
-});
-
-async function loadIncidents() {
-  const res = await get('admin_panel_incidents', { limit: 50 });
-  const list = document.getElementById('incidents-list');
-  if (!list) return;
-  if (!res.ok) { setHtml(list, html`<div class="empty-state">Error</div>`); return; }
-  if (!res.incidents.length) {
-    setHtml(list, html`<div class="empty-state">No incidents. All clear! ✓</div>`);
-    return;
-  }
-
-  const cards = res.incidents.map(inc => html`
-    <div class="data-row">
-      <div class="data-row-top">
-        <span class="inc-dot ${inc.severity}"></span>
-        <span class="data-row-title">${inc.title}</span>
-        ${sevBadge(inc.severity)}
-        ${statusBadge(inc.status)}
-      </div>
-      <div class="inc-body">
-        ${inc.body.slice(0,100)}${inc.body.length>100?'…':''}
-      </div>
-      <div class="data-row-meta split">
-        <span>${inc.admin_username} · ${timeAgo(inc.created_at)}</span>
-        ${inc.status !== 'resolved' && can('superadmin','admin','ops') ? html`
-          <div class="btn-row">
-            <button class="btn btn-ghost btn-sm" ${actionAttrs('updateIncident', inc.id, 'investigating')}>Investigate</button>
-            <button class="btn btn-primary btn-sm" ${actionAttrs('updateIncident', inc.id, 'resolved')}>Resolve</button>
-          </div>` : ''}
-      </div>
-    </div>
-  `);
-
-  setHtml(list, html`<div class="table-card flush">${cards}</div>`);
-}
-
-function showNewIncidentModal() {
-  modal.open('New incident', html`
-    <div class="form-group">
-      <label class="form-label" for="inc-title">Title</label>
-      <input class="form-input" id="inc-title" placeholder="Brief description"/>
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="inc-body">Details</label>
-      <textarea class="form-input resize-v" id="inc-body" rows="4" placeholder="What's happening, impact, steps taken…"></textarea>
-    </div>
-    <div class="form-group">
-      <label class="form-label" for="inc-severity">Severity</label>
-      <select class="form-input" id="inc-severity">
-        <option value="low">Low</option>
-        <option value="medium" selected>Medium</option>
-        <option value="high">High</option>
-        <option value="critical">Critical</option>
-      </select>
-    </div>
-  `, html`
-    <button class="btn btn-ghost" ${actionAttrs('closeModal')}>Cancel</button>
-    <button class="btn btn-primary" ${actionAttrs('submitIncident')}>Create incident</button>
-  `);
-}
-
-async function submitIncident() {
-  const title    = document.getElementById('inc-title').value.trim();
-  const body     = document.getElementById('inc-body').value.trim();
-  const severity = document.getElementById('inc-severity').value;
-  if (!title) { toast('Title is required', 'error'); return; }
-  const res = await post('admin_panel_create_incident', { title, body, severity });
-  if (res.ok) {
-    modal.close();
-    toast('Incident created', 'success');
-    loadIncidents();
-    pollIncidents();
-  } else {
-    toast(res.error || 'Failed', 'error');
-  }
-}
-
-async function updateIncident(id, status) {
-  const res = await post('admin_panel_update_incident', { id, status });
-  if (res.ok) { toast(`Incident ${status}`, 'success'); loadIncidents(); pollIncidents(); }
-  else toast(res.error || 'Failed', 'error');
-}
-
-registerActions({ retryPush, submitIncident, updateIncident });
+registerActions({ retryPush });

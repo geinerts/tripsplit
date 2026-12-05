@@ -31,7 +31,7 @@ function admin_roles_write(): array { return ['superadmin', 'admin']; }
 /** Roles with access to support tools (user lookup, account actions, push logs). */
 function admin_roles_support(): array { return ['superadmin', 'admin', 'support']; }
 
-/** Roles with access to ops tools (queue, incidents, retry). */
+/** Roles with access to ops tools (system, push queue, retry). */
 function admin_roles_ops(): array   { return ['superadmin', 'admin', 'ops']; }
 
 function admin_can(array $sess, string ...$roles): bool

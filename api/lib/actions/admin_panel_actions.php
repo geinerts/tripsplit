@@ -17,4 +17,5 @@ require_once __DIR__ . '/admin_panel/auth.php';
 require_once __DIR__ . '/admin_panel/overview.php';
 require_once __DIR__ . '/admin_panel/users.php';
 require_once __DIR__ . '/admin_panel/operations.php';
+require_once __DIR__ . '/admin_panel/sentry.php';
 require_once __DIR__ . '/admin_panel/admin_users.php';

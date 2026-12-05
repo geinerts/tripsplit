@@ -1,10 +1,10 @@
 // Login, mandatory 2FA (verify or first enrolment) and logout.
 // The server decides every step; this only shows the matching card.
-import { get, post } from './core/api.js?v=26';
-import { openCurrentRoute } from './core/router.js?v=26';
-import { state } from './core/state.js?v=26';
-import { toast } from './core/ui.js?v=26';
-import { pollIncidents, showApp } from './shell.js?v=26';
+import { get, post } from './core/api.js?v=27';
+import { openCurrentRoute } from './core/router.js?v=27';
+import { state } from './core/state.js?v=27';
+import { toast } from './core/ui.js?v=27';
+import { showApp } from './shell.js?v=27';
 
 const $ = id => document.getElementById(id);
 
@@ -38,7 +38,6 @@ async function enterApp() {
   state.user = sessRes.user;
   showApp();
   openCurrentRoute();
-  pollIncidents();
 }
 
 // ── Login ─────────────────────────────────────────────────────────────────────
@@ -164,5 +163,4 @@ export async function boot() {
   if (!sessState) { showAuth('login'); return; }
   showApp();
   openCurrentRoute();
-  pollIncidents();
 }

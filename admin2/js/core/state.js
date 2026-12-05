@@ -3,7 +3,6 @@ export const state = {
   view:        null,
   viewData:    {},
   navigationId: 0,
-  openIncidentCount: 0,
 };
 
 // Hides controls the role cannot use; the server enforces the same roles.
