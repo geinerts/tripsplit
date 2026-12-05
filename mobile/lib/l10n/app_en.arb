@@ -1872,9 +1872,15 @@
   "yearSummaryShareFailed": "Couldn't share the image.",
   "yearSummaryRetry": "Try again",
   "yearSummaryBannerTitle": "Your {year} in travel",
-  "yearSummaryBannerBody": "See your year and share it",
-  "yearSummaryBannerNew": "NEW",
+  "yearSummaryBannerHide": "Hide",
+  "yearSummaryBannerHidden": "Hidden. You can still open it in Profile.",
   "yearSummaryExpensesAdded": "Expenses added",
+  "@yearSummaryBannerHide": {
+    "description": "Screen reader label and tooltip of the X on Home's year summary row; hides the row."
+  },
+  "@yearSummaryBannerHidden": {
+    "description": "Message after hiding Home's year summary row; the summary still opens from the Profile tab."
+  },
   "@yearSummaryBannerTitle": {
     "placeholders": {
       "year": {

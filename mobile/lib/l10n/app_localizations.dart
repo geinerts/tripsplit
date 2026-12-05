@@ -7845,17 +7845,17 @@ abstract class AppLocalizations {
   /// **'Your {year} in travel'**
   String yearSummaryBannerTitle(String year);
 
-  /// No description provided for @yearSummaryBannerBody.
+  /// Screen reader label and tooltip of the X on Home's year summary row; hides the row.
   ///
   /// In en, this message translates to:
-  /// **'See your year and share it'**
-  String get yearSummaryBannerBody;
+  /// **'Hide'**
+  String get yearSummaryBannerHide;
 
-  /// No description provided for @yearSummaryBannerNew.
+  /// Message after hiding Home's year summary row; the summary still opens from the Profile tab.
   ///
   /// In en, this message translates to:
-  /// **'NEW'**
-  String get yearSummaryBannerNew;
+  /// **'Hidden. You can still open it in Profile.'**
+  String get yearSummaryBannerHidden;
 
   /// No description provided for @yearSummaryExpensesAdded.
   ///

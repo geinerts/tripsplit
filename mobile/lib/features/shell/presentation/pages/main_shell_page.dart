@@ -140,6 +140,9 @@ class _MainShellPageState extends State<MainShellPage>
   /// Bumped to start the trip page again, e.g. to open a filled form.
   int _workspaceSession = 0;
   bool _quickSplitsShown = false;
+
+  /// Null until read, so a card closed earlier never flashes on start.
+  bool? _yearSummaryBannerClosed;
   bool _isProfileInEditMode = false;
   final bool _isLoggingOut = false;
   bool _isNotificationsLoading = false;
@@ -199,6 +202,7 @@ class _MainShellPageState extends State<MainShellPage>
     widget.offlineStatus?.addListener(_onOfflineStatusChanged);
     _bindInviteDeepLinkHandling();
     _bindPushTaps();
+    unawaited(_loadYearSummaryBannerClosed());
     unawaited(_flushWorkspaceQueueBestEffort());
     if (widget.openCreateTripOnStart) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -216,6 +220,30 @@ class _MainShellPageState extends State<MainShellPage>
         unawaited(_requestAddExpenseFromNav());
       });
     }
+  }
+
+  Future<void> _loadYearSummaryBannerClosed() async {
+    final repository = widget.tripReportsRepository;
+    if (repository == null) return;
+    var closed = false;
+    try {
+      closed = await repository.isYearSummaryBannerClosed(_yearSummaryYear);
+    } catch (_) {
+      // Unreadable storage shows the card, which can be closed again.
+    }
+    if (mounted) setState(() => _yearSummaryBannerClosed = closed);
+  }
+
+  void _hideYearSummaryBanner() {
+    final repository = widget.tripReportsRepository;
+    if (repository == null) return;
+    setState(() => _yearSummaryBannerClosed = true);
+    unawaited(
+      repository
+          .closeYearSummaryBanner(_yearSummaryYear)
+          .catchError((Object _) {}),
+    );
+    _showSnack(context.l10n.yearSummaryBannerHidden, isError: false);
   }
 
   @override

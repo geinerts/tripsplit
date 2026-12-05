@@ -301,7 +301,10 @@ class AppDependencies {
         accountSession,
         seenStore: quickStartSeenStore,
       ),
-      tripReportsRepository: ApiTripReportsRepository(apiClient),
+      tripReportsRepository: ApiTripReportsRepository(
+        apiClient,
+        storage: accountStorage,
+      ),
       analyticsRepository: ApiAnalyticsRepository(apiClient, accountSession),
       offlineStatus: networkConnection.offlineStatus,
       travelPlacesRepository: ApiTravelPlacesRepository(

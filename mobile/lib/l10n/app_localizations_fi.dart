@@ -4246,10 +4246,10 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get yearSummaryBannerBody => 'Katso vuotesi ja jaa se';
+  String get yearSummaryBannerHide => 'Piilota';
 
   @override
-  String get yearSummaryBannerNew => 'UUSI';
+  String get yearSummaryBannerHidden => 'Piilotettu. Voit yhä avata sen Profiilista.';
 
   @override
   String get yearSummaryExpensesAdded => 'Lisätyt kulut';

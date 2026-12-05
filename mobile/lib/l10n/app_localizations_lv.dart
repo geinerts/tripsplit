@@ -4259,10 +4259,10 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get yearSummaryBannerBody => 'Apskati savu gadu un dalies ar to';
+  String get yearSummaryBannerHide => 'Paslēpt';
 
   @override
-  String get yearSummaryBannerNew => 'JAUNS';
+  String get yearSummaryBannerHidden => 'Paslēpts. To joprojām vari atvērt Profilā.';
 
   @override
   String get yearSummaryExpensesAdded => 'Pievienotie izdevumi';

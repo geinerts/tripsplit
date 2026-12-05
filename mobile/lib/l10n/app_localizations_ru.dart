@@ -4272,10 +4272,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get yearSummaryBannerBody => 'Посмотрите свой год и поделитесь им';
+  String get yearSummaryBannerHide => 'Скрыть';
 
   @override
-  String get yearSummaryBannerNew => 'НОВОЕ';
+  String get yearSummaryBannerHidden => 'Скрыто. Вы по-прежнему можете открыть его в Профиле.';
 
   @override
   String get yearSummaryExpensesAdded => 'Добавлено расходов';

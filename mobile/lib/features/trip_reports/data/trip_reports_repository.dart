@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import '../../../core/auth/account_local_storage.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_endpoints.dart';
 import '../../../core/network/http_method.dart';
@@ -28,13 +29,36 @@ abstract interface class TripReportsRepository {
   });
 
   Future<YearSummary> loadYearSummary({int? year});
+
+  /// Whether this account closed Home's year summary card for [year] on this
+  /// device. The summary itself stays in Profile.
+  Future<bool> isYearSummaryBannerClosed(int year);
+
+  Future<void> closeYearSummaryBanner(int year);
 }
 
 /// Premium access is decided by the server on each call.
 class ApiTripReportsRepository implements TripReportsRepository {
-  ApiTripReportsRepository(this.api);
+  ApiTripReportsRepository(this.api, {this.storage});
 
   final ApiClient api;
+
+  /// Account-scoped, so another login on this phone still sees the card.
+  /// Without it the card is never remembered as closed.
+  final AccountLocalStorage? storage;
+  static const yearSummaryBannerClosedKey = 'year_summary_banner_closed_v1';
+
+  @override
+  Future<bool> isYearSummaryBannerClosed(int year) async {
+    final storage = this.storage;
+    if (storage == null) return false;
+    return await storage.read(yearSummaryBannerClosedKey) == '$year';
+  }
+
+  @override
+  Future<void> closeYearSummaryBanner(int year) async {
+    await storage?.write(yearSummaryBannerClosedKey, '$year');
+  }
 
   @override
   Future<TripExportFile> exportTrip({
