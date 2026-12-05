@@ -55,7 +55,8 @@ async function setFeatureMode(key, mode, label) {
 
 // Layout, built to grow: every flag first, in a grid that wraps, so no switch
 // sits below usage data; allowed accounts are folded inside each card. Usage
-// sections follow, one per flag that has one (FEATURE_USAGE), in flag order.
+// sections follow, one per flag that has one (FEATURE_USAGE), in flag order,
+// each with its summary first and its detail rows last.
 // From FILTER_FROM flags on, a filter by name and mode appears above the grid.
 const RECENT_SCANS_SHOWN = 5;
 const FILTER_FROM = 6;
@@ -167,12 +168,75 @@ function usd(micro) {
   return '$' + ((Number(micro) || 0) / 1e6).toFixed(micro && micro < 10000 ? 4 : 2);
 }
 
+function accountLink(userId, name) {
+  return html`<button class="link-btn" ${actionAttrs('openUserDetail', userId)}>${name || `account #${userId}`}</button>`;
+}
+
+// A single scan costs about a cent, so whole cents would hide the difference.
+function usd4(micro) {
+  return '$' + ((Number(micro) || 0) / 1e6).toFixed(4);
+}
+
+function seconds(ms) {
+  return ms === null || ms === undefined ? '—' : (ms / 1000).toFixed(1) + ' s';
+}
+
+// Last 7 days, failures by code and this month's busiest accounts. Missing on a
+// server from before 2026-12-05, then nothing is shown.
+function receiptAiTrendsHtml(u) {
+  const w = u.last_7_days;
+  if (!w) return '';
+  const failPct = w.scans ? Math.round(w.failed / w.scans * 100) : 0;
+  const monthMax = u.quota?.month || 0;
+  const errors = u.errors_7_days || [];
+  const top = u.top_accounts_month || [];
+  return html`
+    <div class="stats-grid">
+      <div class="stat-card ${failPct >= 20 ? 'red' : failPct >= 5 ? 'amber' : ''}">
+        <div class="stat-label">Scans · last 7 days</div>
+        <div class="stat-value">${w.scans}</div>
+        <div class="stat-sub">${w.failed} failed${w.scans ? ` (${failPct}%)` : ''}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Cost · last 7 days</div>
+        <div class="stat-value">${usd(w.cost_microusd)}</div>
+        <div class="stat-sub">${w.avg_cost_microusd === null ? 'no finished scans' : `${usd4(w.avg_cost_microusd)} a scan on average`}</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Scan time · last 7 days</div>
+        <div class="stat-value">${seconds(w.avg_duration_ms)}</div>
+        <div class="stat-sub">average of finished scans</div>
+      </div>
+    </div>
+    <div class="usage-split">
+      <div class="table-card scan-errors">
+        <div class="table-card-header"><div class="table-card-title">Failures by error · last 7 days</div></div>
+        ${errors.length ? errors.map(e => html`
+          <div class="cl-item"><div class="cl-row">
+            <div class="flex-fill cl-title event-code">${e.error_code}</div>
+            <span class="badge badge-red">${e.count}</span>
+          </div></div>`) : html`<div class="empty-state compact">No failed scans in the last 7 days.</div>`}
+      </div>
+      <div class="table-card top-scanners">
+        <div class="table-card-header"><div class="table-card-title">Most scans this month</div></div>
+        ${top.length ? top.map(a => html`
+          <div class="cl-item"><div class="cl-row">
+            <div class="flex-fill">
+              <div class="cl-title">${accountLink(a.user_id, a.nickname)}${a.nickname ? html` <span class="muted-inline">#${a.user_id}</span>` : ''}</div>
+              <div class="cl-sub">${a.failed} failed · ${usd(a.cost_microusd)}</div>
+            </div>
+            <span class="badge ${monthMax && a.scans >= monthMax ? 'badge-red' : monthMax && a.scans >= monthMax * 0.8 ? 'badge-amber' : 'badge-gray'}">${a.scans}${monthMax ? ` / ${monthMax}` : ''}</span>
+          </div></div>`) : html`<div class="empty-state compact">No scans this month.</div>`}
+      </div>
+    </div>`;
+}
+
 function scanRowHtml(r) {
   return html`
     <div class="cl-item"><div class="cl-row">
       <div class="flex-fill">
-        <div class="cl-title">#${r.id} · account #${r.user_id}</div>
-        <div class="cl-sub">${relTime(r.created_at)} · ${r.cost_microusd === null ? '—' : usd(r.cost_microusd)} · ${r.duration_ms === null ? '—' : (r.duration_ms / 1000).toFixed(1) + ' s'}${r.error_code ? ` · ${r.error_code}` : ''}</div>
+        <div class="cl-title">#${r.id} · ${accountLink(r.user_id)}</div>
+        <div class="cl-sub">${relTime(r.created_at)} · ${r.cost_microusd === null ? '—' : usd(r.cost_microusd)} · ${seconds(r.duration_ms)}${r.error_code ? ` · ${r.error_code}` : ''}</div>
       </div>
       <span class="badge ${r.status === 'done' ? 'badge-green' : r.status === 'failed' ? 'badge-red' : 'badge-amber'}">${r.status}</span>
     </div></div>`;
@@ -208,6 +272,7 @@ function receiptAiUsageHtml(u) {
         <div class="stat-sub">${u.failed_today} failed · ${u.configured ? u.model : 'API key not set'}</div>
       </div>
     </div>
+    ${receiptAiTrendsHtml(u)}
     <div class="table-card recent-scans">
       <div class="table-card-header"><div class="table-card-title">Recent AI scans (no receipt content)</div></div>
       ${rows}

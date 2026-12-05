@@ -40,7 +40,7 @@ if (($argv[1] ?? '') === 'worker') {
 $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
 $pdo->exec('DROP TABLE IF EXISTS trip_ai_scans, trip_ai_budget, trip_users');
 $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
-$pdo->exec('CREATE TABLE trip_users (id INT UNSIGNED NOT NULL PRIMARY KEY) ENGINE=InnoDB');
+$pdo->exec('CREATE TABLE trip_users (id INT UNSIGNED NOT NULL PRIMARY KEY, nickname VARCHAR(32) NULL) ENGINE=InnoDB');
 $pdo->exec('INSERT INTO trip_users (id) VALUES ' . implode(',', array_map(static fn (int $i): string => "($i)", range(1, 8))));
 $migration = (string) file_get_contents(__DIR__ . '/../../../sql/migrations/2026-11-20-receipt-scans.sql');
 $pdo->exec($migration);
@@ -76,6 +76,8 @@ check((int) $row['reserved_microusd'] === 0, 'no reservation left after settling
 check((int) $row['spent_microusd'] === 15_000 + 3300 + 3300, 'unknown cost keeps the reservation, known cost replaces it');
 $usage = receipt_ai_admin_usage($pdo, $now);
 check($usage['budget']['day']['spent_microusd'] === 21_600 && $usage['scans_today'] === 3, 'admin usage matches');
+check($usage['last_7_days']['scans'] === 3 && $usage['last_7_days']['cost_microusd'] === 21_600
+    && count($usage['top_accounts_month']) === 3, 'admin trends match on MySQL');
 
 $pdo->exec('DELETE FROM trip_users WHERE id = 1');
 check((int) $pdo->query('SELECT COUNT(*) FROM trip_ai_scans WHERE user_id = 1')->fetchColumn() === 0, 'scans are removed with the user');

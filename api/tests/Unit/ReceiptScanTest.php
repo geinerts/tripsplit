@@ -270,6 +270,25 @@ final class ReceiptScanTest extends TestCase
         self::assertSame(1, $r['calls']);
     }
 
+    public function test_admin_usage_sums_the_last_7_days_errors_and_busiest_accounts(): void
+    {
+        $r = $this->scenario('admin_usage');
+        // Six scans in the window (one still running); 3 failed; cost and averages from finished ones.
+        self::assertSame(['scans' => 6, 'failed' => 3, 'cost_microusd' => 25000,
+            'avg_cost_microusd' => 5000, 'avg_duration_ms' => 4000], $r['last_7_days']);
+        self::assertSame([['error_code' => 'provider_incomplete', 'count' => 2],
+            ['error_code' => 'unknown', 'count' => 1]], $r['errors_7_days']);
+        // December only: the 28 November scans are left out of the month.
+        self::assertSame([
+            ['user_id' => 1, 'nickname' => 'Owner', 'scans' => 3, 'failed' => 1, 'cost_microusd' => 23000],
+            ['user_id' => 2, 'nickname' => '<b>Two</b>', 'scans' => 2, 'failed' => 2, 'cost_microusd' => 2000],
+            ['user_id' => 3, 'nickname' => null, 'scans' => 1, 'failed' => 0, 'cost_microusd' => 0],
+        ], $r['top_accounts_month']);
+        self::assertSame(8, $r['recent']);
+        self::assertSame(['last_7_days' => ['scans' => 0, 'failed' => 0, 'cost_microusd' => 0,
+            'avg_cost_microusd' => null, 'avg_duration_ms' => null], 'errors_7_days' => [], 'top_accounts_month' => []], $r['empty']);
+    }
+
     public function test_receipt_text_is_data_not_instructions(): void
     {
         $source = (string) file_get_contents(__DIR__ . '/../../lib/helpers/helper_receipt_ai.php');

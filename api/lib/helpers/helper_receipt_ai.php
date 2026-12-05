@@ -540,6 +540,49 @@ function receipt_ai_reconcile_totals(array $result): array
     return $result;
 }
 
+/**
+ * Last 7 days, failures by error code and this month's busiest accounts for the
+ * admin Features page (docs/api/receipt-scan.md); no receipt content.
+ */
+function receipt_ai_admin_trends(PDO $pdo, int $now): array
+{
+    $scans = table_name('ai_scans');
+    $since = gmdate('Y-m-d H:i:s', $now - 7 * 86400);
+    $week = $pdo->prepare("SELECT COUNT(*) AS scans,
+            SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed,
+            SUM(CASE WHEN status IN ('done', 'failed') THEN cost_microusd ELSE 0 END) AS cost,
+            AVG(CASE WHEN status IN ('done', 'failed') THEN cost_microusd END) AS avg_cost,
+            AVG(CASE WHEN status IN ('done', 'failed') THEN duration_ms END) AS avg_duration
+        FROM " . $scans . ' WHERE created_at >= ?');
+    $week->execute([$since]);
+    $week = $week->fetch(PDO::FETCH_ASSOC) ?: [];
+    $average = static fn ($value): ?int => $value === null ? null : (int) round((float) $value);
+
+    $errors = $pdo->prepare("SELECT COALESCE(NULLIF(error_code, ''), 'unknown') AS error_code, COUNT(*) AS count
+        FROM " . $scans . " WHERE created_at >= ? AND status = 'failed'
+        GROUP BY COALESCE(NULLIF(error_code, ''), 'unknown') ORDER BY count DESC, error_code ASC LIMIT 10");
+    $errors->execute([$since]);
+
+    $top = $pdo->prepare("SELECT s.user_id, u.nickname, COUNT(*) AS scans,
+            SUM(CASE WHEN s.status = 'failed' THEN 1 ELSE 0 END) AS failed,
+            COALESCE(SUM(s.cost_microusd), 0) AS cost
+        FROM " . $scans . ' s LEFT JOIN ' . table_name('users') . ' u ON u.id = s.user_id
+        WHERE s.created_at >= ? GROUP BY s.user_id, u.nickname ORDER BY scans DESC, s.user_id ASC LIMIT 5');
+    $top->execute([gmdate('Y-m-01 00:00:00', $now)]);
+
+    return [
+        'last_7_days' => ['scans' => (int) ($week['scans'] ?? 0), 'failed' => (int) ($week['failed'] ?? 0),
+            'cost_microusd' => (int) ($week['cost'] ?? 0), 'avg_cost_microusd' => $average($week['avg_cost'] ?? null),
+            'avg_duration_ms' => $average($week['avg_duration'] ?? null)],
+        'errors_7_days' => array_map(static fn (array $r): array => [
+            'error_code' => (string) $r['error_code'], 'count' => (int) $r['count']], $errors->fetchAll(PDO::FETCH_ASSOC)),
+        'top_accounts_month' => array_map(static fn (array $r): array => [
+            'user_id' => (int) $r['user_id'], 'nickname' => $r['nickname'] === null ? null : (string) $r['nickname'],
+            'scans' => (int) $r['scans'], 'failed' => (int) $r['failed'], 'cost_microusd' => (int) $r['cost']],
+            $top->fetchAll(PDO::FETCH_ASSOC)),
+    ];
+}
+
 /** Usage for the admin Features page; no receipt content. */
 function receipt_ai_admin_usage(PDO $pdo, int $now): array
 {
@@ -568,6 +611,7 @@ function receipt_ai_admin_usage(PDO $pdo, int $now): array
     return ['model' => RECEIPT_AI_MODEL, 'configured' => OPENAI_API_KEY !== '', 'budget' => $budget,
         'scans_today' => (int) ($today['scans'] ?? 0), 'failed_today' => (int) ($today['failed'] ?? 0),
         'quota' => ['day' => RECEIPT_AI_USER_DAY_MAX, 'month' => RECEIPT_AI_USER_MONTH_MAX],
+        ...receipt_ai_admin_trends($pdo, $now),
         'recent' => array_map(static fn (array $r): array => [
             'id' => (int) $r['id'], 'user_id' => (int) $r['user_id'], 'status' => (string) $r['status'],
             'cost_microusd' => $r['cost_microusd'] === null ? null : (int) $r['cost_microusd'],

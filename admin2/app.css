@@ -1209,6 +1209,16 @@ tbody td:first-child { color: var(--fg); }
 }
 .scan-more summary:hover { color: var(--green-bright); }
 .scan-more[open] summary { border-bottom: 1px solid var(--border-soft); }
+.usage-split { display: grid; grid-template-columns: 1fr; gap: 0 14px; }
+@media (min-width: 900px) { .usage-split { grid-template-columns: 1fr 1fr; } }
+.usage-split .table-card:last-child { margin-bottom: 18px; }
+.empty-state.compact { padding: 18px; }
+.link-btn {
+  background: none; border: 0; padding: 0; font: inherit; color: var(--green-soft); cursor: pointer;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom;
+}
+.link-btn:hover { color: var(--green-bright); text-decoration: underline; }
+.link-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 3px; }
 
 /* ── Classes that replace inline styles ───────────────────────────────────────
    The CSP has no 'unsafe-inline' for styles: markup never carries style="…".

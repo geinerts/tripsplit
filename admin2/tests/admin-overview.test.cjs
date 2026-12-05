@@ -66,6 +66,10 @@ async function openPanel(browser, width) {
             budget: { hour: { spent_microusd: 6600, reserved_microusd: 0, limit_microusd: 500000 },
               day: { spent_microusd: 21600, reserved_microusd: 15000, limit_microusd: 2000000 },
               month: { spent_microusd: 21600, reserved_microusd: 0, limit_microusd: 15000000 } },
+            last_7_days: { scans: 40, failed: 4, cost_microusd: 540000, avg_cost_microusd: 13500, avg_duration_ms: 4200 },
+            errors_7_days: [{ error_code: 'provider_incomplete', count: 3 }, { error_code: hostile, count: 1 }],
+            top_accounts_month: [{ user_id: 12, nickname: hostile, scans: 170, failed: 1, cost_microusd: 418500 },
+              { user_id: 11, nickname: null, scans: 3, failed: 0, cost_microusd: 9000 }],
             // The server sends the 20 newest scans.
             recent: Array.from({ length: 20 }, (_, i) => ({ id: 40 - i, user_id: 1, status: i ? 'done' : 'failed',
               cost_microusd: 15000, duration_ms: 30000, error_code: i ? null : hostile, created_at: '2026-11-20 09:00:00' })) } },
@@ -201,7 +205,8 @@ for (const width of [1280, 390]) {
       for (const label of ['AI receipt reading', 'Allowed accounts only', 'Off for everyone', 'Everyone',
         'Allowed accounts (1)', 'owner@example.invalid', 'AI budget · today', 'AI scans today',
         'gpt-5.4-mini-2026-03-17', 'Recent AI scans', 'Year summary', 'Never changed', 'Allowed accounts (0)',
-        'Per account: 20 a day, 200 a month', 'Feature flags (2)', 'Allowed accounts only: 1 · Off for everyone: 1']) {
+        'Per account: 20 a day, 200 a month', 'Scans · last 7 days', '4 failed (10%)', '$0.54', '$0.0135 a scan on average',
+        '4.2 s', 'Failures by error · last 7 days', 'provider_incomplete', 'Most scans this month', '170 / 200', 'account #11', 'Feature flags (2)', 'Allowed accounts only: 1 · Off for everyone: 1']) {
         assert.ok(featuresText.includes(label), label);
       }
       // Every flag comes before the AI usage and is on screen without scrolling.
@@ -222,6 +227,11 @@ for (const width of [1280, 390]) {
       assert.equal(await scans.locator('.cl-item:visible').count(), 5);
       await scans.getByText('Show 15 older scans', { exact: true }).click();
       assert.equal(await scans.locator('.cl-item:visible').count(), 20);
+      // The busiest account is amber near its monthly limit; its name opens the user page.
+      const busiest = page.locator('.top-scanners .cl-item').first();
+      assert.equal(await busiest.locator('.badge').getAttribute('class'), 'badge badge-amber');
+      await busiest.locator('.link-btn').click();
+      await page.waitForFunction(() => location.hash === '#/users/12');
       assert.ok(await noOverflow(page));
 
       // Security overview.
