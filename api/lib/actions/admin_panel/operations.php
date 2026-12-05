@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-// Push queue, incidents, audit log and app events.
+// Push queue, audit log and app events.
 // Loaded by ../admin_panel_actions.php; routes are registered in the router.
 
 // ── Push queue ────────────────────────────────────────────────────────────────
@@ -67,123 +67,6 @@ function admin_panel_push_retry_action(): void
         ->execute([$queueId]);
 
     admin_audit($pdo, $sess, 'push.retry', 'push_queue', $queueId);
-    json_out(['ok' => true]);
-}
-
-// ── Incidents ─────────────────────────────────────────────────────────────────
-
-function admin_panel_incidents_action(): void
-{
-    $sess   = require_admin_role(...admin_roles_all());
-    $pdo    = db();
-    $status = trim((string) ($_GET['status'] ?? 'all'));
-    $limit  = max(1, min(100, (int) ($_GET['limit']  ?? 25)));
-    $offset = max(0,          (int) ($_GET['offset'] ?? 0));
-
-    $incTable = table_name('admin_incidents');
-
-    $where  = ($status !== 'all') ? 'WHERE status = ?' : '';
-    $params = ($status !== 'all') ? [$status, $limit, $offset] : [$limit, $offset];
-
-    $stmt = $pdo->prepare("
-        SELECT id, admin_username, title, body, severity, status,
-               resolved_at, resolved_by_username, created_at, updated_at
-        FROM {$incTable}
-        {$where}
-        ORDER BY
-          FIELD(status,'open','investigating','resolved'),
-          FIELD(severity,'critical','high','medium','low'),
-          created_at DESC
-        LIMIT ? OFFSET ?
-    ");
-    $stmt->execute($params);
-    $incidents = $stmt->fetchAll();
-
-    $cntStmt = $pdo->prepare("SELECT COUNT(*) FROM {$incTable} {$where}");
-    $cntStmt->execute(array_slice($params, 0, count($params) - 2));
-    $total = (int) $cntStmt->fetchColumn();
-
-    json_out(['ok' => true, 'incidents' => $incidents, 'total' => $total]);
-}
-
-function admin_panel_create_incident_action(): void
-{
-    require_post();
-    $sess  = require_admin_role(...admin_roles_ops());
-    $pdo   = db();
-    $body  = read_json();
-
-    $title    = trim((string) ($body['title']    ?? ''));
-    $bodyText = trim((string) ($body['body']     ?? ''));
-    $severity = trim((string) ($body['severity'] ?? 'medium'));
-
-    if ($title === '') {
-        json_out(['ok' => false, 'error' => 'Title is required.'], 400);
-    }
-    if (!in_array($severity, ['low', 'medium', 'high', 'critical'], true)) {
-        json_out(['ok' => false, 'error' => 'Invalid severity.'], 400);
-    }
-
-    $incTable = table_name('admin_incidents');
-    $stmt = $pdo->prepare("
-        INSERT INTO {$incTable} (admin_user_id, admin_username, title, body, severity)
-        VALUES (?, ?, ?, ?, ?)
-    ");
-    $stmt->execute([
-        (int) $sess['admin_user_id'],
-        (string) $sess['username'],
-        $title,
-        $bodyText,
-        $severity,
-    ]);
-    $incidentId = (int) $pdo->lastInsertId();
-
-    admin_audit($pdo, $sess, 'incident.create', 'incident', $incidentId, [
-        'title'    => $title,
-        'severity' => $severity,
-    ]);
-
-    json_out(['ok' => true, 'id' => $incidentId]);
-}
-
-function admin_panel_update_incident_action(): void
-{
-    require_post();
-    $sess       = require_admin_role(...admin_roles_ops());
-    $pdo        = db();
-    $body       = read_json();
-    $incidentId = (int) ($body['id']     ?? 0);
-    $newStatus  = trim((string) ($body['status'] ?? ''));
-
-    if ($incidentId <= 0) {
-        json_out(['ok' => false, 'error' => 'Invalid incident id.'], 400);
-    }
-    if (!in_array($newStatus, ['open', 'investigating', 'resolved'], true)) {
-        json_out(['ok' => false, 'error' => 'Invalid status.'], 400);
-    }
-
-    $incTable = table_name('admin_incidents');
-    $stmt = $pdo->prepare("SELECT id, status FROM {$incTable} WHERE id = ? LIMIT 1");
-    $stmt->execute([$incidentId]);
-    $incident = $stmt->fetch();
-    if (!is_array($incident)) {
-        json_out(['ok' => false, 'error' => 'Incident not found.'], 404);
-    }
-
-    $resolvedAt = ($newStatus === 'resolved') ? date('Y-m-d H:i:s') : null;
-    $resolvedBy = ($newStatus === 'resolved') ? $sess['username'] : null;
-
-    $pdo->prepare("
-        UPDATE {$incTable}
-        SET status = ?, resolved_at = ?, resolved_by_username = ?
-        WHERE id = ?
-    ")->execute([$newStatus, $resolvedAt, $resolvedBy, $incidentId]);
-
-    admin_audit($pdo, $sess, 'incident.update', 'incident', $incidentId, [
-        'old_status' => $incident['status'],
-        'new_status' => $newStatus,
-    ]);
-
     json_out(['ok' => true]);
 }
 

@@ -13,6 +13,9 @@ fixes are locally tested but not yet deployed; see
 - Mobile clients are untrusted. Every read and mutation must be authorized by the API.
 - `splyto.eu` and `ops.splyto.eu` accept web traffic only through Cloudflare.
 - Production secrets live in `/etc/splyto/splyto.env` and `/etc/splyto/keys`, outside the web root.
+- The ops Today page reads Sentry server-side with `TRIP_SENTRY_API_TOKEN` from that file
+  (only the `event:read` scope). The token is sent only to an https `sentry.io` host, with
+  redirects off, and is never logged or returned to the browser.
 - MySQL listens on localhost only. SSH accepts keys for `splytoadmin` only.
 
 ## Enforced controls

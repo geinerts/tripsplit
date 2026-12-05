@@ -1,4 +1,4 @@
-import { actionAttrs, html, setHtml } from './html.js?v=26';
+import { actionAttrs, html, setHtml } from './html.js?v=27';
 
 // ── Toast ─────────────────────────────────────────────────────────────────────
 
@@ -148,7 +148,6 @@ export function eventTone(type) {
 export function statusBadge(status) {
   const map = {
     active: 'badge-green', deactivated: 'badge-red', suspended: 'badge-red', deleted: 'badge-gray',
-    open: 'badge-red', investigating: 'badge-amber', resolved: 'badge-green',
     pending: 'badge-amber', sent: 'badge-green', failed: 'badge-red', dead: 'badge-gray',
     ok: 'badge-green', stale: 'badge-amber', unknown: 'badge-gray',
   };
@@ -161,11 +160,4 @@ export function roleBadge(role) {
     support: 'badge-green', ops: 'badge-amber', readonly: 'badge-gray',
   };
   return html`<span class="badge ${map[role] ?? 'badge-gray'}">${role}</span>`;
-}
-
-export function sevBadge(sev) {
-  const map = {
-    critical: 'badge-red', high: 'badge-amber', medium: 'badge-green', low: 'badge-gray',
-  };
-  return html`<span class="badge ${map[sev] ?? 'badge-gray'}">${sev}</span>`;
 }

@@ -1,8 +1,6 @@
-// The signed-in frame: sidebar by role, topbar clock and the open-incident count.
-import { get } from './core/api.js?v=26';
-import { html, appendHtml } from './core/html.js?v=26';
-import { navigate } from './core/router.js?v=26';
-import { can, state } from './core/state.js?v=26';
+// The signed-in frame: sidebar by role, topbar clock and user search.
+import { navigate } from './core/router.js?v=27';
+import { can, state } from './core/state.js?v=27';
 
 function updateClock() {
   const el = document.getElementById('topbar-time');
@@ -30,17 +28,6 @@ export function showApp() {
   document.getElementById('sidebar-role').textContent     = state.user.role;
 }
 
-// The topbar pill reflects open incidents; it is not a live health check.
-function renderIncidentStatus(count) {
-  const pill = document.getElementById('topbar-status');
-  if (!pill) return;
-  pill.classList.toggle('alert', count > 0);
-  pill.querySelector('.topbar-pill-text').textContent =
-    count > 0 ? `${count} open incident${count === 1 ? '' : 's'}` : 'No open incidents';
-}
-
-document.getElementById('topbar-status').addEventListener('click', () => navigate('incidents'));
-
 // Find a user from any page: a number (optionally #12) opens that user, text searches names and emails.
 document.getElementById('global-search').addEventListener('submit', e => {
   e.preventDefault();
@@ -53,21 +40,3 @@ document.getElementById('global-search').addEventListener('submit', e => {
   if (id) navigate('users', { id });
   else navigate('users', { q: query });
 });
-
-export async function pollIncidents() {
-  if (!state.user) return;
-  const res = await get('admin_panel_incidents', { status: 'open', limit: 1 }).catch(() => null);
-  if (!res?.ok) return;
-  const count = res.total ?? 0;
-  state.openIncidentCount = count;
-  const badge = document.querySelector('#nav-incidents .nav-badge');
-  const navEl  = document.getElementById('nav-incidents');
-  if (count > 0) {
-    if (!badge) appendHtml(navEl, html`<span class="nav-badge">${count}</span>`);
-    else badge.textContent = count;
-  } else if (badge) {
-    badge.remove();
-  }
-  renderIncidentStatus(count);
-  setTimeout(pollIncidents, 60_000);
-}

@@ -53,6 +53,26 @@ stays active. Audit `user.sessions.revoke_all` with the number of sessions. Retu
   `system` (disk, database size, PHP/MySQL versions, deployed commit) and `push`
   (pending, oldest pending, failed in 24 h, last sent). See
   [job heartbeats](../../scripts/README.md#job-heartbeats).
+- `admin_panel_sentry_summary` (superadmin, admin, ops, added 2026-12-05): a read-only
+  summary of Sentry for the Today page. The server asks Sentry's organization issues API
+  (`is:unresolved`, last 24 hours, newest first, 25 at most) on each call, with a 5-second
+  timeout and at most 60 calls per admin in 15 minutes. It answers
+  `{"configured": false}` without a token, `{"configured": true, "available": false,
+  "error": "token_rejected" | "unavailable" | "settings_invalid"}` when Sentry can't be
+  read, and otherwise `issues_24h` (Sentry's `X-Hits` when present), `new_24h` (first seen
+  in the last 24 hours, counted in the fetched page; `new_complete` false when more issues
+  exist), `link` (the issues page) and up to 5 `issues` with only `title`, `culprit`,
+  `level`, `events`, `users`, `first_seen`, `last_seen` and `link`. Links are kept only
+  for https `sentry.io` addresses. Titles can contain error text from the app.
+  Settings in the server environment (never in the repository):
+  `TRIP_SENTRY_API_TOKEN` (a token with only the `event:read` scope),
+  `TRIP_SENTRY_ORG` (organization slug), optional `TRIP_SENTRY_PROJECT_ID` (numeric) and
+  `TRIP_SENTRY_API_BASE` (default `https://sentry.io`; `https://de.sentry.io` for an EU
+  organization). The token is sent only to an https `sentry.io` host and is never logged.
+- Incidents were removed on 2026-12-05 (owner decision): `admin_panel_incidents`,
+  `admin_panel_create_incident` and `admin_panel_update_incident` no longer exist, and
+  `admin_panel_dashboard` no longer returns `open_incidents` or `recent_incidents`. The
+  `trip_admin_incidents` table stays, and earlier `incident.*` audit entries stay in the log.
 - `admin_panel_security_overview` (superadmin, admin): admin sign-in, 2FA and session
   events from the audit log for 7 days, `counts_7d`, `rate_limits_24h` per scope
   (peak hits in one window, requests, windows; subjects stay hashed) and the number

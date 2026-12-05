@@ -222,18 +222,6 @@ body::before {
 
 .nav-icon { font-size: 15px; flex-shrink: 0; width: 18px; text-align: center; }
 
-.nav-badge {
-  margin-left: auto;
-  font-size: 10px;
-  font-weight: 700;
-  background: var(--red);
-  color: #fff;
-  border-radius: 999px;
-  padding: 1px 6px;
-  min-width: 18px;
-  text-align: center;
-}
-
 .sidebar-user {
   margin-top: auto;
   border-top: 1px solid var(--border);
@@ -332,39 +320,6 @@ body::before {
 }
 
 #topbar-actions { display: flex; gap: 8px; align-items: center; }
-
-.topbar-pill {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--bg-card-2);
-  font-size: 12px;
-  color: var(--fg-dim);
-  white-space: nowrap;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-.topbar-pill:hover { color: var(--fg); }
-.topbar-pill.alert { color: #F87171; border-color: rgba(239,68,68,0.30); }
-.topbar-pill.alert .topbar-pill-dot { background: var(--red); box-shadow: 0 0 6px var(--red); }
-
-.topbar-pill-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 6px var(--green);
-  flex-shrink: 0;
-  animation: pulse-dot 2.5s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
 
 .topbar-time {
   font-size: 12px;
@@ -652,6 +607,7 @@ select.form-input { cursor: pointer; }
   font-weight: 500;
 }
 .table-card-link:hover { color: var(--green-bright); }
+a.table-card-link { text-decoration: none; }
 
 /* ── Tables ────────────────────────────────────────────────────────────────── */
 .table-wrap {
@@ -1014,27 +970,12 @@ tbody td:first-child { color: var(--fg); }
   letter-spacing: -0.2px;
 }
 
-/* ── Incident severity dot ─────────────────────────────────────────────────── */
-.inc-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  display: inline-block;
-  margin-right: 7px;
-}
-.inc-dot.critical { background: var(--red);    box-shadow: 0 0 6px var(--red); }
-.inc-dot.high     { background: var(--amber);  box-shadow: 0 0 4px rgba(245,158,11,0.5); }
-.inc-dot.medium   { background: var(--green); }
-.inc-dot.low      { background: var(--fg-muted); }
-
 /* ── Responsive ────────────────────────────────────────────────────────────── */
 
-/* Topbar pill + time: hidden on mobile, visible on desktop */
-.topbar-pill { display: none; }
+/* Topbar time: hidden on mobile, visible on desktop */
 .topbar-time { display: none; }
 
 @media (min-width: 769px) {
-  .topbar-pill { display: flex; }
   .topbar-time { display: block; }
 }
 
@@ -1103,7 +1044,7 @@ tbody td:first-child { color: var(--fg); }
   margin-top: 4px;
 }
 
-/* ── Dashboard incident card list ──────────────────────────────────────────── */
+/* ── Data rows (push queue) ─────────────────────────────────────────────────── */
 .data-row {
   padding: 12px 16px;
   border-bottom: 1px solid var(--border-soft);
@@ -1296,6 +1237,7 @@ tbody td:first-child { color: var(--fg); }
 .table-wrap.flat { border: 0; border-radius: 0; }
 .empty-state.pad-8 { padding: 8px; }
 .empty-state.pad-24 { padding: 24px; }
+.data-row-meta.pad-row { padding: 10px 16px 4px; }
 .empty-state.pad-32 { padding: 32px; }
 .stats-grid.compact { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); margin-bottom: 20px; }
 .card.narrow { max-width: 480px; }
@@ -1314,7 +1256,6 @@ tbody td:first-child { color: var(--fg); }
 .queue-id { font-size: 11px; color: var(--fg-muted); }
 .queue-title { font-weight: 600; font-size: 13.5px; color: var(--fg); margin-bottom: 5px; }
 .queue-error { font-size: 12px; color: var(--red); margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.inc-body { font-size: 12px; color: var(--fg-muted); margin: 4px 0 6px 15px; line-height: 1.4; }
 .session-meta { margin-left: auto; text-align: right; }
 .note-pad { padding: 10px 18px 14px; white-space: normal; }
 .hint-small { color: var(--fg-muted); font-size: 12px; }

@@ -11,7 +11,7 @@
     content="default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self' data:"
   />
   <link rel="icon" type="image/svg+xml" href="assets/splyto-mark-v2.svg"/>
-  <link rel="stylesheet" href="app.css?v=19"/>
+  <link rel="stylesheet" href="app.css?v=20"/>
 </head>
 <body>
 
@@ -112,7 +112,6 @@
     <div class="sidebar-section">
       <div class="sidebar-section-label">Operations</div>
       <div class="nav-item" data-view="system" id="nav-system" hidden><span class="nav-icon">🩺</span> System &amp; push</div>
-      <div class="nav-item" data-view="incidents" id="nav-incidents"><span class="nav-icon">🚨</span> Incidents</div>
       <div class="nav-item" data-view="app-events" id="nav-logs" hidden><span class="nav-icon">📋</span> Logs</div>
     </div>
 
@@ -148,10 +147,6 @@
         <input type="search" id="global-search-input" placeholder="Find user: name, email or ID" aria-label="Find a user by name, email or ID" autocomplete="off"/>
       </form>
       <div id="topbar-actions"></div>
-      <button class="topbar-pill" id="topbar-status" type="button" title="Open incidents">
-        <span class="topbar-pill-dot"></span>
-        <span class="topbar-pill-text">Checking incidents…</span>
-      </button>
       <div class="topbar-time" id="topbar-time"></div>
     </div>
     <div id="page-content">
@@ -172,6 +167,6 @@
 <!-- ── Toast container ──────────────────────────────────────────────────────── -->
 <div id="toast-container"></div>
 
-<script type="module" src="app.js?v=26"></script>
+<script type="module" src="app.js?v=27"></script>
 </body>
 </html>
