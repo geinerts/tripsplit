@@ -1,9 +1,9 @@
 // System health and the push queue.
-import { get, post } from '../core/api.js?v=27';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=27';
-import { navigate, registerActions, registerView } from '../core/router.js?v=27';
-import { can } from '../core/state.js?v=27';
-import { formatBytes, relTime, sectionTabs, statusBadge, toast } from '../core/ui.js?v=27';
+import { get, post } from '../core/api.js?v=28';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=28';
+import { navigate, registerActions, registerView } from '../core/router.js?v=28';
+import { can } from '../core/state.js?v=28';
+import { formatBytes, relTime, sectionTabs, statusBadge, toast } from '../core/ui.js?v=28';
 
 // ── System health (api/lib/helpers/helper_ops_status.php) ─────────────────────
 

@@ -228,6 +228,26 @@ Rows are removed with the user (cascade) and on account deletion.
 and month, scans and failures today, and the last 20 scans (time, account id, status, cost,
 duration, error code; no receipt content).
 
+Added 2026-12-05 with owner approval (additive; older admin pages ignore the fields):
+
+```json
+"last_7_days": { "scans": 96, "failed": 4, "cost_microusd": 1296000,
+                 "avg_cost_microusd": 13500, "avg_duration_ms": 4200 },
+"errors_7_days": [ { "error_code": "provider_incomplete", "count": 3 } ],
+"top_accounts_month": [ { "user_id": 12, "nickname": "Anna", "scans": 31, "failed": 1,
+                          "cost_microusd": 418500 } ]
+```
+
+- `last_7_days`: scans created in the last 7 × 24 hours (rolling, UTC), failed ones among
+  them, and the summed `cost_microusd` of the finished ones (the same amount the budget counts).
+  The averages are over finished scans with a value, or `null` when there are none.
+- `errors_7_days`: failed scans of the same window by `error_code` (`unknown` when empty),
+  most frequent first, at most 10.
+- `top_accounts_month`: the 5 accounts with the most scans this calendar month (UTC), with
+  failures and cost, to compare with the per-account limit in `quota.month`. No receipt content.
+
+All three read `trip_ai_scans` through the existing `created_at` index; no migration.
+
 ### Category/type suggestions — deployed 2026-11-22
 
 Deployed only `api/lib/helpers/helper_receipt_ai.php` to the existing Splyto VPS.

@@ -1,6 +1,6 @@
-import { html, setHtml } from './html.js?v=27';
-import { state } from './state.js?v=27';
-import { modal, toast } from './ui.js?v=27';
+import { html, setHtml } from './html.js?v=28';
+import { state } from './state.js?v=28';
+import { modal, toast } from './ui.js?v=28';
 
 // ── Views ─────────────────────────────────────────────────────────────────────
 

@@ -299,6 +299,32 @@ switch ($scenario) {
         $out['cost'] = receipt_ai_cost_microusd(2000, 400);
         $out['schema_required'] = receipt_ai_schema()['required'];
         break;
+    case 'admin_usage':
+        // 2026-12-05 12:00 UTC. Rows: [user, status, cost, duration, error, created_at].
+        $now = gmmktime(12, 0, 0, 12, 5, 2026);
+        $pdo->exec('ALTER TABLE trip_users ADD COLUMN nickname TEXT');
+        $pdo->exec("UPDATE trip_users SET nickname = CASE id WHEN 1 THEN 'Owner' WHEN 2 THEN '<b>Two</b>' ELSE NULL END");
+        $rows = [
+            [1, 'done', 3000, 4000, null, '2026-12-05 11:00:00'],
+            [1, 'done', 5000, 6000, null, '2026-12-04 09:00:00'],
+            [1, 'failed', 15000, null, 'provider_incomplete', '2026-12-03 09:00:00'],
+            [2, 'failed', 1000, 2000, 'provider_incomplete', '2026-12-02 09:00:00'],
+            [2, 'failed', 1000, null, null, '2026-12-01 09:00:00'],
+            [3, 'sent', null, null, null, '2026-12-05 11:59:00'],      // still running: counted, no cost
+            [3, 'done', 9000, 9000, null, '2026-11-28 11:30:00'],      // 7 days and 30 minutes ago
+            [2, 'failed', 1000, null, 'provider_timeout', '2026-11-28 10:00:00'], // older than 7 days, last month
+        ];
+        $insert = $pdo->prepare('INSERT INTO trip_ai_scans (user_id, request_id, status, cost_microusd, duration_ms, error_code, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?)');
+        foreach ($rows as $i => [$user, $status, $cost, $duration, $error, $created]) {
+            $insert->execute([$user, 'req-admin-' . $i, $status, $cost, $duration, $error, $created]);
+        }
+        $usage = receipt_ai_admin_usage($pdo, $now);
+        $out = ['last_7_days' => $usage['last_7_days'], 'errors_7_days' => $usage['errors_7_days'],
+            'top_accounts_month' => $usage['top_accounts_month'], 'recent' => count($usage['recent'])];
+        $pdo->exec('DELETE FROM trip_ai_scans');
+        $out['empty'] = receipt_ai_admin_trends($pdo, $now);
+        break;
     default:
         fwrite(STDERR, "Unknown scenario\n");
         exit(1);

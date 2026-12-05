@@ -56,7 +56,9 @@ async function openPanel(browser, width) {
           push: { pending: 0, failed_24h: 0, oldest_pending_at: null, last_sent_at: null } },
         admin_panel_features: { ok: true,
           flags: [{ key: 'receipt_ai', label: 'AI receipt reading', description: hostile, mode: 'allowlist',
-            updated_at: '2026-11-20 08:00:00', updated_by: 'owner' }],
+            updated_at: '2026-11-20 08:00:00', updated_by: 'owner' },
+            { key: 'year_summary', label: 'Year summary', description: 'The year in travel card on Home.', mode: 'off',
+              updated_at: null, updated_by: null }],
           grants: [{ key: 'receipt_ai', user_id: 1, nickname: hostile, email: 'owner@example.invalid',
             account_status: 'active', granted_at: '2026-11-20 08:00:00', granted_by: 'owner' }],
           receipt_ai_usage: { model: 'gpt-5.4-mini-2026-03-17', configured: true, scans_today: 3, failed_today: 1,
@@ -64,8 +66,13 @@ async function openPanel(browser, width) {
             budget: { hour: { spent_microusd: 6600, reserved_microusd: 0, limit_microusd: 500000 },
               day: { spent_microusd: 21600, reserved_microusd: 15000, limit_microusd: 2000000 },
               month: { spent_microusd: 21600, reserved_microusd: 0, limit_microusd: 15000000 } },
-            recent: [{ id: 3, user_id: 1, status: 'failed', cost_microusd: 15000, duration_ms: 30000,
-              error_code: hostile, created_at: '2026-11-20 09:00:00' }] } },
+            last_7_days: { scans: 40, failed: 4, cost_microusd: 540000, avg_cost_microusd: 13500, avg_duration_ms: 4200 },
+            errors_7_days: [{ error_code: 'provider_incomplete', count: 3 }, { error_code: hostile, count: 1 }],
+            top_accounts_month: [{ user_id: 12, nickname: hostile, scans: 170, failed: 1, cost_microusd: 418500 },
+              { user_id: 11, nickname: null, scans: 3, failed: 0, cost_microusd: 9000 }],
+            // The server sends the 20 newest scans.
+            recent: Array.from({ length: 20 }, (_, i) => ({ id: 40 - i, user_id: 1, status: i ? 'done' : 'failed',
+              cost_microusd: 15000, duration_ms: 30000, error_code: i ? null : hostile, created_at: '2026-11-20 09:00:00' })) } },
         admin_panel_security_overview: { ok: true, counts_7d: { failed_logins: 2, failed_2fa: 0, locked: 0, successful_logins: 1 },
           events: [{ admin_username: hostile, action: 'admin.auth.login_failed', ip_address: '192.0.2.1', created_at: '2026-11-12 07:00:00' }],
           rate_limits_24h: [{ scope: 'login_ip', windows: 2, requests: 9, peak: 7 }], active_admin_sessions: 1 },
@@ -193,13 +200,38 @@ for (const width of [1280, 390]) {
 
       // Feature flags: mode is labelled, other modes are offered, allowed accounts listed.
       await page.evaluate(() => admin.navigate('features'));
-      await page.locator('.feature-card').waitFor();
+      await page.locator('.feature-card').first().waitFor();
       const featuresText = await page.locator('#page-content').textContent();
       for (const label of ['AI receipt reading', 'Allowed accounts only', 'Off for everyone', 'Everyone',
         'Allowed accounts (1)', 'owner@example.invalid', 'AI budget · today', 'AI scans today',
-        'gpt-5.4-mini-2026-03-17', 'Recent AI scans']) {
+        'gpt-5.4-mini-2026-03-17', 'Recent AI scans', 'Year summary', 'Never changed', 'Allowed accounts (0)',
+        'Per account: 20 a day, 200 a month', 'Scans · last 7 days', '4 failed (10%)', '$0.54', '$0.0135 a scan on average',
+        '4.2 s', 'Failures by error · last 7 days', 'provider_incomplete', 'Most scans this month', '170 / 200', 'account #11', 'Feature flags (2)', 'Allowed accounts only: 1 · Off for everyone: 1']) {
         assert.ok(featuresText.includes(label), label);
       }
+      // Every flag comes before the AI usage and is on screen without scrolling.
+      const flagCards = page.locator('.feature-grid .feature-card');
+      assert.deepEqual(await flagCards.evaluateAll(cards => cards.map(c => c.dataset.feature)), ['receipt_ai', 'year_summary']);
+      assert.ok(await page.evaluate(() => {
+        const usage = document.querySelector('.feature-usage-section[data-feature="receipt_ai"]');
+        return [...document.querySelectorAll('.feature-card')].every(card =>
+          card.compareDocumentPosition(usage) & Node.DOCUMENT_POSITION_FOLLOWING);
+      }));
+      const yearCard = await page.locator('.feature-card[data-feature="year_summary"]').boundingBox();
+      assert.ok(yearCard.y + yearCard.height <= 900, `year summary card ends at ${yearCard.y + yearCard.height}px`);
+      // Two flags need no filter.
+      assert.equal(await page.locator('#feature-filter-text').count(), 0);
+      // Allowed accounts are folded; the 5 newest scans show, the other 15 are folded.
+      assert.equal(await page.locator('.feature-grants[open]').count(), 0);
+      const scans = page.locator('.recent-scans');
+      assert.equal(await scans.locator('.cl-item:visible').count(), 5);
+      await scans.getByText('Show 15 older scans', { exact: true }).click();
+      assert.equal(await scans.locator('.cl-item:visible').count(), 20);
+      // The busiest account is amber near its monthly limit; its name opens the user page.
+      const busiest = page.locator('.top-scanners .cl-item').first();
+      assert.equal(await busiest.locator('.badge').getAttribute('class'), 'badge badge-amber');
+      await busiest.locator('.link-btn').click();
+      await page.waitForFunction(() => location.hash === '#/users/12');
       assert.ok(await noOverflow(page));
 
       // Security overview.
