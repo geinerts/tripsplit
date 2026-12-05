@@ -114,7 +114,7 @@ extension _WorkspacePageActivityTab on _WorkspacePageState {
         ? context.l10n.activityMember
         : event.actorName.trim();
     final meta = _activityMeta(context, event);
-    final note = _payloadString(event, 'note');
+    final note = _activityExpenseName(context, event);
     final open = _activityOpenAction(event);
     final row = Padding(
       key: ValueKey('activity-row-${event.id}'),
@@ -191,6 +191,24 @@ extension _WorkspacePageActivityTab on _WorkspacePageState {
       onTap: open,
       borderRadius: BorderRadius.circular(8),
       child: row,
+    );
+  }
+
+  /// The name quoted after the sentence. An expense saved, edited or deleted
+  /// without a note is named by its category, as the expense list names it.
+  String? _activityExpenseName(
+    BuildContext context,
+    WorkspaceActivityEvent event,
+  ) {
+    final note = _payloadString(event, 'note');
+    if (note != null) return note;
+    const named = {'expense.created', 'expense.updated', 'expense.deleted'};
+    if (!named.contains(event.eventType.trim().toLowerCase())) return null;
+    final category = _payloadString(event, 'category');
+    if (category == null) return null;
+    return ExpenseCategoryCatalog.labelFor(
+      category,
+      Localizations.localeOf(context),
     );
   }
 
