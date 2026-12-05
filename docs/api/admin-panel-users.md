@@ -46,6 +46,9 @@ stays active. Audit `user.sessions.revoke_all` with the number of sessions. Retu
 
 - `admin_panel_dashboard` adds `stats.growth`: 30 daily rows (`date`, `signups`
   excluding guests, `active` = distinct users with an app event, `trips`).
+  `stats.push_failures_7d` (`failed`, `dead`, `days`) counts pushes whose status became
+  failed or dead in the last 7 days; the Today card uses it, so old failures do not keep
+  it amber. `stats.push_queue` still holds all-time counts per status.
 - `admin_panel_system_health` (superadmin, admin, ops): `jobs` from heartbeat files,
   `system` (disk, database size, PHP/MySQL versions, deployed commit) and `push`
   (pending, oldest pending, failed in 24 h, last sent). See

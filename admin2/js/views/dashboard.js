@@ -181,10 +181,11 @@ function attentionItems(stats, health, features) {
     }
   }
 
-  const pq = stats.push_queue || {};
+  // Only recent failures; older ones are still listed on the Push page.
+  const pq = stats.push_failures_7d || {};
   const failed = pq.failed ?? 0;
   const dead = pq.dead ?? 0;
-  if (failed || dead) items.push(['amber', `Push notifications: ${failed} failed, ${dead} dead`, can('superadmin', 'admin', 'ops') ? 'push-queue' : null]);
+  if (failed || dead) items.push(['amber', `Push notifications in the last ${pq.days ?? 7} days: ${failed} failed, ${dead} dead`, can('superadmin', 'admin', 'ops') ? 'push-queue' : null]);
 
   const budget = features?.ok ? features.receipt_ai_usage?.budget : null;
   for (const [period, label] of [['hour', 'this hour'], ['day', 'today'], ['month', 'this month']]) {
