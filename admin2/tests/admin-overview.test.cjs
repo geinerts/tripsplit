@@ -107,14 +107,14 @@ for (const width of [1280, 390]) {
       assert.ok(attention.includes('Also checked: push, scheduled jobs, disk, security limits, AI budget, Sentry.'), attention);
 
       // Sentry card: titles are text, links open sentry.io in a new tab; no incidents remain.
-      const sentry = page.locator('.table-card', { hasText: 'Sentry · last 24 hours' });
+      const sentry = page.locator('.sentry-panel', { hasText: 'Sentry · last 24 hours' });
       assert.ok((await sentry.textContent()).includes(`StateError ${hostile}`));
       assert.ok((await sentry.textContent()).includes('3 unresolved issues with events, 2 new'));
-      assert.equal(await sentry.locator('.data-row').count(), 2);
-      assert.equal(await sentry.locator('.data-row a').count(), 1);
-      assert.equal(await sentry.locator('.data-row a').getAttribute('href'), 'https://splyto.sentry.io/issues/42/');
-      assert.equal(await sentry.locator('.data-row a').getAttribute('target'), '_blank');
-      assert.equal(await sentry.locator('.data-row a').getAttribute('rel'), 'noopener noreferrer');
+      assert.equal(await sentry.locator('.sentry-issue').count(), 2);
+      assert.equal(await sentry.locator('.sentry-issue a').count(), 1);
+      assert.equal(await sentry.locator('.sentry-issue a').getAttribute('href'), 'https://splyto.sentry.io/issues/42/');
+      assert.equal(await sentry.locator('.sentry-issue a').getAttribute('target'), '_blank');
+      assert.equal(await sentry.locator('.sentry-issue a').getAttribute('rel'), 'noopener noreferrer');
       assert.equal(await page.evaluate(() => window.xss), undefined);
       assert.equal(await page.locator('#nav-incidents, #topbar-status').count(), 0);
       assert.ok(!requests.some(r => r.action.includes('incident')));
@@ -218,9 +218,9 @@ for (const width of [1280, 390]) {
       await page.locator('.feature-card').first().waitFor();
       const featuresText = await page.locator('#page-content').textContent();
       for (const label of ['AI receipt reading', 'Allowed accounts only', 'Off for everyone', 'Everyone',
-        'Allowed accounts (1)', 'owner@example.invalid', 'AI budget · today', 'AI scans today',
+        'Allowed accounts (1)', 'owner@example.invalid', 'Budget today', 'Scans today', '3 · 1 failed',
         'gpt-5.4-mini-2026-03-17', 'Recent AI scans', 'Year summary', 'Never changed', 'Allowed accounts (0)',
-        'Per account: 20 a day, 200 a month', 'Scans · last 7 days', '4 failed (10%)', '$0.54', '$0.0135 a scan on average',
+        '20 a day, 200 a month per account', 'Scans · last 7 days', '4 failed (10%)', '$0.54', '$0.0135 a scan on average',
         '4.2 s', 'Failures by error · last 7 days', 'provider_incomplete', 'Most scans this month', '170 / 200', 'account #11', 'Feature flags (2)', 'Allowed accounts only: 1 · Off for everyone: 1']) {
         assert.ok(featuresText.includes(label), label);
       }
@@ -236,8 +236,18 @@ for (const width of [1280, 390]) {
       assert.ok(yearCard.y + yearCard.height <= 900, `year summary card ends at ${yearCard.y + yearCard.height}px`);
       // Two flags need no filter.
       assert.equal(await page.locator('#feature-filter-text').count(), 0);
-      // Allowed accounts are folded; the 5 newest scans show, the other 15 are folded.
-      assert.equal(await page.locator('.feature-grants[open]').count(), 0);
+      // The current mode is pressed; the other two are offered.
+      const aiSwitch = page.locator('.feature-card[data-feature="receipt_ai"] .mode-switch button');
+      assert.deepEqual(await aiSwitch.evaluateAll(b => b.map(x => [x.textContent, x.getAttribute('aria-pressed'), x.dataset.action || ''])),
+        [['Off', 'false', 'setFeatureMode'], ['Allowed accounts', 'true', ''], ['Everyone', 'false', 'setFeatureMode']]);
+      // Allowed accounts are folded until asked for; the 5 newest scans show, the other 15 are folded.
+      const grantsToggle = page.locator('.feature-card[data-feature="receipt_ai"] .grants-toggle');
+      assert.equal(await page.locator('#grants-receipt_ai').isVisible(), false);
+      await grantsToggle.click();
+      assert.equal(await grantsToggle.getAttribute('aria-expanded'), 'true');
+      assert.equal(await page.locator('#grants-receipt_ai').isVisible(), true);
+      await grantsToggle.click();
+      assert.equal(await page.locator('#grants-receipt_ai').isVisible(), false);
       const scans = page.locator('.recent-scans');
       assert.equal(await scans.locator('.cl-item:visible').count(), 5);
       await scans.getByText('Show 15 older scans', { exact: true }).click();
@@ -251,7 +261,7 @@ for (const width of [1280, 390]) {
 
       // Security overview.
       await page.evaluate(() => admin.navigate('security'));
-      await page.locator('table').waitFor();
+      await page.locator('table').first().waitFor();
       const securityText = await page.locator('#page-content').textContent();
       assert.ok(securityText.includes('Wrong password'));
       assert.ok(securityText.includes('login_ip'));

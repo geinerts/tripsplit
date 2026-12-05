@@ -121,21 +121,28 @@ function userFacts(u, premiumForEveryone) {
   return html`<span>${trips}</span><span>·</span><span title="Last session use">${active}</span><span>·</span><span>Joined ${relTime(u.created_at)}</span>${premium}`;
 }
 
+// One table row per account; on phones the row stacks into label/value lines.
 function userListItem(u, premiumForEveryone) {
+  const premium = u.premium_grant ? html`<span class="badge badge-green">Premium</span>`
+    : premiumForEveryone && u.account_status === 'active' ? html`<span class="badge badge-gray">Premium (launch)</span>` : '';
   return html`
-    <div class="cl-item">
-      <div class="cl-row mb-6">
-        <span class="user-avatar" data-hue="${userAvatarHue(u.id)}" aria-hidden="true">${userInitials(u.nickname)}</span>
-        <div class="flex-fill">
-          <div class="cl-title">${u.nickname}</div>
-          <div class="cl-sub">${u.email || '—'}</div>
+    <tr class="cl-item user-row">
+      <td class="main" data-label="">
+        <div class="cell-flex">
+          <span class="user-avatar small" data-hue="${userAvatarHue(u.id)}" aria-hidden="true">${userInitials(u.nickname)}</span>
+          <div class="grow">
+            <div class="cl-title">${u.nickname}</div>
+            <div class="row-sub">${u.email || '—'} <span class="mono">#${u.id}</span></div>
+          </div>
         </div>
-        ${statusBadge(u.account_status)}
-      </div>
-      <div class="user-signals">${userSignalBadges(u)}</div>
-      <div class="user-facts">${userFacts(u, premiumForEveryone)}</div>
-      <div class="cl-actions">${userActions(u)}</div>
-    </div>`;
+      </td>
+      <td data-label="Sign-in &amp; apps"><div class="badges">${userSignalBadges(u)}${premium}</div></td>
+      <td data-label="Trips" class="r num">${u.trips_count}</td>
+      <td data-label="Last active"><span title="Last session use">${u.last_active_at ? relTime(u.last_active_at) : 'No session use'}</span></td>
+      <td data-label="Joined">${relTime(u.created_at)}</td>
+      <td data-label="Status">${statusBadge(u.account_status)}</td>
+      <td class="actions" data-label="">${userActions(u)}</td>
+    </tr>`;
 }
 
 function userGridCard(u, premiumForEveryone) {
@@ -172,7 +179,9 @@ export async function userSearch(offset = 0) {
   const everyone = Boolean(res.premium_for_everyone);
   const body = usersLayout() === 'grid'
     ? html`<div class="user-grid">${res.users.map(u => userGridCard(u, everyone))}</div>`
-    : html`<div class="table-card flush">${res.users.map(u => userListItem(u, everyone))}</div>`;
+    : html`<div class="ctable-wrap wide"><table class="ctable stackable user-table">
+        <thead><tr><th>User</th><th>Sign-in &amp; apps</th><th class="r">Trips</th><th>Last active</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+        <tbody>${res.users.map(u => userListItem(u, everyone))}</tbody></table></div>`;
 
   const prevBtn = offset > 0
     ? html`<button class="btn btn-ghost btn-sm" ${actionAttrs('userSearch', offset - 40)}>← Prev</button>` : '';
@@ -240,16 +249,16 @@ async function renderUserPage(data) {
 
   const counts = { trips: (res.trips || []).length, devices: sessions.length, activity: timeline.length };
   const panels = {
-    overview: html`
+    overview: html`<div class="sec-grid wide-left">
       <div class="card">
         <div class="detail-row"><span class="detail-label">Joined</span><span class="detail-value">${relTime(u.created_at)}</span></div>
-        <div class="detail-row"><span class="detail-label">Unread notifs</span><span class="detail-value">${res.unread_notifs}</span></div>
+        <div class="detail-row"><span class="detail-label">Unread notifications</span><span class="detail-value">${res.unread_notifs}</span></div>
         <div class="detail-row"><span class="detail-label">Sign-in &amp; apps</span><span class="detail-value user-signals">${userSignalBadges(u)}</span></div>
         <div class="detail-row"><span class="detail-label">Push tokens</span><span class="detail-value">${pushTokenSummary(res.push_tokens || [])}</span></div>
         ${userFeaturesHtml(res.features || [], u)}
       </div>
       ${danger.length ? html`<section class="danger-zone" aria-labelledby="danger-title">
-        <h3 id="danger-title">Danger zone</h3>${danger}</section>` : ''}`,
+        <h3 id="danger-title">Danger zone</h3>${danger}</section>` : ''}</div>`,
     trips: html`<div class="card">${tripRows.length ? tripRows : html`<div class="empty-state pad-8">No trips</div>`}</div>`,
     premium: html`<div class="card">${premiumDetailHtml(res.premium, u) || html`<div class="empty-state pad-8">Premium status unavailable.</div>`}</div>`,
     devices: html`<div class="card">${userSessionsHtml(sessions)}</div>`,

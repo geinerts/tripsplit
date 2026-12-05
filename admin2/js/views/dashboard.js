@@ -27,15 +27,15 @@ export function renderFeatureUsage(usage) {
     ? html`<div class="empty-state" role="status">Usage totals are unavailable. Check the feature usage migration.</div>`
     : !months.length
       ? html`<div class="empty-state" role="status">No feature use counted yet.</div>`
-      : html`<div class="table-wrap feature-usage-table"><table>
-          <thead><tr><th scope="col">Feature</th>${months.map(month => html`<th scope="col">${month.month}</th>`)}</tr></thead>
-          <tbody>${labels.map(([feature, label]) => html`<tr><th scope="row">${label}</th>${months.map(month => html`<td>${count(month, feature)}</td>`)}</tr>`)}</tbody>
+      : html`<div class="ctable-wrap feature-usage-table"><table class="ctable">
+          <thead><tr><th scope="col">Feature</th>${months.map(month => html`<th scope="col" class="r">${month.month}</th>`)}</tr></thead>
+          <tbody>${labels.map(([feature, label]) => html`<tr><th scope="row">${label}</th>${months.map(month => html`<td class="r num">${count(month, feature)}</td>`)}</tr>`)}</tbody>
         </table></div>
         <p class="deletion-note">Monthly totals of uses, not people. They include our own testing. Don't share numbers below 5 outside this panel.</p>`;
-  return html`<section class="table-card feature-usage" aria-labelledby="feature-usage-title">
-    <div class="table-card-header">
-      <div class="table-card-title" id="feature-usage-title">Feature usage</div>
-      <span class="deletion-period">Last ${months.length || 0} months</span>
+  return html`<section class="panel feature-usage" aria-labelledby="feature-usage-title">
+    <div class="panel-head">
+      <h2 class="panel-title" id="feature-usage-title">Feature usage</h2>
+      <span class="sec-meta">last ${months.length || 0} months</span>
     </div>
     ${body}
   </section>`;
@@ -66,10 +66,10 @@ export function renderDeletionFeedback(feedback) {
     offset += portion;
     return circle;
   }) : '';
-  return html`<section class="table-card deletion-feedback" aria-labelledby="deletion-feedback-title">
-    <div class="table-card-header">
-      <div class="table-card-title" id="deletion-feedback-title">Account deletion reasons</div>
-      <span class="deletion-period">All time</span>
+  return html`<section class="panel deletion-feedback" aria-labelledby="deletion-feedback-title">
+    <div class="panel-head">
+      <h2 class="panel-title" id="deletion-feedback-title">Account deletion reasons</h2>
+      <span class="sec-meta">all time</span>
     </div>
     ${!available ? html`<div class="empty-state" role="status">Reason statistics are unavailable. Check the feedback migration and try refreshing.</div>` : html`
       <div class="deletion-feedback-body">
@@ -132,10 +132,10 @@ function renderGrowthChart(days, { key, title, total }) {
 function renderGrowth(days) {
   if (!Array.isArray(days) || !days.length) return '';
   return html`
-    <div class="table-card growth-card">
-      <div class="table-card-header"><div class="table-card-title">Last 30 days</div></div>
+    <section class="panel growth-card" aria-labelledby="growth-title">
+      <div class="panel-head"><h2 class="panel-title" id="growth-title">Last 30 days</h2><span class="sec-meta">per day</span></div>
       <div class="growth-grid">${GROWTH_SERIES.map(series => renderGrowthChart(days, series))}</div>
-    </div>`;
+    </section>`;
 }
 
 // One shared tooltip for chart columns: pointer hover anywhere in the column's full height.
@@ -214,32 +214,31 @@ function sentryLink(href, label, cls) {
 
 function sentryCard(sentry) {
   if (!sentry) return '';
-  const header = html`<div class="table-card-header">
-      <div class="table-card-title">Sentry · last 24 hours</div>
+  const head = html`<div class="panel-head">
+      <h2 class="panel-title">Sentry · last 24 hours</h2>
       ${sentryLink(sentry.link, 'Open Sentry →', 'table-card-link')}
     </div>`;
   if (!sentry.configured) {
-    return html`<div class="table-card">${header}
-      <div class="empty-state pad-24">Sentry is not connected. Add a read-only token on the server (docs/api/admin-panel-users.md).</div></div>`;
+    return html`<section class="panel sentry-panel">${head}
+      <div class="panel-empty">Sentry is not connected. Add a read-only token on the server (docs/api/admin-panel-users.md).</div></section>`;
   }
   if (!sentry.available) {
-    return html`<div class="table-card">${header}<div class="empty-state pad-24">Sentry could not be checked.</div></div>`;
+    return html`<section class="panel sentry-panel">${head}<div class="panel-empty">Sentry could not be checked.</div></section>`;
   }
   const rows = (sentry.issues || []).map(issue => html`
-    <div class="data-row">
-      <div class="data-row-top">
-        <span class="data-row-title">${issue.title}</span>
-        ${sentryLink(issue.link, 'Open', 'btn btn-ghost btn-sm')}
+    <div class="panel-row sentry-issue">
+      <span class="attention-dot ${issue.level === 'error' || issue.level === 'fatal' ? 'bg-red' : 'bg-amber'}" aria-hidden="true"></span>
+      <div class="grow">
+        <div class="issue-title">${issue.title}</div>
+        <div class="row-sub">${issue.culprit ? html`<span class="mono">${issue.culprit}</span> · ` : ''}${issue.events} event${issue.events === 1 ? '' : 's'}, ${issue.users} user${issue.users === 1 ? '' : 's'}${issue.last_seen ? html` · last ${timeAgo(issue.last_seen)}` : ''}</div>
       </div>
-      <div class="data-row-meta">${issue.culprit ? html`<span>${issue.culprit}</span><span>·</span>` : ''}
-        <span>${issue.events} event${issue.events === 1 ? '' : 's'}, ${issue.users} user${issue.users === 1 ? '' : 's'}</span>
-        ${issue.last_seen ? html`<span>·</span><span>last ${timeAgo(issue.last_seen)}</span>` : ''}</div>
+      ${sentryLink(issue.link, 'Open', 'btn btn-ghost btn-sm')}
     </div>`);
   const count = sentry.issues_24h ?? 0;
-  return html`<div class="table-card">${header}
-    ${rows.length ? html`<div class="data-row-meta pad-row">${count} unresolved issue${count === 1 ? '' : 's'} with events, ${sentry.new_24h ?? 0}${sentry.new_complete ? '' : '+'} new</div>${rows}`
-      : html`<div class="empty-state pad-24">No unresolved issues in the last 24 hours.</div>`}
-  </div>`;
+  return html`<section class="panel sentry-panel">${head}
+    ${rows.length ? html`<div class="panel-note">${count} unresolved issue${count === 1 ? '' : 's'} with events, ${sentry.new_24h ?? 0}${sentry.new_complete ? '' : '+'} new</div>${rows}`
+      : html`<div class="panel-empty">No unresolved issues in the last 24 hours.</div>`}
+  </section>`;
 }
 
 function attentionCard(items, checked) {
@@ -255,18 +254,26 @@ function attentionCard(items, checked) {
       ${view ? html`<button type="button" class="btn btn-ghost btn-sm" ${actionAttrs('navigate', view)}>Open</button>`
         : sentryLink(href, 'Open', 'btn btn-ghost btn-sm')}
     </li>`)}</ul>
-    <p class="text-muted small">Also checked: ${checked}.</p>
+    <p>Also checked: ${checked}.</p>
   </section>`;
 }
 
+// One line per entry: when, who did what, and the raw code for searching logs.
 function feedItem({ who, text, code, time }) {
   return html`
-    <div class="activity-item">
-      <div class="flex-fill">
-        <div class="activity-text"><strong>${who}</strong> ${text}</div>
-        <div class="activity-time"><span class="event-code">${code}</span> · ${timeAgo(time)}</div>
-      </div>
+    <div class="log-row">
+      <span class="log-time">${timeAgo(time)}</span>
+      <span class="log-text"><strong>${who}</strong> ${text}</span>
+      <span class="log-code">${code}</span>
     </div>`;
+}
+
+function feedPanel(title, view, items, empty) {
+  return html`<section class="panel">
+    <div class="panel-head"><h2 class="panel-title">${title}</h2>
+      <button type="button" class="link-btn table-card-link" ${actionAttrs('navigate', view)}>All →</button></div>
+    ${items.length ? html`<div class="log feed">${items}</div>` : html`<div class="panel-empty">${empty}</div>`}
+  </section>`;
 }
 
 registerView('dashboard', {
@@ -291,21 +298,13 @@ registerView('dashboard', {
 
     return html`
       ${attentionCard(attentionItems(s, health, features, sentry), checkedList(health, features, sentry))}
-      <div class="dashboard-grid">
-        <div>
+      <div class="sec-grid">
+        <div class="stack">
           ${sentryCard(sentry)}
-          ${ops ? html`<div class="activity-card">
-            <div class="activity-header split"><span>App activity</span>
-              <span class="table-card-link" ${actionAttrs('navigate', 'app-events')}>All →</span></div>
-            ${events.length ? events : html`<div class="activity-empty">No recent activity</div>`}
-          </div>` : ''}
+          ${ops ? feedPanel('App activity', 'app-events', events, 'No recent activity') : ''}
         </div>
-        <div>
-          ${ops ? html`<div class="activity-card">
-            <div class="activity-header split"><span>Admin actions</span>
-              <span class="table-card-link" ${actionAttrs('navigate', 'audit-log')}>All →</span></div>
-            ${audit.length ? audit : html`<div class="activity-empty">No recent admin actions</div>`}
-          </div>` : ''}
+        <div class="stack">
+          ${ops ? feedPanel('Admin actions', 'audit-log', audit, 'No recent admin actions') : ''}
         </div>
       </div>`;
   },
@@ -321,7 +320,7 @@ registerView('growth', {
     const s = res.stats || {};
     return html`
       <div class="stats-grid">
-        <div class="stat-card green">
+        <div class="stat-card">
           <div class="stat-label">Total users</div>
           <div class="stat-value">${s.total_users ?? 0}</div>
           <div class="stat-sub">+${s.new_users_7d ?? 0} this week</div>
@@ -331,7 +330,7 @@ registerView('growth', {
           <div class="stat-value">${s.active_users ?? 0}</div>
           <div class="stat-sub">${s.total_users ? Math.round((s.active_users / s.total_users) * 100) : 0}% of total</div>
         </div>
-        <div class="stat-card blue">
+        <div class="stat-card">
           <div class="stat-label">Total trips</div>
           <div class="stat-value">${s.total_trips ?? 0}</div>
         </div>
@@ -341,9 +340,9 @@ registerView('growth', {
         </div>
       </div>
       ${renderGrowth(s.growth)}
-      <div class="dashboard-grid">
-        <div>${renderDeletionFeedback(s.account_deletion_feedback)}</div>
-        <div>${renderFeatureUsage(s.feature_usage)}</div>
+      <div class="sec-grid growth-more">
+        ${renderDeletionFeedback(s.account_deletion_feedback)}
+        ${renderFeatureUsage(s.feature_usage)}
       </div>`;
   },
 });

@@ -3,7 +3,7 @@ import { get } from '../core/api.js?v=29';
 import { actionAttrs, html, setHtml } from '../core/html.js?v=29';
 import { registerActions, registerView } from '../core/router.js?v=29';
 import { can } from '../core/state.js?v=29';
-import { auditTone, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=29';
+import { auditTone, clockTime, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=29';
 
 // ── Plain-language descriptions ───────────────────────────────────────────────
 
@@ -68,7 +68,7 @@ function byDay(entries, row) {
   let last = null;
   return entries.map(entry => {
     const day = dayLabel(entry.created_at);
-    const header = day !== last ? html`<div class="day-header">${day}</div>` : '';
+    const header = day !== last ? html`<div class="log-day">${day}</div>` : '';
     last = day;
     return html`${header}${row(entry)}`;
   });
@@ -99,14 +99,15 @@ registerView('security', {
     const c = res.counts_7d || {};
     const events = (res.events || []).map(e => {
       const [label, cls] = SECURITY_ACTION_LABELS[e.action] || [e.action, 'badge-gray'];
-      return html`<div class="cl-item"><div class="cl-row">
-        <span class="badge ${cls}">${label}</span>
-        <div class="flex-fill ml-10"><div class="cl-sub m-0">${e.admin_username} · ${e.ip_address || '—'}</div></div>
-        <span class="timeline-meta">${timeAgo(e.created_at)}</span></div></div>`;
+      return html`<tr>
+        <td data-label="Event"><span class="badge ${cls}">${label}</span></td>
+        <td class="main" data-label="">${e.admin_username}</td>
+        <td class="mono" data-label="IP">${e.ip_address || '—'}</td>
+        <td data-label="When">${timeAgo(e.created_at)}</td></tr>`;
     });
     const limits = (res.rate_limits_24h || []).map(r => html`
-      <tr><td class="mono-cell">${r.scope}</td>
-      <td>${r.peak}</td><td>${r.requests}</td><td>${r.windows}</td></tr>`);
+      <tr><td class="main mono" data-label="">${r.scope}</td>
+      <td class="r num" data-label="Peak in one window">${r.peak}</td><td class="r num" data-label="Requests">${r.requests}</td><td class="r num" data-label="Windows">${r.windows}</td></tr>`);
     return html`
       ${sectionTabs(LOG_TABS(), 'security')}
       <div class="stats-grid">
@@ -119,17 +120,21 @@ registerView('security', {
         <div class="stat-card"><div class="stat-label">Admin sessions</div>
           <div class="stat-value">${res.active_admin_sessions ?? 0}</div><div class="stat-sub">${c.successful_logins ?? 0} sign-ins in 7 days</div></div>
       </div>
-      <div class="table-card">
-        <div class="table-card-header"><div class="table-card-title">Admin sign-ins and 2FA (7 days)</div>
-          <span class="table-card-link" ${actionAttrs('navigate', 'audit-log')}>Full audit log →</span></div>
-        ${events.length ? events : html`<div class="empty-state pad-24">No sign-in or security events in the last 7 days</div>`}
-      </div>
-      <div class="table-card">
-        <div class="table-card-header"><div class="table-card-title">Rate limits (24 h)</div></div>
-        ${limits.length ? html`<div class="table-wrap flat"><table>
-          <thead><tr><th>Scope</th><th>Peak in one window</th><th>Requests</th><th>Windows</th></tr></thead>
-          <tbody>${limits}</tbody></table></div>` : html`<div class="empty-state pad-24">No rate-limited requests in the last 24 hours</div>`}
-        <div class="cl-sub note-pad">A high peak for one scope means one IP or account sent many requests in a short window. Subjects are stored only as hashes.</div>
+      <div class="sec-grid">
+        <section class="panel" aria-labelledby="signins-title">
+          <div class="panel-head"><h2 class="panel-title" id="signins-title">Admin sign-ins and 2FA · 7 days</h2>
+            <button type="button" class="link-btn table-card-link" ${actionAttrs('navigate', 'audit-log')}>Full audit log →</button></div>
+          ${events.length ? html`<div class="ctable-wrap"><table class="ctable stackable">
+            <thead><tr><th>Event</th><th>Admin</th><th>IP</th><th>When</th></tr></thead>
+            <tbody>${events}</tbody></table></div>` : html`<div class="panel-empty">No sign-in or security events in the last 7 days</div>`}
+        </section>
+        <section class="panel" aria-labelledby="limits-title">
+          <div class="panel-head"><h2 class="panel-title" id="limits-title">Rate limits · 24 h</h2></div>
+          ${limits.length ? html`<div class="ctable-wrap"><table class="ctable stackable">
+            <thead><tr><th>Scope</th><th class="r">Peak in one window</th><th class="r">Requests</th><th class="r">Windows</th></tr></thead>
+            <tbody>${limits}</tbody></table></div>` : html`<div class="panel-empty">No rate-limited requests in the last 24 hours</div>`}
+          <div class="panel-note">A high peak for one scope means one IP or account sent many requests in a short window. Subjects are stored only as hashes.</div>
+        </section>
       </div>`;
   },
 });
@@ -142,7 +147,7 @@ function pagedList(cards, offset, total, action) {
   const nextBtn = (offset + 50) < total
     ? html`<button class="btn btn-ghost btn-sm" ${actionAttrs(action, offset + 50)}>Next →</button>` : '';
   return html`
-    <div class="table-card flush">${cards}</div>
+    <div class="panel"><div class="log">${cards}</div></div>
     <div class="pagination">${offset + 1}–${Math.min(offset + 50, total)} of ${total} ${prevBtn} ${nextBtn}</div>
   `;
 }
@@ -192,17 +197,11 @@ async function loadAuditLog(offset = 0) {
   if (!res.log.length) { setHtml(results, html`<div class="empty-state">No audit entries found.</div>`); return; }
 
   const cards = byDay(res.log, entry => html`
-      <div class="cl-item">
-        <div class="cl-row mb-5">
-          <span class="log-line"><strong>${entry.admin_username}</strong> ${describeAudit(entry, { withTarget: false })}</span>
-          <span class="log-time">${timeAgo(entry.created_at)}</span>
-        </div>
-        <div class="cl-meta">
-          <span class="event-code text-${auditTone(entry.action)}">${entry.action}</span>
-          ${entry.target_type ? ` · ${entry.target_type}${entry.target_id ? ` #${entry.target_id}` : ''}` : ''}
-          ${entry.ip_address ? ` · ${entry.ip_address}` : ''}
-        </div>
-        ${entry.details ? html`<div class="log-details">${JSON.stringify(entry.details).slice(0,120)}</div>` : ''}
+      <div class="log-row">
+        ${clockTime(entry.created_at)}
+        <span class="log-text"><strong>${entry.admin_username}</strong> ${describeAudit(entry, { withTarget: false })}
+          ${entry.details ? html`<span class="row-sub mono">${JSON.stringify(entry.details).slice(0,120)}</span>` : ''}</span>
+        <span class="log-code cl-meta"><span class="text-${auditTone(entry.action)}">${entry.action}</span>${entry.target_type ? ` · ${entry.target_type}${entry.target_id ? ` #${entry.target_id}` : ''}` : ''}${entry.ip_address ? ` · ${entry.ip_address}` : ''}</span>
       </div>
     `);
   setHtml(results, pagedList(cards, offset, res.total, 'loadAuditLog'));
@@ -241,15 +240,10 @@ async function loadAppEvents(offset = 0) {
   if (!res.events.length) { setHtml(results, html`<div class="empty-state">No events found.</div>`); return; }
 
   const cards = byDay(res.events, entry => html`
-    <div class="cl-item">
-      <div class="cl-row mb-5">
-        <span class="log-line"><strong>${entry.username || 'Deleted user'}</strong> ${describeEvent(entry, { withTarget: false })}</span>
-        <span class="log-time">${timeAgo(entry.created_at)}</span>
-      </div>
-      <div class="cl-meta">
-        <span class="event-code text-${eventTone(entry.event_type)}">${entry.event_type}</span>
-        ${entry.entity_type ? ` · ${entry.entity_type}${entry.entity_id ? ` #${entry.entity_id}` : ''}` : ''}
-      </div>
+    <div class="log-row">
+      ${clockTime(entry.created_at)}
+      <span class="log-text"><strong>${entry.username || 'Deleted user'}</strong> ${describeEvent(entry, { withTarget: false })}</span>
+      <span class="log-code cl-meta"><span class="text-${eventTone(entry.event_type)}">${entry.event_type}</span>${entry.entity_type ? ` · ${entry.entity_type}${entry.entity_id ? ` #${entry.entity_id}` : ''}` : ''}</span>
     </div>
   `);
   setHtml(results, pagedList(cards, offset, res.total, 'loadAppEvents'));

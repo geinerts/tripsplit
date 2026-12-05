@@ -126,6 +126,30 @@ export function sectionTabs(items, current) {
     <button type="button" class="tab" ${view === current ? html`aria-current="page"` : ''} ${actionAttrs('navigate', view)}>${label}</button>`)}</nav>`;
 }
 
+// ── Console layout helpers (see "Console layout" in app.css) ────────────────────
+
+// Section head: title, monospace facts, optional actions on the right.
+export function secHead(title, meta = '', actions = '', id = '') {
+  return html`<div class="sec-head"><h2 ${id ? html`id="${id}"` : ''}>${title}</h2>${meta ? html`<span class="sec-meta">${meta}</span>` : ''}${actions ? html`<div class="sec-actions">${actions}</div>` : ''}</div>`;
+}
+
+// Bar for a share 0–100; amber from 60 %, red from 90 % unless a tone is given.
+export function meter(pct, tone = null) {
+  const value = Math.max(0, Math.min(100, Number(pct) || 0));
+  const cls = tone ?? (value >= 90 ? 'red' : value >= 60 ? 'amber' : '');
+  return html`<span class="meter" aria-hidden="true"><span class="meter-fill ${cls}" data-bar-width="${value}"></span></span>`;
+}
+
+// Local time of day ("21:42") for log lines; the full date is the tooltip.
+export function clockTime(raw) {
+  if (!raw) return html`<span class="log-time">—</span>`;
+  const date = parseServerTime(raw);
+  if (Number.isNaN(date.getTime())) return html`<span class="log-time">—</span>`;
+  const exact = date.toLocaleString('lv-LV', { dateStyle: 'medium', timeStyle: 'short' });
+  const clock = date.toLocaleTimeString('lv-LV', { hour: '2-digit', minute: '2-digit' });
+  return html`<time class="log-time" datetime="${date.toISOString()}" title="${exact}">${clock}</time>`;
+}
+
 // Colour family for audit actions and app event types; maps to .text-* / .bg-* classes.
 export function auditTone(action, fallback = 'green-soft') {
   return action.includes('delete') ? 'red'

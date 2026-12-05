@@ -3,7 +3,7 @@ import { get, post } from '../core/api.js?v=29';
 import { actionAttrs, html } from '../core/html.js?v=29';
 import { navigate, registerActions, registerView } from '../core/router.js?v=29';
 import { state } from '../core/state.js?v=29';
-import { askInModal, modal, relTime, roleBadge, sectionTabs, toast } from '../core/ui.js?v=29';
+import { askInModal, modal, relTime, roleBadge, secHead, sectionTabs, toast } from '../core/ui.js?v=29';
 
 const ROLES = ['readonly', 'support', 'ops', 'admin', 'superadmin'];
 
@@ -15,33 +15,27 @@ registerView('admin-users', {
     const res = await get('admin_panel_admin_users');
     if (!res.ok) return html`<div class="empty-state">Access denied or error: ${res.error}</div>`;
 
-    const cards = res.users.map(u => html`
-      <div class="cl-item">
-        <div class="cl-row mb-6">
-          <div class="flex-fill">
-            <div class="cl-title">${u.username}</div>
-            <div class="cl-sub">${u.email}</div>
-          </div>
-          ${roleBadge(u.role)}
-          ${u.is_active ? html`<span class="badge badge-green">active</span>` : html`<span class="badge badge-red">inactive</span>`}
-        </div>
-        <div class="cl-row">
-          <span class="cl-meta">2FA: ${u.totp_enabled ? '✓' : '—'} · Last login: ${relTime(u.last_login_at)} · ${u.active_sessions} session${u.active_sessions !== 1 ? 's' : ''}</span>
-        </div>
-        <div class="cl-actions">
+    const rows = res.users.map(u => html`
+      <tr>
+        <td class="main" data-label=""><div class="cl-title">${u.username}</div><div class="row-sub">${u.email}</div></td>
+        <td data-label="Role">${roleBadge(u.role)}</td>
+        <td data-label="Status">${u.is_active ? html`<span class="badge badge-green">active</span>` : html`<span class="badge badge-red">inactive</span>`}</td>
+        <td data-label="2FA">${u.totp_enabled ? html`<span class="t-ok">on</span>` : html`<span class="t-amber">off</span>`}</td>
+        <td data-label="Last login">${relTime(u.last_login_at)}</td>
+        <td data-label="Sessions" class="r num">${u.active_sessions}</td>
+        <td class="actions" data-label="">
           <button class="btn btn-ghost btn-sm" ${actionAttrs('editAdminUser', u.id, u.username, u.role, u.is_active)}>Edit</button>
           ${u.id !== state.user?.id
             ? html`<button class="btn btn-danger btn-sm" ${actionAttrs('deleteAdminUser', u.id, u.username)}>Delete</button>` : ''}
-        </div>
-      </div>
+        </td>
+      </tr>
     `);
 
     return html`
-      <div class="section-header">
-        <div class="section-title">Admin accounts</div>
-        <button class="btn btn-primary btn-sm" ${actionAttrs('showCreateAdminModal')}>+ Add admin</button>
-      </div>
-      <div class="table-card flush">${cards}</div>
+      ${secHead('Admin accounts', `${res.users.length}`, html`<button class="btn btn-primary btn-sm" ${actionAttrs('showCreateAdminModal')}>+ Add admin</button>`)}
+      <div class="ctable-wrap wide"><table class="ctable stackable">
+        <thead><tr><th>Admin</th><th>Role</th><th>Status</th><th>2FA</th><th>Last login</th><th class="r">Sessions</th><th></th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
     `;
   },
 });
@@ -140,13 +134,13 @@ registerView('sessions', {
 
     const rows = res.sessions.map(s => html`
       <tr class="${s.is_current ? 'current-row' : ''}">
-        <td>${s.username || '—'} ${s.is_current ? html`<span class="badge badge-green">current</span>` : ''}</td>
-        <td>${s.role ? roleBadge(s.role) : '—'}</td>
-        <td>${s.ip_address}</td>
-        <td class="ua-cell">${s.user_agent}</td>
-        <td>${s.is_2fa_verified ? '✓' : '—'}</td>
-        <td>${relTime(s.last_active_at)}</td>
-        <td>
+        <td class="main" data-label="">${s.username || '—'} ${s.is_current ? html`<span class="badge badge-green">current</span>` : ''}
+          <div class="row-sub ua-cell" title="${s.user_agent}">${s.user_agent}</div></td>
+        <td data-label="Role">${s.role ? roleBadge(s.role) : '—'}</td>
+        <td data-label="IP" class="mono">${s.ip_address}</td>
+        <td data-label="2FA">${s.is_2fa_verified ? html`<span class="t-ok">verified</span>` : '—'}</td>
+        <td data-label="Last active">${relTime(s.last_active_at)}</td>
+        <td class="actions" data-label="">
           ${!s.is_current
             ? html`<button class="btn btn-danger btn-sm" ${actionAttrs('revokeSession', s.session_id)}>Revoke</button>` : ''}
         </td>
@@ -155,12 +149,10 @@ registerView('sessions', {
 
     return html`
       ${tabs}
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>User</th><th>Role</th><th>IP</th><th>User agent</th><th>2FA</th><th>Last active</th><th></th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
+      ${secHead('Admin sessions', `${res.sessions.length} active`)}
+      <div class="ctable-wrap wide"><table class="ctable stackable">
+        <thead><tr><th>Admin and browser</th><th>Role</th><th>IP</th><th>2FA</th><th>Last active</th><th></th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
     `;
   },
 });
@@ -183,7 +175,7 @@ registerView('my-account', {
       ${sectionTabs(ACCOUNT_TABS, 'my-account')}
       <div class="card narrow">
         <div class="card-title">Profile</div>
-        <div class="detail-row"><span class="detail-label">Username</span><span class="detail-value">${u?.username}</span></div>
+        <div class="detail-row"><span class="detail-label">Signed in as</span><span class="detail-value mono">${u?.username}</span></div>
         <div class="detail-row"><span class="detail-label">Email</span><span class="detail-value">${u?.email}</span></div>
         <div class="detail-row"><span class="detail-label">Role</span><span class="detail-value">${roleBadge(u?.role)}</span></div>
         <div class="detail-row"><span class="detail-label">2FA</span><span class="detail-value">

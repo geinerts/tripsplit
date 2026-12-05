@@ -48,6 +48,14 @@ Action names and responses are the API contract; see `docs/api/`.
   `--red`, `--fg-muted`); the `--green*` names are old aliases of the accent.
   Labels are sentence case, with no emoji, glows, gradients or uppercase. Nav
   icons are inline SVG inside `<button class="nav-item">`.
+- **Console layout pieces** (end of `app.css`, helpers in `js/core/ui.js`):
+  `secHead()` for a section title with monospace facts, `.panel` with
+  `.panel-head` and `.panel-row`, `.ctable` for record lists (add `.stackable`
+  and `data-label` on each `<td>` so rows become label/value blocks when the
+  table's frame is narrow; `.ctable-wrap.wide` for tables with many columns),
+  `.meter-row` with `meter()`, `.log` with `.log-row` and `clockTime()` for event
+  lines, and `.stats-grid` for one strip of numbers. Build new pages from these
+  instead of new card styles.
 
 ## Tests
 

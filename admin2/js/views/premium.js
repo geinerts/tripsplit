@@ -13,6 +13,8 @@ function premiumDate(value) {
   return Number.isNaN(date.getTime()) ? '-' : date.toLocaleString();
 }
 
+const PREMIUM_STATUS_BADGES = { Active: 'badge-green', Expired: 'badge-gray', Revoked: 'badge-red', 'Account inactive': 'badge-amber' };
+
 function premiumStatus(grant) {
   if (grant.revoked_at) return 'Revoked';
   if (new Date(grant.ends_at.replace(' ', 'T') + 'Z') <= new Date()) return 'Expired';
@@ -57,10 +59,10 @@ for (const kind of ['premium', 'partners']) {
     nav: 'premium',
     async render() {
       if (!can('superadmin', 'admin')) throw new Error('Access denied.');
-      return html`${sectionTabs([['premium', 'Grants'], ['partners', 'Partners']], kind)}<div class="toolbar"><input class="form-input" id="premium-search" type="search" placeholder="Search ${kind}" aria-label="Search ${kind}">
-        ${kind === 'premium' ? html`<select class="form-input" id="premium-status" aria-label="Status"><option value="active">Active</option><option value="expiring">Expiring in 14 days</option><option value="expired">Expired</option><option value="revoked">Revoked</option><option value="all">All</option></select>` : ''}
-        <button class="btn btn-ghost" id="premium-filter">Filter</button>
-        ${kind === 'partners' ? html`<button class="btn btn-primary" id="partner-create" hidden>Add partner</button>` : ''}</div>
+      return html`${sectionTabs([['premium', 'Grants'], ['partners', 'Partners']], kind)}<div class="toolbar"><div class="toolbar-search"><input id="premium-search" type="search" placeholder="${kind === 'partners' ? 'Search partners…' : 'Search by name or email…'}" aria-label="Search ${kind}"></div>
+        ${kind === 'premium' ? html`<select class="form-input w-auto" id="premium-status" aria-label="Status"><option value="active">Active</option><option value="expiring">Expiring in 14 days</option><option value="expired">Expired</option><option value="revoked">Revoked</option><option value="all">All</option></select>` : ''}
+        <button class="btn btn-ghost btn-sm" id="premium-filter">Filter</button>
+        ${kind === 'partners' ? html`<button class="btn btn-primary btn-sm" id="partner-create" hidden>Add partner</button>` : ''}</div>
         <div id="premium-results"></div>`;
     },
     init() {
@@ -88,14 +90,14 @@ async function premiumPage(offset = 0) {
     if (!result.ok) throw new Error(result.error || 'Unable to load Premium.');
     const create = document.getElementById('partner-create');
     if (create) create.hidden = !result.can_manage;
-    setHtml(target, html`${params.partner_id ? html`<p>Partner filter active <button class="btn btn-ghost btn-sm" ${actionAttrs('navigate', 'premium')}>Clear</button></p>` : ''}
-      ${result.rows.length ? html`<div class="table-wrap"><table><thead><tr>${kind === 'partners' ? html`<th>Partner</th><th>Active grants</th><th></th>` : html`<th>User</th><th>Partner / Source</th><th>Until</th><th>Status</th><th></th>`}</tr></thead><tbody>
+    setHtml(target, html`${params.partner_id ? html`<p class="filter-note">Partner filter active <button class="btn btn-ghost btn-sm" ${actionAttrs('navigate', 'premium')}>Clear</button></p>` : ''}
+      ${result.rows.length ? html`<div class="ctable-wrap"><table class="ctable stackable"><thead><tr>${kind === 'partners' ? html`<th>Partner</th><th class="r">Active grants</th><th></th>` : html`<th>User</th><th>Partner / Source</th><th>Until</th><th>Status</th><th></th>`}</tr></thead><tbody>
       ${result.rows.map(r => kind === 'partners'
-        ? html`<tr><td>${r.name}</td><td>${Number(r.active_grants)}</td><td><button class="btn btn-ghost btn-sm" ${actionAttrs('navigate', 'premium', {partnerId:r.id})}>View grants</button></td></tr>`
-        : html`<tr><td>${r.nickname}</td><td>${r.partner_name || r.source}</td><td>${premiumDate(r.ends_at)}</td><td>${premiumStatus(r)}</td><td><button class="btn btn-ghost btn-sm" ${actionAttrs('openUserDetail', r.user_id)}>View user</button></td></tr>`)}</tbody></table></div>`
+        ? html`<tr><td class="main" data-label="">${r.name}</td><td class="r num" data-label="Active grants">${Number(r.active_grants)}</td><td class="actions" data-label=""><button class="btn btn-ghost btn-sm" ${actionAttrs('navigate', 'premium', {partnerId:r.id})}>View grants</button></td></tr>`
+        : html`<tr><td class="main" data-label="">${r.nickname}</td><td data-label="Partner / Source">${r.partner_name || r.source}</td><td class="num" data-label="Until">${premiumDate(r.ends_at)}</td><td data-label="Status"><span class="badge ${PREMIUM_STATUS_BADGES[premiumStatus(r)] || 'badge-gray'}">${premiumStatus(r)}</span></td><td class="actions" data-label=""><button class="btn btn-ghost btn-sm" ${actionAttrs('openUserDetail', r.user_id)}>View user</button></td></tr>`)}</tbody></table></div>`
         : html`<div class="empty-state">No matching records</div>`}
-      <div class="premium-actions"><button class="btn btn-ghost" ${offset === 0 ? html`disabled` : ''} ${actionAttrs('premiumPage', Math.max(0, offset - 40))}>Previous</button>
-      <button class="btn btn-ghost" ${!result.has_more ? html`disabled` : ''} ${actionAttrs('premiumPage', offset + 40)}>Next</button></div>`);
+      <div class="pagination"><button class="btn btn-ghost btn-sm" ${offset === 0 ? html`disabled` : ''} ${actionAttrs('premiumPage', Math.max(0, offset - 40))}>← Prev</button>
+      <button class="btn btn-ghost btn-sm" ${!result.has_more ? html`disabled` : ''} ${actionAttrs('premiumPage', offset + 40)}>Next →</button></div>`);
   } catch (error) {
     if (target.isConnected && sequence === premiumListSequence) setHtml(target, html`<div class="empty-state">${error.message}</div>`);
   }
