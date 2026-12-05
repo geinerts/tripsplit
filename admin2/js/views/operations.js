@@ -1,9 +1,9 @@
 // System health and the push queue.
-import { get, post } from '../core/api.js?v=28';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=28';
-import { navigate, registerActions, registerView } from '../core/router.js?v=28';
-import { can } from '../core/state.js?v=28';
-import { formatBytes, relTime, sectionTabs, statusBadge, toast } from '../core/ui.js?v=28';
+import { get, post } from '../core/api.js?v=29';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=29';
+import { navigate, registerActions, registerView } from '../core/router.js?v=29';
+import { can } from '../core/state.js?v=29';
+import { formatBytes, relTime, sectionTabs, statusBadge, toast } from '../core/ui.js?v=29';
 
 // ── System health (api/lib/helpers/helper_ops_status.php) ─────────────────────
 
@@ -80,7 +80,7 @@ registerView('system', {
       </div>
       <div class="table-card">
         <div class="table-card-header">
-          <div class="table-card-title">⏱ Scheduled jobs</div>
+          <div class="table-card-title">Scheduled jobs</div>
           <span class="table-card-link" ${actionAttrs('navigate', 'system')}>Refresh</span>
         </div>
         ${jobRows}

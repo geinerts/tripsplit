@@ -1,9 +1,9 @@
 // Admin accounts, admin sessions and the signed-in admin's own 2FA.
-import { get, post } from '../core/api.js?v=28';
-import { actionAttrs, html } from '../core/html.js?v=28';
-import { navigate, registerActions, registerView } from '../core/router.js?v=28';
-import { state } from '../core/state.js?v=28';
-import { askInModal, modal, relTime, roleBadge, sectionTabs, toast } from '../core/ui.js?v=28';
+import { get, post } from '../core/api.js?v=29';
+import { actionAttrs, html } from '../core/html.js?v=29';
+import { navigate, registerActions, registerView } from '../core/router.js?v=29';
+import { state } from '../core/state.js?v=29';
+import { askInModal, modal, relTime, roleBadge, sectionTabs, toast } from '../core/ui.js?v=29';
 
 const ROLES = ['readonly', 'support', 'ops', 'admin', 'superadmin'];
 

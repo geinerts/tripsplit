@@ -119,6 +119,21 @@ for (const width of [1280, 390]) {
       assert.equal(await page.locator('#nav-incidents, #topbar-status').count(), 0);
       assert.ok(!requests.some(r => r.action.includes('incident')));
       assert.equal(await page.locator('.nav-item.active').getAttribute('data-view'), 'dashboard');
+      assert.equal(await page.locator('.nav-item.active').getAttribute('aria-current'), 'page');
+      assert.equal(await page.locator('.nav-item[aria-current]').count(), 1);
+      assert.equal(await page.locator('.nav-item').first().evaluate(el => el.tagName), 'BUTTON');
+      // Long Sentry titles must not push the Today page wider than a phone.
+      assert.ok(await noOverflow(page));
+      if (width === 1280) {
+        // "/" jumps to user search, but not while typing in another field.
+        await page.keyboard.press('/');
+        assert.equal(await page.evaluate(() => document.activeElement.id), 'global-search-input');
+        assert.equal(await page.inputValue('#global-search-input'), '');
+        await page.keyboard.type('a/b');
+        assert.equal(await page.inputValue('#global-search-input'), 'a/b');
+        await page.fill('#global-search-input', '');
+        await page.evaluate(() => document.activeElement.blur());
+      }
 
       // Growth: three 30-day charts with a hover tooltip and a table view.
       await page.evaluate(() => admin.navigate('growth'));

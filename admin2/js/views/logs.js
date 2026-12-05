@@ -1,9 +1,9 @@
 // Security overview, admin audit log and app events.
-import { get } from '../core/api.js?v=28';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=28';
-import { registerActions, registerView } from '../core/router.js?v=28';
-import { can } from '../core/state.js?v=28';
-import { auditTone, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=28';
+import { get } from '../core/api.js?v=29';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=29';
+import { registerActions, registerView } from '../core/router.js?v=29';
+import { can } from '../core/state.js?v=29';
+import { auditTone, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=29';
 
 // ── Plain-language descriptions ───────────────────────────────────────────────
 
@@ -120,12 +120,12 @@ registerView('security', {
           <div class="stat-value">${res.active_admin_sessions ?? 0}</div><div class="stat-sub">${c.successful_logins ?? 0} sign-ins in 7 days</div></div>
       </div>
       <div class="table-card">
-        <div class="table-card-header"><div class="table-card-title">🔐 Admin sign-ins and 2FA (7 days)</div>
+        <div class="table-card-header"><div class="table-card-title">Admin sign-ins and 2FA (7 days)</div>
           <span class="table-card-link" ${actionAttrs('navigate', 'audit-log')}>Full audit log →</span></div>
         ${events.length ? events : html`<div class="empty-state pad-24">No sign-in or security events in the last 7 days</div>`}
       </div>
       <div class="table-card">
-        <div class="table-card-header"><div class="table-card-title">🚦 Rate limits (24 h)</div></div>
+        <div class="table-card-header"><div class="table-card-title">Rate limits (24 h)</div></div>
         ${limits.length ? html`<div class="table-wrap flat"><table>
           <thead><tr><th>Scope</th><th>Peak in one window</th><th>Requests</th><th>Windows</th></tr></thead>
           <tbody>${limits}</tbody></table></div>` : html`<div class="empty-state pad-24">No rate-limited requests in the last 24 hours</div>`}

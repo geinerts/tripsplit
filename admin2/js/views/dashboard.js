@@ -1,9 +1,9 @@
-import { get } from '../core/api.js?v=28';
-import { actionAttrs, html } from '../core/html.js?v=28';
-import { registerView } from '../core/router.js?v=28';
-import { can } from '../core/state.js?v=28';
-import { formatBytes, timeAgo } from '../core/ui.js?v=28';
-import { describeAudit, describeEvent } from './logs.js?v=28';
+import { get } from '../core/api.js?v=29';
+import { actionAttrs, html } from '../core/html.js?v=29';
+import { registerView } from '../core/router.js?v=29';
+import { can } from '../core/state.js?v=29';
+import { formatBytes, timeAgo } from '../core/ui.js?v=29';
+import { describeAudit, describeEvent } from './logs.js?v=29';
 
 // Monthly totals of feature use (docs/api/feature-usage-counters.md), not people.
 export function renderFeatureUsage(usage) {
@@ -133,7 +133,7 @@ function renderGrowth(days) {
   if (!Array.isArray(days) || !days.length) return '';
   return html`
     <div class="table-card growth-card">
-      <div class="table-card-header"><div class="table-card-title">📈 Last 30 days</div></div>
+      <div class="table-card-header"><div class="table-card-title">Last 30 days</div></div>
       <div class="growth-grid">${GROWTH_SERIES.map(series => renderGrowthChart(days, series))}</div>
     </div>`;
 }
@@ -215,7 +215,7 @@ function sentryLink(href, label, cls) {
 function sentryCard(sentry) {
   if (!sentry) return '';
   const header = html`<div class="table-card-header">
-      <div class="table-card-title">🐞 Sentry · last 24 hours</div>
+      <div class="table-card-title">Sentry · last 24 hours</div>
       ${sentryLink(sentry.link, 'Open Sentry →', 'table-card-link')}
     </div>`;
   if (!sentry.configured) {
@@ -295,14 +295,14 @@ registerView('dashboard', {
         <div>
           ${sentryCard(sentry)}
           ${ops ? html`<div class="activity-card">
-            <div class="activity-header split"><span>⚡ App activity</span>
+            <div class="activity-header split"><span>App activity</span>
               <span class="table-card-link" ${actionAttrs('navigate', 'app-events')}>All →</span></div>
             ${events.length ? events : html`<div class="activity-empty">No recent activity</div>`}
           </div>` : ''}
         </div>
         <div>
           ${ops ? html`<div class="activity-card">
-            <div class="activity-header split"><span>📋 Admin actions</span>
+            <div class="activity-header split"><span>Admin actions</span>
               <span class="table-card-link" ${actionAttrs('navigate', 'audit-log')}>All →</span></div>
             ${audit.length ? audit : html`<div class="activity-empty">No recent admin actions</div>`}
           </div>` : ''}

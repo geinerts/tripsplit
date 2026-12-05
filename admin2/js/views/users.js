@@ -1,10 +1,10 @@
-import { get, post } from '../core/api.js?v=28';
-import { actionAttrs, html, join, setHtml } from '../core/html.js?v=28';
-import { navigate, registerActions, registerView, reloadView, routePath } from '../core/router.js?v=28';
-import { can, state } from '../core/state.js?v=28';
-import { askInModal, relTime, statusBadge, toast } from '../core/ui.js?v=28';
-import { userFeaturesHtml } from './features.js?v=28';
-import { premiumDetailHtml } from './premium.js?v=28';
+import { get, post } from '../core/api.js?v=29';
+import { actionAttrs, html, join, setHtml } from '../core/html.js?v=29';
+import { navigate, registerActions, registerView, reloadView, routePath } from '../core/router.js?v=29';
+import { can, state } from '../core/state.js?v=29';
+import { askInModal, relTime, statusBadge, toast } from '../core/ui.js?v=29';
+import { userFeaturesHtml } from './features.js?v=29';
+import { premiumDetailHtml } from './premium.js?v=29';
 
 // Remembered per browser; falls back to the list when storage is unavailable.
 function usersLayout() {
@@ -42,8 +42,8 @@ async function renderUserList(data) {
       </div>
       <button class="btn btn-ghost btn-sm" id="user-search-btn">Search</button>
       <div class="segmented" role="group" aria-label="Layout">
-        <button type="button" class="segmented-btn" data-users-layout="list" aria-pressed="${String(layout === 'list')}">☰ List</button>
-        <button type="button" class="segmented-btn" data-users-layout="grid" aria-pressed="${String(layout === 'grid')}">▦ Grid</button>
+        <button type="button" class="segmented-btn" data-users-layout="list" aria-pressed="${String(layout === 'list')}">List</button>
+        <button type="button" class="segmented-btn" data-users-layout="grid" aria-pressed="${String(layout === 'grid')}">Grid</button>
       </div>
     </div>
     <div class="toolbar filter-row">
