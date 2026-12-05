@@ -246,15 +246,25 @@ $pdo->exec('INSERT INTO trip_trips(id,name,created_by,trip_mode,currency_code,st
     (21,"Overlap B",4,"group","USD","settling","2025-06-08","2025-06-12","2025-06-13",\'[{"city":"Oslo","country":"Norway","country_code":"NO"}]\'),
     (22,"No rate",4,"solo","XXX","archived","2025-09-01","2025-09-01","2025-09-02",NULL),
     (23,"Still open",4,"group","EUR","active","2025-10-01","2025-10-02",NULL,NULL),
-    (24,"Not mine",7,"group","EUR","archived","2025-01-01","2025-01-02","2025-01-03",\'[{"city":"Paris","country":"France","country_code":"FR"}]\')');
-foreach ([[20,4],[20,8],[21,4],[21,8],[22,4],[23,4],[24,7]] as [$trip, $user]) {
+    (24,"Not mine",7,"group","EUR","archived","2025-01-01","2025-01-02","2025-01-03",\'[{"city":"Paris","country":"France","country_code":"FR"}]\'),
+    (25,"From history",4,"solo","EUR","archived",NULL,NULL,"2025-03-01",\'[{"city":"Vlore","country":"Albania","country_code":"AL"}]\'),
+    (26,"New Year",4,"solo","EUR","active","2025-12-30","2026-01-03",NULL,NULL),
+    (27,"Undated",4,"solo","EUR","active",NULL,NULL,NULL,NULL),
+    (28,"Last year",4,"solo","EUR","archived","2024-12-01","2024-12-05","2025-01-10",NULL)');
+foreach ([[20,4],[20,8],[21,4],[21,8],[22,4],[23,4],[24,7],[25,4],[26,4],[27,4],[28,4]] as [$trip, $user]) {
     $pdo->exec("INSERT INTO trip_trip_members(trip_id,user_id,role) VALUES ($trip,$user,'member')");
 }
 $pdo->exec('INSERT INTO trip_expenses(id,trip_id,paid_by,amount,currency_code,source_amount,fx_rate_to_trip,category,note,expense_date) VALUES
     (200,20,4,100.00,"EUR",100.00,1,"food","a","2025-06-02"),
     (210,21,8,100.00,"USD",100.00,1,"transport","b","2025-06-09"),
-    (220,22,4,50.00,"XXX",50.00,1,"food","c","2025-09-01")');
-$pdo->exec('INSERT INTO trip_expense_participants(expense_id,user_id,owed_cents) VALUES (200,4,10000),(210,4,10000),(220,4,5000)');
+    (220,22,4,50.00,"XXX",50.00,1,"food","c","2025-09-01"),
+    (250,25,4,30.00,"EUR",30.00,1,"food","history","2019-05-05"),
+    (260,26,4,40.00,"EUR",40.00,1,"food","next year","2026-01-02"),
+    (261,26,4,10.00,"EUR",10.00,1,"food","eve","2025-12-31"),
+    (270,27,4,5.00,"EUR",5.00,1,"food","undated trip","2025-11-05"),
+    (280,28,4,20.00,"EUR",20.00,1,"food","late entry","2025-01-09")');
+$pdo->exec('INSERT INTO trip_expense_participants(expense_id,user_id,owed_cents) VALUES
+    (200,4,10000),(210,4,10000),(220,4,5000),(250,4,3000),(260,4,4000),(261,4,1000),(270,4,500),(280,4,2000)');
 $pdo->exec('INSERT INTO trip_travel_places(user_id,city,country,country_code,visited_on) VALUES
     (4,"Tallinn","Estonia","EE","2025-02-02"),(4,"Vilnius","Lithuania","LT","2024-02-02"),(7,"Tokyo","Japan","JP","2025-02-02")');
 // Free since 2026-11-28, behind the year_summary feature flag.
@@ -265,15 +275,37 @@ invitation_expect($yearDenied['status'] === 403 && $yearDenied['body']['code'] =
 $pdo->exec("UPDATE trip_feature_flags SET mode = 'everyone' WHERE flag_key = 'year_summary'");
 invitation_expect(invitation_call('test_travel_year_summary_action', 8)['status'] === 200, 'With the flag on, Premium is not needed');
 $year = invitation_call('test_travel_year_summary_action', 4)['body']['summary'];
-invitation_expect($year['trip_count'] === 3, 'Only finished trips of the account count');
-invitation_expect($year['days_away'] === 13, 'Overlapping days count once');
+invitation_expect($year['trip_count'] === 6, 'Active and finished trips with days in the year count; history and other years do not');
+invitation_expect($year['days_away'] === 18, 'Overlapping days count once, only inside the year');
+invitation_expect($year['expense_count'] === 5, 'Only expenses dated in the year, from trips that count');
 invitation_expect(array_column($year['countries'], 'code') === ['EE', 'NO'], 'Countries combine trips and own visits');
 invitation_expect($year['cities'] === ['Oslo', 'Tallinn'], 'Cities are unique and from this year');
-invitation_expect($year['total_share'] === 300.0, 'Shares convert to the preferred currency');
+invitation_expect($year['total_share'] === 315.0, 'Shares dated in the year convert to the preferred currency');
 invitation_expect($year['conversion_complete'] === false, 'A missing rate is reported');
 invitation_expect($year['biggest_trip']['name'] === 'Overlap B' && $year['biggest_trip']['share'] === 200.0, 'Biggest trip uses converted amounts');
 invitation_expect($year['top_category']['key'] === 'transport', 'Top category uses converted amounts');
 invitation_expect($year['top_companion'] === ['nickname' => 'Plain=1', 'trip_count' => 2], 'Top companion counts shared trips');
+invitation_expect(!in_array('Vlore', $year['cities'], true), 'A past trip finished later adds no places');
+$newYear = ['date_from' => '2025-12-30', 'date_to' => '2026-01-03'];
+invitation_expect(year_summary_trip_range($newYear, null, null, 2025) === ['2025-12-30', '2025-12-31']
+    && year_summary_trip_range($newYear, null, null, 2026) === ['2026-01-01', '2026-01-03'],
+    'A trip over New Year is split between the years');
+invitation_expect(year_summary_trip_range(['date_from' => null], null, null, 2025) === null,
+    'A trip with no dates and no expenses in the year does not count');
+$mixed = year_summary_share_cents(
+    ['owed_cents' => 2500, 'amount' => '100.00', 'source_amount' => '50.00', 'currency_code' => 'GBP', 'expense_date' => '2025-05-05'],
+    'EUR',
+    'USD',
+    static fn(string $from, string $to, string $date): float => $from === 'GBP' && $date === '2025-05-05' ? 3.0 : 99.0
+);
+invitation_expect($mixed === 3750, 'A share converts from the expense currency at its date');
+$fallback = year_summary_share_cents(
+    ['owed_cents' => 2500, 'amount' => '100.00', 'source_amount' => '50.00', 'currency_code' => 'XXX', 'expense_date' => '2025-05-05'],
+    'EUR',
+    'USD',
+    static fn(string $from): float => $from === 'XXX' ? throw new RuntimeException('no rate') : 2.0
+);
+invitation_expect($fallback === 5000, 'Without that rate the trip currency is used');
 invitation_expect(!isset($year['top_companion']['email']), 'Companion has only a nickname');
 $calls = $fx_calls;
 invitation_expect((int) $pdo->query('SELECT COUNT(*) FROM trip_fx_rate_cache')->fetchColumn() === 1, 'Fetched rates are kept');

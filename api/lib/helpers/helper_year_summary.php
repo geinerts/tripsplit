@@ -28,12 +28,6 @@ function year_summary_fx_rate(PDO $pdo, string $from, string $to, string $date):
     return $rate;
 }
 
-function year_summary_trip_year(array $trip): int
-{
-    $start = (string) ($trip['date_from'] ?? '') ?: (string) ($trip['ended_at'] ?? '');
-    return (int) substr($start, 0, 4);
-}
-
 /** Number of days covered by inclusive [from, to] date ranges, counting overlaps once. */
 function year_summary_days(array $ranges): int
 {
@@ -57,37 +51,87 @@ function year_summary_days(array $ranges): int
     return $days;
 }
 
+/**
+ * The account's share of one expense in $currency, like Home: from the expense's own
+ * currency at its date, falling back to the trip currency. Null when no rate is available.
+ */
+function year_summary_share_cents(array $row, string $tripCurrency, string $currency, callable $rate): ?int
+{
+    $owed = (int) ($row['owed_cents'] ?? 0);
+    if ($owed <= 0) {
+        return 0;
+    }
+    $date = (string) $row['expense_date'];
+    $tripCents = decimal_to_cents($row['amount'] ?? 0);
+    $sourceCents = decimal_to_cents($row['source_amount'] ?? 0);
+    $source = strtoupper(trim((string) ($row['currency_code'] ?? ''))) ?: $tripCurrency;
+    if ($tripCents <= 0) {
+        $tripCents = $owed;
+    }
+    $attempts = [];
+    if ($sourceCents > 0) {
+        $attempts[] = [$source, $sourceCents];
+    }
+    if ($sourceCents <= 0 || $source !== $tripCurrency) {
+        $attempts[] = [$tripCurrency, $tripCents];
+    }
+    foreach ($attempts as [$from, $cents]) {
+        try {
+            $factor = $from === $currency ? 1.0 : (float) $rate($from, $currency, $date);
+        } catch (Throwable $error) {
+            continue;
+        }
+        if ($factor > 0) {
+            // The share keeps its part of the expense, whichever amount was converted.
+            return (int) round($cents * $factor * $owed / $tripCents);
+        }
+    }
+    return null;
+}
+
+/**
+ * The days of a trip inside $year as [from, to], or null when it has none. A trip without a
+ * start date uses its expense dates in the year. The finish date never decides the year.
+ */
+function year_summary_trip_range(array $trip, ?string $firstExpense, ?string $lastExpense, int $year): ?array
+{
+    $yearFrom = $year . '-01-01';
+    $yearTo = $year . '-12-31';
+    $from = substr((string) ($trip['date_from'] ?? ''), 0, 10);
+    if ($from !== '') {
+        $to = substr((string) ($trip['date_to'] ?? ''), 0, 10) ?: $from;
+        $to = max($from, $to);
+    } elseif ($firstExpense !== null && $lastExpense !== null) {
+        [$from, $to] = [$firstExpense, $lastExpense];
+    } else {
+        return null;
+    }
+    if ($to < $yearFrom || $from > $yearTo) {
+        return null;
+    }
+    return [max($from, $yearFrom), min($to, $yearTo)];
+}
+
 /** $rate(from, to, date) is injected so tests never reach the rate provider. */
 function year_summary_build(PDO $pdo, int $userId, int $year, string $currency, callable $rate): array
 {
+    $yearFrom = $year . '-01-01';
+    $yearTo = $year . '-12-31';
+    $currency = strtoupper($currency);
     $stmt = $pdo->prepare('SELECT t.* FROM ' . table_name('trip_members') . ' tm JOIN ' . table_name('trips')
-        . ' t ON t.id = tm.trip_id WHERE tm.user_id = :user AND t.status <> "active" AND t.ended_at IS NOT NULL');
+        . ' t ON t.id = tm.trip_id WHERE tm.user_id = :user ORDER BY t.id');
     $stmt->execute(['user' => $userId]);
-    $finished = $stmt->fetchAll();
+    $memberTrips = $stmt->fetchAll();
 
-    $thisYear = (int) gmdate('Y');
-    $availableYears = [];
-    $trips = [];
-    foreach ($finished as $trip) {
-        $tripYear = year_summary_trip_year($trip);
-        if ($tripYear >= 2000 && $tripYear <= $thisYear) {
-            $availableYears[$tripYear] = true;
-        }
-        if ($tripYear === $year) {
-            $trips[] = $trip;
-        }
-    }
-    $availableYears = array_keys($availableYears);
-    rsort($availableYears);
-
-    $sharesStmt = $pdo->prepare('SELECT e.id, e.amount, e.category, e.expense_date, p.owed_cents FROM ' . table_name('expenses')
-        . ' e JOIN ' . table_name('expense_participants') . ' p ON p.expense_id = e.id'
-        . ' WHERE e.trip_id = :trip AND p.user_id = :user');
     $rangeStmt = $pdo->prepare('SELECT MIN(expense_date) AS first_day, MAX(expense_date) AS last_day FROM '
-        . table_name('expenses') . ' WHERE trip_id = :trip');
+        . table_name('expenses') . ' WHERE trip_id = :trip AND expense_date >= :from AND expense_date <= :to');
+    $sharesStmt = $pdo->prepare('SELECT e.id, e.amount, e.currency_code, e.source_amount, e.category, e.expense_date, p.owed_cents FROM '
+        . table_name('expenses') . ' e JOIN ' . table_name('expense_participants') . ' p ON p.expense_id = e.id'
+        . ' WHERE e.trip_id = :trip AND p.user_id = :user AND e.expense_date >= :from AND e.expense_date <= :to');
     $companionStmt = $pdo->prepare('SELECT u.id, u.nickname FROM ' . table_name('trip_members') . ' tm JOIN '
         . table_name('users') . ' u ON u.id = tm.user_id WHERE tm.trip_id = :trip AND tm.user_id <> :user AND u.account_status = "active"');
 
+    $tripCount = 0;
     $expenseCount = 0;
     $totalCents = 0;
     $complete = true;
@@ -109,20 +153,23 @@ function year_summary_build(PDO $pdo, int $userId, int $year, string $currency, 
         }
     };
 
-    foreach ($trips as $trip) {
+    foreach ($memberTrips as $trip) {
         $tripId = (int) $trip['id'];
+        $rangeStmt->execute(['trip' => $tripId, 'from' => $yearFrom, 'to' => $yearTo]);
+        $span = $rangeStmt->fetch() ?: [];
+        $first = isset($span['first_day']) ? substr((string) $span['first_day'], 0, 10) : null;
+        $last = isset($span['last_day']) ? substr((string) $span['last_day'], 0, 10) : null;
+        $range = year_summary_trip_range($trip, $first ?: null, $last ?: null, $year);
+        if ($range === null) {
+            continue;
+        }
+        $tripCount++;
+        $ranges[] = $range;
+
         foreach (json_decode((string) ($trip['destinations_json'] ?? '[]'), true) ?: [] as $place) {
             if (is_array($place)) {
                 $addPlace((string) ($place['country_code'] ?? ''), (string) ($place['country'] ?? ''), (string) ($place['city'] ?? ''));
             }
-        }
-
-        $rangeStmt->execute(['trip' => $tripId]);
-        $span = $rangeStmt->fetch() ?: [];
-        $from = (string) ($trip['date_from'] ?? '') ?: (string) ($span['first_day'] ?? '');
-        $to = (string) ($trip['date_to'] ?? '') ?: ((string) ($span['last_day'] ?? '') ?: $from);
-        if ($from !== '') {
-            $ranges[] = [substr($from, 0, 10), substr($to, 0, 10)];
         }
 
         $companionStmt->execute(['trip' => $tripId, 'user' => $userId]);
@@ -132,28 +179,26 @@ function year_summary_build(PDO $pdo, int $userId, int $year, string $currency, 
             $companions[$id]['trip_count']++;
         }
 
-        $sharesStmt->execute(['trip' => $tripId, 'user' => $userId]);
+        $sharesStmt->execute(['trip' => $tripId, 'user' => $userId, 'from' => $yearFrom, 'to' => $yearTo]);
         $rows = $sharesStmt->fetchAll();
         $expenseCount += count($rows);
         if (!$rows) {
             continue;
         }
-        $tripCurrency = strtoupper((string) ($trip['currency_code'] ?? 'EUR'));
-        try {
-            $factor = (float) $rate($tripCurrency, $currency, substr((string) $trip['ended_at'], 0, 10));
-        } catch (Throwable $error) {
-            $complete = false;
-            continue;
-        }
+        $tripCurrency = strtoupper(trim((string) ($trip['currency_code'] ?? ''))) ?: 'EUR';
         $tripCents = 0;
         foreach ($rows as $row) {
-            $converted = (int) round(((int) $row['owed_cents']) * $factor);
+            $converted = year_summary_share_cents($row, $tripCurrency, $currency, $rate);
+            if ($converted === null) {
+                $complete = false;
+                continue;
+            }
             $tripCents += $converted;
             $category = trim((string) ($row['category'] ?? '')) ?: 'other';
             $categoryCents[$category] = ($categoryCents[$category] ?? 0) + $converted;
         }
         $totalCents += $tripCents;
-        if ($biggest === null || $tripCents > $biggest['cents']) {
+        if ($tripCents > 0 && ($biggest === null || $tripCents > $biggest['cents'])) {
             $biggest = ['name' => (string) ($trip['name'] ?? ''), 'cents' => $tripCents];
         }
     }
@@ -161,7 +206,7 @@ function year_summary_build(PDO $pdo, int $userId, int $year, string $currency, 
     try {
         $places = $pdo->prepare('SELECT city, country, country_code FROM ' . table_name('travel_places')
             . ' WHERE user_id = :user AND visited_on >= :from AND visited_on <= :to');
-        $places->execute(['user' => $userId, 'from' => $year . '-01-01', 'to' => $year . '-12-31']);
+        $places->execute(['user' => $userId, 'from' => $yearFrom, 'to' => $yearTo]);
         foreach ($places->fetchAll() as $place) {
             $addPlace((string) $place['country_code'], (string) $place['country'], (string) $place['city']);
         }
@@ -190,8 +235,8 @@ function year_summary_build(PDO $pdo, int $userId, int $year, string $currency, 
 
     return [
         'year' => $year,
-        'available_years' => $availableYears,
-        'trip_count' => count($trips),
+        'available_years' => $tripCount > 0 ? [$year] : [],
+        'trip_count' => $tripCount,
         'days_away' => year_summary_days($ranges),
         'expense_count' => $expenseCount,
         'countries' => $countryList,
