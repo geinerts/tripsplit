@@ -4982,6 +4982,87 @@ void main() {
     await disposePage(tester);
   });
 
+  testWidgets('a deleted expense names the expense, struck through', (
+    tester,
+  ) async {
+    WorkspaceActivityEvent event(int id, String type, String? note) =>
+        WorkspaceActivityEvent(
+          id: id,
+          tripId: 1,
+          actorUserId: 7,
+          actorName: 'Matiss',
+          eventType: type,
+          payload: {
+            'amount_cents': 750,
+            'category': 'activities',
+            'split_mode': 'equal',
+            'trip_currency_code': 'EUR',
+            'note': ?note,
+          },
+          createdAt: '2026-10-21 10:30:00',
+        );
+    final controller = _Workspace()
+      ..activity = [
+        event(1, 'expense.deleted', 'Museum'),
+        event(2, 'expense.created', 'suveniri'),
+        // Unnamed expenses, and rows written before 2026-11-05, have no note.
+        event(3, 'expense.deleted', null),
+        event(4, 'expense.deleted', '  '),
+      ];
+    await _mount(tester, controller);
+    await tester.pumpAndSettle();
+    final t = AppLocalizations.of(tester.element(find.byType(WorkspacePage)))!;
+    await _selectTab(tester, t.workspaceActivityTab);
+    Future<InlineSpan> sentence(int id) async {
+      final row = find.byKey(ValueKey('activity-row-$id'));
+      await tester.scrollUntilVisible(
+        row,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      return tester
+          .widget<RichText>(
+            find.descendant(of: row, matching: find.byType(RichText)).at(1),
+          )
+          .text;
+    }
+
+    TextDecoration? decorationOf(InlineSpan span, String text) {
+      TextDecoration? found;
+      span.visitChildren((child) {
+        if (child is TextSpan && child.text == text) {
+          found = child.style?.decoration;
+          return false;
+        }
+        return true;
+      });
+      return found;
+    }
+
+    final deleted = await sentence(1);
+    expect(
+      deleted.toPlainText(),
+      'Matiss ${t.activityEventExpenseDeleted} “Museum”',
+    );
+    expect(decorationOf(deleted, '“Museum”'), TextDecoration.lineThrough);
+
+    final added = await sentence(2);
+    expect(
+      added.toPlainText(),
+      'Matiss ${t.activityEventExpenseCreated} “suveniri”',
+    );
+    expect(decorationOf(added, '“suveniri”'), isNull);
+
+    for (final id in [3, 4]) {
+      expect(
+        (await sentence(id)).toPlainText(),
+        'Matiss ${t.activityEventExpenseDeleted}',
+      );
+    }
+    expect(tester.takeException(), isNull);
+    await disposePage(tester);
+  });
+
   for (final dark in [false, true]) {
     testWidgets('compact lists fit 320px at 200% dark=$dark', (tester) async {
       final controller = _Workspace()
