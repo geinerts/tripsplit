@@ -1,10 +1,10 @@
-import { get, post } from '../core/api.js?v=25';
-import { actionAttrs, html, join, setHtml } from '../core/html.js?v=25';
-import { navigate, registerActions, registerView, reloadView, routePath } from '../core/router.js?v=25';
-import { can, state } from '../core/state.js?v=25';
-import { askInModal, relTime, statusBadge, toast } from '../core/ui.js?v=25';
-import { userFeaturesHtml } from './features.js?v=25';
-import { premiumDetailHtml } from './premium.js?v=25';
+import { get, post } from '../core/api.js?v=26';
+import { actionAttrs, html, join, setHtml } from '../core/html.js?v=26';
+import { navigate, registerActions, registerView, reloadView, routePath } from '../core/router.js?v=26';
+import { can, state } from '../core/state.js?v=26';
+import { askInModal, relTime, statusBadge, toast } from '../core/ui.js?v=26';
+import { userFeaturesHtml } from './features.js?v=26';
+import { premiumDetailHtml } from './premium.js?v=26';
 
 // Remembered per browser; falls back to the list when storage is unavailable.
 function usersLayout() {

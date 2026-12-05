@@ -1,9 +1,9 @@
-import { get } from '../core/api.js?v=25';
-import { actionAttrs, html } from '../core/html.js?v=25';
-import { registerView } from '../core/router.js?v=25';
-import { can } from '../core/state.js?v=25';
-import { formatBytes, sevBadge, statusBadge, timeAgo } from '../core/ui.js?v=25';
-import { describeAudit, describeEvent } from './logs.js?v=25';
+import { get } from '../core/api.js?v=26';
+import { actionAttrs, html } from '../core/html.js?v=26';
+import { registerView } from '../core/router.js?v=26';
+import { can } from '../core/state.js?v=26';
+import { formatBytes, sevBadge, statusBadge, timeAgo } from '../core/ui.js?v=26';
+import { describeAudit, describeEvent } from './logs.js?v=26';
 
 // Monthly totals of feature use (docs/api/feature-usage-counters.md), not people.
 export function renderFeatureUsage(usage) {

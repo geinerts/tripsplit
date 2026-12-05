@@ -1,8 +1,8 @@
 // The signed-in frame: sidebar by role, topbar clock and the open-incident count.
-import { get } from './core/api.js?v=25';
-import { html, appendHtml } from './core/html.js?v=25';
-import { navigate } from './core/router.js?v=25';
-import { can, state } from './core/state.js?v=25';
+import { get } from './core/api.js?v=26';
+import { html, appendHtml } from './core/html.js?v=26';
+import { navigate } from './core/router.js?v=26';
+import { can, state } from './core/state.js?v=26';
 
 function updateClock() {
   const el = document.getElementById('topbar-time');
