@@ -1,4 +1,4 @@
-import { actionAttrs, html, setHtml } from './html.js?v=25';
+import { actionAttrs, html, setHtml } from './html.js?v=26';
 
 // ── Toast ─────────────────────────────────────────────────────────────────────
 

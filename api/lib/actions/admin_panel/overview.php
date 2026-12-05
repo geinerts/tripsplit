@@ -45,6 +45,8 @@ function admin_panel_dashboard_action(): void
         $pushStats[(string) $r['status']] = (int) $r['cnt'];
     }
     $stats['push_queue'] = $pushStats;
+    // Today's card warns only about recent failures; old ones stay on the Push page.
+    $stats['push_failures_7d'] = admin_recent_push_failures($pdo, gmdate('Y-m-d H:i:s'));
 
     // Open incidents
     $stmt = $pdo->query("SELECT COUNT(*) FROM {$inc} WHERE status != 'resolved'");
@@ -132,6 +134,23 @@ function admin_push_queue_health(PDO $pdo, string $now): array
     $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
     return ['pending' => (int) ($row['pending'] ?? 0), 'oldest_pending_at' => $row['oldest_pending_at'] ?? null,
         'failed_24h' => (int) ($row['failed_24h'] ?? 0), 'last_sent_at' => $row['last_sent_at'] ?? null];
+}
+
+/**
+ * Failed and dead pushes whose status last changed within $days days before $now
+ * (UTC, Y-m-d H:i:s). A retried push leaves the count when it goes back to pending.
+ */
+function admin_recent_push_failures(PDO $pdo, string $now, int $days = 7): array
+{
+    $since = (new DateTimeImmutable($now . ' UTC'))->modify('-' . $days . ' days')->format('Y-m-d H:i:s');
+    $stmt = $pdo->prepare("SELECT
+            SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed,
+            SUM(CASE WHEN status = 'dead' THEN 1 ELSE 0 END) AS dead
+        FROM " . table_name('push_queue') . "
+        WHERE status IN ('failed', 'dead') AND updated_at >= ?");
+    $stmt->execute([$since]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+    return ['failed' => (int) ($row['failed'] ?? 0), 'dead' => (int) ($row['dead'] ?? 0), 'days' => $days];
 }
 
 // ── Security overview ────────────────────────────────────────────────────────

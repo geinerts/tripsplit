@@ -1,10 +1,10 @@
 // System health, push queue and incidents.
-import { get, post } from '../core/api.js?v=25';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=25';
-import { navigate, registerActions, registerView } from '../core/router.js?v=25';
-import { can } from '../core/state.js?v=25';
-import { formatBytes, modal, relTime, sectionTabs, sevBadge, statusBadge, timeAgo, toast } from '../core/ui.js?v=25';
-import { pollIncidents } from '../shell.js?v=25';
+import { get, post } from '../core/api.js?v=26';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=26';
+import { navigate, registerActions, registerView } from '../core/router.js?v=26';
+import { can } from '../core/state.js?v=26';
+import { formatBytes, modal, relTime, sectionTabs, sevBadge, statusBadge, timeAgo, toast } from '../core/ui.js?v=26';
+import { pollIncidents } from '../shell.js?v=26';
 
 // ── System health (api/lib/helpers/helper_ops_status.php) ─────────────────────
 

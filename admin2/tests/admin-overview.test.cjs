@@ -32,7 +32,9 @@ async function openPanel(browser, width) {
         admin_panel_session_check: { ok: true, authenticated: true, full_auth: true,
           user: { id: 1, username: 'owner', role: 'superadmin', totp_enabled: true } },
         admin_panel_user_search: { ok: true, users, total: 2, premium_for_everyone: false },
-        admin_panel_dashboard: { ok: true, stats: { growth, push_queue: {}, recent_incidents: [] } },
+        admin_panel_dashboard: { ok: true, stats: { growth, recent_incidents: [],
+          // All-time counts include old failures; the card uses only the last 7 days.
+          push_queue: { sent: 120, failed: 4 }, push_failures_7d: { failed: 1, dead: 0, days: 7 } } },
         admin_panel_audit_log: { ok: true, log: [], total: 0 },
         admin_panel_app_events: { ok: true, events: [], total: 0 },
         admin_panel_user_detail: { ok: true, user: users[0], trips: [{ id: 3, name: 'Rome', status: 'active', members_count: 3 }],
@@ -87,6 +89,8 @@ for (const width of [1280, 390]) {
       const attention = await page.locator('.attention').textContent();
       assert.ok(attention.includes('Database & files backup failed'), attention);
       assert.ok(attention.includes('Security limits not working: upload_daily_usage'), attention);
+      assert.ok(attention.includes('Push notifications in the last 7 days: 1 failed, 0 dead'), attention);
+      assert.ok(!attention.includes('4 failed'), attention);
       assert.equal(await page.locator('.nav-item.active').getAttribute('data-view'), 'dashboard');
 
       // Growth: three 30-day charts with a hover tooltip and a table view.

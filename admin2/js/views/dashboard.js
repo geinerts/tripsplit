@@ -1,9 +1,9 @@
-import { get } from '../core/api.js?v=25';
-import { actionAttrs, html } from '../core/html.js?v=25';
-import { registerView } from '../core/router.js?v=25';
-import { can } from '../core/state.js?v=25';
-import { formatBytes, sevBadge, statusBadge, timeAgo } from '../core/ui.js?v=25';
-import { describeAudit, describeEvent } from './logs.js?v=25';
+import { get } from '../core/api.js?v=26';
+import { actionAttrs, html } from '../core/html.js?v=26';
+import { registerView } from '../core/router.js?v=26';
+import { can } from '../core/state.js?v=26';
+import { formatBytes, sevBadge, statusBadge, timeAgo } from '../core/ui.js?v=26';
+import { describeAudit, describeEvent } from './logs.js?v=26';
 
 // Monthly totals of feature use (docs/api/feature-usage-counters.md), not people.
 export function renderFeatureUsage(usage) {
@@ -181,10 +181,11 @@ function attentionItems(stats, health, features) {
     }
   }
 
-  const pq = stats.push_queue || {};
+  // Only recent failures; older ones are still listed on the Push page.
+  const pq = stats.push_failures_7d || {};
   const failed = pq.failed ?? 0;
   const dead = pq.dead ?? 0;
-  if (failed || dead) items.push(['amber', `Push notifications: ${failed} failed, ${dead} dead`, can('superadmin', 'admin', 'ops') ? 'push-queue' : null]);
+  if (failed || dead) items.push(['amber', `Push notifications in the last ${pq.days ?? 7} days: ${failed} failed, ${dead} dead`, can('superadmin', 'admin', 'ops') ? 'push-queue' : null]);
 
   const budget = features?.ok ? features.receipt_ai_usage?.budget : null;
   for (const [period, label] of [['hour', 'this hour'], ['day', 'today'], ['month', 'this month']]) {
