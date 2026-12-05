@@ -33,6 +33,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tripsplit/app/theme/app_theme.dart';
 import 'package:tripsplit/core/ui/app_person_toggle.dart';
 import 'package:tripsplit/core/errors/api_exception.dart';
+import 'package:tripsplit/core/expenses/expense_category_catalog.dart';
 import 'package:tripsplit/core/ui/app_skeleton.dart';
 import 'package:tripsplit/core/ui/app_bottom_nav_bar.dart';
 import 'package:tripsplit/core/ui/user_profile_page.dart';
@@ -4982,86 +4983,118 @@ void main() {
     await disposePage(tester);
   });
 
-  testWidgets('a deleted expense names the expense, struck through', (
-    tester,
-  ) async {
-    WorkspaceActivityEvent event(int id, String type, String? note) =>
-        WorkspaceActivityEvent(
-          id: id,
-          tripId: 1,
-          actorUserId: 7,
-          actorName: 'Matiss',
-          eventType: type,
-          payload: {
-            'amount_cents': 750,
-            'category': 'activities',
-            'split_mode': 'equal',
-            'trip_currency_code': 'EUR',
-            'note': ?note,
-          },
-          createdAt: '2026-10-21 10:30:00',
-        );
-    final controller = _Workspace()
-      ..activity = [
-        event(1, 'expense.deleted', 'Museum'),
-        event(2, 'expense.created', 'suveniri'),
-        // Unnamed expenses, and rows written before 2026-11-05, have no note.
-        event(3, 'expense.deleted', null),
-        event(4, 'expense.deleted', '  '),
-      ];
-    await _mount(tester, controller);
-    await tester.pumpAndSettle();
-    final t = AppLocalizations.of(tester.element(find.byType(WorkspacePage)))!;
-    await _selectTab(tester, t.workspaceActivityTab);
-    Future<InlineSpan> sentence(int id) async {
-      final row = find.byKey(ValueKey('activity-row-$id'));
-      await tester.scrollUntilVisible(
-        row,
-        200,
-        scrollable: find.byType(Scrollable).first,
+  testWidgets(
+    'expense rows name the expense; a deleted one is struck through',
+    (tester) async {
+      WorkspaceActivityEvent event(
+        int id,
+        String type,
+        String? note, {
+        String? category = 'activities',
+      }) => WorkspaceActivityEvent(
+        id: id,
+        tripId: 1,
+        actorUserId: 7,
+        actorName: 'Matiss',
+        eventType: type,
+        payload: {
+          'amount_cents': 750,
+          'category': ?category,
+          'split_mode': 'equal',
+          'trip_currency_code': 'EUR',
+          'note': ?note,
+        },
+        createdAt: '2026-10-21 10:30:00',
       );
-      return tester
-          .widget<RichText>(
-            find.descendant(of: row, matching: find.byType(RichText)).at(1),
-          )
-          .text;
-    }
+      final controller = _Workspace()
+        ..activity = [
+          event(1, 'expense.deleted', 'Museum'),
+          event(2, 'expense.created', 'suveniri'),
+          // Unnamed expenses, and rows written before 2026-11-05, have no note:
+          // they are named by their category, as in the expense list.
+          event(3, 'expense.deleted', null),
+          event(4, 'expense.deleted', '  '),
+          event(5, 'expense.created', null),
+          // A personal expense of someone else arrives without a category.
+          event(6, 'expense.deleted', null, category: null),
+        ];
+      await _mount(tester, controller);
+      await tester.pumpAndSettle();
+      final t = AppLocalizations.of(
+        tester.element(find.byType(WorkspacePage)),
+      )!;
+      await _selectTab(tester, t.workspaceActivityTab);
+      Future<InlineSpan> sentence(int id) async {
+        final row = find.byKey(ValueKey('activity-row-$id'));
+        await tester.scrollUntilVisible(
+          row,
+          200,
+          scrollable: find.byType(Scrollable).first,
+        );
+        return tester
+            .widget<RichText>(
+              find.descendant(of: row, matching: find.byType(RichText)).at(1),
+            )
+            .text;
+      }
 
-    TextDecoration? decorationOf(InlineSpan span, String text) {
-      TextDecoration? found;
-      span.visitChildren((child) {
-        if (child is TextSpan && child.text == text) {
-          found = child.style?.decoration;
-          return false;
-        }
-        return true;
-      });
-      return found;
-    }
+      TextDecoration? decorationOf(InlineSpan span, String text) {
+        TextDecoration? found;
+        span.visitChildren((child) {
+          if (child is TextSpan && child.text == text) {
+            found = child.style?.decoration;
+            return false;
+          }
+          return true;
+        });
+        return found;
+      }
 
-    final deleted = await sentence(1);
-    expect(
-      deleted.toPlainText(),
-      'Matiss ${t.activityEventExpenseDeleted} “Museum”',
-    );
-    expect(decorationOf(deleted, '“Museum”'), TextDecoration.lineThrough);
-
-    final added = await sentence(2);
-    expect(
-      added.toPlainText(),
-      'Matiss ${t.activityEventExpenseCreated} “suveniri”',
-    );
-    expect(decorationOf(added, '“suveniri”'), isNull);
-
-    for (final id in [3, 4]) {
+      final deleted = await sentence(1);
       expect(
-        (await sentence(id)).toPlainText(),
+        deleted.toPlainText(),
+        'Matiss ${t.activityEventExpenseDeleted} “Museum”',
+      );
+      expect(decorationOf(deleted, '“Museum”'), TextDecoration.lineThrough);
+
+      final added = await sentence(2);
+      expect(
+        added.toPlainText(),
+        'Matiss ${t.activityEventExpenseCreated} “suveniri”',
+      );
+      expect(decorationOf(added, '“suveniri”'), isNull);
+
+      final category = ExpenseCategoryCatalog.labelFor(
+        'activities',
+        Localizations.localeOf(tester.element(find.byType(WorkspacePage))),
+      );
+      for (final id in [3, 4]) {
+        final unnamed = await sentence(id);
+        expect(
+          unnamed.toPlainText(),
+          'Matiss ${t.activityEventExpenseDeleted} “$category”',
+        );
+        expect(
+          decorationOf(unnamed, '“$category”'),
+          TextDecoration.lineThrough,
+        );
+      }
+
+      final addedUnnamed = await sentence(5);
+      expect(
+        addedUnnamed.toPlainText(),
+        'Matiss ${t.activityEventExpenseCreated} “$category”',
+      );
+      expect(decorationOf(addedUnnamed, '“$category”'), isNull);
+
+      expect(
+        (await sentence(6)).toPlainText(),
         'Matiss ${t.activityEventExpenseDeleted}',
       );
-    }
-    expect(tester.takeException(), isNull);
-    await disposePage(tester);
-  });
+      expect(tester.takeException(), isNull);
+      await disposePage(tester);
+    },
+  );
 
   for (final dark in [false, true]) {
     testWidgets('compact lists fit 320px at 200% dark=$dark', (tester) async {
@@ -6445,12 +6478,8 @@ void main() {
     await expectText(6, '€25.00 → €30.00');
     await expectText(6, 'Transport · Taxi');
     await expectText(6, 'changed: date');
-    // No note: the sentence stays as it was, without quotes.
-    await expectText(7, t.activityEventExpenseCreated);
-    expect(
-      find.descendant(of: await row(7), matching: find.textContaining('“')),
-      findsNothing,
-    );
+    // No note: the expense is named by its category, as in the expense list.
+    await expectText(7, '${t.activityEventExpenseCreated} “Transport”');
     // An older day shows the clock time, not "… d ago".
     expect(find.textContaining(' d ago'), findsNothing);
     expect(find.byKey(const ValueKey('activity-row-8')), findsOneWidget);
