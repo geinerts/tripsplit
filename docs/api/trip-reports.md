@@ -129,15 +129,25 @@ for unfinished/current or older years. No response fields are added.
 ```
 
 - `year` defaults to the previous UTC year and only that year can be requested in season.
-- A trip counts when it is finished and its start date, or its finish date when it has no
-  start date, falls in the year.
-- `days_away` merges overlapping trips. A trip without dates uses the range of its expense
-  dates.
-- Countries and cities combine trip destinations with the account's own travel map visits
-  in that year.
-- Amounts are the account's own share, in its preferred currency, converted at the rate on
-  the trip's finish date. If a rate can't be fetched, that trip is left out of the amounts and
-  `conversion_complete` is `false`. Null fields mean there's nothing to show.
+
+Rules changed on 2026-12-05 (owner approval), so that everything describes the year itself:
+
+- A trip of any status (active or finished) counts when its dates overlap the year. A trip
+  without a start date counts when one of its expenses is dated in the year. The finish date
+  never decides the year, so a past trip entered later does not count. A trip with no date in
+  the year does not count.
+- `days_away` merges overlapping trips and counts only days inside the year. A trip without
+  dates uses the range of its expense dates in the year.
+- `expense_count`, the amounts, the biggest trip and the top category use only the account's
+  shares of expenses dated in the year, from the trips that count. A trip over New Year is
+  split between the two years.
+- Amounts include personal expenses (the summary shows the account's spending, while Home's
+  share leaves them out). They are converted to the preferred currency like Home: each expense
+  from its own currency at its expense date, falling back to the trip currency. If no rate can
+  be fetched, that expense is left out of the amounts and `conversion_complete` is `false`.
+  Null fields mean there's nothing to show.
+- Countries and cities combine the destinations of the trips that count with the account's
+  own travel map visits in that year.
 - Rates are kept in `trip_fx_rate_cache`, since past rates don't change.
 
 The summary is calculated on request and not stored. Limited to 30 requests per 15
