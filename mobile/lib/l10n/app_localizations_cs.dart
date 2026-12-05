@@ -4261,10 +4261,10 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get yearSummaryBannerBody => 'Prohlédni si svůj rok a sdílej ho';
+  String get yearSummaryBannerHide => 'Skrýt';
 
   @override
-  String get yearSummaryBannerNew => 'NOVÉ';
+  String get yearSummaryBannerHidden => 'Skryto. Pořád ho můžeš otevřít v Profilu.';
 
   @override
   String get yearSummaryExpensesAdded => 'Přidané výdaje';

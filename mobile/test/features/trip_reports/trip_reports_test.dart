@@ -8,7 +8,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tripsplit/app/theme/app_theme.dart';
+import 'package:tripsplit/core/auth/account_data_session.dart';
+import 'package:tripsplit/core/auth/account_local_storage.dart';
 import 'package:tripsplit/core/errors/api_exception.dart';
 import 'package:tripsplit/core/maps/world_countries.dart';
 import 'package:tripsplit/core/network/api_client.dart';
@@ -63,6 +66,12 @@ class _Repository implements TripReportsRepository {
     requests.add(year);
     return load(year);
   }
+
+  @override
+  Future<bool> isYearSummaryBannerClosed(int year) async => false;
+
+  @override
+  Future<void> closeYearSummaryBanner(int year) async {}
 
   @override
   Future<TripExportFile> exportTrip({
@@ -412,6 +421,27 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  test('closing the Home row is remembered per account and year', () async {
+    SharedPreferences.setMockInitialValues({});
+    ApiTripReportsRepository forUser(int id) => ApiTripReportsRepository(
+      _Api(const {}),
+      storage: AccountLocalStorage(AccountDataSession()..activate(id)),
+    );
+    final repository = forUser(7);
+    expect(await repository.isYearSummaryBannerClosed(2026), isFalse);
+    await repository.closeYearSummaryBanner(2026);
+    expect(await repository.isYearSummaryBannerClosed(2026), isTrue);
+    expect(await forUser(7).isYearSummaryBannerClosed(2026), isTrue);
+    // The next season's summary gets its own row.
+    expect(await repository.isYearSummaryBannerClosed(2027), isFalse);
+    expect(await forUser(8).isYearSummaryBannerClosed(2026), isFalse);
+    expect(
+      await ApiTripReportsRepository(_Api(const {}))
+          .isYearSummaryBannerClosed(2026),
+      isFalse,
+    );
+  });
+
   test('the summary keeps country codes next to their names', () {
     final summary = YearSummary.fromMap({
       ..._summaryMap(),
@@ -434,6 +464,7 @@ void main() {
     final repository = _Repository(
       (_) async => YearSummary.fromMap(_summaryMap()),
     );
+    var hidden = 0;
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light(),
@@ -446,6 +477,7 @@ void main() {
               child: YearSummaryHomeBanner(
                 year: 2026,
                 onOpen: () => showYearSummary(context, repository),
+                onHide: () => hidden++,
               ),
             ),
           ),
@@ -453,7 +485,13 @@ void main() {
       ),
     );
     expect(find.text('Your 2026 in travel'), findsOneWidget);
-    expect(find.text('NEW'), findsOneWidget);
+    final hide = find.byKey(const ValueKey('year-summary-home-banner-hide'));
+    expect(find.byTooltip('Hide'), findsOneWidget);
+    expect(tester.getSize(hide).shortestSide, greaterThanOrEqualTo(48));
+    await tester.tap(hide);
+    await tester.pump();
+    expect(hidden, 1);
+    expect(find.byKey(const ValueKey('year-summary-story')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('year-summary-home-banner')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('year-summary-story')), findsOneWidget);
@@ -729,6 +767,7 @@ void main() {
                             repository,
                             clock: () => DateTime(2027, 1, 1),
                           ),
+                          onHide: () {},
                         ),
                         const SizedBox(height: 24),
                         for (final colour in const [

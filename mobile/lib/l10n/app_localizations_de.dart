@@ -4246,10 +4246,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get yearSummaryBannerBody => 'Sieh dir dein Jahr an und teile es';
+  String get yearSummaryBannerHide => 'Ausblenden';
 
   @override
-  String get yearSummaryBannerNew => 'NEU';
+  String get yearSummaryBannerHidden => 'Ausgeblendet. Du kannst es weiterhin im Profil öffnen.';
 
   @override
   String get yearSummaryExpensesAdded => 'Erfasste Ausgaben';

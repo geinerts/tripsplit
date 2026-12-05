@@ -4246,10 +4246,10 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get yearSummaryBannerBody => 'Se ditt år och dela det';
+  String get yearSummaryBannerHide => 'Dölj';
 
   @override
-  String get yearSummaryBannerNew => 'NYTT';
+  String get yearSummaryBannerHidden => 'Dolt. Du kan fortfarande öppna det under Profil.';
 
   @override
   String get yearSummaryExpensesAdded => 'Tillagda utgifter';

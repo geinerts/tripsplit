@@ -8,13 +8,17 @@ extension _MainShellPageNavigation on _MainShellPageState {
   }
 
   /// The Home card for the year summary, while the server's `year_summary`
-  /// flag offers it (it already applies the season).
+  /// flag offers it (it already applies the season) and until it is closed
+  /// for this year. Profile keeps its own entry.
   WidgetBuilder? get _yearSummaryBanner => widget.tripReportsRepository == null
       ? null
-      : (context) => widget.authController.currentUser?.yearSummary == true
+      : (context) =>
+            widget.authController.currentUser?.yearSummary == true &&
+                _yearSummaryBannerClosed == false
             ? YearSummaryHomeBanner(
                 year: _yearSummaryYear,
                 onOpen: _openYearSummary,
+                onHide: _hideYearSummaryBanner,
               )
             : const SizedBox.shrink();
 

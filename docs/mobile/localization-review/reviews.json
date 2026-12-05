@@ -288752,42 +288752,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "de:yearSummaryBannerBody": {
-    "locale": "de",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Sieh dir dein Jahr an und teile es",
-    "translation": "Sieh dir dein Jahr an und teile es",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "DeepL forward translation (with the Splyto glossary) compared with the current wording",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "de:yearSummaryBannerNew": {
-    "locale": "de",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NEU",
-    "translation": "NEU",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "DeepL forward translation (with the Splyto glossary) compared with the current wording",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "de:yearSummaryExpensesAdded": {
     "locale": "de",
     "key": "yearSummaryExpensesAdded",
@@ -294427,40 +294391,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "es:yearSummaryBannerBody": {
-    "locale": "es",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Mira tu año y compártelo",
-    "translation": "Mira tu año y compártelo",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "es:yearSummaryBannerNew": {
-    "locale": "es",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NUEVO",
-    "translation": "NUEVO",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "es:yearSummaryExpensesAdded": {
     "locale": "es",
     "key": "yearSummaryExpensesAdded",
@@ -299906,40 +299836,6 @@
     "method": "contextual_ai_revision",
     "note": "address form: the catalog uses \"vous\" (134 vs 2 strings) Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "fr:yearSummaryBannerBody": {
-    "locale": "fr",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Découvre ton année et partage-la",
-    "translation": "Découvrez votre année et partagez-la",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "address form: the catalog uses \"vous\" (134 vs 2 strings) Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "fr:yearSummaryBannerNew": {
-    "locale": "fr",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NOUVEAU",
-    "translation": "NOUVEAU",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "fr:yearSummaryExpensesAdded": {
     "locale": "fr",
     "key": "yearSummaryExpensesAdded",
@@ -305358,40 +305254,6 @@
     "source": "Your {year} in travel",
     "before": "Il tuo {year} in viaggio",
     "translation": "Il tuo {year} in viaggio",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "it:yearSummaryBannerBody": {
-    "locale": "it",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Guarda il tuo anno e condividilo",
-    "translation": "Guarda il tuo anno e condividilo",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "it:yearSummaryBannerNew": {
-    "locale": "it",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NUOVO",
-    "translation": "NUOVO",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -310936,40 +310798,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "pt:yearSummaryBannerBody": {
-    "locale": "pt",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Vê o teu ano e partilha-o",
-    "translation": "Vê o teu ano e partilha-o",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "pt:yearSummaryBannerNew": {
-    "locale": "pt",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NOVO",
-    "translation": "NOVO",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "pt:yearSummaryExpensesAdded": {
     "locale": "pt",
     "key": "yearSummaryExpensesAdded",
@@ -316338,40 +316166,6 @@
     "source": "Your {year} in travel",
     "before": "Twój rok {year} w podróży",
     "translation": "Twój rok {year} w podróży",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "pl:yearSummaryBannerBody": {
-    "locale": "pl",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Zobacz swój rok i udostępnij go",
-    "translation": "Zobacz swój rok i udostępnij go",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "pl:yearSummaryBannerNew": {
-    "locale": "pl",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NOWOŚĆ",
-    "translation": "NOWOŚĆ",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -321772,40 +321566,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "nl:yearSummaryBannerBody": {
-    "locale": "nl",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Bekijk je jaar en deel het",
-    "translation": "Bekijk je jaar en deel het",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "nl:yearSummaryBannerNew": {
-    "locale": "nl",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NIEUW",
-    "translation": "NIEUW",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "nl:yearSummaryExpensesAdded": {
     "locale": "nl",
     "key": "yearSummaryExpensesAdded",
@@ -327184,40 +326944,6 @@
     "source": "Your {year} in travel",
     "before": "Ditt {year} på resa",
     "translation": "Ditt {year} på resa",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "sv:yearSummaryBannerBody": {
-    "locale": "sv",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Se ditt år och dela det",
-    "translation": "Se ditt år och dela det",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "sv:yearSummaryBannerNew": {
-    "locale": "sv",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NYTT",
-    "translation": "NYTT",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -332618,40 +332344,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "da:yearSummaryBannerBody": {
-    "locale": "da",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Se dit år og del det",
-    "translation": "Se dit år og del det",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "da:yearSummaryBannerNew": {
-    "locale": "da",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NYT",
-    "translation": "NYT",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "da:yearSummaryExpensesAdded": {
     "locale": "da",
     "key": "yearSummaryExpensesAdded",
@@ -338030,40 +337722,6 @@
     "source": "Your {year} in travel",
     "before": "Ditt {year} på reise",
     "translation": "Ditt {year} på reise",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "nb:yearSummaryBannerBody": {
-    "locale": "nb",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Se året ditt og del det",
-    "translation": "Se året ditt og del det",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "nb:yearSummaryBannerNew": {
-    "locale": "nb",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NYTT",
-    "translation": "NYTT",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -343473,40 +343131,6 @@
     "source": "Your {year} in travel",
     "before": "Matkavuotesi {year}",
     "translation": "Matkavuotesi {year}",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "fi:yearSummaryBannerBody": {
-    "locale": "fi",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Katso vuotesi ja jaa se",
-    "translation": "Katso vuotesi ja jaa se",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "fi:yearSummaryBannerNew": {
-    "locale": "fi",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "UUSI",
-    "translation": "UUSI",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -349327,40 +348951,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "cs:yearSummaryBannerBody": {
-    "locale": "cs",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Prohlédni si svůj rok a sdílej ho",
-    "translation": "Prohlédni si svůj rok a sdílej ho",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "cs:yearSummaryBannerNew": {
-    "locale": "cs",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "NOVÉ",
-    "translation": "NOVÉ",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "cs:yearSummaryExpensesAdded": {
     "locale": "cs",
     "key": "yearSummaryExpensesAdded",
@@ -355116,40 +354706,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "uk:yearSummaryBannerBody": {
-    "locale": "uk",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Перегляньте свій рік і поділіться ним",
-    "translation": "Перегляньте свій рік і поділіться ним",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "uk:yearSummaryBannerNew": {
-    "locale": "uk",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "НОВЕ",
-    "translation": "НОВЕ",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "uk:yearSummaryExpensesAdded": {
     "locale": "uk",
     "key": "yearSummaryExpensesAdded",
@@ -360528,40 +360084,6 @@
     "source": "Your {year} in travel",
     "before": "Tavs {year} ceļojumos",
     "translation": "Tavs {year} ceļojumos",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "lv:yearSummaryBannerBody": {
-    "locale": "lv",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Apskati savu gadu un dalies ar to",
-    "translation": "Apskati savu gadu un dalies ar to",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "lv:yearSummaryBannerNew": {
-    "locale": "lv",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "JAUNS",
-    "translation": "JAUNS",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -384116,40 +383638,6 @@
     "source": "Your {year} in travel",
     "before": "Ваш {year} в поездках",
     "translation": "Ваш {year} в поездках",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:yearSummaryBannerBody": {
-    "locale": "ru",
-    "key": "yearSummaryBannerBody",
-    "source": "See your year and share it",
-    "before": "Посмотрите свой год и поделитесь им",
-    "translation": "Посмотрите свой год и поделитесь им",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:yearSummaryBannerNew": {
-    "locale": "ru",
-    "key": "yearSummaryBannerNew",
-    "source": "NEW",
-    "before": "НОВОЕ",
-    "translation": "НОВОЕ",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",

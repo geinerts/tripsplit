@@ -1,5 +1,6 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/foundation.dart';
+
 import 'dart:ui' as ui;
 import 'dart:io';
 import 'dart:async';
@@ -25,6 +26,7 @@ import 'package:tripsplit/features/quick_start/presentation/quick_start_sheet.da
 import 'package:tripsplit/features/analytics/data/analytics_repository.dart';
 import 'package:tripsplit/features/analytics/domain/analytics_report.dart';
 import 'package:tripsplit/features/shell/presentation/pages/main_shell_page.dart';
+import 'package:tripsplit/features/trip_reports/data/trip_reports_repository.dart';
 import 'package:tripsplit/features/trips/data/models/trip_model.dart';
 import 'package:tripsplit/features/trips/domain/entities/trip.dart';
 import 'package:tripsplit/features/trips/domain/entities/trip_invite_preview.dart';
@@ -34,9 +36,15 @@ import 'package:tripsplit/features/workspace/presentation/controllers/workspace_
 import 'package:tripsplit/l10n/app_localizations.dart';
 
 class _Auth implements AuthController {
+  _Auth({this.yearSummary = false});
+  final bool yearSummary;
   @override
-  AuthUser? get currentUser =>
-      const AuthUser(id: 1, nickname: 'Test', needsCredentials: false);
+  AuthUser? get currentUser => AuthUser(
+    id: 1,
+    nickname: 'Test',
+    needsCredentials: false,
+    yearSummary: yearSummary,
+  );
   @override
   Future<AuthUser> loadCurrentUser() async => currentUser!;
   @override
@@ -174,6 +182,7 @@ Future<void> _mount(
   bool dark = false,
   double scale = 1,
   GlobalKey? boundary,
+  TripReportsRepository? reports,
 }) async {
   final app = MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -182,14 +191,14 @@ Future<void> _mount(
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: TextScaler.linear(scale)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: TextScaler.linear(scale)),
       child: child!,
     ),
     home: MainShellPage(
       offlineStatus: offline,
-      authController: _Auth(),
+      authController: _Auth(yearSummary: reports != null),
+      tripReportsRepository: reports,
       tripsController: trips,
       friendsController: _Friends(),
       workspaceController: _Workspace(),
@@ -216,6 +225,17 @@ Future<void> _dispose(WidgetTester tester, _Links links) async {
   await tester.pumpWidget(const SizedBox.shrink());
   await tester.pump(const Duration(seconds: 1));
   await links.invites.close();
+}
+
+class _Reports implements TripReportsRepository {
+  final closed = <int>{};
+  @override
+  Future<bool> isYearSummaryBannerClosed(int year) async =>
+      closed.contains(year);
+  @override
+  Future<void> closeYearSummaryBanner(int year) async => closed.add(year);
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class _Analytics implements AnalyticsRepository {
@@ -364,6 +384,51 @@ void main() {
       await _dispose(tester, links);
     });
   }
+
+  testWidgets('X hides the year summary row on Home and it stays hidden', (
+    tester,
+  ) async {
+    final session = AccountDataSession()..activate(1);
+    final trips = _Trips(session)
+      ..trips = [
+        TripModel.fromLegacyMap({'id': 1, 'name': 'Trip', 'status': 'active'}),
+      ];
+    final reports = _Reports();
+    final links = _Links();
+    await _mount(
+      tester,
+      trips,
+      _Service(session)..eligible = false,
+      links,
+      reports: reports,
+    );
+    await _tick(tester);
+    final row = find.byKey(const ValueKey('year-summary-home-banner'));
+    expect(row, findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey('year-summary-home-banner-hide')),
+    );
+    await tester.pump();
+    expect(row, findsNothing);
+    expect(
+      find.text('Hidden. You can still open it in Profile.'),
+      findsOneWidget,
+    );
+    expect(reports.closed, hasLength(1));
+    await _dispose(tester, links);
+
+    final again = _Links();
+    await _mount(
+      tester,
+      trips,
+      _Service(session)..eligible = false,
+      again,
+      reports: reports,
+    );
+    await _tick(tester);
+    expect(row, findsNothing);
+    await _dispose(tester, again);
+  });
 
   testWidgets('claim response cannot overlay a newly opened dialog', (
     tester,
