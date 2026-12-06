@@ -10,6 +10,7 @@ if (PHP_SAPI !== 'cli') {
 require __DIR__ . '/../api/config.php';
 require __DIR__ . '/../api/lib/bootstrap.php';
 require_once __DIR__ . '/../api/lib/helpers/helper_ops_status.php';
+require_once __DIR__ . '/../api/lib/helpers/helper_account_email_records.php';
 
 main($argv);
 
@@ -25,10 +26,13 @@ function main(array $argv): void
         'dry_run' => $options['dry_run'],
         'limit' => $options['limit'],
     ]);
+    // Account email records (admin panel, user page) are kept 30 days.
+    $oldEmails = purge_old_account_emails($pdo, time(), $options['dry_run']);
     if (!($result['dry_run'] ?? false)) {
         ops_heartbeat('email_verification_cleanup', true, [
             'deactivated' => (int) ($result['deactivated'] ?? 0),
             'erased' => (int) ($erasure['erased'] ?? 0),
+            'old_email_records' => $oldEmails,
         ]);
     }
 
@@ -43,6 +47,7 @@ function main(array $argv): void
     echo '  erase_after_days: ' . (int) ($erasure['erase_days'] ?? 0) . "\n";
     echo '  erase_picked: ' . (int) ($erasure['picked'] ?? 0) . "\n";
     echo '  erased: ' . (int) ($erasure['erased'] ?? 0) . "\n";
+    echo '  old_email_records: ' . $oldEmails . ($options['dry_run'] ? ' (would be removed)' : ' removed') . "\n";
 
     $userIds = $result['user_ids'] ?? [];
     if (is_array($userIds) && $userIds) {

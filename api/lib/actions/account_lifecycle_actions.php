@@ -9,6 +9,7 @@ require_once __DIR__ . '/../helpers/helper_social_tokens.php';
 require_once __DIR__ . '/../helpers/helper_feature_flags.php';
 require_once __DIR__ . '/../helpers/helper_receipt_ai.php';
 require_once __DIR__ . '/../helpers/helper_app_event_names.php';
+require_once __DIR__ . '/../helpers/helper_account_email_records.php';
 
 function account_action_token_is_well_formed(string $token): bool
 {
@@ -51,6 +52,7 @@ function erase_account_for_deletion(PDO $pdo, array $user): array
         account_status = "deleted", deactivated_at = UTC_TIMESTAMP(), deleted_at = UTC_TIMESTAMP()
         WHERE id = :id')->execute(['device' => bin2hex(random_bytes(32)), 'id' => $userId]);
     app_events_scrub_user_names($pdo, $userId);
+    delete_account_emails($pdo, $userId);
     revoke_refresh_tokens_for_user($pdo, $userId);
     deactivate_push_tokens_for_user($pdo, $userId);
     consume_account_action_proofs($pdo, $userId);
