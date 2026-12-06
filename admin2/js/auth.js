@@ -1,10 +1,10 @@
 // Login, mandatory 2FA (verify or first enrolment) and logout.
 // The server decides every step; this only shows the matching card.
-import { get, post } from './core/api.js?v=29';
-import { openCurrentRoute } from './core/router.js?v=29';
-import { state } from './core/state.js?v=29';
-import { toast } from './core/ui.js?v=29';
-import { showApp } from './shell.js?v=29';
+import { get, post } from './core/api.js?v=30';
+import { openCurrentRoute } from './core/router.js?v=30';
+import { state } from './core/state.js?v=30';
+import { toast } from './core/ui.js?v=30';
+import { showApp } from './shell.js?v=30';
 
 const $ = id => document.getElementById(id);
 
