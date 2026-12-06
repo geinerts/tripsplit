@@ -117,7 +117,7 @@ test('Add admin form: rules, repeat, generate and inline server error', async ()
   }
 });
 
-test('Edit admin: name, optional new password and 2FA reset', async () => {
+test('Edit admin: name, email, optional new password and 2FA reset', async () => {
   const { chromium } = require('playwright');
   const browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHANNEL || 'chrome' });
   try {
@@ -137,7 +137,15 @@ test('Edit admin: name, optional new password and 2FA reset', async () => {
     await page.locator('table.ctable').waitFor();
     await page.locator('tbody tr').nth(1).getByRole('button', { name: 'Edit' }).click();
     await page.locator('#admin-form').waitFor();
+    assert.equal(await page.inputValue('#af-email'), 'anna@example.test');
+    await page.fill('#af-email', 'not-an-email');
+    await page.locator('#modal-footer [type="submit"]').click();
+    assert.equal(await page.locator('#af-email').getAttribute('aria-invalid'), 'true');
+    await page.fill('#af-email', 'anna.berzina@example.test');
+    assert.equal(await page.locator('#af-email').getAttribute('aria-invalid'), null);
     await page.fill('#af-name', 'Anna Bērziņa');
+    await page.fill('#af-password', 'Berzina-green-harbour');
+    assert.equal((await checkStates(page)).personal, 'bad', 'the new email counts as personal data');
     await page.fill('#af-password', 'anna-green-harbour');
     assert.equal(await page.locator('#af-checks').isVisible(), true);
     assert.equal((await checkStates(page)).personal, 'bad', 'the username counts as personal data');
@@ -147,7 +155,8 @@ test('Edit admin: name, optional new password and 2FA reset', async () => {
     await page.locator('#modal-footer [type="submit"]').click();
     await page.waitForFunction(() => !document.getElementById('modal-backdrop').classList.contains('open'));
     assert.deepEqual(posts.at(-1), { action: 'admin_panel_update_admin_user', body: {
-      id: 2, role: 'support', is_active: 1, full_name: 'Anna Bērziņa', password: 'green harbour lantern', reset_totp: true } });
+      id: 2, role: 'support', is_active: 1, full_name: 'Anna Bērziņa', email: 'anna.berzina@example.test',
+      password: 'green harbour lantern', reset_totp: true } });
 
     // Your own row has no 2FA reset.
     await page.locator('table.ctable').waitFor();

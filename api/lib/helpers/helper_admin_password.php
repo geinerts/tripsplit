@@ -99,6 +99,15 @@ function admin_full_name_problem(string $name): ?string
     return null;
 }
 
+/** Why an email address is not allowed, or null. */
+function admin_email_problem(string $email): ?string
+{
+    if (strlen($email) > 255 || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        return 'Email address is not valid.';
+    }
+    return null;
+}
+
 /** Why a username is not allowed, or null. 3–64 of a-z, 0-9, dot, dash, underscore. */
 function admin_username_problem(string $username): ?string
 {
