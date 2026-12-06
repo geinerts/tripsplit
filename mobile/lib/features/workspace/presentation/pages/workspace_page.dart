@@ -78,7 +78,6 @@ import '../../domain/services/expense_split_math.dart';
 import '../../domain/entities/payment_item.dart';
 import '../../domain/entities/payment_details.dart';
 import '../../domain/entities/queued_mutation.dart';
-import '../../domain/entities/random_draw_result.dart';
 import '../../domain/entities/receipt_upload_payload.dart';
 import '../../domain/entities/settlement_item.dart';
 import '../../domain/entities/trip_expense.dart';
@@ -114,7 +113,6 @@ part 'workspace_page_tab_settlement_details.dart';
 part 'workspace_page_tab_expenses.dart';
 part 'workspace_page_tab_expenses_social.dart';
 part 'workspace_page_tab_activity.dart';
-part 'workspace_page_tab_random.dart';
 part 'workspace_page_dialogs.dart';
 part 'workspace_expense_form_setup.dart';
 part 'workspace_quick_split_form.dart';
@@ -279,8 +277,6 @@ class _WorkspacePageState extends State<WorkspacePage> {
   String? _expensesNextCursor;
   int? _expensesNextOffset;
   int? _activityNextOffset;
-  Set<int> _randomSelection = <int>{};
-  RandomDrawResult? _lastDraw;
   _SyncState _syncState = _SyncState.online;
   final Map<int, List<ExpenseReaction>> _expenseReactionsByExpenseId =
       <int, List<ExpenseReaction>>{};

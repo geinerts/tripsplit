@@ -4,7 +4,6 @@ import '../entities/expense_comment_reaction.dart';
 import '../entities/expense_reaction.dart';
 import '../entities/mutation_result.dart';
 import '../entities/queued_mutation.dart';
-import '../entities/random_draw_result.dart';
 import '../entities/expense_item.dart';
 import '../entities/expense_split_value.dart';
 import '../entities/receipt_scan.dart';
@@ -186,11 +185,6 @@ abstract class WorkspaceRepository {
   Future<MutationResult> deleteExpense({
     required int tripId,
     required int expenseId,
-  });
-
-  Future<RandomDrawResult> generateOrder({
-    required int tripId,
-    required List<int> members,
   });
 
   Future<List<ExpenseReaction>> listExpenseReactions({

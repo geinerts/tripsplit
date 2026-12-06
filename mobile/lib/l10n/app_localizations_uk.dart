@@ -233,11 +233,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get createTripAction => 'Створити поїздку';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date -  Створено $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Поточний квитанцію додано.';
 
   @override
@@ -400,9 +395,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get forgotPasswordTitle => 'Скинути пароль';
 
   @override
-  String get generateTurnAction => 'Обрати наступну людину жеребкуванням';
-
-  @override
   String get hasAccountQuestion => 'У вас уже є обліковий запис?';
 
   @override
@@ -473,9 +465,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Підтверджуйте лише після того, як гроші з’являться на вашому рахунку. Ця дія може завершити розрахунок.';
-
-  @override
-  String get membersLabel => 'Учасники';
 
   @override
   String moreCount(Object count) {
@@ -566,9 +555,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'Поки що повідомлень немає.';
-
-  @override
-  String get noPicksYet => 'Поки що немає виборів.';
 
   @override
   String get noSettlements => 'Немає розрахунків';
@@ -920,19 +906,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Оберіть принаймні одного учасника.';
 
   @override
-  String get pickMembersGenerateTurn => 'Оберіть учасників і визначте наступну людину жеребкуванням.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return 'Вибрано $name. Цикл завершено.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return 'Вибрано $name.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Не вдалося оновити профіль. Відображаються дані з кешу.';
 
   @override
@@ -998,18 +971,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Цикл $cycleNo, витяг $drawNo — залишилося $remaining';
-  }
-
-  @override
   String get receiptFallbackName => 'чек';
 
   @override
   String get receiptLinkInvalid => 'Посилання на квитанцію недійсне.';
-
-  @override
-  String get recentPicksTitle => 'Останні жеребкування';
 
   @override
   String get repeatNewPasswordLabel => 'Повторіть новий пароль';
@@ -1040,12 +1005,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get savingButton => 'Зберігання...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Оберіть щонайменше двох учасників.';
-
-  @override
-  String get selectedLabel => 'Вибрані';
 
   @override
   String get settings => 'Налаштування';
@@ -1140,9 +1099,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'Подорож завершена. Витрати доступні лише для перегляду.';
-
-  @override
-  String get tripClosedRandomDisabled => 'Подорож завершена. Випадковий розіграш вимкнено.';
 
   @override
   String tripCreated(Object name) {
@@ -2307,9 +2263,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Відсутність інтернету. Витрати будуть збережені без зображення квитанції.';
-
-  @override
-  String get workspaceRandomPicker => 'Випадковий вибір';
 
   @override
   String get workspaceCurrency => 'Валюта';

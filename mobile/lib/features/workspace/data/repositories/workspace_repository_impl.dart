@@ -8,7 +8,6 @@ import '../../domain/entities/expense_item.dart';
 import '../../domain/entities/expense_split_value.dart';
 import '../../domain/entities/mutation_result.dart';
 import '../../domain/entities/queued_mutation.dart';
-import '../../domain/entities/random_draw_result.dart';
 import '../../domain/entities/receipt_scan.dart';
 import '../../domain/entities/receipt_upload_payload.dart';
 import '../../domain/entities/trip_expenses_page.dart';
@@ -627,14 +626,6 @@ class WorkspaceRepositoryImpl implements WorkspaceRepository {
   @override
   Future<void> flushPendingMutations() {
     return _offlineQueue.flushBestEffort();
-  }
-
-  @override
-  Future<RandomDrawResult> generateOrder({
-    required int tripId,
-    required List<int> members,
-  }) {
-    return _remote.generateOrder(tripId: tripId, members: members);
   }
 
   Future<MutationResult> _runMutationOrQueue({

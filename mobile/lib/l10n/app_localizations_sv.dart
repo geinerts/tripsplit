@@ -227,11 +227,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get createTripAction => 'Skapa resa';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date  -  Skapad av $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Aktuellt kvitto bifogas.';
 
   @override
@@ -392,9 +387,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get forgotPasswordTitle => 'Återställ lösenord';
 
   @override
-  String get generateTurnAction => 'Lotta nästa person';
-
-  @override
   String get hasAccountQuestion => 'Har du redan ett konto?';
 
   @override
@@ -465,9 +457,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Bekräfta först när pengarna syns på ditt konto. Denna åtgärd kan slutföra avräkningen.';
-
-  @override
-  String get membersLabel => 'Medlemmar';
 
   @override
   String moreCount(Object count) {
@@ -558,9 +547,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'Inga meddelanden ännu.';
-
-  @override
-  String get noPicksYet => 'Inga val ännu.';
 
   @override
   String get noSettlements => 'Inga avräkningar';
@@ -910,19 +896,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Välj minst en deltagare.';
 
   @override
-  String get pickMembersGenerateTurn => 'Välj deltagare och lotta nästa person.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return '$name har valts. Cykeln är avslutad.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return '$name har valts.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Det gick inte att uppdatera profilen. Visar cachade data.';
 
   @override
@@ -988,18 +961,10 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Cykel $cycleNo, dra $drawNo – $remaining kvar';
-  }
-
-  @override
   String get receiptFallbackName => 'kvitto';
 
   @override
   String get receiptLinkInvalid => 'Länken till kvittot är ogiltig.';
-
-  @override
-  String get recentPicksTitle => 'Senaste lottningar';
 
   @override
   String get repeatNewPasswordLabel => 'Upprepa nytt lösenord';
@@ -1030,12 +995,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get savingButton => 'Sparar...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Välj minst två deltagare.';
-
-  @override
-  String get selectedLabel => 'Utvalda';
 
   @override
   String get settings => 'Inställningar';
@@ -1128,9 +1087,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'Resan är avslutad. Utgifterna är skrivskyddade.';
-
-  @override
-  String get tripClosedRandomDisabled => 'Resan är avslutad. Slumpmässig lottning är inaktiverad.';
 
   @override
   String tripCreated(Object name) {
@@ -2293,9 +2249,6 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Inget internet. Utgiften sparas utan bild på kvittot.';
-
-  @override
-  String get workspaceRandomPicker => 'Slumpval';
 
   @override
   String get workspaceCurrency => 'Valuta';

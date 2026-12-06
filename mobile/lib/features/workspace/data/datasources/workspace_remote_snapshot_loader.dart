@@ -137,7 +137,6 @@ class WorkspaceRemoteSnapshotLoader {
       usersResponse: response,
       balancesResponse: response,
       expensesResponse: response,
-      ordersResponse: response,
       notificationsResponse: response,
     );
     return snapshot;
@@ -162,11 +161,6 @@ class WorkspaceRemoteSnapshotLoader {
         headers: headers,
       ),
       _apiClient.request(
-        path: ApiEndpoints.legacyAction('list_orders'),
-        method: HttpMethod.get,
-        headers: headers,
-      ),
-      _apiClient.request(
         path: ApiEndpoints.legacyAction('list_notifications'),
         method: HttpMethod.get,
         headers: headers,
@@ -177,8 +171,7 @@ class WorkspaceRemoteSnapshotLoader {
       usersResponse: responses[0],
       balancesResponse: responses[1],
       expensesResponse: responses[2],
-      ordersResponse: responses[3],
-      notificationsResponse: responses[4],
+      notificationsResponse: responses[3],
     );
   }
 
@@ -186,7 +179,6 @@ class WorkspaceRemoteSnapshotLoader {
     required Map<String, dynamic> usersResponse,
     required Map<String, dynamic> balancesResponse,
     required Map<String, dynamic> expensesResponse,
-    required Map<String, dynamic> ordersResponse,
     required Map<String, dynamic> notificationsResponse,
   }) {
     final tripPayload = balancesResponse['trip'] as Map<String, dynamic>?;
@@ -239,11 +231,6 @@ class WorkspaceRemoteSnapshotLoader {
             .map(WorkspaceRemoteParsers.parseExpense)
             .toList(growable: false);
 
-    final orders = (ordersResponse['orders'] as List<dynamic>? ?? <dynamic>[])
-        .whereType<Map<String, dynamic>>()
-        .map(WorkspaceRemoteParsers.parseOrder)
-        .toList(growable: false);
-
     final notifications =
         (notificationsResponse['notifications'] as List<dynamic>? ??
                 <dynamic>[])
@@ -271,7 +258,6 @@ class WorkspaceRemoteSnapshotLoader {
       unreadNotifications: unreadNotifications < 0 ? 0 : unreadNotifications,
       notifications: notifications,
       expenses: expenses,
-      orders: orders,
       personalTotalCents:
           (balancesResponse['personal_total_cents'] as num?)?.toInt() ?? 0,
     );

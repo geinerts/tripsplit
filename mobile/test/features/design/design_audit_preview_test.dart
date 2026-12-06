@@ -156,7 +156,6 @@ class _Workspace implements WorkspaceController {
         allSettled: false,
         unreadNotifications: 0,
         notifications: [],
-        orders: [],
         expenses: [
           for (final item in [
             (1, 'Breakfast', 'food', 24.0),

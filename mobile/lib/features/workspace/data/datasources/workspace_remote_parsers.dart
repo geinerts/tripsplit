@@ -3,8 +3,6 @@ import '../../domain/entities/expense_item.dart';
 import '../../domain/entities/expense_participant.dart';
 import '../../domain/entities/payment_item.dart';
 import '../../domain/entities/payment_details.dart';
-import '../../domain/entities/random_order.dart';
-import '../../domain/entities/random_order_member.dart';
 import '../../domain/entities/settlement_item.dart';
 import '../../domain/entities/trip_expense.dart';
 import '../../domain/entities/workspace_activity_event.dart';
@@ -239,29 +237,6 @@ class WorkspaceRemoteParsers {
       fromQuickSplit: item['from_quick_split'] == true,
       isPersonal: item['is_personal'] == true,
       isLocked: item['is_personal'] == true && item['locked'] == true,
-    );
-  }
-
-  static RandomOrder parseOrder(Map<String, dynamic> item) {
-    final members = (item['members'] as List<dynamic>? ?? <dynamic>[])
-        .whereType<Map<String, dynamic>>()
-        .map(
-          (member) => RandomOrderMember(
-            position:
-                (member['pos'] as num?)?.toInt() ??
-                (member['position'] as num?)?.toInt() ??
-                0,
-            nickname: member['nickname'] as String? ?? '',
-          ),
-        )
-        .toList(growable: false);
-
-    return RandomOrder(
-      id: (item['id'] as num?)?.toInt() ?? 0,
-      createdAt: item['created_at'] as String? ?? '',
-      createdBy: (item['created_by'] as num?)?.toInt() ?? 0,
-      createdByNickname: item['created_by_nickname'] as String? ?? '',
-      members: members,
     );
   }
 

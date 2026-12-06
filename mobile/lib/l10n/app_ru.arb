@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Создать",
   "createNewTripTitle": "Новая поездка",
   "createTripAction": "Создать поездку",
-  "createdByLine": "{date}  -  Создал(а): {creator}",
   "currentReceiptAttached": "Текущий чек прикреплён.",
   "dateLabel": "Дата",
   "dateMustMatchFormat": "Дата должна быть в формате ГГГГ-ММ-ДД.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Проверьте почту",
   "passwordResetSentHint": "Ссылка действует 1 час. Если письма нет, проверьте папку «Спам».",
   "forgotPasswordTitle": "Сброс пароля",
-  "generateTurnAction": "Выбрать очередь",
   "hasAccountQuestion": "Уже есть аккаунт?",
   "iSentAction": "Я отправил(а)",
   "invalidEmailFormat": "Неверный формат эл. почты.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Отмечено как не полученное.",
   "confirmSettlementReceivedConfirmTitle": "Подтвердить получение?",
   "confirmSettlementReceivedConfirmText": "Подтверждайте только после поступления денег на ваш счёт. Это действие может завершить расчёт.",
-  "membersLabel": "Участники",
   "moreCount": "Ещё +{count}",
   "fullNameHint": "Иван Петров",
   "fullNameLabel": "Полное имя",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Непрочитанные",
   "noNotificationsYet": "Уведомлений пока нет.",
-  "noPicksYet": "Выборов пока нет.",
   "noSettlements": "Нет расчётов",
   "noTripDataLoaded": "Данные поездки не загружены.",
   "notSetValue": "Не указано",
@@ -416,9 +389,6 @@
   "percentLabel": "Процент",
   "percentagesLabel": "Проценты",
   "pickAtLeastOneParticipant": "Выберите хотя бы одного участника.",
-  "pickMembersGenerateTurn": "Выберите участников и определите очередь.",
-  "pickedCycleCompleted": "Выбран(а) {name}. Круг завершён.",
-  "pickedUser": "Выбран(а) {name}.",
   "profileRefreshCachedData": "Не удалось обновить профиль. Показаны сохранённые данные.",
   "profileTitle": "Профиль",
   "profileUpdated": "Профиль обновлён.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "В очереди: обновить расход №{id}",
   "queuedChange": "Изменение в очереди",
   "queuedChangesTitle": "Изменения в очереди ({count})",
-  "randomCycleDrawLeft": "Круг {cycleNo}, жребий {drawNo} — осталось {remaining}",
   "receiptFallbackName": "чек",
   "receiptLinkInvalid": "Ссылка на чек недействительна.",
-  "recentPicksTitle": "Последние жеребьёвки",
   "repeatNewPasswordLabel": "Повторите новый пароль",
   "repeatPasswordLabel": "Повторите пароль",
   "requestFailedTryAgain": "Запрос не выполнен. Повторите попытку.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Отправить ссылку для сброса",
   "selectedPeopleLabel": "Выбранные люди",
   "savingButton": "Сохранение...",
-  "selectAtLeastTwoMembers": "Выберите минимум двух участников.",
-  "selectedLabel": "Выбрано",
   "settings": "Настройки",
   "settledLabel": "Рассчитано",
   "settledStatus": "Рассчитано",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "Поездка в архиве. Только просмотр.",
   "tripClosedExpenseEditingDisabled": "Поездка закрыта. Изменять расходы нельзя.",
   "tripClosedExpensesReadOnly": "Поездка закрыта. Расходы доступны только для просмотра.",
-  "tripClosedRandomDisabled": "Поездка закрыта. Жребий недоступен.",
   "tripCreated": "Поездка «{name}» создана.",
   "tripFinished": "Поездка завершена.",
   "tripFinishedCompleteSettlements": "Поездка завершена. Завершите расчёты.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Поездка обновлена.",
   "workspaceFailedToUpdateTrip": "Не удалось обновить поездку.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Нет интернета. Расход будет сохранён без изображения чека.",
-  "workspaceRandomPicker": "Случайный выбор",
   "workspaceCurrency": "Валюта",
   "workspaceCategory": "Категория",
   "workspaceCustomCategory": "Своя категория",

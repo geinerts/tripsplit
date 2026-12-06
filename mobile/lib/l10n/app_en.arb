@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Create",
   "createNewTripTitle": "Create new trip",
   "createTripAction": "Create trip",
-  "createdByLine": "{date}  -  Created by {creator}",
   "currentReceiptAttached": "Current receipt is attached.",
   "dateLabel": "Date",
   "dateMustMatchFormat": "Date must match YYYY-MM-DD.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Check your inbox",
   "passwordResetSentHint": "The link is valid for 1 hour. If you don't see the email, check your spam folder.",
   "forgotPasswordTitle": "Reset password",
-  "generateTurnAction": "Generate turn",
   "hasAccountQuestion": "Already have an account?",
   "iSentAction": "I sent",
   "invalidEmailFormat": "Invalid email format.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Marked as not received.",
   "confirmSettlementReceivedConfirmTitle": "Confirm received?",
   "confirmSettlementReceivedConfirmText": "Confirm only after the money is visible in your account. This action may complete the settlement.",
-  "membersLabel": "Members",
   "moreCount": "+{count} more",
   "fullNameHint": "John Smith",
   "fullNameLabel": "Full name",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Unread",
   "noNotificationsYet": "No notifications yet.",
-  "noPicksYet": "No picks yet.",
   "noSettlements": "No settlements",
   "noTripDataLoaded": "No trip data loaded.",
   "notSetValue": "Not set",
@@ -495,9 +468,6 @@
   "percentLabel": "Percent",
   "percentagesLabel": "Percentages",
   "pickAtLeastOneParticipant": "Pick at least one participant.",
-  "pickMembersGenerateTurn": "Pick members and generate a turn.",
-  "pickedCycleCompleted": "{name} picked. Cycle completed.",
-  "pickedUser": "{name} picked.",
   "profileRefreshCachedData": "Could not refresh profile. Showing cached data.",
   "profileTitle": "Profile",
   "profileUpdated": "Profile updated.",
@@ -517,10 +487,8 @@
   "queueUpdateExpenseWithId": "Queued: update expense #{id}",
   "queuedChange": "Queued change",
   "queuedChangesTitle": "Queued changes ({count})",
-  "randomCycleDrawLeft": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
   "receiptFallbackName": "receipt",
   "receiptLinkInvalid": "Receipt link is invalid.",
-  "recentPicksTitle": "Recent picks",
   "repeatNewPasswordLabel": "Repeat new password",
   "repeatPasswordLabel": "Repeat password",
   "requestFailedTryAgain": "Request failed. Try again.",
@@ -531,8 +499,6 @@
   "sendResetLinkButton": "Send reset link",
   "selectedPeopleLabel": "Selected people",
   "savingButton": "Saving...",
-  "selectAtLeastTwoMembers": "Select at least two members.",
-  "selectedLabel": "Selected",
   "settings": "Settings",
   "settledLabel": "Settled",
   "settledStatus": "Settled",
@@ -561,7 +527,6 @@
   "tripArchivedReadOnly": "Trip is archived. Read-only mode.",
   "tripClosedExpenseEditingDisabled": "Trip is closed. Expense editing is disabled.",
   "tripClosedExpensesReadOnly": "Trip is closed. Expenses are read-only.",
-  "tripClosedRandomDisabled": "Trip is closed. Random draw is disabled.",
   "tripCreated": "Trip \"{name}\" created.",
   "tripFinished": "Trip finished.",
   "tripFinishedCompleteSettlements": "Trip is finished. Complete settlements.",
@@ -994,7 +959,6 @@
   "workspaceTripUpdated": "Trip updated.",
   "workspaceFailedToUpdateTrip": "Failed to update trip.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "No internet. Expense will be saved without receipt image.",
-  "workspaceRandomPicker": "Random picker",
   "workspaceCurrency": "Currency",
   "workspaceCategory": "Category",
   "workspaceCustomCategory": "Custom category",

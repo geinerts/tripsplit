@@ -233,11 +233,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get createTripAction => 'Создать поездку';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date  -  Создал(а): $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Текущий чек прикреплён.';
 
   @override
@@ -400,9 +395,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get forgotPasswordTitle => 'Сброс пароля';
 
   @override
-  String get generateTurnAction => 'Выбрать очередь';
-
-  @override
   String get hasAccountQuestion => 'Уже есть аккаунт?';
 
   @override
@@ -473,9 +465,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Подтверждайте только после поступления денег на ваш счёт. Это действие может завершить расчёт.';
-
-  @override
-  String get membersLabel => 'Участники';
 
   @override
   String moreCount(Object count) {
@@ -566,9 +555,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'Уведомлений пока нет.';
-
-  @override
-  String get noPicksYet => 'Выборов пока нет.';
 
   @override
   String get noSettlements => 'Нет расчётов';
@@ -920,19 +906,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Выберите хотя бы одного участника.';
 
   @override
-  String get pickMembersGenerateTurn => 'Выберите участников и определите очередь.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return 'Выбран(а) $name. Круг завершён.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return 'Выбран(а) $name.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Не удалось обновить профиль. Показаны сохранённые данные.';
 
   @override
@@ -998,18 +971,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Круг $cycleNo, жребий $drawNo — осталось $remaining';
-  }
-
-  @override
   String get receiptFallbackName => 'чек';
 
   @override
   String get receiptLinkInvalid => 'Ссылка на чек недействительна.';
-
-  @override
-  String get recentPicksTitle => 'Последние жеребьёвки';
 
   @override
   String get repeatNewPasswordLabel => 'Повторите новый пароль';
@@ -1040,12 +1005,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get savingButton => 'Сохранение...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Выберите минимум двух участников.';
-
-  @override
-  String get selectedLabel => 'Выбрано';
 
   @override
   String get settings => 'Настройки';
@@ -1140,9 +1099,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'Поездка закрыта. Расходы доступны только для просмотра.';
-
-  @override
-  String get tripClosedRandomDisabled => 'Поездка закрыта. Жребий недоступен.';
 
   @override
   String tripCreated(Object name) {
@@ -2307,9 +2263,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Нет интернета. Расход будет сохранён без изображения чека.';
-
-  @override
-  String get workspaceRandomPicker => 'Случайный выбор';
 
   @override
   String get workspaceCurrency => 'Валюта';

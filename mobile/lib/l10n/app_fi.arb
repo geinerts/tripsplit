@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Luo",
   "createNewTripTitle": "Luo uusi matka",
   "createTripAction": "Luo matka",
-  "createdByLine": "{date} -  Luonut {creator}",
   "currentReceiptAttached": "Liitteenä on nykyinen kuitti.",
   "dateLabel": "Päivämäärä",
   "dateMustMatchFormat": "Päivämäärän on oltava muodossa YYYY-MM-DD.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Tarkista saapuneet",
   "passwordResetSentHint": "Linkki on voimassa 1 tunnin. Jos et näe viestiä, tarkista roskapostikansio.",
   "forgotPasswordTitle": "Nollaa salasana",
-  "generateTurnAction": "Arvo seuraava henkilö",
   "hasAccountQuestion": "Onko sinulla jo tili?",
   "iSentAction": "Lähetin",
   "invalidEmailFormat": "Sähköpostiosoitteen muoto on virheellinen.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Merkitty vastaanottamattomaksi.",
   "confirmSettlementReceivedConfirmTitle": "Onko vastaanotto vahvistettu?",
   "confirmSettlementReceivedConfirmText": "Vahvista vasta, kun rahat näkyvät tililläsi. Tämä toiminto saattaa saattaa maksun loppuun.",
-  "membersLabel": "Jäsenet",
   "moreCount": "+ {count} lisää",
   "fullNameHint": "Matti Virtanen",
   "fullNameLabel": "Koko nimi",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Lukematon",
   "noNotificationsYet": "Ilmoituksia ei ole vielä.",
-  "noPicksYet": "Ei valintoja vielä.",
   "noSettlements": "Ei velkojen tasauksia",
   "noTripDataLoaded": "Matkan tietoja ei ole ladattu.",
   "notSetValue": "Ei määritetty",
@@ -416,9 +389,6 @@
   "percentLabel": "Prosentti",
   "percentagesLabel": "Prosenttiosuudet",
   "pickAtLeastOneParticipant": "Valitse vähintään yksi osallistuja.",
-  "pickMembersGenerateTurn": "Valitse osallistujat ja arvo seuraava henkilö.",
-  "pickedCycleCompleted": "{name} valittu. Sykli valmis.",
-  "pickedUser": "{name} valittu.",
   "profileRefreshCachedData": "Profiilia ei voitu päivittää. Näytetään välimuistissa olevia tietoja.",
   "profileTitle": "Profiili",
   "profileUpdated": "Profiili päivitetty.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "Jonossa: päivitä kulu #{id}",
   "queuedChange": "Jonossa oleva muutos",
   "queuedChangesTitle": "Jonossa olevat muutokset ({count})",
-  "randomCycleDrawLeft": "Sykli {cycleNo}, piirrä {drawNo} – jäljellä {remaining}",
   "receiptFallbackName": "kuitti",
   "receiptLinkInvalid": "Kuitilinkki on virheellinen.",
-  "recentPicksTitle": "Viimeisimmät arvonnat",
   "repeatNewPasswordLabel": "Toista uusi salasana",
   "repeatPasswordLabel": "Toista salasana",
   "requestFailedTryAgain": "Pyyntö epäonnistui. Yritä uudelleen.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Lähetä nollauslinkki",
   "selectedPeopleLabel": "Valitut henkilöt",
   "savingButton": "Tallennetaan...",
-  "selectAtLeastTwoMembers": "Valitse vähintään kaksi jäsentä.",
-  "selectedLabel": "Valittu",
   "settings": "Asetukset",
   "settledLabel": "Tasattu",
   "settledStatus": "Tasattu",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "Matka arkistoidaan. Vain luku -tila.",
   "tripClosedExpenseEditingDisabled": "Matka on päättynyt. Kulujen muokkaus on poistettu käytöstä.",
   "tripClosedExpensesReadOnly": "Matka on päättynyt. Kulut ovat vain luku -tilassa.",
-  "tripClosedRandomDisabled": "Matka on päättynyt. Satunnaisarvonta on pois käytöstä.",
   "tripCreated": "Matka ”{name}” luotu.",
   "tripFinished": "Matka on päättynyt.",
   "tripFinishedCompleteSettlements": "Matka on päättynyt. Hoida maksut.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Matka päivitetty.",
   "workspaceFailedToUpdateTrip": "Matkan päivittäminen epäonnistui.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Ei internetiä. Kulu tallennetaan ilman kuittikuvaa.",
-  "workspaceRandomPicker": "Arvonta",
   "workspaceCurrency": "Valuutta",
   "workspaceCategory": "Luokka",
   "workspaceCustomCategory": "Mukautettu luokka",

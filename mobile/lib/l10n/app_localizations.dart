@@ -495,12 +495,6 @@ abstract class AppLocalizations {
   /// **'Create trip'**
   String get createTripAction;
 
-  /// No description provided for @createdByLine.
-  ///
-  /// In en, this message translates to:
-  /// **'{date}  -  Created by {creator}'**
-  String createdByLine(Object creator, Object date);
-
   /// No description provided for @currentReceiptAttached.
   ///
   /// In en, this message translates to:
@@ -801,12 +795,6 @@ abstract class AppLocalizations {
   /// **'Reset password'**
   String get forgotPasswordTitle;
 
-  /// No description provided for @generateTurnAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Generate turn'**
-  String get generateTurnAction;
-
   /// No description provided for @hasAccountQuestion.
   ///
   /// In en, this message translates to:
@@ -950,12 +938,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm only after the money is visible in your account. This action may complete the settlement.'**
   String get confirmSettlementReceivedConfirmText;
-
-  /// No description provided for @membersLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Members'**
-  String get membersLabel;
 
   /// No description provided for @moreCount.
   ///
@@ -1124,12 +1106,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No notifications yet.'**
   String get noNotificationsYet;
-
-  /// No description provided for @noPicksYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No picks yet.'**
-  String get noPicksYet;
 
   /// No description provided for @noSettlements.
   ///
@@ -1677,24 +1653,6 @@ abstract class AppLocalizations {
   /// **'Pick at least one participant.'**
   String get pickAtLeastOneParticipant;
 
-  /// No description provided for @pickMembersGenerateTurn.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick members and generate a turn.'**
-  String get pickMembersGenerateTurn;
-
-  /// No description provided for @pickedCycleCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} picked. Cycle completed.'**
-  String pickedCycleCompleted(Object name);
-
-  /// No description provided for @pickedUser.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} picked.'**
-  String pickedUser(Object name);
-
   /// No description provided for @profileRefreshCachedData.
   ///
   /// In en, this message translates to:
@@ -1809,12 +1767,6 @@ abstract class AppLocalizations {
   /// **'Queued changes ({count})'**
   String queuedChangesTitle(Object count);
 
-  /// No description provided for @randomCycleDrawLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Cycle {cycleNo}, draw {drawNo} - {remaining} left'**
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining);
-
   /// No description provided for @receiptFallbackName.
   ///
   /// In en, this message translates to:
@@ -1826,12 +1778,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receipt link is invalid.'**
   String get receiptLinkInvalid;
-
-  /// No description provided for @recentPicksTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent picks'**
-  String get recentPicksTitle;
 
   /// No description provided for @repeatNewPasswordLabel.
   ///
@@ -1892,18 +1838,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saving...'**
   String get savingButton;
-
-  /// No description provided for @selectAtLeastTwoMembers.
-  ///
-  /// In en, this message translates to:
-  /// **'Select at least two members.'**
-  String get selectAtLeastTwoMembers;
-
-  /// No description provided for @selectedLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected'**
-  String get selectedLabel;
 
   /// No description provided for @settings.
   ///
@@ -2072,12 +2006,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trip is closed. Expenses are read-only.'**
   String get tripClosedExpensesReadOnly;
-
-  /// No description provided for @tripClosedRandomDisabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip is closed. Random draw is disabled.'**
-  String get tripClosedRandomDisabled;
 
   /// No description provided for @tripCreated.
   ///
@@ -4322,12 +4250,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No internet. Expense will be saved without receipt image.'**
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage;
-
-  /// No description provided for @workspaceRandomPicker.
-  ///
-  /// In en, this message translates to:
-  /// **'Random picker'**
-  String get workspaceRandomPicker;
 
   /// No description provided for @workspaceCurrency.
   ///

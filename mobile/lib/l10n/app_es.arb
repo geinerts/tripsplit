@@ -42,12 +42,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -83,16 +77,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -111,13 +95,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -177,7 +154,6 @@
   "createAction": "Crear",
   "createNewTripTitle": "Crear nuevo viaje",
   "createTripAction": "Crear viaje",
-  "createdByLine": "{date} - Creado por {creator}",
   "currentReceiptAttached": "Se adjunta recibo actual.",
   "dateLabel": "Fecha",
   "dateMustMatchFormat": "La fecha debe coincidir con YYYY-MM-DD.",
@@ -228,7 +204,6 @@
   "passwordResetSentTitle": "Revisa tu bandeja de entrada",
   "passwordResetSentHint": "El enlace es válido durante 1 hora. Si no ves el correo, revisa la carpeta de spam.",
   "forgotPasswordTitle": "Restablecer contraseña",
-  "generateTurnAction": "Sortear a la siguiente persona",
   "hasAccountQuestion": "¿Ya tienes una cuenta?",
   "iSentAction": "yo envié",
   "invalidEmailFormat": "Formato de correo electrónico no válido.",
@@ -253,7 +228,6 @@
   "settlementMarkedNotReceived": "Marcado como no recibido.",
   "confirmSettlementReceivedConfirmTitle": "¿Confirmar recibido?",
   "confirmSettlementReceivedConfirmText": "Confirma solo cuando el dinero sea visible en tu cuenta. Esta acción puede completar la liquidación.",
-  "membersLabel": "Miembros",
   "moreCount": "+{count} más",
   "fullNameHint": "Lucía García",
   "fullNameLabel": "nombre completo",
@@ -296,7 +270,6 @@
   },
   "notificationsUnread": "Sin leer",
   "noNotificationsYet": "Aún no hay notificaciones.",
-  "noPicksYet": "Aún no hay selecciones.",
   "noSettlements": "No hay liquidaciones",
   "noTripDataLoaded": "No se cargaron datos de viaje.",
   "notSetValue": "No establecido",
@@ -388,9 +361,6 @@
   "percentLabel": "Por ciento",
   "percentagesLabel": "Porcentajes",
   "pickAtLeastOneParticipant": "Elija al menos un participante.",
-  "pickMembersGenerateTurn": "Elige participantes y sortea a la siguiente persona.",
-  "pickedCycleCompleted": "{name} eligió. Ciclo completado.",
-  "pickedUser": "{name} eligió.",
   "profileRefreshCachedData": "No se pudo actualizar el perfil. Mostrando datos almacenados en caché.",
   "profileTitle": "Perfil",
   "profileUpdated": "Perfil actualizado.",
@@ -410,10 +380,8 @@
   "queueUpdateExpenseWithId": "En cola: actualizar gasto #{id}",
   "queuedChange": "cambio en cola",
   "queuedChangesTitle": "Cambios en cola ({count})",
-  "randomCycleDrawLeft": "Ciclo {cycleNo}, dibuja {drawNo} - {remaining} a la izquierda",
   "receiptFallbackName": "recibo",
   "receiptLinkInvalid": "El enlace del recibo no es válido.",
-  "recentPicksTitle": "Últimos sorteos",
   "repeatNewPasswordLabel": "Repetir nueva contraseña",
   "repeatPasswordLabel": "Repita la contraseña",
   "requestFailedTryAgain": "La solicitud falló. Intentar otra vez.",
@@ -424,8 +392,6 @@
   "sendResetLinkButton": "Enviar enlace de reinicio",
   "selectedPeopleLabel": "personas seleccionadas",
   "savingButton": "Ahorro...",
-  "selectAtLeastTwoMembers": "Seleccione al menos dos miembros.",
-  "selectedLabel": "Seleccionado",
   "settings": "Ajustes",
   "settledLabel": "Saldado",
   "settledStatus": "Saldado",
@@ -454,7 +420,6 @@
   "tripArchivedReadOnly": "El viaje está archivado. Modo de solo lectura.",
   "tripClosedExpenseEditingDisabled": "El viaje está cerrado. La edición de gastos está deshabilitada.",
   "tripClosedExpensesReadOnly": "El viaje está cerrado. Los gastos son de solo lectura.",
-  "tripClosedRandomDisabled": "El viaje está cerrado. El sorteo aleatorio está deshabilitado.",
   "tripCreated": "Viaje \"{name}\" creado.",
   "tripFinished": "Viaje terminado.",
   "tripFinishedCompleteSettlements": "El viaje ha terminado. Completa las liquidaciones.",
@@ -834,7 +799,6 @@
   "workspaceTripUpdated": "Viaje actualizado.",
   "workspaceFailedToUpdateTrip": "No se pudo actualizar el viaje.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Sin conexión. El gasto se guardará sin imagen del recibo.",
-  "workspaceRandomPicker": "Selector aleatorio",
   "workspaceCurrency": "Moneda",
   "workspaceCategory": "Categoría",
   "workspaceCustomCategory": "Categoría personalizada",

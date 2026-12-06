@@ -227,11 +227,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get createTripAction => 'Reis aanmaken';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date  -  Aangemaakt door $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Het huidige ontvangstbewijs is bijgevoegd.';
 
   @override
@@ -392,9 +387,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get forgotPasswordTitle => 'Wachtwoord opnieuw instellen';
 
   @override
-  String get generateTurnAction => 'Volgende persoon loten';
-
-  @override
   String get hasAccountQuestion => 'Heb je al een account?';
 
   @override
@@ -465,9 +457,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Bevestig pas nadat het geld op je rekening zichtbaar is. Deze handeling kan de afwikkeling voltooien.';
-
-  @override
-  String get membersLabel => 'Leden';
 
   @override
   String moreCount(Object count) {
@@ -558,9 +547,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'Nog geen meldingen.';
-
-  @override
-  String get noPicksYet => 'Nog geen selecties.';
 
   @override
   String get noSettlements => 'Geen verrekeningen';
@@ -910,19 +896,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Kies ten minste één deelnemer.';
 
   @override
-  String get pickMembersGenerateTurn => 'Kies deelnemers en loot de volgende persoon.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return '$name, geselecteerd. Cyclus voltooid.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return '$name, gekozen.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Profiel kon niet worden vernieuwd. Er worden gegevens uit de cache weergegeven.';
 
   @override
@@ -988,18 +961,10 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Cyclus $cycleNo, tekening $drawNo - $remaining over';
-  }
-
-  @override
   String get receiptFallbackName => 'bon';
 
   @override
   String get receiptLinkInvalid => 'De link naar de ontvangstbevestiging is ongeldig.';
-
-  @override
-  String get recentPicksTitle => 'Recente lotingen';
 
   @override
   String get repeatNewPasswordLabel => 'Herhaal het nieuwe wachtwoord';
@@ -1030,12 +995,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get savingButton => 'Bezig met opslaan...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Selecteer ten minste twee deelnemers.';
-
-  @override
-  String get selectedLabel => 'Geselecteerd';
 
   @override
   String get settings => 'Instellingen';
@@ -1128,9 +1087,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'De reis is afgesloten. Uitgaven zijn alleen-lezen.';
-
-  @override
-  String get tripClosedRandomDisabled => 'De reis is afgesloten. De willekeurige loting is uitgeschakeld.';
 
   @override
   String tripCreated(Object name) {
@@ -2293,9 +2249,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Geen internet. De uitgave wordt opgeslagen zonder afbeelding van de bon.';
-
-  @override
-  String get workspaceRandomPicker => 'Willekeurige selectie';
 
   @override
   String get workspaceCurrency => 'Valuta';

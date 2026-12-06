@@ -1,6 +1,5 @@
 import 'balance_item.dart';
 import 'payment_item.dart';
-import 'random_order.dart';
 import 'settlement_item.dart';
 import 'trip_expense.dart';
 import 'workspace_notification.dart';
@@ -24,7 +23,6 @@ class WorkspaceSnapshot {
     required this.unreadNotifications,
     required this.notifications,
     required this.expenses,
-    required this.orders,
     this.personalTotalCents = 0,
   });
 
@@ -44,7 +42,6 @@ class WorkspaceSnapshot {
   final int unreadNotifications;
   final List<WorkspaceNotification> notifications;
   final List<TripExpense> expenses;
-  final List<RandomOrder> orders;
 
   /// The current user's own personal expenses, in trip cents. They are not in
   /// [balances], so they are not in the trip total or anyone's share.
@@ -99,7 +96,6 @@ class WorkspaceSnapshot {
     int? unreadNotifications,
     List<WorkspaceNotification>? notifications,
     List<TripExpense>? expenses,
-    List<RandomOrder>? orders,
     int? personalTotalCents,
   }) {
     return WorkspaceSnapshot(
@@ -121,7 +117,6 @@ class WorkspaceSnapshot {
       unreadNotifications: unreadNotifications ?? this.unreadNotifications,
       notifications: notifications ?? this.notifications,
       expenses: expenses ?? this.expenses,
-      orders: orders ?? this.orders,
       personalTotalCents: personalTotalCents ?? this.personalTotalCents,
     );
   }

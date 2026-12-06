@@ -227,11 +227,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get createTripAction => 'Luo matka';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date -  Luonut $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Liitteenä on nykyinen kuitti.';
 
   @override
@@ -392,9 +387,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get forgotPasswordTitle => 'Nollaa salasana';
 
   @override
-  String get generateTurnAction => 'Arvo seuraava henkilö';
-
-  @override
   String get hasAccountQuestion => 'Onko sinulla jo tili?';
 
   @override
@@ -465,9 +457,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Vahvista vasta, kun rahat näkyvät tililläsi. Tämä toiminto saattaa saattaa maksun loppuun.';
-
-  @override
-  String get membersLabel => 'Jäsenet';
 
   @override
   String moreCount(Object count) {
@@ -558,9 +547,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'Ilmoituksia ei ole vielä.';
-
-  @override
-  String get noPicksYet => 'Ei valintoja vielä.';
 
   @override
   String get noSettlements => 'Ei velkojen tasauksia';
@@ -910,19 +896,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Valitse vähintään yksi osallistuja.';
 
   @override
-  String get pickMembersGenerateTurn => 'Valitse osallistujat ja arvo seuraava henkilö.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return '$name valittu. Sykli valmis.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return '$name valittu.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Profiilia ei voitu päivittää. Näytetään välimuistissa olevia tietoja.';
 
   @override
@@ -988,18 +961,10 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Sykli $cycleNo, piirrä $drawNo – jäljellä $remaining';
-  }
-
-  @override
   String get receiptFallbackName => 'kuitti';
 
   @override
   String get receiptLinkInvalid => 'Kuitilinkki on virheellinen.';
-
-  @override
-  String get recentPicksTitle => 'Viimeisimmät arvonnat';
 
   @override
   String get repeatNewPasswordLabel => 'Toista uusi salasana';
@@ -1030,12 +995,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get savingButton => 'Tallennetaan...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Valitse vähintään kaksi jäsentä.';
-
-  @override
-  String get selectedLabel => 'Valittu';
 
   @override
   String get settings => 'Asetukset';
@@ -1128,9 +1087,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'Matka on päättynyt. Kulut ovat vain luku -tilassa.';
-
-  @override
-  String get tripClosedRandomDisabled => 'Matka on päättynyt. Satunnaisarvonta on pois käytöstä.';
 
   @override
   String tripCreated(Object name) {
@@ -2293,9 +2249,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Ei internetiä. Kulu tallennetaan ilman kuittikuvaa.';
-
-  @override
-  String get workspaceRandomPicker => 'Arvonta';
 
   @override
   String get workspaceCurrency => 'Valuutta';

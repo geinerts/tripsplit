@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Erstellen",
   "createNewTripTitle": "Neue Reise erstellen",
   "createTripAction": "Reise erstellen",
-  "createdByLine": "{date} -  Erstellt von {creator}",
   "currentReceiptAttached": "Die aktuelle Quittung ist beigefügt.",
   "dateLabel": "Datum",
   "dateMustMatchFormat": "Das Datum muss im Format YYYY-MM-DD angegeben werden.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Prüfe dein Postfach",
   "passwordResetSentHint": "Der Link ist 1 Stunde gültig. Falls du die E-Mail nicht findest, schau im Spam-Ordner nach.",
   "forgotPasswordTitle": "Passwort zurücksetzen",
-  "generateTurnAction": "Nächste Person auslosen",
   "hasAccountQuestion": "Hast du bereits ein Konto?",
   "iSentAction": "Ich habe gesendet",
   "invalidEmailFormat": "Ungültiges E-Mail-Format.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Als „nicht erhalten“ markiert.",
   "confirmSettlementReceivedConfirmTitle": "Empfang bestätigen?",
   "confirmSettlementReceivedConfirmText": "Bestätige erst, wenn das Geld auf deinem Konto eingegangen ist. Diese Aktion kann die Abrechnung abschließen.",
-  "membersLabel": "Mitglieder",
   "moreCount": "+ {count} weitere",
   "fullNameHint": "Max Mustermann",
   "fullNameLabel": "Vollständiger Name",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Ungelesen",
   "noNotificationsYet": "Noch keine Benachrichtigungen.",
-  "noPicksYet": "Noch keine Auswahl.",
   "noSettlements": "Keine Abrechnungen",
   "noTripDataLoaded": "Es wurden keine Reisedaten geladen.",
   "notSetValue": "Nicht festgelegt",
@@ -416,9 +389,6 @@
   "percentLabel": "Prozent",
   "percentagesLabel": "Prozentanteile",
   "pickAtLeastOneParticipant": "Wähle mindestens einen Teilnehmer aus.",
-  "pickMembersGenerateTurn": "Wähle Teilnehmer aus und lose die nächste Person aus.",
-  "pickedCycleCompleted": "{name} ausgewählt. Zyklus abgeschlossen.",
-  "pickedUser": "{name} ausgewählt.",
   "profileRefreshCachedData": "Das Profil konnte nicht aktualisiert werden. Es werden zwischengespeicherte Daten angezeigt.",
   "profileTitle": "Profil",
   "profileUpdated": "Profil aktualisiert.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "In der Warteschlange: Spesenbeleg Nr. {id} aktualisieren",
   "queuedChange": "Änderungen in der Warteschlange",
   "queuedChangesTitle": "Änderungen in der Warteschlange ({count})",
-  "randomCycleDrawLeft": "Zyklus {cycleNo}, Ziehung {drawNo} – {remaining} übrig",
   "receiptFallbackName": "Beleg",
   "receiptLinkInvalid": "Der Beleg-Link ist ungültig.",
-  "recentPicksTitle": "Letzte Auslosungen",
   "repeatNewPasswordLabel": "Neues Passwort wiederholen",
   "repeatPasswordLabel": "Passwort wiederholen",
   "requestFailedTryAgain": "Anfrage fehlgeschlagen. Bitte versuch es erneut.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Link zum Zurücksetzen senden",
   "selectedPeopleLabel": "Ausgewählte Personen",
   "savingButton": "Wird gespeichert...",
-  "selectAtLeastTwoMembers": "Wähle mindestens zwei Teilnehmer aus.",
-  "selectedLabel": "Ausgewählt",
   "settings": "Einstellungen",
   "settledLabel": "Ausgeglichen",
   "settledStatus": "Ausgeglichen",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "Die Reise wird archiviert. Nur-Lese-Modus.",
   "tripClosedExpenseEditingDisabled": "Die Reise ist abgeschlossen. Die Bearbeitung von Ausgaben ist deaktiviert.",
   "tripClosedExpensesReadOnly": "Die Reise ist abgeschlossen. Ausgaben sind schreibgeschützt.",
-  "tripClosedRandomDisabled": "Die Reise ist beendet. Die Zufallsauswahl ist deaktiviert.",
   "tripCreated": "Reise „{name}“ erstellt.",
   "tripFinished": "Reise beendet.",
   "tripFinishedCompleteSettlements": "Die Reise ist beendet. Schließ die Abrechnungen ab.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Reise aktualisiert.",
   "workspaceFailedToUpdateTrip": "Die Aktualisierung der Reise ist fehlgeschlagen.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Kein Internet. Die Ausgabe wird ohne Belegbild gespeichert.",
-  "workspaceRandomPicker": "Zufallsauswahl",
   "workspaceCurrency": "Währung",
   "workspaceCategory": "Kategorie",
   "workspaceCustomCategory": "Benutzerdefinierte Kategorie",

@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Vytvořit",
   "createNewTripTitle": "Vytvořit nový výlet",
   "createTripAction": "Vytvořit výlet",
-  "createdByLine": "{date} -  Vytvořil {creator}",
   "currentReceiptAttached": "Aktuální potvrzení je přiloženo.",
   "dateLabel": "Datum",
   "dateMustMatchFormat": "Datum musí být ve formátu YYYY-MM-DD.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Zkontroluj doručenou poštu",
   "passwordResetSentHint": "Odkaz platí 1 hodinu. Pokud e-mail nevidíš, zkontroluj složku spam.",
   "forgotPasswordTitle": "Obnovit heslo",
-  "generateTurnAction": "Vylosovat další osobu",
   "hasAccountQuestion": "Už máš účet?",
   "iSentAction": "Poslal jsem",
   "invalidEmailFormat": "Neplatný formát e-mailu.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Označeno jako nepřijaté.",
   "confirmSettlementReceivedConfirmTitle": "Potvrdit přijetí?",
   "confirmSettlementReceivedConfirmText": "Potvrď až poté, co se peníze objeví na tvém účtu. Tímto krokem může být vypořádání dokončeno.",
-  "membersLabel": "Členové",
   "moreCount": "+dalších {count}",
   "fullNameHint": "Jan Novák",
   "fullNameLabel": "Celé jméno",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Nepřečteno",
   "noNotificationsYet": "Zatím žádná oznámení.",
-  "noPicksYet": "Zatím žádné výběry.",
   "noSettlements": "Žádná vyrovnání",
   "noTripDataLoaded": "Nebyly načteny žádné údaje o cestě.",
   "notSetValue": "Není nastaveno",
@@ -416,9 +389,6 @@
   "percentLabel": "Procenta",
   "percentagesLabel": "Procenta",
   "pickAtLeastOneParticipant": "Vyber alespoň jednoho účastníka.",
-  "pickMembersGenerateTurn": "Vyber účastníky a vylosuj další osobu.",
-  "pickedCycleCompleted": "Vybrán {name}. Cyklus dokončen.",
-  "pickedUser": "Vybrán {name}.",
   "profileRefreshCachedData": "Nepodařilo se aktualizovat profil. Zobrazují se data z mezipaměti.",
   "profileTitle": "Profil",
   "profileUpdated": "Profil aktualizován.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "Ve frontě: aktualizace výdaje č. {id}",
   "queuedChange": "Změny ve frontě",
   "queuedChangesTitle": "Změny ve frontě ({count})",
-  "randomCycleDrawLeft": "Cyklus {cycleNo}, čerpání {drawNo} – zbývá {remaining}",
   "receiptFallbackName": "účtenka",
   "receiptLinkInvalid": "Odkaz na potvrzení je neplatný.",
-  "recentPicksTitle": "Poslední losování",
   "repeatNewPasswordLabel": "Nové heslo znovu",
   "repeatPasswordLabel": "Heslo znovu",
   "requestFailedTryAgain": "Žádost se nezdařila. Zkus to znovu.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Odeslat odkaz pro resetování",
   "selectedPeopleLabel": "Vybrané osoby",
   "savingButton": "Ukládání...",
-  "selectAtLeastTwoMembers": "Vyber alespoň dva členy.",
-  "selectedLabel": "Vybrané",
   "settings": "Nastavení",
   "settledLabel": "Vyrovnáno",
   "settledStatus": "Vyrovnáno",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "Cesta je archivována. Režim pouze pro čtení.",
   "tripClosedExpenseEditingDisabled": "Cesta je uzavřena. Úpravy výdajů jsou deaktivovány.",
   "tripClosedExpensesReadOnly": "Cesta je uzavřena. Výdaje jsou pouze pro čtení.",
-  "tripClosedRandomDisabled": "Výlet je uzavřen. Náhodné losování je deaktivováno.",
   "tripCreated": "Cesta „{name}“ byla vytvořena.",
   "tripFinished": "Cesta skončila.",
   "tripFinishedCompleteSettlements": "Cesta je ukončena. Proveď vyúčtování.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Cesta aktualizována.",
   "workspaceFailedToUpdateTrip": "Aktualizace cesty se nezdařila.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Bez připojení k internetu. Výdaj bude uložen bez snímku účtenky.",
-  "workspaceRandomPicker": "Náhodný výběr",
   "workspaceCurrency": "Měna",
   "workspaceCategory": "Kategorie",
   "workspaceCustomCategory": "Vlastní kategorie",

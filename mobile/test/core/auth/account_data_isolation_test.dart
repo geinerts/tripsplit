@@ -86,7 +86,6 @@ WorkspaceSnapshot snapshot(int unread) => WorkspaceSnapshot(
   unreadNotifications: unread,
   notifications: [],
   expenses: [],
-  orders: [],
 );
 
 void main() {

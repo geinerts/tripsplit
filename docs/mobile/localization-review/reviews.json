@@ -1339,23 +1339,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "cs:createdByLine": {
-    "locale": "cs",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Vytvořil {creator}",
-    "translation": "{date} -  Vytvořil {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "cs:currentReceiptAttached": {
     "locale": "cs",
     "key": "currentReceiptAttached",
@@ -2285,24 +2268,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "cs:generateTurnAction": {
-    "locale": "cs",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Generovat otáčení",
-    "translation": "Vylosovat další osobu",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "cs:hasAccountQuestion": {
     "locale": "cs",
     "key": "hasAccountQuestion",
@@ -2784,23 +2749,6 @@
         "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
       }
     ]
-  },
-  "cs:membersLabel": {
-    "locale": "cs",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Členové",
-    "translation": "Členové",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
   "cs:moreCount": {
     "locale": "cs",
@@ -3343,23 +3291,6 @@
     "source": "No notifications yet.",
     "before": "Zatím žádná oznámení.",
     "translation": "Zatím žádná oznámení.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "cs:noPicksYet": {
-    "locale": "cs",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Ještě žádné výběry.",
-    "translation": "Zatím žádné výběry.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -4857,58 +4788,6 @@
       }
     ]
   },
-  "cs:pickMembersGenerateTurn": {
-    "locale": "cs",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Vyberte si členy a vytvořte obrat.",
-    "translation": "Vyber účastníky a vylosuj další osobu.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "cs:pickedCycleCompleted": {
-    "locale": "cs",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} Vybraný, cyklus dokončen.",
-    "translation": "Vybrán {name}. Cyklus dokončen.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "cs:pickedUser": {
-    "locale": "cs",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} Vybrané.",
-    "translation": "Vybrán {name}.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "cs:profileRefreshCachedData": {
     "locale": "cs",
     "key": "profileRefreshCachedData",
@@ -5268,23 +5147,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "cs:randomCycleDrawLeft": {
-    "locale": "cs",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Cyklus {cycleNo}, draw {drawNo} - {remaining} vlevo",
-    "translation": "Cyklus {cycleNo}, čerpání {drawNo} – zbývá {remaining}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "cs:receiptFallbackName": {
     "locale": "cs",
     "key": "receiptFallbackName",
@@ -5319,24 +5181,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "cs:recentPicksTitle": {
-    "locale": "cs",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Nedávné tipy",
-    "translation": "Poslední losování",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "cs:repeatNewPasswordLabel": {
     "locale": "cs",
@@ -5572,58 +5416,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "cs:selectAtLeastTwoMembers": {
-    "locale": "cs",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Vyberte alespoň dva členy.",
-    "translation": "Vyber alespoň dva členy.",
-    "date": "2026-12-03",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "Google Cloud Translation back-translation of the new wording, compared with the English source"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "Address form unified to the informal \"ty\" (owner decision, 3 December 2026).",
-    "previous_reviews": [
-      {
-        "locale": "cs",
-        "key": "selectAtLeastTwoMembers",
-        "source": "Select at least two members.",
-        "before": "Vyberte nejméně dva členy.",
-        "translation": "Vyberte alespoň dva členy.",
-        "status": "automated_reviewed",
-        "date": "2026-11-02",
-        "method": "deepl_revision",
-        "checks": [
-          "catalog completeness and interpolation arguments",
-          "literal numbers, URLs and product names",
-          "DeepL forward comparison of English source",
-          "DeepL backtranslation of PRE-REVIEW target wording"
-        ],
-        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-      }
-    ]
-  },
-  "cs:selectedLabel": {
-    "locale": "cs",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Vybrané",
-    "translation": "Vybrané",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -6138,23 +5930,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Výlet je uzavřen, výdaje jsou jen na čtení.",
     "translation": "Cesta je uzavřena. Výdaje jsou pouze pro čtení.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "cs:tripClosedRandomDisabled": {
-    "locale": "cs",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Výlet je uzavřen. Náhodné losování je vypnuto.",
-    "translation": "Výlet je uzavřen. Náhodné losování je deaktivováno.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -10697,24 +10472,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "cs:workspaceRandomPicker": {
-    "locale": "cs",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Náhodný výběrčí",
-    "translation": "Náhodný výběr",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "cs:workspaceCurrency": {
     "locale": "cs",
@@ -20727,23 +20484,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "da:createdByLine": {
-    "locale": "da",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Skabt af {creator}",
-    "translation": "{date} -  Oprettet af {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "da:currentReceiptAttached": {
     "locale": "da",
     "key": "currentReceiptAttached",
@@ -21548,24 +21288,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "da:generateTurnAction": {
-    "locale": "da",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Generér drejning",
-    "translation": "Træk næste person",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "da:hasAccountQuestion": {
     "locale": "da",
     "key": "hasAccountQuestion",
@@ -21964,23 +21686,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Bekræft kun efter at pengene er synlige på din konto. Denne handling kan afslutte afviklingen.",
     "translation": "Bekræft først, når pengene er synlige på din konto. Denne handling kan afslutte afregningen.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "da:membersLabel": {
-    "locale": "da",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Medlemmer",
-    "translation": "Medlemmer",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -22495,23 +22200,6 @@
     "source": "No notifications yet.",
     "before": "Ingen meddelelser endnu.",
     "translation": "Ingen meddelelser endnu.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "da:noPicksYet": {
-    "locale": "da",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Ingen valg endnu.",
-    "translation": "Ingen valg endnu.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -23721,58 +23409,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "da:pickMembersGenerateTurn": {
-    "locale": "da",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Vælg medlemmer og generere en tur.",
-    "translation": "Vælg deltagere, og træk den næste person.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "da:pickedCycleCompleted": {
-    "locale": "da",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} Valgt. Cyklus afsluttet.",
-    "translation": "{name} valgt. Cyklus afsluttet.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "da:pickedUser": {
-    "locale": "da",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} Valgt.",
-    "translation": "{name} valgt.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "da:profileRefreshCachedData": {
     "locale": "da",
     "key": "profileRefreshCachedData",
@@ -24096,23 +23732,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "da:randomCycleDrawLeft": {
-    "locale": "da",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Cyklus {cycleNo}, træk {drawNo} - {remaining} venstre",
-    "translation": "Cyklus {cycleNo}, træk {drawNo} – {remaining} tilbage",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "da:receiptFallbackName": {
     "locale": "da",
     "key": "receiptFallbackName",
@@ -24147,24 +23766,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "da:recentPicksTitle": {
-    "locale": "da",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Nylige valg",
-    "translation": "Seneste lodtrækninger",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "da:repeatNewPasswordLabel": {
     "locale": "da",
@@ -24328,40 +23929,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "da:selectAtLeastTwoMembers": {
-    "locale": "da",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Vælg mindst to medlemmer.",
-    "translation": "Vælg mindst to deltagere.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "da:selectedLabel": {
-    "locale": "da",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Udvalgte",
-    "translation": "Udvalgte",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -24840,23 +24407,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Turen er lukket, udgifterne er read- kun.",
     "translation": "Turen er afsluttet. Udgifterne er skrivebeskyttede.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "da:tripClosedRandomDisabled": {
-    "locale": "da",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Trip er lukket. Tilfældig tegning er deaktiveret.",
-    "translation": "Turen er afsluttet. Tilfældig lodtrækning er deaktiveret.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -28860,24 +28410,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "da:workspaceRandomPicker": {
-    "locale": "da",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Tilfældig plukker",
-    "translation": "Lodtrækning",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "da:workspaceCurrency": {
     "locale": "da",
@@ -37335,23 +36867,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "de:createdByLine": {
-    "locale": "de",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Erstellt von {creator}",
-    "translation": "{date} -  Erstellt von {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "de:currentReceiptAttached": {
     "locale": "de",
     "key": "currentReceiptAttached",
@@ -38227,24 +37742,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "de:generateTurnAction": {
-    "locale": "de",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Umdrehung erzeugen",
-    "translation": "Nächste Person auslosen",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "de:hasAccountQuestion": {
     "locale": "de",
     "key": "hasAccountQuestion",
@@ -38708,23 +38205,6 @@
         "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
       }
     ]
-  },
-  "de:membersLabel": {
-    "locale": "de",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Mitglieder",
-    "translation": "Mitglieder",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
   "de:moreCount": {
     "locale": "de",
@@ -39248,23 +38728,6 @@
     "source": "No notifications yet.",
     "before": "Noch keine Benachrichtigungen.",
     "translation": "Noch keine Benachrichtigungen.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "de:noPicksYet": {
-    "locale": "de",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Noch keine Picks.",
-    "translation": "Noch keine Auswahl.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -40618,58 +40081,6 @@
       }
     ]
   },
-  "de:pickMembersGenerateTurn": {
-    "locale": "de",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Wählen sie mitglieder und erzeugen sie eine wende.",
-    "translation": "Wähle Teilnehmer aus und lose die nächste Person aus.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "de:pickedCycleCompleted": {
-    "locale": "de",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} ausgewählt. Zyklus abgeschlossen.",
-    "translation": "{name} ausgewählt. Zyklus abgeschlossen.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "de:pickedUser": {
-    "locale": "de",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} geerntet.",
-    "translation": "{name} ausgewählt.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "de:profileRefreshCachedData": {
     "locale": "de",
     "key": "profileRefreshCachedData",
@@ -41012,23 +40423,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "de:randomCycleDrawLeft": {
-    "locale": "de",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Zyklus {cycleNo}, ziehen {drawNo} - {remaining} links",
-    "translation": "Zyklus {cycleNo}, Ziehung {drawNo} – {remaining} übrig",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "de:receiptFallbackName": {
     "locale": "de",
     "key": "receiptFallbackName",
@@ -41063,24 +40457,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "de:recentPicksTitle": {
-    "locale": "de",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Aktuelle Picks",
-    "translation": "Letzte Auslosungen",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "de:repeatNewPasswordLabel": {
     "locale": "de",
@@ -41262,58 +40638,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "de:selectAtLeastTwoMembers": {
-    "locale": "de",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Wählen Sie mindestens zwei Teilnehmer aus.",
-    "translation": "Wähle mindestens zwei Teilnehmer aus.",
-    "date": "2026-12-03",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "Google Cloud Translation back-translation of the new wording, compared with the English source"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "Address form unified to the informal \"du\" (owner decision, 3 December 2026).",
-    "previous_reviews": [
-      {
-        "locale": "de",
-        "key": "selectAtLeastTwoMembers",
-        "source": "Select at least two members.",
-        "before": "Wählen Sie mindestens zwei Mitglieder aus.",
-        "translation": "Wählen Sie mindestens zwei Teilnehmer aus.",
-        "status": "automated_reviewed",
-        "date": "2026-11-02",
-        "method": "deepl_revision",
-        "checks": [
-          "catalog completeness and interpolation arguments",
-          "literal numbers, URLs and product names",
-          "DeepL forward comparison of English source",
-          "DeepL backtranslation of PRE-REVIEW target wording"
-        ],
-        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-      }
-    ]
-  },
-  "de:selectedLabel": {
-    "locale": "de",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Ausgewählt",
-    "translation": "Ausgewählt",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -41792,23 +41116,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Die Reise ist geschlossen. Die Ausgaben sind schreibgeschützt.",
     "translation": "Die Reise ist abgeschlossen. Ausgaben sind schreibgeschützt.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "de:tripClosedRandomDisabled": {
-    "locale": "de",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Die Fahrt ist geschlossen. Die zufällige Auslosung ist deaktiviert.",
-    "translation": "Die Reise ist beendet. Die Zufallsauswahl ist deaktiviert.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -46054,24 +45361,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "de:workspaceRandomPicker": {
-    "locale": "de",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Zufallspflücker",
-    "translation": "Zufallsauswahl",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "de:workspaceCurrency": {
     "locale": "de",
@@ -55248,23 +54537,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "es:createdByLine": {
-    "locale": "es",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Creado por {creator}",
-    "translation": "{date} - Creado por {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "es:currentReceiptAttached": {
     "locale": "es",
     "key": "currentReceiptAttached",
@@ -56065,24 +55337,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "es:generateTurnAction": {
-    "locale": "es",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "generar turno",
-    "translation": "Sortear a la siguiente persona",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "es:hasAccountQuestion": {
     "locale": "es",
     "key": "hasAccountQuestion",
@@ -56481,23 +55735,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Confirma solo cuando el dinero sea visible en tu cuenta. Esta acción puede completar la liquidación.",
     "translation": "Confirma solo cuando el dinero sea visible en tu cuenta. Esta acción puede completar la liquidación.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "es:membersLabel": {
-    "locale": "es",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Miembros",
-    "translation": "Miembros",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "existing_translation_compared",
@@ -57031,23 +56268,6 @@
     "source": "No notifications yet.",
     "before": "Aún no hay notificaciones.",
     "translation": "Aún no hay notificaciones.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "es:noPicksYet": {
-    "locale": "es",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Aún no hay selecciones.",
-    "translation": "Aún no hay selecciones.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "existing_translation_compared",
@@ -58255,58 +57475,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "es:pickMembersGenerateTurn": {
-    "locale": "es",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Elige miembros y genera un turno.",
-    "translation": "Elige participantes y sortea a la siguiente persona.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "es:pickedCycleCompleted": {
-    "locale": "es",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} eligió. Ciclo completado.",
-    "translation": "{name} eligió. Ciclo completado.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "es:pickedUser": {
-    "locale": "es",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} eligió.",
-    "translation": "{name} eligió.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "es:profileRefreshCachedData": {
     "locale": "es",
     "key": "profileRefreshCachedData",
@@ -58630,23 +57798,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "es:randomCycleDrawLeft": {
-    "locale": "es",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Ciclo {cycleNo}, dibuja {drawNo} - {remaining} a la izquierda",
-    "translation": "Ciclo {cycleNo}, dibuja {drawNo} - {remaining} a la izquierda",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "es:receiptFallbackName": {
     "locale": "es",
     "key": "receiptFallbackName",
@@ -58681,24 +57832,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "es:recentPicksTitle": {
-    "locale": "es",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Selecciones recientes",
-    "translation": "Últimos sorteos",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "es:repeatNewPasswordLabel": {
     "locale": "es",
@@ -58862,40 +57995,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "es:selectAtLeastTwoMembers": {
-    "locale": "es",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Seleccione al menos dos miembros.",
-    "translation": "Seleccione al menos dos miembros.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "es:selectedLabel": {
-    "locale": "es",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Seleccionado",
-    "translation": "Seleccionado",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -59374,23 +58473,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "El viaje está cerrado. Los gastos son de solo lectura.",
     "translation": "El viaje está cerrado. Los gastos son de solo lectura.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "es:tripClosedRandomDisabled": {
-    "locale": "es",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "El viaje está cerrado. El sorteo aleatorio está deshabilitado.",
-    "translation": "El viaje está cerrado. El sorteo aleatorio está deshabilitado.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "existing_translation_compared",
@@ -63390,24 +62472,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "es:workspaceRandomPicker": {
-    "locale": "es",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Selector aleatorio",
-    "translation": "Selector aleatorio",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "es:workspaceCurrency": {
     "locale": "es",
@@ -71732,23 +70796,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "fi:createdByLine": {
-    "locale": "fi",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Luonut {creator}",
-    "translation": "{date} -  Luonut {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "fi:currentReceiptAttached": {
     "locale": "fi",
     "key": "currentReceiptAttached",
@@ -72552,24 +71599,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "fi:generateTurnAction": {
-    "locale": "fi",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Luo kierros",
-    "translation": "Arvo seuraava henkilö",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "fi:hasAccountQuestion": {
     "locale": "fi",
     "key": "hasAccountQuestion",
@@ -72969,23 +71998,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Vahvista vain sen jälkeen, kun rahat ovat näkyvissä tililläsi. Tämä toiminto voi täydentää maksun.",
     "translation": "Vahvista vasta, kun rahat näkyvät tililläsi. Tämä toiminto saattaa saattaa maksun loppuun.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fi:membersLabel": {
-    "locale": "fi",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Jäsenet",
-    "translation": "Jäsenet",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -73501,23 +72513,6 @@
     "source": "No notifications yet.",
     "before": "Ei vielä ilmoituksia.",
     "translation": "Ilmoituksia ei ole vielä.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fi:noPicksYet": {
-    "locale": "fi",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Ei valintoja vielä.",
-    "translation": "Ei valintoja vielä.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -74728,58 +73723,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "fi:pickMembersGenerateTurn": {
-    "locale": "fi",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Valitse jäseniä ja luo käännös.",
-    "translation": "Valitse osallistujat ja arvo seuraava henkilö.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "fi:pickedCycleCompleted": {
-    "locale": "fi",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} Sykli on valmis.",
-    "translation": "{name} valittu. Sykli valmis.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fi:pickedUser": {
-    "locale": "fi",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} Valittu.",
-    "translation": "{name} valittu.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "fi:profileRefreshCachedData": {
     "locale": "fi",
     "key": "profileRefreshCachedData",
@@ -75105,23 +74048,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "fi:randomCycleDrawLeft": {
-    "locale": "fi",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Sykli {cycleNo}, vedä {drawNo} - {remaining} vasen",
-    "translation": "Sykli {cycleNo}, piirrä {drawNo} – jäljellä {remaining}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "fi:receiptFallbackName": {
     "locale": "fi",
     "key": "receiptFallbackName",
@@ -75156,24 +74082,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fi:recentPicksTitle": {
-    "locale": "fi",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Viimeaikaiset poiminnat",
-    "translation": "Viimeisimmät arvonnat",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "fi:repeatNewPasswordLabel": {
     "locale": "fi",
@@ -75337,40 +74245,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fi:selectAtLeastTwoMembers": {
-    "locale": "fi",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Valitse vähintään kaksi jäsentä.",
-    "translation": "Valitse vähintään kaksi jäsentä.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fi:selectedLabel": {
-    "locale": "fi",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Valittu",
-    "translation": "Valittu",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -75859,24 +74733,6 @@
       "literal numbers, URLs and product names",
       "DeepL forward comparison of English source",
       "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fi:tripClosedRandomDisabled": {
-    "locale": "fi",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Trip on suljettu.",
-    "translation": "Matka on päättynyt. Satunnaisarvonta on pois käytöstä.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "second DeepL backtranslation of final wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
@@ -79877,24 +78733,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fi:workspaceRandomPicker": {
-    "locale": "fi",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Satunnainen poimija",
-    "translation": "Arvonta",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "fi:workspaceCurrency": {
     "locale": "fi",
@@ -88259,23 +87097,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "fr:createdByLine": {
-    "locale": "fr",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Créé par {creator}",
-    "translation": "{date} -  Créé par {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "fr:currentReceiptAttached": {
     "locale": "fr",
     "key": "currentReceiptAttached",
@@ -89080,24 +87901,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "fr:generateTurnAction": {
-    "locale": "fr",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Générer le virage",
-    "translation": "Tirer au sort la prochaine personne",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "fr:hasAccountQuestion": {
     "locale": "fr",
     "key": "hasAccountQuestion",
@@ -89496,23 +88299,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Confirmez seulement après que l'argent est visible dans votre compte. Cette action peut compléter le règlement.",
     "translation": "Ne confirmez qu’une fois que l’argent apparaît sur votre compte. Cette action peut finaliser le règlement.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fr:membersLabel": {
-    "locale": "fr",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Membres",
-    "translation": "Membres",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -90028,23 +88814,6 @@
     "source": "No notifications yet.",
     "before": "Pas encore de notification.",
     "translation": "Aucune notification pour l’instant.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fr:noPicksYet": {
-    "locale": "fr",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Pas encore de choix.",
-    "translation": "Aucun choix pour l'instant.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -91254,58 +90023,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "fr:pickMembersGenerateTurn": {
-    "locale": "fr",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Choisissez des membres et générer un tour.",
-    "translation": "Sélectionnez les participants et tirez au sort la prochaine personne.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "fr:pickedCycleCompleted": {
-    "locale": "fr",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} Le cycle est terminé.",
-    "translation": "{name} sélectionné. Cycle terminé.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fr:pickedUser": {
-    "locale": "fr",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} choisi.",
-    "translation": "{name} a été sélectionné.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "fr:profileRefreshCachedData": {
     "locale": "fr",
     "key": "profileRefreshCachedData",
@@ -91629,23 +90346,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "fr:randomCycleDrawLeft": {
-    "locale": "fr",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Cycle {cycleNo}, dessin {drawNo} - {remaining} gauche",
-    "translation": "Cycle {cycleNo}, tirage {drawNo} - {remaining} restants",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "fr:receiptFallbackName": {
     "locale": "fr",
     "key": "receiptFallbackName",
@@ -91680,24 +90380,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fr:recentPicksTitle": {
-    "locale": "fr",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Sélections récentes",
-    "translation": "Derniers tirages au sort",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "fr:repeatNewPasswordLabel": {
     "locale": "fr",
@@ -91861,40 +90543,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fr:selectAtLeastTwoMembers": {
-    "locale": "fr",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Sélectionnez au moins deux membres.",
-    "translation": "Sélectionnez au moins deux participants.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fr:selectedLabel": {
-    "locale": "fr",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Sélectionné",
-    "translation": "Sélectionné",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -92373,23 +91021,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Le voyage est fermé. Les dépenses sont en lecture seule.",
     "translation": "Le voyage est clôturé. Les dépenses sont en lecture seule.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fr:tripClosedRandomDisabled": {
-    "locale": "fr",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Le tirage au sort est désactivé.",
-    "translation": "Le voyage est terminé. Le tirage au sort est désactivé.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -96395,24 +95026,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "fr:workspaceRandomPicker": {
-    "locale": "fr",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Picker aléatoire",
-    "translation": "Tirage au sort",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "fr:workspaceCurrency": {
     "locale": "fr",
@@ -104763,23 +103376,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "it:createdByLine": {
-    "locale": "it",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Creato da {creator}",
-    "translation": "{date} -  Creato da {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "it:currentReceiptAttached": {
     "locale": "it",
     "key": "currentReceiptAttached",
@@ -105583,24 +104179,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "it:generateTurnAction": {
-    "locale": "it",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Generare turno",
-    "translation": "Estrai la prossima persona",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "it:hasAccountQuestion": {
     "locale": "it",
     "key": "hasAccountQuestion",
@@ -105999,23 +104577,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Confermare solo dopo che il denaro è visibile nel tuo conto. Questa azione può completare l'insediamento.",
     "translation": "Conferma solo dopo che il denaro è visibile sul tuo conto. Questa azione potrebbe completare il regolamento.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "it:membersLabel": {
-    "locale": "it",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Membri",
-    "translation": "Membri",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -106531,23 +105092,6 @@
     "source": "No notifications yet.",
     "before": "Non ci sono ancora notifiche.",
     "translation": "Non ci sono ancora notifiche.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "it:noPicksYet": {
-    "locale": "it",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Ancora nessuna scelta.",
-    "translation": "Nessuna selezione per ora.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -107758,58 +106302,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "it:pickMembersGenerateTurn": {
-    "locale": "it",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Scegli i membri e genera un turno.",
-    "translation": "Scegli i partecipanti ed estrai la prossima persona.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "it:pickedCycleCompleted": {
-    "locale": "it",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} Ciclo completato.",
-    "translation": "Selezionato {name}. Ciclo completato.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "it:pickedUser": {
-    "locale": "it",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} scelto.",
-    "translation": "Selezionato {name}.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "it:profileRefreshCachedData": {
     "locale": "it",
     "key": "profileRefreshCachedData",
@@ -108133,23 +106625,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "it:randomCycleDrawLeft": {
-    "locale": "it",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Ciclo {cycleNo}, disegnare {drawNo} - Si'. {remaining} sinistra",
-    "translation": "Ciclo {cycleNo}, prelievo {drawNo} - {remaining} rimanenti",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "it:receiptFallbackName": {
     "locale": "it",
     "key": "receiptFallbackName",
@@ -108184,24 +106659,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "it:recentPicksTitle": {
-    "locale": "it",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Scelte recenti",
-    "translation": "Ultime estrazioni",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "it:repeatNewPasswordLabel": {
     "locale": "it",
@@ -108365,40 +106822,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "it:selectAtLeastTwoMembers": {
-    "locale": "it",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Selezionare almeno due membri.",
-    "translation": "Selezionare almeno due membri.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "it:selectedLabel": {
-    "locale": "it",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Selezionato",
-    "translation": "Selezionato",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -108878,23 +107301,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Il viaggio è chiuso. Le spese sono di sola lettura.",
     "translation": "Il viaggio è chiuso. Le spese sono di sola lettura.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "it:tripClosedRandomDisabled": {
-    "locale": "it",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Il viaggio è chiuso, il sorteggio casuale è disattivato.",
-    "translation": "Il viaggio è chiuso. L’estrazione casuale è disabilitata.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -112903,24 +111309,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "it:workspaceRandomPicker": {
-    "locale": "it",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Picker casuale",
-    "translation": "Selezione casuale",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "it:workspaceCurrency": {
     "locale": "it",
@@ -121244,23 +119632,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "lv:createdByLine": {
-    "locale": "lv",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Izveidoja {creator}",
-    "translation": "{date} - Izveidoja {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "lv:currentReceiptAttached": {
     "locale": "lv",
     "key": "currentReceiptAttached",
@@ -122061,24 +120432,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "lv:generateTurnAction": {
-    "locale": "lv",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Izlozēt kārtu",
-    "translation": "Izlozēt nākamo dalībnieku",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "lv:hasAccountQuestion": {
     "locale": "lv",
     "key": "hasAccountQuestion",
@@ -122477,23 +120830,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Apstiprini tikai tad, ja nauda ir redzama tavā kontā. Šī darbība var pabeigt norēķinu.",
     "translation": "Apstiprini tikai tad, ja nauda ir redzama tavā kontā. Šī darbība var pabeigt norēķinu.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "lv:membersLabel": {
-    "locale": "lv",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Dalībnieki",
-    "translation": "Dalībnieki",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "existing_translation_compared",
@@ -123008,23 +121344,6 @@
     "source": "No notifications yet.",
     "before": "Paziņojumu vēl nav.",
     "translation": "Paziņojumu vēl nav.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "lv:noPicksYet": {
-    "locale": "lv",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Izložu vēl nav.",
-    "translation": "Izložu vēl nav.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "existing_translation_compared",
@@ -124232,58 +122551,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "lv:pickMembersGenerateTurn": {
-    "locale": "lv",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Izvēlies dalībniekus un izlozē kārtu.",
-    "translation": "Izvēlies dalībniekus un izlozē nākamo personu.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "lv:pickedCycleCompleted": {
-    "locale": "lv",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "Izlozēts {name}. Cikls pabeigts.",
-    "translation": "Izlozēts {name}. Cikls pabeigts.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "lv:pickedUser": {
-    "locale": "lv",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "Izlozēts {name}.",
-    "translation": "Izlozēts {name}.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "lv:profileRefreshCachedData": {
     "locale": "lv",
     "key": "profileRefreshCachedData",
@@ -124607,23 +122874,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "lv:randomCycleDrawLeft": {
-    "locale": "lv",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Cikls {cycleNo}, izloze {drawNo} - atlikuši {remaining}",
-    "translation": "Cikls {cycleNo}, izloze {drawNo} - atlikuši {remaining}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "lv:receiptFallbackName": {
     "locale": "lv",
     "key": "receiptFallbackName",
@@ -124658,24 +122908,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "lv:recentPicksTitle": {
-    "locale": "lv",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Pēdējās izlozes",
-    "translation": "Pēdējās izlozes",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "lv:repeatNewPasswordLabel": {
     "locale": "lv",
@@ -124839,40 +123071,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "lv:selectAtLeastTwoMembers": {
-    "locale": "lv",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Izvēlies vismaz divus dalībniekus.",
-    "translation": "Izvēlies vismaz divus dalībniekus.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "lv:selectedLabel": {
-    "locale": "lv",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Izvēlēts",
-    "translation": "Izvēlēts",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -125351,23 +123549,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Ceļojums ir slēgts. Izdevumi ir tikai lasāmi.",
     "translation": "Ceļojums ir slēgts. Izdevumi ir tikai lasāmi.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "existing_translation_compared",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "lv:tripClosedRandomDisabled": {
-    "locale": "lv",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Ceļojums ir slēgts. Izloze ir atslēgta.",
-    "translation": "Ceļojums ir slēgts. Izloze ir atslēgta.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "existing_translation_compared",
@@ -129365,24 +127546,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "lv:workspaceRandomPicker": {
-    "locale": "lv",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Nejaušā izvēle",
-    "translation": "Izloze",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "lv:workspaceCurrency": {
     "locale": "lv",
@@ -137702,23 +135865,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "nb:createdByLine": {
-    "locale": "nb",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Laget av {creator}",
-    "translation": "{date} - Opprettet av {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "nb:currentReceiptAttached": {
     "locale": "nb",
     "key": "currentReceiptAttached",
@@ -138522,24 +136668,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "nb:generateTurnAction": {
-    "locale": "nb",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Generer tur",
-    "translation": "Trekk neste person",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "nb:hasAccountQuestion": {
     "locale": "nb",
     "key": "hasAccountQuestion",
@@ -138938,23 +137066,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Bekreft først etter at pengene er synlig på kontoen din. Denne handlingen kan fullføre løsningen.",
     "translation": "Bekreft først etter at pengene er synlige på kontoen din. Denne handlingen kan fullføre oppgjøret.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nb:membersLabel": {
-    "locale": "nb",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Medlemmer",
-    "translation": "Medlemmer",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -139470,23 +137581,6 @@
     "source": "No notifications yet.",
     "before": "Ingen meldinger ennå.",
     "translation": "Ingen varsler ennå.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nb:noPicksYet": {
-    "locale": "nb",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Ingen picks ennå.",
-    "translation": "Ingen valg ennå.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -140696,58 +138790,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "nb:pickMembersGenerateTurn": {
-    "locale": "nb",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Velg medlemmer og lag en tur.",
-    "translation": "Velg deltakere og trekk neste person.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "nb:pickedCycleCompleted": {
-    "locale": "nb",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} valgt. Syklus fullført.",
-    "translation": "{name} valgt. Syklus fullført.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nb:pickedUser": {
-    "locale": "nb",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} Plukket.",
-    "translation": "{name} valgt.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "nb:profileRefreshCachedData": {
     "locale": "nb",
     "key": "profileRefreshCachedData",
@@ -141071,23 +139113,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "nb:randomCycleDrawLeft": {
-    "locale": "nb",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Syklus {cycleNo}, tegne {drawNo} - Jeg vet det. {remaining} venstre",
-    "translation": "Syklus {cycleNo}, trekk {drawNo} – {remaining} igjen",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "nb:receiptFallbackName": {
     "locale": "nb",
     "key": "receiptFallbackName",
@@ -141122,24 +139147,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nb:recentPicksTitle": {
-    "locale": "nb",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Nylige utvalg",
-    "translation": "Siste trekninger",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "nb:repeatNewPasswordLabel": {
     "locale": "nb",
@@ -141303,40 +139310,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nb:selectAtLeastTwoMembers": {
-    "locale": "nb",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Velg minst to medlemmer.",
-    "translation": "Velg minst to medlemmer.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nb:selectedLabel": {
-    "locale": "nb",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Valgt",
-    "translation": "Valgt",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -141815,23 +139788,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Reisen er stengt. Utgiftene er skrivebare.",
     "translation": "Turen er avsluttet. Utgiftene er skrivebeskyttet.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nb:tripClosedRandomDisabled": {
-    "locale": "nb",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Trip er stengt. Tilfeldig tegning er deaktivert.",
-    "translation": "Turen er avsluttet. Tilfeldig trekning er deaktivert.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -145833,24 +143789,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nb:workspaceRandomPicker": {
-    "locale": "nb",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Random picker",
-    "translation": "Tilfeldig valg",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "nb:workspaceCurrency": {
     "locale": "nb",
@@ -154197,23 +152135,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "nl:createdByLine": {
-    "locale": "nl",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Aangemaakt door {creator}",
-    "translation": "{date}  -  Aangemaakt door {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "nl:currentReceiptAttached": {
     "locale": "nl",
     "key": "currentReceiptAttached",
@@ -155017,24 +152938,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "nl:generateTurnAction": {
-    "locale": "nl",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Draaien genereren",
-    "translation": "Volgende persoon loten",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "nl:hasAccountQuestion": {
     "locale": "nl",
     "key": "hasAccountQuestion",
@@ -155433,23 +153336,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Bevestig alleen nadat het geld zichtbaar is op uw rekening. Deze actie kan de afwikkeling voltooien.",
     "translation": "Bevestig pas nadat het geld op je rekening zichtbaar is. Deze handeling kan de afwikkeling voltooien.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nl:membersLabel": {
-    "locale": "nl",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Leden",
-    "translation": "Leden",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -155964,23 +153850,6 @@
     "source": "No notifications yet.",
     "before": "Nog geen meldingen.",
     "translation": "Nog geen meldingen.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nl:noPicksYet": {
-    "locale": "nl",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Nog geen keuzes.",
-    "translation": "Nog geen selecties.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -157190,58 +155059,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "nl:pickMembersGenerateTurn": {
-    "locale": "nl",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Kies leden en maak een beurt.",
-    "translation": "Kies deelnemers en loot de volgende persoon.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "nl:pickedCycleCompleted": {
-    "locale": "nl",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} Gekozen, cyclus voltooid.",
-    "translation": "{name}, geselecteerd. Cyclus voltooid.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nl:pickedUser": {
-    "locale": "nl",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} Gekozen.",
-    "translation": "{name}, gekozen.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "nl:profileRefreshCachedData": {
     "locale": "nl",
     "key": "profileRefreshCachedData",
@@ -157565,23 +155382,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "nl:randomCycleDrawLeft": {
-    "locale": "nl",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Cyclus {cycleNo}, tekenen {drawNo} - {remaining} links",
-    "translation": "Cyclus {cycleNo}, tekening {drawNo} - {remaining} over",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "nl:receiptFallbackName": {
     "locale": "nl",
     "key": "receiptFallbackName",
@@ -157616,24 +155416,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nl:recentPicksTitle": {
-    "locale": "nl",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Recente picks",
-    "translation": "Recente lotingen",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "nl:repeatNewPasswordLabel": {
     "locale": "nl",
@@ -157797,40 +155579,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nl:selectAtLeastTwoMembers": {
-    "locale": "nl",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Selecteer ten minste twee leden.",
-    "translation": "Selecteer ten minste twee deelnemers.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nl:selectedLabel": {
-    "locale": "nl",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Geselecteerd",
-    "translation": "Geselecteerd",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -158309,23 +156057,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "De reis is gesloten, de kosten zijn alleen-lezen.",
     "translation": "De reis is afgesloten. Uitgaven zijn alleen-lezen.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nl:tripClosedRandomDisabled": {
-    "locale": "nl",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "De reis is gesloten, Willekeurige trekking is uitgeschakeld.",
-    "translation": "De reis is afgesloten. De willekeurige loting is uitgeschakeld.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -162328,24 +160059,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "nl:workspaceRandomPicker": {
-    "locale": "nl",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Willekeurige picker",
-    "translation": "Willekeurige selectie",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "nl:workspaceCurrency": {
     "locale": "nl",
@@ -170674,23 +168387,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "pl:createdByLine": {
-    "locale": "pl",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Created by {creator}",
-    "translation": "{date} -  Utworzone przez {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "pl:currentReceiptAttached": {
     "locale": "pl",
     "key": "currentReceiptAttached",
@@ -171494,24 +169190,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "pl:generateTurnAction": {
-    "locale": "pl",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Generuj obrót",
-    "translation": "Wylosuj następną osobę",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "pl:hasAccountQuestion": {
     "locale": "pl",
     "key": "hasAccountQuestion",
@@ -171910,23 +169588,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Potwierdź tylko, gdy pieniądze są widoczne na Twoim koncie. Ta akcja może zakończyć rozliczenie.",
     "translation": "Potwierdź dopiero po pojawieniu się środków na Twoim koncie. Ta czynność może zakończyć rozliczenie.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pl:membersLabel": {
-    "locale": "pl",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Członkowie",
-    "translation": "Uczestnicy",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -172442,23 +170103,6 @@
     "source": "No notifications yet.",
     "before": "Żadnych powiadomień.",
     "translation": "Brak powiadomień.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pl:noPicksYet": {
-    "locale": "pl",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Jeszcze nie wybrałem.",
-    "translation": "Brak dotychczasowych wyborów.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -173668,58 +171312,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "pl:pickMembersGenerateTurn": {
-    "locale": "pl",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Wybierz członków i wygeneruj skręt.",
-    "translation": "Wybierz uczestników i wylosuj następną osobę.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "pl:pickedCycleCompleted": {
-    "locale": "pl",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} wybrano. Cykl zakończony.",
-    "translation": "Wybrano {name}. Cykl zakończony.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pl:pickedUser": {
-    "locale": "pl",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} Wybrany.",
-    "translation": "Wybrano {name}.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "pl:profileRefreshCachedData": {
     "locale": "pl",
     "key": "profileRefreshCachedData",
@@ -174045,23 +171637,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "pl:randomCycleDrawLeft": {
-    "locale": "pl",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Cykl {cycleNo}, draw {drawNo} - {remaining} lewy",
-    "translation": "Cykl {cycleNo}, losowanie {drawNo} – pozostało {remaining}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "pl:receiptFallbackName": {
     "locale": "pl",
     "key": "receiptFallbackName",
@@ -174096,24 +171671,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pl:recentPicksTitle": {
-    "locale": "pl",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Ostatnie typy",
-    "translation": "Ostatnie losowania",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "pl:repeatNewPasswordLabel": {
     "locale": "pl",
@@ -174277,40 +171834,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pl:selectAtLeastTwoMembers": {
-    "locale": "pl",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Wybierz co najmniej dwóch członków.",
-    "translation": "Wybierz co najmniej dwóch uczestników.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pl:selectedLabel": {
-    "locale": "pl",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Wybrane",
-    "translation": "Wybrane",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -174789,23 +172312,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Wycieczka zamknięta, wydatki gotowe.",
     "translation": "Wycieczka została zamknięta. Wydatki są dostępne tylko do odczytu.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pl:tripClosedRandomDisabled": {
-    "locale": "pl",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Wycieczka zamknięta, losowe losowanie wyłączone.",
-    "translation": "Wycieczka została zamknięta. Losowanie jest wyłączone.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -178810,24 +176316,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pl:workspaceRandomPicker": {
-    "locale": "pl",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Random picker",
-    "translation": "Losowanie",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "pl:workspaceCurrency": {
     "locale": "pl",
@@ -187408,23 +184896,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "pt:createdByLine": {
-    "locale": "pt",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Criado por {creator}",
-    "translation": "{date} -  Criado por {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "pt:currentReceiptAttached": {
     "locale": "pt",
     "key": "currentReceiptAttached",
@@ -188336,24 +185807,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "pt:generateTurnAction": {
-    "locale": "pt",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Gerar a volta",
-    "translation": "Sortear a próxima pessoa",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "pt:hasAccountQuestion": {
     "locale": "pt",
     "key": "hasAccountQuestion",
@@ -188834,23 +186287,6 @@
         "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
       }
     ]
-  },
-  "pt:membersLabel": {
-    "locale": "pt",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Membros",
-    "translation": "Membros",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
   "pt:moreCount": {
     "locale": "pt",
@@ -189391,23 +186827,6 @@
     "source": "No notifications yet.",
     "before": "Ainda não há notificações.",
     "translation": "Ainda não há notificações.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pt:noPicksYet": {
-    "locale": "pt",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Ainda não há escolha.",
-    "translation": "Ainda não há escolhas.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -190797,58 +188216,6 @@
       }
     ]
   },
-  "pt:pickMembersGenerateTurn": {
-    "locale": "pt",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Escolha membros e gerar uma volta.",
-    "translation": "Escolhe os participantes e sorteia a próxima pessoa.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "pt:pickedCycleCompleted": {
-    "locale": "pt",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} Ciclo concluído.",
-    "translation": "{name} selecionado. Ciclo concluído.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pt:pickedUser": {
-    "locale": "pt",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} Escolhido.",
-    "translation": "{name} selecionado.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "pt:profileRefreshCachedData": {
     "locale": "pt",
     "key": "profileRefreshCachedData",
@@ -191209,23 +188576,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "pt:randomCycleDrawLeft": {
-    "locale": "pt",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Ciclo {cycleNo}, desenhar {drawNo} - O quê? {remaining} esquerda",
-    "translation": "Ciclo {cycleNo}, desenho {drawNo} - restam {remaining}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "pt:receiptFallbackName": {
     "locale": "pt",
     "key": "receiptFallbackName",
@@ -191260,24 +188610,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pt:recentPicksTitle": {
-    "locale": "pt",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Recentes escolhas",
-    "translation": "Últimos sorteios",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "pt:repeatNewPasswordLabel": {
     "locale": "pt",
@@ -191495,58 +188827,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pt:selectAtLeastTwoMembers": {
-    "locale": "pt",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Selecione pelo menos dois membros.",
-    "translation": "Seleciona pelo menos dois membros.",
-    "date": "2026-12-03",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "Google Cloud Translation back-translation of the new wording, compared with the English source"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "Address form unified to the informal \"tu\" (owner decision, 3 December 2026).",
-    "previous_reviews": [
-      {
-        "locale": "pt",
-        "key": "selectAtLeastTwoMembers",
-        "source": "Select at least two members.",
-        "before": "Selecione pelo menos dois membros.",
-        "translation": "Selecione pelo menos dois membros.",
-        "status": "automated_reviewed",
-        "date": "2026-11-02",
-        "method": "deepl_revision",
-        "checks": [
-          "catalog completeness and interpolation arguments",
-          "literal numbers, URLs and product names",
-          "DeepL forward comparison of English source",
-          "DeepL backtranslation of PRE-REVIEW target wording"
-        ],
-        "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-      }
-    ]
-  },
-  "pt:selectedLabel": {
-    "locale": "pt",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Seleccionado",
-    "translation": "Seleccionado",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -192061,23 +189341,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "A viagem está fechada, as despesas são apenas de leitura.",
     "translation": "A viagem está encerrada. As despesas são de leitura apenas.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pt:tripClosedRandomDisabled": {
-    "locale": "pt",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "A viagem está fechada. O sorteio aleatório está desativado.",
-    "translation": "A viagem está encerrada. O sorteio aleatório está desativado.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -196546,24 +193809,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "pt:workspaceRandomPicker": {
-    "locale": "pt",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Selector aleatório",
-    "translation": "Sorteio",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "pt:workspaceCurrency": {
     "locale": "pt",
@@ -206320,23 +203565,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "sv:createdByLine": {
-    "locale": "sv",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} Skapad av {creator}",
-    "translation": "{date}  -  Skapad av {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "sv:currentReceiptAttached": {
     "locale": "sv",
     "key": "currentReceiptAttached",
@@ -207140,24 +204368,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "sv:generateTurnAction": {
-    "locale": "sv",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Generat tur",
-    "translation": "Lotta nästa person",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "sv:hasAccountQuestion": {
     "locale": "sv",
     "key": "hasAccountQuestion",
@@ -207556,23 +204766,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Bekräfta först efter att pengarna är synliga på ditt konto. Denna åtgärd kan slutföra uppgörelsen.",
     "translation": "Bekräfta först när pengarna syns på ditt konto. Denna åtgärd kan slutföra avräkningen.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "sv:membersLabel": {
-    "locale": "sv",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Medlemmar",
-    "translation": "Medlemmar",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -208087,23 +205280,6 @@
     "source": "No notifications yet.",
     "before": "Inga meddelanden ännu.",
     "translation": "Inga meddelanden ännu.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "sv:noPicksYet": {
-    "locale": "sv",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Inga val ännu.",
-    "translation": "Inga val ännu.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -209315,58 +206491,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "sv:pickMembersGenerateTurn": {
-    "locale": "sv",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Välj medlemmar och generera en tur.",
-    "translation": "Välj deltagare och lotta nästa person.",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
-  "sv:pickedCycleCompleted": {
-    "locale": "sv",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} Cycle slutförd.",
-    "translation": "{name} har valts. Cykeln är avslutad.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "sv:pickedUser": {
-    "locale": "sv",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} plockade.",
-    "translation": "{name} har valts.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "sv:profileRefreshCachedData": {
     "locale": "sv",
     "key": "profileRefreshCachedData",
@@ -209690,23 +206814,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "sv:randomCycleDrawLeft": {
-    "locale": "sv",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Cycle {cycleNo}, draw {drawNo} - För {remaining} vänster vänster",
-    "translation": "Cykel {cycleNo}, dra {drawNo} – {remaining} kvar",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "sv:receiptFallbackName": {
     "locale": "sv",
     "key": "receiptFallbackName",
@@ -209741,24 +206848,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "sv:recentPicksTitle": {
-    "locale": "sv",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Nyligen plockar",
-    "translation": "Senaste lottningar",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "sv:repeatNewPasswordLabel": {
     "locale": "sv",
@@ -209922,40 +207011,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "sv:selectAtLeastTwoMembers": {
-    "locale": "sv",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Välj minst två medlemmar.",
-    "translation": "Välj minst två deltagare.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "sv:selectedLabel": {
-    "locale": "sv",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Utvalda",
-    "translation": "Utvalda",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -210434,23 +207489,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Trip är stängd. kostnader är lättlästa.",
     "translation": "Resan är avslutad. Utgifterna är skrivskyddade.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "sv:tripClosedRandomDisabled": {
-    "locale": "sv",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Trip är stängd. slumpmässig dragning är inaktiverad.",
-    "translation": "Resan är avslutad. Slumpmässig lottning är inaktiverad.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -214452,24 +211490,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "sv:workspaceRandomPicker": {
-    "locale": "sv",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Random picker",
-    "translation": "Slumpval",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "sv:workspaceCurrency": {
     "locale": "sv",
@@ -222845,23 +219865,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "uk:createdByLine": {
-    "locale": "uk",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date} - Створено {creator}",
-    "translation": "{date} -  Створено {creator}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "uk:currentReceiptAttached": {
     "locale": "uk",
     "key": "currentReceiptAttached",
@@ -223665,24 +220668,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "uk:generateTurnAction": {
-    "locale": "uk",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Генерація повороту",
-    "translation": "Обрати наступну людину жеребкуванням",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
-  },
   "uk:hasAccountQuestion": {
     "locale": "uk",
     "key": "hasAccountQuestion",
@@ -224081,23 +221066,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Підтвердити тільки після того, як гроші видно у вашому обліковому записі. Ця дія може завершити поселення.",
     "translation": "Підтверджуйте лише після того, як гроші з’являться на вашому рахунку. Ця дія може завершити розрахунок.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "uk:membersLabel": {
-    "locale": "uk",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Учасники",
-    "translation": "Учасники",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -224613,23 +221581,6 @@
     "source": "No notifications yet.",
     "before": "Ніяких повідомлень.",
     "translation": "Поки що повідомлень немає.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "uk:noPicksYet": {
-    "locale": "uk",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Ні ще не забирає.",
-    "translation": "Поки що немає виборів.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -225843,76 +222794,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "uk:pickMembersGenerateTurn": {
-    "locale": "uk",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Обери учасників і визнач наступну людину жеребкуванням.",
-    "translation": "Оберіть учасників і визначте наступну людину жеребкуванням.",
-    "date": "2026-12-03",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "Google Cloud Translation back-translation of the new wording, compared with the English source"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "Address form unified to the formal \"ви\" (owner decision, 3 December 2026).",
-    "previous_reviews": [
-      {
-        "locale": "uk",
-        "key": "pickMembersGenerateTurn",
-        "source": "Pick members and generate a turn.",
-        "before": "Підібрати учасників і створити свою чергу.",
-        "translation": "Обери учасників і визнач наступну людину жеребкуванням.",
-        "status": "ai_reviewed",
-        "date": "2026-11-02",
-        "method": "contextual_ai_review",
-        "checks": [
-          "catalog completeness and interpolation arguments",
-          "literal numbers, URLs and product names",
-          "DeepL forward comparison of English source",
-          "DeepL backtranslation of PRE-REVIEW target wording",
-          "individual AI check of meaning / terminology or ICU grammar"
-        ],
-        "note": "Contextual AI wording/grammar review; not native-speaker certification."
-      }
-    ]
-  },
-  "uk:pickedCycleCompleted": {
-    "locale": "uk",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "{name} picked. Цикл завершено.",
-    "translation": "Вибрано {name}. Цикл завершено.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "uk:pickedUser": {
-    "locale": "uk",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "{name} вибрано.",
-    "translation": "Вибрано {name}.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "uk:profileRefreshCachedData": {
     "locale": "uk",
     "key": "profileRefreshCachedData",
@@ -226236,23 +223117,6 @@
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
   },
-  "uk:randomCycleDrawLeft": {
-    "locale": "uk",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Цикл {cycleNo}, намалювати {drawNo} - {remaining} зліва",
-    "translation": "Цикл {cycleNo}, витяг {drawNo} — залишилося {remaining}",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
   "uk:receiptFallbackName": {
     "locale": "uk",
     "key": "receiptFallbackName",
@@ -226287,24 +223151,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "uk:recentPicksTitle": {
-    "locale": "uk",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Останні добірки",
-    "translation": "Останні жеребкування",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "uk:repeatNewPasswordLabel": {
     "locale": "uk",
@@ -226468,40 +223314,6 @@
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "uk:selectAtLeastTwoMembers": {
-    "locale": "uk",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Виберіть принаймні два члени.",
-    "translation": "Оберіть щонайменше двох учасників.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "uk:selectedLabel": {
-    "locale": "uk",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Вибрані",
-    "translation": "Вибрані",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "established_ui_terminology_retained",
     "checks": [
       "catalog completeness and interpolation arguments",
       "literal numbers, URLs and product names",
@@ -226981,23 +223793,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Поїздка закрита. Очікується читає-тільки.",
     "translation": "Подорож завершена. Витрати доступні лише для перегляду.",
-    "status": "automated_reviewed",
-    "date": "2026-11-02",
-    "method": "deepl_revision",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording"
-    ],
-    "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "uk:tripClosedRandomDisabled": {
-    "locale": "uk",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Поїздка закрита. Випадковий ящик вимкнено.",
-    "translation": "Подорож завершена. Випадковий розіграш вимкнено.",
     "status": "automated_reviewed",
     "date": "2026-11-02",
     "method": "deepl_revision",
@@ -231035,24 +227830,6 @@
       "DeepL backtranslation of PRE-REVIEW target wording"
     ],
     "note": "Full-catalog engine comparison and structural checks; not individual proofreading."
-  },
-  "uk:workspaceRandomPicker": {
-    "locale": "uk",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Випадковий пікіратор",
-    "translation": "Випадковий вибір",
-    "status": "ai_reviewed",
-    "date": "2026-11-02",
-    "method": "contextual_ai_review",
-    "checks": [
-      "catalog completeness and interpolation arguments",
-      "literal numbers, URLs and product names",
-      "DeepL forward comparison of English source",
-      "DeepL backtranslation of PRE-REVIEW target wording",
-      "individual AI check of meaning / terminology or ICU grammar"
-    ],
-    "note": "Contextual AI wording/grammar review; not native-speaker certification."
   },
   "uk:workspaceCurrency": {
     "locale": "uk",
@@ -362745,23 +359522,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "ru:createdByLine": {
-    "locale": "ru",
-    "key": "createdByLine",
-    "source": "{date}  -  Created by {creator}",
-    "before": "{date}  -  Создал(а): {creator}",
-    "translation": "{date}  -  Создал(а): {creator}",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "ru:currentReceiptAttached": {
     "locale": "ru",
     "key": "currentReceiptAttached",
@@ -363612,23 +360372,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "ru:generateTurnAction": {
-    "locale": "ru",
-    "key": "generateTurnAction",
-    "source": "Generate turn",
-    "before": "Выбрать очередь",
-    "translation": "Выбрать очередь",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "ru:hasAccountQuestion": {
     "locale": "ru",
     "key": "hasAccountQuestion",
@@ -364026,23 +360769,6 @@
     "source": "Confirm only after the money is visible in your account. This action may complete the settlement.",
     "before": "Подтверждайте только после поступления денег на ваш счёт. Это действие может завершить расчёт.",
     "translation": "Подтверждайте только после поступления денег на ваш счёт. Это действие может завершить расчёт.",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:membersLabel": {
-    "locale": "ru",
-    "key": "membersLabel",
-    "source": "Members",
-    "before": "Участники",
-    "translation": "Участники",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -364519,23 +361245,6 @@
     "source": "No notifications yet.",
     "before": "Уведомлений пока нет.",
     "translation": "Уведомлений пока нет.",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:noPicksYet": {
-    "locale": "ru",
-    "key": "noPicksYet",
-    "source": "No picks yet.",
-    "before": "Выборов пока нет.",
-    "translation": "Выборов пока нет.",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -366114,57 +362823,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "ru:pickMembersGenerateTurn": {
-    "locale": "ru",
-    "key": "pickMembersGenerateTurn",
-    "source": "Pick members and generate a turn.",
-    "before": "Выберите участников и определите очередь.",
-    "translation": "Выберите участников и определите очередь.",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:pickedCycleCompleted": {
-    "locale": "ru",
-    "key": "pickedCycleCompleted",
-    "source": "{name} picked. Cycle completed.",
-    "before": "Выбран(а) {name}. Круг завершён.",
-    "translation": "Выбран(а) {name}. Круг завершён.",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:pickedUser": {
-    "locale": "ru",
-    "key": "pickedUser",
-    "source": "{name} picked.",
-    "before": "Выбран(а) {name}.",
-    "translation": "Выбран(а) {name}.",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "ru:profileRefreshCachedData": {
     "locale": "ru",
     "key": "profileRefreshCachedData",
@@ -366488,23 +363146,6 @@
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
   },
-  "ru:randomCycleDrawLeft": {
-    "locale": "ru",
-    "key": "randomCycleDrawLeft",
-    "source": "Cycle {cycleNo}, draw {drawNo} - {remaining} left",
-    "before": "Круг {cycleNo}, жребий {drawNo} — осталось {remaining}",
-    "translation": "Круг {cycleNo}, жребий {drawNo} — осталось {remaining}",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
   "ru:receiptFallbackName": {
     "locale": "ru",
     "key": "receiptFallbackName",
@@ -366538,41 +363179,6 @@
     "status": "ai_reviewed",
     "method": "contextual_ai_review",
     "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:recentPicksTitle": {
-    "locale": "ru",
-    "key": "recentPicksTitle",
-    "source": "Recent picks",
-    "before": "Последние выборы",
-    "translation": "Последние жеребьёвки",
-    "date": "2026-12-03",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source",
-      "contextual AI review of rows where the back-translation differed in meaning"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_revision",
-    "note": "\"Последние выборы\" reads as \"recent elections\". The random picker tab is \"Жребий\"; uk, es and fr also use \"draws\".",
-    "previous_reviews": [
-      {
-        "locale": "ru",
-        "key": "recentPicksTitle",
-        "source": "Recent picks",
-        "before": "Последние выборы",
-        "translation": "Последние выборы",
-        "date": "2026-12-02",
-        "checks": [
-          "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-          "Splyto glossary terms (glossary.json)",
-          "contextual AI read-through of the current wording against the English source and screen usage"
-        ],
-        "status": "ai_reviewed",
-        "method": "contextual_ai_review",
-        "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading."
-      }
-    ]
   },
   "ru:repeatNewPasswordLabel": {
     "locale": "ru",
@@ -366733,40 +363339,6 @@
     "source": "Saving...",
     "before": "Сохранение...",
     "translation": "Сохранение...",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:selectAtLeastTwoMembers": {
-    "locale": "ru",
-    "key": "selectAtLeastTwoMembers",
-    "source": "Select at least two members.",
-    "before": "Выберите минимум двух участников.",
-    "translation": "Выберите минимум двух участников.",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:selectedLabel": {
-    "locale": "ru",
-    "key": "selectedLabel",
-    "source": "Selected",
-    "before": "Выбрано",
-    "translation": "Выбрано",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -367243,23 +363815,6 @@
     "source": "Trip is closed. Expenses are read-only.",
     "before": "Поездка закрыта. Расходы доступны только для просмотра.",
     "translation": "Поездка закрыта. Расходы доступны только для просмотра.",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:tripClosedRandomDisabled": {
-    "locale": "ru",
-    "key": "tripClosedRandomDisabled",
-    "source": "Trip is closed. Random draw is disabled.",
-    "before": "Поездка закрыта. Жребий недоступен.",
-    "translation": "Поездка закрыта. Жребий недоступен.",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
@@ -373420,23 +369975,6 @@
     "source": "No internet. Expense will be saved without receipt image.",
     "before": "Нет интернета. Расход будет сохранён без изображения чека.",
     "translation": "Нет интернета. Расход будет сохранён без изображения чека.",
-    "date": "2026-12-02",
-    "checks": [
-      "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",
-      "Splyto glossary terms (glossary.json)",
-      "contextual AI read-through of the current wording against the English source and screen usage",
-      "Google Cloud Translation back-translation of the current wording, compared with the English source (2026-12-03)"
-    ],
-    "status": "ai_reviewed",
-    "method": "contextual_ai_review",
-    "note": "Read in context with the English source; no change needed. No DeepL backtranslation (the DeepL account returned HTTP 456). Not native-speaker proofreading. Google back-translation (2026-12-03): no meaning difference found by the screen (negation, pay/receive/owe, delete, numbers, low similarity) or the follow-up read."
-  },
-  "ru:workspaceRandomPicker": {
-    "locale": "ru",
-    "key": "workspaceRandomPicker",
-    "source": "Random picker",
-    "before": "Случайный выбор",
-    "translation": "Случайный выбор",
     "date": "2026-12-02",
     "checks": [
       "catalog completeness, interpolation arguments and ICU plural categories (check_localization_structure.py)",

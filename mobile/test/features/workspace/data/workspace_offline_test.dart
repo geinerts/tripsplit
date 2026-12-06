@@ -81,6 +81,24 @@ void main() {
     },
   );
 
+  test('a cached trip saved with random picker draws still opens', () {
+    // Builds up to 1.1.1+202612062 cached the picker's draws.
+    final read = WorkspaceSnapshotCodec.fromMap({
+      ...WorkspaceSnapshotCodec.toMap(snapshot()),
+      'orders': [
+        {
+          'id': 3,
+          'created_by': 7,
+          'members': [
+            {'position': 1, 'nickname': 'Igors'},
+          ],
+        },
+      ],
+    });
+    expect(read.users.map((user) => user.id), [7, 8]);
+    expect(WorkspaceSnapshotCodec.toMap(read).containsKey('orders'), isFalse);
+  });
+
   test('legacy boolean representations remain readable', () {
     for (final value in [
       false,

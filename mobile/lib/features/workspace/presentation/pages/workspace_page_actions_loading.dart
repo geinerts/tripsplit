@@ -82,7 +82,6 @@ extension _WorkspacePageLoadingActions on _WorkspacePageState {
         _isLoadingMoreExpenses = false;
         _expensesNextCursor = null;
         _expensesNextOffset = null;
-        _randomSelection = _normalizeRandomSelection(memberIds);
         if (!memberIds.contains(_expenseFilterUserId)) _expenseFilterUserId = 0;
       });
       // The snapshot includes local mutations; a server-only page would hide them.
@@ -332,18 +331,6 @@ extension _WorkspacePageLoadingActions on _WorkspacePageState {
     } finally {
       if (current()) _updateState(() => _isLoadingActivity = false);
     }
-  }
-
-  Set<int> _normalizeRandomSelection(Set<int> memberIds) {
-    if (memberIds.isEmpty) {
-      return <int>{};
-    }
-
-    final filtered = _randomSelection.where(memberIds.contains).toSet();
-    if (filtered.isEmpty) {
-      return memberIds;
-    }
-    return filtered;
   }
 
   Future<void> _refreshQueueState() async {

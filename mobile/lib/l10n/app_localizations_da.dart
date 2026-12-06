@@ -227,11 +227,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get createTripAction => 'Opret tur';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date -  Oprettet af $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Den aktuelle kvittering er vedhæftet.';
 
   @override
@@ -392,9 +387,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get forgotPasswordTitle => 'Nulstil adgangskode';
 
   @override
-  String get generateTurnAction => 'Træk næste person';
-
-  @override
   String get hasAccountQuestion => 'Har du allerede en konto?';
 
   @override
@@ -465,9 +457,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Bekræft først, når pengene er synlige på din konto. Denne handling kan afslutte afregningen.';
-
-  @override
-  String get membersLabel => 'Medlemmer';
 
   @override
   String moreCount(Object count) {
@@ -558,9 +547,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'Ingen meddelelser endnu.';
-
-  @override
-  String get noPicksYet => 'Ingen valg endnu.';
 
   @override
   String get noSettlements => 'Ingen afregninger';
@@ -910,19 +896,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Vælg mindst én deltager.';
 
   @override
-  String get pickMembersGenerateTurn => 'Vælg deltagere, og træk den næste person.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return '$name valgt. Cyklus afsluttet.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return '$name valgt.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Det var ikke muligt at opdatere profilen. Der vises data fra cachen.';
 
   @override
@@ -988,18 +961,10 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Cyklus $cycleNo, træk $drawNo – $remaining tilbage';
-  }
-
-  @override
   String get receiptFallbackName => 'kvittering';
 
   @override
   String get receiptLinkInvalid => 'Kvitteringslinket er ugyldigt.';
-
-  @override
-  String get recentPicksTitle => 'Seneste lodtrækninger';
 
   @override
   String get repeatNewPasswordLabel => 'Gentag den nye adgangskode';
@@ -1030,12 +995,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get savingButton => 'Gemmer...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Vælg mindst to deltagere.';
-
-  @override
-  String get selectedLabel => 'Udvalgte';
 
   @override
   String get settings => 'Indstillinger';
@@ -1128,9 +1087,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'Turen er afsluttet. Udgifterne er skrivebeskyttede.';
-
-  @override
-  String get tripClosedRandomDisabled => 'Turen er afsluttet. Tilfældig lodtrækning er deaktiveret.';
 
   @override
   String tripCreated(Object name) {
@@ -2293,9 +2249,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Intet internet. Udgiften gemmes uden kvitteringsbillede.';
-
-  @override
-  String get workspaceRandomPicker => 'Lodtrækning';
 
   @override
   String get workspaceCurrency => 'Valuta';

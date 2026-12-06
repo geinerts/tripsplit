@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Створити",
   "createNewTripTitle": "Створити нову подорож",
   "createTripAction": "Створити поїздку",
-  "createdByLine": "{date} -  Створено {creator}",
   "currentReceiptAttached": "Поточний квитанцію додано.",
   "dateLabel": "Дата",
   "dateMustMatchFormat": "Дата повинна відповідати формату YYYY-MM-DD.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Перевірте вхідні",
   "passwordResetSentHint": "Посилання дійсне 1 годину. Якщо ви не бачите листа, перевірте папку «Спам».",
   "forgotPasswordTitle": "Скинути пароль",
-  "generateTurnAction": "Обрати наступну людину жеребкуванням",
   "hasAccountQuestion": "У вас уже є обліковий запис?",
   "iSentAction": "Я надіслав",
   "invalidEmailFormat": "Неправильний формат електронної адреси.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Позначено як «не отримано».",
   "confirmSettlementReceivedConfirmTitle": "Чи підтвердили отримання?",
   "confirmSettlementReceivedConfirmText": "Підтверджуйте лише після того, як гроші з’являться на вашому рахунку. Ця дія може завершити розрахунок.",
-  "membersLabel": "Учасники",
   "moreCount": "+ ще {count}",
   "fullNameHint": "Олена Шевчук",
   "fullNameLabel": "Повне ім’я",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Непрочитано",
   "noNotificationsYet": "Поки що повідомлень немає.",
-  "noPicksYet": "Поки що немає виборів.",
   "noSettlements": "Немає розрахунків",
   "noTripDataLoaded": "Дані про поїздку не завантажено.",
   "notSetValue": "Не встановлено",
@@ -416,9 +389,6 @@
   "percentLabel": "Відсоток",
   "percentagesLabel": "Відсотки",
   "pickAtLeastOneParticipant": "Оберіть принаймні одного учасника.",
-  "pickMembersGenerateTurn": "Оберіть учасників і визначте наступну людину жеребкуванням.",
-  "pickedCycleCompleted": "Вибрано {name}. Цикл завершено.",
-  "pickedUser": "Вибрано {name}.",
   "profileRefreshCachedData": "Не вдалося оновити профіль. Відображаються дані з кешу.",
   "profileTitle": "Профіль",
   "profileUpdated": "Профіль оновлено.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "У черзі: оновлення витрат №{id}",
   "queuedChange": "Зміни в черзі",
   "queuedChangesTitle": "Зміни в черзі ({count})",
-  "randomCycleDrawLeft": "Цикл {cycleNo}, витяг {drawNo} — залишилося {remaining}",
   "receiptFallbackName": "чек",
   "receiptLinkInvalid": "Посилання на квитанцію недійсне.",
-  "recentPicksTitle": "Останні жеребкування",
   "repeatNewPasswordLabel": "Повторіть новий пароль",
   "repeatPasswordLabel": "Повторіть пароль",
   "requestFailedTryAgain": "Запит не вдався. Спробуйте ще раз.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Надіслати посилання для скидання",
   "selectedPeopleLabel": "Вибрані особи",
   "savingButton": "Зберігання...",
-  "selectAtLeastTwoMembers": "Оберіть щонайменше двох учасників.",
-  "selectedLabel": "Вибрані",
   "settings": "Налаштування",
   "settledLabel": "Розраховано",
   "settledStatus": "Розраховано",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "Подорож архівується. Режим «тільки для читання».",
   "tripClosedExpenseEditingDisabled": "Подорож завершена. Редагування витрат вимкнено.",
   "tripClosedExpensesReadOnly": "Подорож завершена. Витрати доступні лише для перегляду.",
-  "tripClosedRandomDisabled": "Подорож завершена. Випадковий розіграш вимкнено.",
   "tripCreated": "Подорож «{name}» створено.",
   "tripFinished": "Подорож завершено.",
   "tripFinishedCompleteSettlements": "Подорож завершена. Здійсніть розрахунки.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Подорож оновлено.",
   "workspaceFailedToUpdateTrip": "Не вдалося оновити поїздку.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Відсутність інтернету. Витрати будуть збережені без зображення квитанції.",
-  "workspaceRandomPicker": "Випадковий вибір",
   "workspaceCurrency": "Валюта",
   "workspaceCategory": "Категорія",
   "workspaceCustomCategory": "Категорія «Налаштування»",

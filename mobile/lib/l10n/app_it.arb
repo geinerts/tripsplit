@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Crea",
   "createNewTripTitle": "Crea un nuovo viaggio",
   "createTripAction": "Crea viaggio",
-  "createdByLine": "{date} -  Creato da {creator}",
   "currentReceiptAttached": "In allegato la ricevuta attuale.",
   "dateLabel": "Data",
   "dateMustMatchFormat": "La data deve essere nel formato YYYY-MM-DD.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Controlla la posta in arrivo",
   "passwordResetSentHint": "Il link è valido per 1 ora. Se non vedi l’e-mail, controlla la cartella spam.",
   "forgotPasswordTitle": "Reimposta password",
-  "generateTurnAction": "Estrai la prossima persona",
   "hasAccountQuestion": "Hai già un account?",
   "iSentAction": "Ho inviato",
   "invalidEmailFormat": "Formato e-mail non valido.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Contrassegnato come non ricevuto.",
   "confirmSettlementReceivedConfirmTitle": "Hai ricevuto la conferma?",
   "confirmSettlementReceivedConfirmText": "Conferma solo dopo che il denaro è visibile sul tuo conto. Questa azione potrebbe completare il regolamento.",
-  "membersLabel": "Membri",
   "moreCount": "+ {count} altri",
   "fullNameHint": "Mario Rossi",
   "fullNameLabel": "Nome completo",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Non letto",
   "noNotificationsYet": "Non ci sono ancora notifiche.",
-  "noPicksYet": "Nessuna selezione per ora.",
   "noSettlements": "Nessun saldo dei conti",
   "noTripDataLoaded": "Nessun dato relativo al viaggio caricato.",
   "notSetValue": "Non impostato",
@@ -416,9 +389,6 @@
   "percentLabel": "Percentuale",
   "percentagesLabel": "Percentuali",
   "pickAtLeastOneParticipant": "Scegli almeno un partecipante.",
-  "pickMembersGenerateTurn": "Scegli i partecipanti ed estrai la prossima persona.",
-  "pickedCycleCompleted": "Selezionato {name}. Ciclo completato.",
-  "pickedUser": "Selezionato {name}.",
   "profileRefreshCachedData": "Impossibile aggiornare il profilo. Vengono visualizzati i dati memorizzati nella cache.",
   "profileTitle": "Profilo",
   "profileUpdated": "Profilo aggiornato.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "In coda: aggiorna la spesa n. {id}",
   "queuedChange": "Modifiche in coda",
   "queuedChangesTitle": "Modifiche in coda ({count})",
-  "randomCycleDrawLeft": "Ciclo {cycleNo}, prelievo {drawNo} - {remaining} rimanenti",
   "receiptFallbackName": "scontrino",
   "receiptLinkInvalid": "Il link alla ricevuta non è valido.",
-  "recentPicksTitle": "Ultime estrazioni",
   "repeatNewPasswordLabel": "Ripeti la nuova password",
   "repeatPasswordLabel": "Ripeti la password",
   "requestFailedTryAgain": "Richiesta non riuscita. Riprovare.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Invia link di reimpostazione",
   "selectedPeopleLabel": "Persone selezionate",
   "savingButton": "Salvataggio in corso...",
-  "selectAtLeastTwoMembers": "Selezionare almeno due membri.",
-  "selectedLabel": "Selezionato",
   "settings": "Impostazioni",
   "settledLabel": "Saldato",
   "settledStatus": "Saldato",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "Il viaggio viene archiviato. Modalità di sola lettura.",
   "tripClosedExpenseEditingDisabled": "Il viaggio è chiuso. La modifica delle spese è disabilitata.",
   "tripClosedExpensesReadOnly": "Il viaggio è chiuso. Le spese sono di sola lettura.",
-  "tripClosedRandomDisabled": "Il viaggio è chiuso. L’estrazione casuale è disabilitata.",
   "tripCreated": "Viaggio «{name}» creato.",
   "tripFinished": "Viaggio terminato.",
   "tripFinishedCompleteSettlements": "Il viaggio è terminato. Completa i pagamenti tra i partecipanti.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Viaggio aggiornato.",
   "workspaceFailedToUpdateTrip": "Impossibile aggiornare il viaggio.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Nessuna connessione a Internet. La spesa verrà salvata senza l’immagine della ricevuta.",
-  "workspaceRandomPicker": "Selezione casuale",
   "workspaceCurrency": "Valuta",
   "workspaceCategory": "Categoria",
   "workspaceCustomCategory": "Categoria personalizzata",

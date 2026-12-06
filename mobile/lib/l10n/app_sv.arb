@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Skapa",
   "createNewTripTitle": "Skapa ny resa",
   "createTripAction": "Skapa resa",
-  "createdByLine": "{date}  -  Skapad av {creator}",
   "currentReceiptAttached": "Aktuellt kvitto bifogas.",
   "dateLabel": "Datum",
   "dateMustMatchFormat": "Datumet måste anges i formatet YYYY-MM-DD.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Kolla din inkorg",
   "passwordResetSentHint": "Länken är giltig i 1 timme. Hittar du inte e-postmeddelandet, titta i skräppostmappen.",
   "forgotPasswordTitle": "Återställ lösenord",
-  "generateTurnAction": "Lotta nästa person",
   "hasAccountQuestion": "Har du redan ett konto?",
   "iSentAction": "Jag skickade",
   "invalidEmailFormat": "Ogiltigt e-postformat.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Markerad som ej mottagen.",
   "confirmSettlementReceivedConfirmTitle": "Bekräftar du mottagandet?",
   "confirmSettlementReceivedConfirmText": "Bekräfta först när pengarna syns på ditt konto. Denna åtgärd kan slutföra avräkningen.",
-  "membersLabel": "Medlemmar",
   "moreCount": "+ {count} fler",
   "fullNameHint": "Anna Andersson",
   "fullNameLabel": "Fullständigt namn",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Oläst",
   "noNotificationsYet": "Inga meddelanden ännu.",
-  "noPicksYet": "Inga val ännu.",
   "noSettlements": "Inga avräkningar",
   "noTripDataLoaded": "Inga resedata har laddats.",
   "notSetValue": "Ej angivet",
@@ -416,9 +389,6 @@
   "percentLabel": "Procent",
   "percentagesLabel": "Procentandelar",
   "pickAtLeastOneParticipant": "Välj minst en deltagare.",
-  "pickMembersGenerateTurn": "Välj deltagare och lotta nästa person.",
-  "pickedCycleCompleted": "{name} har valts. Cykeln är avslutad.",
-  "pickedUser": "{name} har valts.",
   "profileRefreshCachedData": "Det gick inte att uppdatera profilen. Visar cachade data.",
   "profileTitle": "Profil",
   "profileUpdated": "Profilen har uppdaterats.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "I kö: uppdatera utgift nr {id}",
   "queuedChange": "Ändringar i kö",
   "queuedChangesTitle": "Ändringar i kö ({count})",
-  "randomCycleDrawLeft": "Cykel {cycleNo}, dra {drawNo} – {remaining} kvar",
   "receiptFallbackName": "kvitto",
   "receiptLinkInvalid": "Länken till kvittot är ogiltig.",
-  "recentPicksTitle": "Senaste lottningar",
   "repeatNewPasswordLabel": "Upprepa nytt lösenord",
   "repeatPasswordLabel": "Upprepa lösenord",
   "requestFailedTryAgain": "Begäran misslyckades. Försök igen.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Skicka återställningslänk",
   "selectedPeopleLabel": "Utvalda personer",
   "savingButton": "Sparar...",
-  "selectAtLeastTwoMembers": "Välj minst två deltagare.",
-  "selectedLabel": "Utvalda",
   "settings": "Inställningar",
   "settledLabel": "Reglerat",
   "settledStatus": "Reglerat",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "Resan arkiveras. Skrivskyddat läge.",
   "tripClosedExpenseEditingDisabled": "Resan är avslutad. Redigering av utgifter är inaktiverad.",
   "tripClosedExpensesReadOnly": "Resan är avslutad. Utgifterna är skrivskyddade.",
-  "tripClosedRandomDisabled": "Resan är avslutad. Slumpmässig lottning är inaktiverad.",
   "tripCreated": "Resan ”{name}” har skapats.",
   "tripFinished": "Resan är avslutad.",
   "tripFinishedCompleteSettlements": "Resan är avslutad. Slutför avräkningen.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Resan har uppdaterats.",
   "workspaceFailedToUpdateTrip": "Det gick inte att uppdatera resan.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Inget internet. Utgiften sparas utan bild på kvittot.",
-  "workspaceRandomPicker": "Slumpval",
   "workspaceCurrency": "Valuta",
   "workspaceCategory": "Kategori",
   "workspaceCustomCategory": "Anpassad kategori",

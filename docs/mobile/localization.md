@@ -90,6 +90,12 @@ Bottom bar labels no longer break inside a word, the Quick Start logo gives way 
 a long Skip label, the Spanish Home tab is "Inicio", and the empty Friends text no
 longer offers search by name or email.
 
+On 6 December 2026 the random picker was removed from the app, together with its 13
+messages (`workspaceRandomPicker`, `pickMembersGenerateTurn`, `generateTurnAction`,
+`recentPicksTitle`, `noPicksYet`, `createdByLine`, `membersLabel`, `selectedLabel`,
+`selectAtLeastTwoMembers`, `tripClosedRandomDisabled`, `pickedUser`,
+`pickedCycleCompleted`, `randomCycleDrawLeft`) in every catalog, and their ledger records.
+
 On 6 December 2026 the sign-in screens got 13 new messages (server error texts,
 password rules, the terms line and Help links, show/hide password) and a local
 example for `fullNameHint` in each language. They were written by AI in the

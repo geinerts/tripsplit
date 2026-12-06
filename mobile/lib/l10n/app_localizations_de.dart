@@ -227,11 +227,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get createTripAction => 'Reise erstellen';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date -  Erstellt von $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Die aktuelle Quittung ist beigefügt.';
 
   @override
@@ -392,9 +387,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get forgotPasswordTitle => 'Passwort zurücksetzen';
 
   @override
-  String get generateTurnAction => 'Nächste Person auslosen';
-
-  @override
   String get hasAccountQuestion => 'Hast du bereits ein Konto?';
 
   @override
@@ -465,9 +457,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Bestätige erst, wenn das Geld auf deinem Konto eingegangen ist. Diese Aktion kann die Abrechnung abschließen.';
-
-  @override
-  String get membersLabel => 'Mitglieder';
 
   @override
   String moreCount(Object count) {
@@ -558,9 +547,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'Noch keine Benachrichtigungen.';
-
-  @override
-  String get noPicksYet => 'Noch keine Auswahl.';
 
   @override
   String get noSettlements => 'Keine Abrechnungen';
@@ -910,19 +896,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Wähle mindestens einen Teilnehmer aus.';
 
   @override
-  String get pickMembersGenerateTurn => 'Wähle Teilnehmer aus und lose die nächste Person aus.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return '$name ausgewählt. Zyklus abgeschlossen.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return '$name ausgewählt.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Das Profil konnte nicht aktualisiert werden. Es werden zwischengespeicherte Daten angezeigt.';
 
   @override
@@ -988,18 +961,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Zyklus $cycleNo, Ziehung $drawNo – $remaining übrig';
-  }
-
-  @override
   String get receiptFallbackName => 'Beleg';
 
   @override
   String get receiptLinkInvalid => 'Der Beleg-Link ist ungültig.';
-
-  @override
-  String get recentPicksTitle => 'Letzte Auslosungen';
 
   @override
   String get repeatNewPasswordLabel => 'Neues Passwort wiederholen';
@@ -1030,12 +995,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get savingButton => 'Wird gespeichert...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Wähle mindestens zwei Teilnehmer aus.';
-
-  @override
-  String get selectedLabel => 'Ausgewählt';
 
   @override
   String get settings => 'Einstellungen';
@@ -1128,9 +1087,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'Die Reise ist abgeschlossen. Ausgaben sind schreibgeschützt.';
-
-  @override
-  String get tripClosedRandomDisabled => 'Die Reise ist beendet. Die Zufallsauswahl ist deaktiviert.';
 
   @override
   String tripCreated(Object name) {
@@ -2293,9 +2249,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Kein Internet. Die Ausgabe wird ohne Belegbild gespeichert.';
-
-  @override
-  String get workspaceRandomPicker => 'Zufallsauswahl';
 
   @override
   String get workspaceCurrency => 'Währung';
