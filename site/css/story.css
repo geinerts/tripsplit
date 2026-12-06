@@ -29,6 +29,9 @@
 .hero__note { animation-delay: .3s; }
 
 /* ---------- Story: one phone, screens change while scrolling ---------- */
+/* story-on sits on <html>. boot.js sets it before the first paint, story.js keeps it in
+   step with the screen height, so the page is drawn in this layout from the start.
+   Without it (no JavaScript, short screens) the page keeps its plain layout. */
 .story {
   position: relative;
 }
@@ -37,11 +40,11 @@
   display: none;
 }
 
-.story--on {
+.story-on .story {
   padding-bottom: 96px;
 }
 
-.story--on .story__rail {
+.story-on .story__rail {
   position: absolute;
   z-index: 6;
   inset: 0 0 72px;
@@ -57,9 +60,18 @@
   margin-left: var(--start-x, 0);
 }
 
-.story--on .hero__phone .phone {
-  visibility: hidden;
+/* Until story.js has built its phone, the hero phone stands in for it, upright and in the
+   same place, so the page does not change when the script takes over. */
+.story-on .hero__phone .phone {
   transform: none;
+}
+
+.story-on .story--ready .hero__phone .phone {
+  visibility: hidden;
+}
+
+.story-on .story:not(.story--ready) .story__rail {
+  visibility: hidden;
 }
 
 /* Dark behind the screens, as in iOS: it shows round a screen that steps back for a sheet. */
@@ -129,11 +141,11 @@
   display: none;
 }
 
-.story--on {
+.story-on .story {
   background: linear-gradient(180deg, var(--mint) 0, var(--mist) 85vh, var(--mist) 55%, var(--cream) 100%);
 }
 
-.story--on .story__bgrail {
+.story-on .story__bgrail {
   position: absolute;
   z-index: 0;
   inset: 0;
@@ -163,14 +175,19 @@
   opacity: 1;
 }
 
-.story--on .hero,
-.story--on .feature {
+.story-on .hero,
+.story-on .feature {
   z-index: 1;
   background: transparent;
 }
 
-.story--on .hero > .ribbons,
-.story--on .feature__stage .ribbons {
+.story-on .hero > .ribbons,
+.story-on .feature__stage .ribbons {
+  display: none;
+}
+
+/* The extra first stop on phones (story.js) */
+.story__intro {
   display: none;
 }
 
@@ -179,8 +196,10 @@
   display: none;
 }
 
-.story--mobile .story__viz {
-  display: block;
+@media (max-width: 900px) {
+  .story-on .story__viz {
+    display: block;
+  }
 }
 
 /* The text panel above the phone is only used on phones */
@@ -188,8 +207,10 @@
   display: none;
 }
 
-.story--mobile .story__text {
-  display: block;
+@media (max-width: 900px) {
+  .story-on .story__text {
+    display: block;
+  }
 }
 
 .story__dots {
@@ -384,20 +405,20 @@
     mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
   }
 
-  .story--on .feature .wrap {
+  .story-on .feature .wrap {
     min-height: calc(100vh - 68px);
   }
 
-  .story--on .feature__copy {
+  .story-on .feature__copy {
     order: 0;
     padding: 72px 0;
   }
 
-  .story--on .feature__stage .phone {
+  .story-on .feature__stage .phone {
     visibility: hidden;
   }
 
-  .story--on .feature__stage::after {
+  .story-on .feature__stage::after {
     display: none;
   }
 }
@@ -452,23 +473,23 @@
     white-space: nowrap;
   }
 
-  .story--on .phone {
+  .story-on .phone {
     zoom: .8;
   }
 
   /* The phone and the text panel stay pinned under the header */
-  .story--mobile {
+  .story-on .story {
     overflow-x: clip;
   }
 
-  .story--mobile .story__sticky {
+  .story-on .story__sticky {
     top: 68px;
     width: auto;
     height: var(--sticky-h, calc(100svh - 68px));
     margin-left: 0;
   }
 
-  .story--mobile .story__stage {
+  .story-on .story__stage {
     position: absolute;
     top: var(--phone-top, 14px);
     left: 50%;
@@ -477,13 +498,13 @@
   }
 
   /* Dots sit at the right edge, level with the middle of the phone */
-  .story--mobile .story__dots {
+  .story-on .story__dots {
     top: calc(var(--phone-top, 300px) + var(--phone-h, 400px) / 2);
     right: 0;
     padding: 0 4px;
   }
 
-  .story--mobile .story__dot {
+  .story-on .story__dot {
     width: 34px;
     min-height: 26px;
   }
@@ -494,59 +515,60 @@
     scroll-padding-top: 0;
   }
 
-  html.story-snap .story--mobile .hero {
+  html.story-snap.story-on .story .hero {
     scroll-snap-align: start;
     scroll-snap-stop: always;
     scroll-margin-top: 68px;
   }
 
-  html.story-snap .story--mobile .feature {
+  html.story-snap.story-on .story .feature {
     scroll-snap-align: start;
     scroll-snap-stop: always;
     scroll-margin-top: var(--snap-offset, 0px);
   }
 
-  html.story-snap .story--mobile .story__intro {
+  html.story-snap.story-on .story .story__intro {
     scroll-snap-align: start;
     scroll-snap-stop: always;
     scroll-margin-top: var(--snap-offset, 0px);
   }
 
-  html.story-snap .story--mobile + * {
+  html.story-snap.story-on .story + * {
     scroll-snap-align: start;
     scroll-margin-top: 68px;
   }
 
-  .story--mobile .story__ribbon {
+  .story-on .story__ribbon {
     top: calc(var(--phone-top, 300px) - 120px);
     height: calc(100% - var(--phone-top, 300px) + 120px);
     object-position: 70% center;
   }
 
-  .story--mobile .story__ribbon:first-child {
+  .story-on .story__ribbon:first-child {
     object-position: 100% center;
   }
 
   /* Each feature becomes one scroll step; its text shows in the panel instead */
-  .story--mobile .feature {
+  .story-on .feature {
     height: 92svh;
     padding: 0;
     background: transparent;
   }
 
-  .story--mobile .feature > .wrap {
+  .story-on .feature > .wrap {
     display: none;
   }
 
-  .story--mobile .story__intro {
+  .story-on .story__intro {
+    display: block;
     height: 92svh;
   }
 
-  .story--mobile .feature:last-of-type {
+  .story-on .feature:last-of-type {
     height: 110svh;
   }
 
-  .story--mobile .story__text {
+  .story-on .story__text {
     position: absolute;
     top: 18px;
     right: var(--gutter);

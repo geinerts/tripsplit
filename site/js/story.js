@@ -114,6 +114,7 @@
     var fit = { start: 0, offset: 0, snapEnd: Infinity, lastSnap: Infinity };
     var prevScrollY = window.scrollY;
     // Phones: one extra stop where the phone has settled but still shows the home screen.
+    var introEl = story.querySelector('.story__intro');
     var intro = null;
     var holdLast = 0;
     var root = document.documentElement;
@@ -238,7 +239,7 @@
 
     function onScroll() {
       queued = false;
-      if (!mobile.matches || !story.classList.contains('story--on')) {
+      if (!mobile.matches || !root.classList.contains('story-on')) {
         root.classList.remove('story-snap');
         return;
       }
@@ -297,7 +298,7 @@
       idleTimer = setTimeout(function () {
         speed = 0;
         lastT = 0;
-        if (jumpTarget < 0 && story.classList.contains('story--on')) activate(currentIndex());
+        if (jumpTarget < 0 && root.classList.contains('story-on')) activate(currentIndex());
       }, 140);
     }
 
@@ -335,7 +336,7 @@
 
     // Links within the page (the logo, the menu) jump the same way as the dots.
     document.addEventListener('click', function (e) {
-      if (!story.classList.contains('story--on')) return;
+      if (!root.classList.contains('story-on')) return;
       var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
       if (!a) return;
       var id = a.getAttribute('href').slice(1);
@@ -575,35 +576,50 @@
       });
     }, { rootMargin: '-50% 0px -49% 0px' });
 
+    // On short phones the built phone is smaller than the hero phone it replaces, to leave
+    // room for the text above it. It starts at the hero phone's size and place, and shrinks
+    // into its own, so nothing jumps.
+    function settleFrom(from) {
+      if (!mobile.matches || reduceMotion || !stage.animate) return;
+      var to = stage.querySelector('.story__phone').getBoundingClientRect();
+      var ratio = from.width / to.width;
+      var dx = (from.left + from.width / 2) - (to.left + to.width / 2);
+      var dy = from.top - to.top;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(ratio - 1) < 0.005) return;
+      var scale = parseFloat(rail.style.getPropertyValue('--phone-scale')) || 1;
+      stage.animate([
+        { transform: 'translate(' + dx + 'px, ' + dy + 'px) translateX(-50%) scale(' + (scale * ratio) + ')' },
+        { transform: 'translateX(-50%) scale(' + scale + ')' }
+      ], { duration: 450, easing: SHEET_EASE });
+    }
+
     function apply() {
       lastW = window.innerWidth;
       stableVh = window.innerHeight;
       if (tallEnough.matches) {
         build();
         buildText();
-        story.classList.add('story--on');
-        story.classList.toggle('story--mobile', mobile.matches);
-        if (mobile.matches && !intro) {
-          intro = document.createElement('div');
-          intro.className = 'story__intro';
-          intro.setAttribute('aria-hidden', 'true');
-          sections[1].parentNode.insertBefore(intro, sections[1]);
-        } else if (!mobile.matches && intro) {
-          intro.remove();
-          intro = null;
-        }
+        // boot.js already set story-on before the first paint (see story.css).
+        root.classList.add('story-on');
+        intro = mobile.matches ? introEl : null;
         placeViz(mobile.matches);
         textPanel.style.opacity = '';
         dotBox.style.opacity = '';
+        var takeOver = !story.classList.contains('story--ready');
+        var from = heroPhone.getBoundingClientRect();
         measure();
+        // The built phone now sits where the hero phone is, and takes over from it.
+        story.classList.add('story--ready');
+        if (takeOver) settleFrom(from);
         // Measure again once layout and fonts have settled.
         requestAnimationFrame(measure);
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
         if (active < 0) activate(0);
         sections.forEach(function (s) { io.observe(s); });
       } else {
-        story.classList.remove('story--on', 'story--mobile');
-        if (intro) { intro.remove(); intro = null; }
+        root.classList.remove('story-on', 'story-snap');
+        story.classList.remove('story--ready');
+        intro = null;
         placeViz(false);
         io.disconnect();
       }
@@ -618,10 +634,10 @@
         if (w === lastW && mobile.matches) return;
         lastW = w;
         stableVh = window.innerHeight;
-        if (story.classList.contains('story--on')) measure();
+        if (root.classList.contains('story-on')) measure();
       }, 120);
     });
-    window.addEventListener('load', function () { if (story.classList.contains('story--on')) measure(); });
+    window.addEventListener('load', function () { if (root.classList.contains('story-on')) measure(); });
     [tallEnough, mobile].forEach(function (mq) {
       if (mq.addEventListener) mq.addEventListener('change', apply); else mq.addListener(apply);
     });
