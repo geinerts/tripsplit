@@ -23,6 +23,7 @@ import '../../data/datasources/google_identity_source.dart';
 import '../../domain/entities/auth_user.dart';
 import '../auth_error_text.dart';
 import '../controllers/auth_controller.dart';
+import '../widgets/auth_gradient_button.dart';
 
 part 'login_page_actions.dart';
 part 'login_page_validators.dart';

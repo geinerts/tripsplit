@@ -264,6 +264,34 @@ void main() {
     expect(find.text('route ${AppRouter.trips}'), findsOneWidget);
   });
 
+  testWidgets('green buttons keep dark text and spinner in every state', (
+    tester,
+  ) async {
+    final auth = _Auth();
+    final reply = Completer<AuthUser>();
+    auth.onLogin = () => reply.future;
+    await _openSheet(tester, auth);
+    // The welcome screen's button, under the sheet.
+    final email = tester.renderObject<RenderParagraph>(
+      find.text('Sign up with email'),
+    );
+    expect(email.text.style?.color, AppDesign.authOnButton);
+
+    await tester.enterText(_email, 'anna@example.com');
+    await tester.enterText(_password, 'Secret1!');
+    await tester.tap(_submit);
+    await tester.pump();
+    final spinner = tester.widget<CircularProgressIndicator>(
+      find.descendant(
+        of: _submit,
+        matching: find.byType(CircularProgressIndicator),
+      ),
+    );
+    expect(spinner.color, AppDesign.authOnButton);
+    reply.complete(_user);
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('the welcome screen names the terms and privacy policy', (
     tester,
   ) async {

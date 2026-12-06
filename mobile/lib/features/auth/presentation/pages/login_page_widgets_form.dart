@@ -452,51 +452,13 @@ extension _LoginPageWidgetsForm on _LoginPageState {
     final isLogin = _mode == _AuthMode.login;
     final t = context.l10n;
     final responsive = context.responsive;
-    return SizedBox(
-      width: double.infinity,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(18),
-          gradient: AppDesign.authButtonGradient,
-        ),
-        child: ElevatedButton(
-          key: const ValueKey(AppTestKeys.authSubmitButton),
-          onPressed: _isSubmitting ? null : _onSubmitPressed,
-          style: ElevatedButton.styleFrom(
-            elevation: 0,
-            backgroundColor: Colors.transparent,
-            shadowColor: Colors.transparent,
-            foregroundColor: AppDesign.authOnButton,
-            disabledBackgroundColor: Colors.transparent,
-            disabledForegroundColor: AppDesign.authOnButton,
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
-            ),
-          ),
-          child: _isSubmitting
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: AppDesign.authOnButton,
-                  ),
-                )
-              : Text(
-                  isLogin ? t.logInButton : t.signUpButton,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontSize: responsive.pick(
-                      compact: 17,
-                      medium: 18,
-                      expanded: 19,
-                    ),
-                    color: AppDesign.authOnButton,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-        ),
-      ),
+    return AuthGradientButton(
+      buttonKey: const ValueKey(AppTestKeys.authSubmitButton),
+      onPressed: _isSubmitting ? null : _onSubmitPressed,
+      label: isLogin ? t.logInButton : t.signUpButton,
+      loading: _isSubmitting,
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      fontSize: responsive.pick(compact: 17, medium: 18, expanded: 19),
     );
   }
 
