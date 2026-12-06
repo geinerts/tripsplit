@@ -55,7 +55,7 @@ $seed = [
     "INSERT INTO trip_push_tokens (user_id, provider, platform, push_token) VALUES (1, 'fcm', 'android', 'SECRET-PUSH')",
     "INSERT INTO trip_notification_preferences (user_id, push_expense_added_enabled) VALUES (1, 1)",
     "INSERT INTO trip_friends (user_a_id, user_b_id, requested_by, status) VALUES (2, 1, 2, 'accepted')",
-    "INSERT INTO trip_trips (id, name, created_by) VALUES (10, 'Albania', 1)",
+    "INSERT INTO trip_trips (id, name, created_by, destinations_json) VALUES (10, 'Albania', 1, '[{\"city\": \"Berat\"}]')",
     "INSERT INTO trip_trip_members (trip_id, user_id, role) VALUES (10, 1, 'owner')",
     "INSERT INTO trip_expenses (id, trip_id, amount, paid_by) VALUES (100, 10, 60, 1)",
     "INSERT INTO trip_expense_participants (expense_id, user_id, owed_cents) VALUES (100, 1, 6000)",
@@ -97,6 +97,15 @@ foreach ($export as $name => $section) {
 $json = json_encode($export, JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
 if (str_contains($json, 'SECRET-')) {
     throw new RuntimeException('A secret column reached the export.');
+}
+// MySQL returns JSON columns and integers in its own way; the reader gets a list and true/false.
+if (($export['trips'][0]['destinations'][0]['city'] ?? null) !== 'Berat') {
+    throw new RuntimeException('Trip destinations must be a list: ' . json_encode($export['trips'][0]));
+}
+if ($export['trips'][0]['created_by_me'] !== true || $export['expenses'][0]['paid_by_me'] !== true
+    || $export['notification_settings']['push_expense_added_enabled'] !== true
+    || $export['quick_splits'][0]['share_links'][0]['show_receipt'] !== false) {
+    throw new RuntimeException('Yes/no fields must be true or false on MySQL.');
 }
 if (user_data_export($pdo, 3, time()) !== null) {
     throw new RuntimeException('An unknown user must have no export.');

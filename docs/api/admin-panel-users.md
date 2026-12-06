@@ -69,12 +69,13 @@ required. Every export is written to the audit log as `user.data_export` with th
 reason; if that write fails, nothing is returned. Returns `export`; 404 for an unknown
 user.
 
-`export.export` holds `format` (`splyto-user-data-export`), `version` (1),
+`export.export` holds `format` (`splyto-user-data-export`), `version` (2 since 2026-12-06; 1 had `sessions`, 0/1 flags and `destinations_json` text),
 `generated_at`, `user_id`, `unavailable_sections` (sections that could not be read; the
 rest is still returned), `truncated_sections` (notifications and activity keep the
 newest 5000 rows) and `notes`. The sections: `account`, `payment_details`,
-`sign_in_methods` (provider, email, last sign-in), `sessions` (times, user agent, IP
-address), `devices` (platform, app, locale), `notification_settings`, `friends`, `trips`,
+`sign_in_methods` (provider, email, last sign-in), `sign_in_tokens` (one row per
+refresh token: the app swaps its token regularly, so one device leaves many rows; times,
+user agent, IP address), `devices` (platform, app, locale), `notification_settings`, `friends`, `trips` (`destinations` as a list),
 `expenses` (paid by the user or shared with them, with their share), `expense_comments`,
 `reactions`, `settlements`, `payment_requests`, `trip_invitations`, `quick_splits` (with
 people, items and share links), `travel_map`, `live_location`, `receipt_readings`,
@@ -82,6 +83,10 @@ people, items and share links), `travel_map`, `live_location`, `receipt_readings
 `trip_reports`, `activity` (event types only) and `files` (profile photo, covers of the
 user's trips, receipts of expenses they paid and of their quick splits, visit photos,
 feedback screenshots: listed by path, not included).
+
+Yes/no fields (`is_*`, `has_*`, `*_enabled`, `*_by_me`, `email_verified`, `show_receipt`,
+`share_payment_details_with_trips`) are `true` or `false`; `null` means not known, as with
+`has_password` on accounts created before it was recorded. Times are UTC.
 
 Never included: password and token hashes, push tokens, device and provider identifiers,
 encrypted provider tokens, event payloads, receipt reading results, or other people's

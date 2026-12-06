@@ -104,21 +104,28 @@ final class UserDataExportTest extends TestCase
         self::assertSame('lv', $e['account']['locale']);
         self::assertSame(['bank_iban' => 'LV00TEST', 'revolut_handle' => '@anna'], $e['payment_details']);
         self::assertSame('apple', $e['sign_in_methods'][0]['provider']);
-        self::assertSame('203.0.113.5', $e['sessions'][0]['ip_address']);
+        self::assertSame(2, $e['export']['version']);
+        self::assertSame('203.0.113.5', $e['sign_in_tokens'][0]['ip_address']);
+        self::assertArrayNotHasKey('sessions', $e);
         self::assertSame('Juris', $e['friends'][0]['friend_nickname']);
-        self::assertSame(0, (int) $e['friends'][0]['requested_by_me']);
+        self::assertFalse($e['friends'][0]['requested_by_me']);
         self::assertSame([10], array_map('intval', array_column($e['trips'], 'id')));
 
         // Expenses Anna paid or takes part in; never another trip's.
         self::assertSame([100, 101], array_map('intval', array_column($e['expenses'], 'id')));
-        self::assertSame(1, (int) $e['expenses'][0]['paid_by_me']);
+        self::assertTrue($e['expenses'][0]['paid_by_me']);
+        self::assertFalse($e['expenses'][1]['paid_by_me']);
+        self::assertFalse($e['expenses'][0]['is_personal']);
         self::assertSame('Juris', $e['expenses'][1]['paid_by_nickname']);
         self::assertSame(1500, (int) $e['expenses'][1]['my_share_cents']);
 
         self::assertSame('receiving', $e['settlements'][0]['my_side']);
         self::assertSame('Juris', $e['settlements'][0]['other_person']);
         self::assertSame(['Anna', 'Guest'], array_column($e['quick_splits'][0]['people'], 'name'));
-        self::assertSame([1, 0], array_map('intval', array_column($e['travel_map'], 'has_photo')));
+        self::assertSame([true, false], array_column($e['travel_map'], 'has_photo'));
+        self::assertSame([true, false], array_column($e['quick_splits'][0]['people'], 'is_payer'));
+        self::assertFalse($e['quick_splits'][0]['share_links'][0]['show_receipt']);
+        self::assertTrue($e['sign_in_methods'][0]['email_verified']);
 
         self::assertSame([
             ['kind' => 'verification', 'accepted_by_provider' => true, 'at' => '2026-12-01'],
@@ -126,6 +133,26 @@ final class UserDataExportTest extends TestCase
         ], $e['emails_sent']);
         self::assertSame(['expense.created'], array_column($e['activity'], 'event_type'));
         self::assertArrayNotHasKey('payload_json', $e['activity'][0]);
+    }
+
+    public function test_trip_destinations_are_a_list_not_json_text(): void
+    {
+        $this->pdo->exec("UPDATE trip_trips SET destinations_json = '[{\"city\":\"Berat\",\"country_code\":\"AL\"}]' WHERE id = 10");
+        $trip = $this->export()['trips'][0];
+        self::assertArrayNotHasKey('destinations_json', $trip);
+        self::assertSame([['city' => 'Berat', 'country_code' => 'AL']], $trip['destinations']);
+        self::assertTrue($trip['created_by_me']);
+
+        $this->pdo->exec("UPDATE trip_trips SET destinations_json = NULL WHERE id = 10");
+        self::assertNull($this->export()['trips'][0]['destinations']);
+    }
+
+    public function test_yes_no_fields_keep_null_and_leave_numbers_alone(): void
+    {
+        self::assertSame(
+            ['has_password' => null, 'is_read' => false, 'amount_cents' => 1, 'note' => '1', 'push_x_enabled' => true],
+            user_data_export_booleans(['has_password' => null, 'is_read' => '0', 'amount_cents' => 1, 'note' => '1', 'push_x_enabled' => 1])
+        );
     }
 
     public function test_photos_are_listed_not_included(): void
