@@ -66,29 +66,29 @@
   isolation: isolate;
 }
 
-/* Screens change by fading the incoming one in on top; the outgoing one stays put underneath
-   and disappears only once it is covered, so no edge of either screenshot is ever seen.
+/* Screens slide like one long page: earlier ones wait above, later ones below.
    Each screenshot carries its own status bar (top 80 of 540 px = 40 px here). It is clipped
-   off, and one fixed bar is drawn instead. */
+   off and one fixed bar is drawn instead; screens move by their height minus the bar, so the
+   bottom of one meets the top of the next with no gap. The screenshots' bottom corners are
+   plain white (not rounded), so where two screens meet there is no visible edge. */
 .story__phone {
   --status-h: 40px;
-  --shot-fade: .5s;
 }
 
 .story__shot {
   position: absolute;
-  z-index: 0;
   inset: 0;
   overflow: hidden;
   clip-path: inset(var(--status-h) 0 0 0);
-  opacity: 0;
-  transition: opacity 0s linear var(--shot-fade);
+  transition: transform .9s cubic-bezier(.77, 0, .18, 1);
 }
 
-.story__shot.is-active {
-  z-index: 1;
-  opacity: 1;
-  transition: opacity var(--shot-fade) ease;
+.story__shot.is-above {
+  transform: translateY(calc(var(--status-h) - 100%));
+}
+
+.story__shot.is-below {
+  transform: translateY(calc(100% - var(--status-h)));
 }
 
 .story__status {
@@ -98,7 +98,7 @@
   right: 0;
   left: 0;
   height: var(--status-h);
-  background: #fff url('/site/images/screens/home.webp') top center / 100% auto no-repeat;
+  background: #fff url('/site/images/screens/home.webp?v=2') top center / 100% auto no-repeat;
   pointer-events: none;
 }
 
