@@ -23,6 +23,7 @@
     var floats = [];
     var active = -1;
     var built = false;
+    var tapMark = null;
 
     function sourcePhone(sec) {
       return sec.querySelector('.hero__phone .phone, .feature__stage .phone');
@@ -51,12 +52,17 @@
       var status = document.createElement('div');
       status.className = 'story__status';
       screen.appendChild(status);
+      tapMark = document.createElement('div');
+      tapMark.className = 'story__tap';
+      screen.appendChild(tapMark);
       sections.forEach(function (sec) {
         var src = sourcePhone(sec);
         var shot = document.createElement('div');
-        shot.className = 'story__shot is-below no-anim';
+        shot.className = 'story__shot';
         var img = src.querySelector('.screen-shot').cloneNode(true);
         img.loading = 'eager';
+        var file = (img.getAttribute('src') || '').match(/([\w-]+)\.webp/);
+        shot.dataset.screen = file ? file[1] : '';
         shot.appendChild(img);
         if (/live-map/.test(img.getAttribute('src'))) shot.appendChild(liveFx());
         screen.appendChild(shot);
@@ -419,17 +425,136 @@
       dotBox.addEventListener('pointerleave', function () { if (!dragging) hide(); });
     }
 
+    /* App-like screen changes. Each pair of neighbouring screens has the move the real app
+       makes between them, and the tap that starts it: "go" going down the page, "back" going
+       up. Taps are in screen pixels (270 x 570); the screenshots fill the width from the top. */
+    var MOVES = {
+      'home>create-trip': { type: 'sheet', go: [242, 173], back: [19, 55] },
+      'create-trip>add-expense': { type: 'swap', via: 'settle', go: [135, 543], back: [31, 57] },
+      'add-expense>settle': { type: 'dismiss', go: [135, 543], back: [135, 530] },
+      'settle>analytics': { type: 'tab', go: [81, 545], back: [26, 545] },
+      'analytics>travel-map': { type: 'push', go: [242, 545], back: [17, 55] },
+      'travel-map>live-map': { type: 'push', go: null, back: [16, 54] }
+    };
+    var TAP_LEAD = 300;
+    var SHEET_EASE = 'cubic-bezier(.32, .72, 0, 1)';
+    var BACK = 'scale(.94)';
+    var DIM = 'brightness(.72)';
+    var moving = [];
+    var moveRun = 0;
+
+    function shotNamed(name) {
+      for (var k = 0; k < shots.length; k++) if (shots[k].dataset.screen === name) return shots[k];
+      return null;
+    }
+
+    // Stop whatever is still moving; the screen shown is then simply the active one.
+    function stopMoves() {
+      moveRun++;
+      moving.forEach(function (a) { a.cancel(); });
+      moving = [];
+      shots.forEach(function (s) {
+        s.classList.remove('is-moving');
+        s.style.zIndex = '';
+      });
+    }
+
+    function play(el, frames, opts, z) {
+      el.classList.add('is-moving');
+      el.style.zIndex = z;
+      var a = el.animate(frames, opts);
+      moving.push(a);
+      return a;
+    }
+
+    function tap(at) {
+      tapMark.style.left = at[0] + 'px';
+      tapMark.style.top = at[1] + 'px';
+      moving.push(tapMark.animate([
+        { opacity: 0, transform: 'scale(.5)' },
+        { opacity: 1, transform: 'scale(1)', offset: .3 },
+        { opacity: 1, transform: 'scale(.8)', offset: .6 },
+        { opacity: 0, transform: 'scale(1.3)' }
+      ], { duration: 520, easing: 'ease-out' }));
+    }
+
+    // Keyframes are written for the forward move; going back they are swapped rather than
+    // played in reverse, so the motion still starts fast and eases out.
+    function way(frames, forward) {
+      return forward ? frames : frames.slice().reverse();
+    }
+
+    // under: the screen left behind (scaled back and dimmed); over: the sheet on top of it.
+    // open: the sheet rises; otherwise it drops and the screen below comes forward again.
+    function sheet(under, over, open, delay) {
+      var opts = { duration: 520, delay: delay, easing: SHEET_EASE, fill: 'both' };
+      play(under, way([{ transform: 'none', filter: 'none' }, { transform: BACK, filter: DIM }], open), opts, 0);
+      return play(over, way([{ transform: 'translateY(100%)' }, { transform: 'none' }], open), opts, 1);
+    }
+
+    // One sheet drops to show the screen below it, then the next sheet rises over that screen.
+    // Going back the two sheets simply trade places.
+    function swap(first, below, second, delay) {
+      var opts = { duration: 1000, delay: delay, fill: 'both' };
+      play(below, [
+        { transform: BACK, filter: DIM, easing: SHEET_EASE },
+        { transform: 'none', filter: 'none', offset: .45 },
+        { transform: 'none', filter: 'none', offset: .55, easing: SHEET_EASE },
+        { transform: BACK, filter: DIM }
+      ], opts, 0);
+      play(first, [
+        { transform: 'none', easing: SHEET_EASE },
+        { transform: 'translateY(100%)', offset: .45 },
+        { transform: 'translateY(100%)' }
+      ], opts, 1);
+      return play(second, [
+        { transform: 'translateY(100%)' },
+        { transform: 'translateY(100%)', offset: .55, easing: SHEET_EASE },
+        { transform: 'none' }
+      ], opts, 1);
+    }
+
+    // A page slides in from the right over the one it came from, which shifts a little left.
+    function push(from, to, forward, delay) {
+      var opts = { duration: 480, delay: delay, easing: SHEET_EASE, fill: 'both' };
+      play(from, way([{ transform: 'none', filter: 'none' }, { transform: 'translateX(-30%)', filter: 'brightness(.88)' }], forward), opts, 0);
+      return play(to, way([{ transform: 'translateX(100%)' }, { transform: 'none' }], forward), opts, 1);
+    }
+
+    function showScreen(prev, i) {
+      stopMoves();
+      shots.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+      // First view, reduced motion and jumps of more than one step just switch.
+      if (prev < 0 || reduceMotion || Math.abs(i - prev) !== 1 || !tapMark) return;
+      var forward = i > prev;
+      var a = shots[Math.min(prev, i)];
+      var b = shots[Math.max(prev, i)];
+      var move = MOVES[a.dataset.screen + '>' + b.dataset.screen];
+      if (!move) return;
+      var at = forward ? move.go : move.back;
+      var delay = at ? TAP_LEAD : 0;
+      if (at) tap(at);
+      var last;
+      if (move.type === 'sheet') last = sheet(a, b, forward, delay);
+      else if (move.type === 'dismiss') last = sheet(b, a, !forward, delay);
+      else if (move.type === 'push') last = push(a, b, forward, delay);
+      else if (move.type === 'swap') {
+        var via = shotNamed(move.via);
+        if (via) last = forward ? swap(a, via, b, delay) : swap(b, via, a, delay);
+      } else {
+        // A tab: the old screen stays until the tap lands, then the new one is simply there.
+        last = play(shots[prev], [{ opacity: 1 }, { opacity: 1 }], { duration: delay }, 1);
+      }
+      if (!last) return;
+      var run = moveRun;
+      last.finished.then(function () { if (run === moveRun) stopMoves(); }, function () {});
+    }
+
     function activate(i) {
       if (i === active) return;
       var prev = active;
       active = i;
-      shots.forEach(function (s, k) {
-        // Only the outgoing and incoming screens animate; the rest move unseen.
-        s.classList.toggle('no-anim', prev < 0 || (k !== i && k !== prev));
-        s.classList.toggle('is-active', k === i);
-        s.classList.toggle('is-above', k < i);
-        s.classList.toggle('is-below', k > i);
-      });
+      showScreen(prev, i);
       copies.forEach(function (c, k) {
         // Text comes in from the right going down, and from the left going back up.
         c.classList.toggle('no-anim', prev < 0 || (k !== i && k !== prev));
