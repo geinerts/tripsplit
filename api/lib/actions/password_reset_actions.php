@@ -79,6 +79,7 @@ function password_reset_issue_link(PDO $pdo, string $email): void
     $tokenId = 0;
     $firstName = '';
     $deliveryEmail = '';
+    $deliveryUserId = 0;
     $pdo->beginTransaction();
     try {
         $nameSelect = users_name_columns_available($pdo) ? 'first_name' : 'nickname AS first_name';
@@ -123,6 +124,7 @@ function password_reset_issue_link(PDO $pdo, string $email): void
                 $tokenId = (int) $pdo->lastInsertId();
                 $firstName = (string) ($user['first_name'] ?? 'there');
                 $deliveryEmail = (string) $user['email'];
+                $deliveryUserId = (int) $user['id'];
             }
         }
         // A new request does not invalidate an earlier delivered link.
@@ -136,7 +138,7 @@ function password_reset_issue_link(PDO $pdo, string $email): void
     }
     $url = rtrim((string) APP_BASE_URL, '/') . '/reset-password.php?token=' . urlencode($token);
     try {
-        $sent = send_email_via_resend($deliveryEmail, 'Reset your Splyto password',
+        $sent = send_account_email($pdo, $deliveryUserId, 'password_reset', $deliveryEmail, 'Reset your Splyto password',
             build_password_reset_email($url, $firstName));
     } catch (Throwable $error) {
         // Do not expose delivery/account existence or provider error details to callers.

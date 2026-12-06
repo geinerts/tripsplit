@@ -1,9 +1,9 @@
 // Security overview, admin audit log and app events.
-import { get } from '../core/api.js?v=31';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=31';
-import { registerActions, registerView } from '../core/router.js?v=31';
-import { can } from '../core/state.js?v=31';
-import { auditTone, clockTime, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=31';
+import { get } from '../core/api.js?v=32';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=32';
+import { registerActions, registerView } from '../core/router.js?v=32';
+import { can } from '../core/state.js?v=32';
+import { auditTone, clockTime, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=32';
 
 // ── Plain-language descriptions ───────────────────────────────────────────────
 
@@ -24,6 +24,7 @@ const EVENT_TEXT = {
   'settlement.sent_cancelled': 'took back a "paid" mark',
   'payment.requested': 'requested a payment', 'payment.marked_sent': 'marked a payment as sent',
   'quick_split.created': 'created a quick split', 'friend.accepted': 'accepted a friend request',
+  'email.sent': 'was sent an account email', 'email.failed': 'was not sent an account email: sending failed',
 };
 
 const AUDIT_TEXT = {

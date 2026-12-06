@@ -4,6 +4,8 @@ require_once __DIR__ . '/../helpers/helper_travel_places.php';
 require_once __DIR__ . '/../helpers/helper_account_deletion_feedback.php';
 require_once __DIR__ . '/../helpers/helper_feature_usage.php';
 require_once __DIR__ . '/../helpers/helper_password_capability.php';
+require_once __DIR__ . '/../helpers/helper_php_error_log.php';
+require_once __DIR__ . '/../helpers/helper_trip_report_delivery.php';
 
 // ══════════════════════════════════════════════════════════════════════════════
 // Admin Panel v2 Actions

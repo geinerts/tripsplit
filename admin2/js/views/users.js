@@ -1,10 +1,10 @@
-import { get, post } from '../core/api.js?v=31';
-import { actionAttrs, html, join, setHtml } from '../core/html.js?v=31';
-import { navigate, registerActions, registerView, reloadView, routePath } from '../core/router.js?v=31';
-import { can, state } from '../core/state.js?v=31';
-import { askInModal, relTime, statusBadge, toast } from '../core/ui.js?v=31';
-import { userFeaturesHtml } from './features.js?v=31';
-import { premiumDetailHtml } from './premium.js?v=31';
+import { get, post } from '../core/api.js?v=32';
+import { actionAttrs, html, join, setHtml } from '../core/html.js?v=32';
+import { navigate, registerActions, registerView, reloadView, routePath } from '../core/router.js?v=32';
+import { can, state } from '../core/state.js?v=32';
+import { askInModal, relTime, statusBadge, toast } from '../core/ui.js?v=32';
+import { userFeaturesHtml } from './features.js?v=32';
+import { premiumDetailHtml } from './premium.js?v=32';
 
 // Remembered per browser; falls back to the list when storage is unavailable.
 function usersLayout() {
@@ -216,7 +216,7 @@ export function openUserDetail(userId) {
 }
 
 const USER_TABS = [
-  ['overview', 'Overview'], ['trips', 'Trips'], ['premium', 'Premium'], ['devices', 'Devices'], ['activity', 'Activity'],
+  ['overview', 'Overview'], ['trips', 'Trips'], ['premium', 'Premium'], ['devices', 'Devices'], ['emails', 'Emails'], ['activity', 'Activity'],
 ];
 
 async function renderUserPage(data) {
@@ -247,7 +247,8 @@ async function renderUserPage(data) {
     danger.push(html`<div class="danger-row"><div><strong>Delete account</strong><p>Cannot be undone. Shared trip history stays as "Deleted User".</p></div>
       <button class="btn btn-danger btn-sm" ${actionAttrs('deleteUser', u.id, u.nickname)}>Delete user</button></div>`);
 
-  const counts = { trips: (res.trips || []).length, devices: sessions.length, activity: timeline.length };
+  const emails = res.emails || [];
+  const counts = { trips: (res.trips || []).length, devices: sessions.length, emails: emails.length, activity: timeline.length };
   const panels = {
     overview: html`<div class="sec-grid wide-left">
       <div class="card">
@@ -262,6 +263,7 @@ async function renderUserPage(data) {
     trips: html`<div class="card">${tripRows.length ? tripRows : html`<div class="empty-state pad-8">No trips</div>`}</div>`,
     premium: html`<div class="card">${premiumDetailHtml(res.premium, u) || html`<div class="empty-state pad-8">Premium status unavailable.</div>`}</div>`,
     devices: html`<div class="card">${userSessionsHtml(sessions)}</div>`,
+    emails: html`<div class="card">${userEmailsHtml(emails)}</div>`,
     activity: html`<div class="card">${userTimelineHtml(timeline)}</div>`,
   };
 
@@ -341,6 +343,45 @@ function userSessionsHtml(sessions) {
   return sessions.map(s => html`
     <div class="detail-row"><span title="${s.user_agent}">${deviceLabel(s.user_agent)}</span>
       <span class="detail-value session-meta">used ${relTime(s.last_used_at || s.created_at)} · since ${relTime(s.created_at)}</span></div>`);
+}
+
+const EMAIL_KINDS = {
+  verification: 'Email verification link', password_reset: 'Password reset link',
+  existing_account: '"You already have an account" notice', account_deletion: 'Account deletion link',
+  trip_report: 'Trip report', unknown: 'Account email',
+};
+const EMAIL_STATUS = {
+  sent: ['Sent', 'badge-green'], failed: ['Failed', 'badge-red'], pending: ['Waiting', 'badge-gray'], skipped: ['Skipped', 'badge-gray'],
+};
+const EMAIL_REASONS = {
+  not_configured: 'email sending is not set up on the server', network: 'Resend could not be reached',
+  bad_response: 'Resend gave an unreadable answer',
+};
+
+function emailDetail(e) {
+  if (e.kind === 'trip_report') {
+    const trip = e.trip_name || `Trip #${e.trip_id}`;
+    return `${trip} · ${e.attempts} attempt${e.attempts === 1 ? '' : 's'}`;
+  }
+  if (e.status === 'failed') {
+    if (e.reason === 'rejected') return `Resend refused it${e.http_status ? ` (${e.http_status}${e.error ? ` ${e.error}` : ''})` : ''}`;
+    return EMAIL_REASONS[e.reason] || 'sending failed';
+  }
+  return e.provider_id ? html`Resend id <span class="mono">${e.provider_id}</span>` : '';
+}
+
+// Account emails and trip reports. "Sent" means Resend accepted it, not that it arrived.
+function userEmailsHtml(emails) {
+  if (!emails.length) return html`<div class="empty-state pad-8">No emails recorded</div>`;
+  return html`${emails.map(e => {
+    const [label, badge] = EMAIL_STATUS[e.status] || [e.status, 'badge-gray'];
+    const detail = emailDetail(e);
+    return html`<div class="detail-row">
+      <span>${EMAIL_KINDS[e.kind] || e.kind}${detail ? html`<span class="row-sub">${detail}</span>` : ''}</span>
+      <span class="detail-value session-meta"><span class="badge ${badge}">${label}</span> ${relTime(e.at)}</span>
+    </div>`;
+  })}
+  <p class="deletion-note">Sent means Resend accepted the email. Whether it arrived, bounced or went to spam is in Resend, under the Resend id. Account emails are recorded from 6 Dec 2026; trip reports are kept 30 days.</p>`;
 }
 
 function userTimelineHtml(events) {

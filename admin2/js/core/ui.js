@@ -1,4 +1,4 @@
-import { actionAttrs, html, setHtml } from './html.js?v=31';
+import { actionAttrs, html, setHtml } from './html.js?v=32';
 
 // ── Toast ─────────────────────────────────────────────────────────────────────
 
@@ -158,7 +158,7 @@ export function auditTone(action, fallback = 'green-soft') {
 }
 
 export function eventTone(type) {
-  return type.includes('delete') ? 'red'
+  return type.includes('delete') || type === 'email.failed' ? 'red'
     : type.startsWith('user.login') || type.startsWith('user.register') ? 'green-soft'
     : type.startsWith('trip.') ? 'blue'
     : type.startsWith('expense.') ? 'amber'

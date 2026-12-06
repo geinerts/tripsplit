@@ -3,15 +3,20 @@ declare(strict_types=1);
 
 /**
  * Resend email helper — sends transactional emails via Resend API.
+ *
+ * Returns ok plus, for the admin panel, why a send failed: not_configured,
+ * network, rejected (with Resend's HTTP status and error name) or bad_response.
+ * On success, provider_id is Resend's message id, for looking it up there.
+ * Never the address, subject or provider message: those may hold personal data.
  */
-function send_email_via_resend(string $to, string $subject, string $htmlBody, array $attachments = []): bool
+function resend_send_email(string $to, string $subject, string $htmlBody, array $attachments = []): array
 {
     $apiKey = RESEND_API_KEY;
     $fromAddress = RESEND_FROM_ADDRESS;
 
     if ($apiKey === '' || $fromAddress === '') {
         error_log('[email] Resend API key or from address not configured.');
-        return false;
+        return ['ok' => false, 'reason' => 'not_configured'];
     }
 
     // Each attachment is ['filename' => string, 'content' => base64 string].
@@ -44,16 +49,73 @@ function send_email_via_resend(string $to, string $subject, string $htmlBody, ar
 
     if ($response === false) {
         error_log('[email] Resend request failed (network error).');
-        return false;
+        return ['ok' => false, 'reason' => 'network'];
     }
 
+    return resend_response_result($response);
+}
+
+/** Reads Resend's answer: {"id": ...} when accepted, {"statusCode", "name", "message"} when not. */
+function resend_response_result(string $response): array
+{
     $decoded = json_decode($response, true);
-    if (!is_array($decoded) || isset($decoded['statusCode']) && (int) $decoded['statusCode'] >= 400) {
+    if (!is_array($decoded)) {
         error_log('[email] Resend error: ' . $response);
-        return false;
+        return ['ok' => false, 'reason' => 'bad_response'];
     }
+    if (isset($decoded['statusCode']) && (int) $decoded['statusCode'] >= 400) {
+        error_log('[email] Resend error: ' . $response);
+        $name = (string) ($decoded['name'] ?? '');
+        return ['ok' => false, 'reason' => 'rejected', 'status' => (int) $decoded['statusCode'],
+            'error' => preg_match('/^[a-z_]{1,40}$/D', $name) ? $name : null];
+    }
+    $id = (string) ($decoded['id'] ?? '');
+    return ['ok' => true, 'provider_id' => preg_match('/^[A-Za-z0-9-]{1,64}$/D', $id) ? $id : null];
+}
 
-    return true;
+function send_email_via_resend(string $to, string $subject, string $htmlBody, array $attachments = []): bool
+{
+    return resend_send_email($to, $subject, $htmlBody, $attachments)['ok'];
+}
+
+/** Kinds of account email recorded for the admin panel's user page. */
+function account_email_kinds(): array
+{
+    return ['verification', 'password_reset', 'existing_account', 'account_deletion'];
+}
+
+/**
+ * Sends one account email and records the outcome as an app event of the user
+ * (email.sent or email.failed), so support can see what happened to it.
+ */
+function send_account_email(PDO $pdo, int $userId, string $kind, string $to, string $subject, string $htmlBody): bool
+{
+    $result = resend_send_email($to, $subject, $htmlBody);
+    record_account_email($pdo, $userId, $kind, $result);
+    return $result['ok'];
+}
+
+function record_account_email(PDO $pdo, int $userId, string $kind, array $result): void
+{
+    $event = account_email_event($kind, $result);
+    if ($userId > 0 && $event !== null) {
+        app_event($pdo, $userId, $event[0], 'email', null, null, $event[1]);
+    }
+}
+
+/** [event type, payload] for one send, or null for an unknown kind. Only codes, never text. */
+function account_email_event(string $kind, array $result): ?array
+{
+    if (!in_array($kind, account_email_kinds(), true)) {
+        return null;
+    }
+    $payload = ['kind' => $kind];
+    foreach (['reason', 'status', 'error', 'provider_id'] as $key) {
+        if (isset($result[$key])) {
+            $payload[$key] = $result[$key];
+        }
+    }
+    return [($result['ok'] ?? false) === true ? 'email.sent' : 'email.failed', $payload];
 }
 
 function email_template_escape(string $value): string

@@ -73,6 +73,10 @@ function send_email_via_resend(string $to, string $subject, string $html): bool 
     $GLOBALS['notices'][] = $to;
     return true;
 }
+function send_account_email(PDO $pdo, int $userId, string $kind, string $to, string $subject, string $html): bool {
+    $GLOBALS['accountEmails'][] = [$userId, $kind];
+    return send_email_via_resend($to, $subject, $html);
+}
 
 require __DIR__ . '/../../lib/helpers/helper_validation.php';
 require __DIR__ . '/../../config/config_user_validation.php';

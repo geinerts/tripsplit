@@ -45,7 +45,12 @@ async function openPanel(browser, width) {
         admin_panel_user_detail: { ok: true, user: users[0], trips: [{ id: 3, name: 'Rome', status: 'active', members_count: 3 }],
           premium: { can_manage: false }, push_tokens: [], unread_notifs: 0,
           sessions: [{ id: 1, created_at: '2026-11-01 08:00:00', last_used_at: '2026-11-12 07:00:00', user_agent: hostile }],
-          timeline: [{ event_type: hostile, trip_name: hostile, created_at: '2026-11-12 07:05:00' }] },
+          timeline: [{ event_type: hostile, trip_name: hostile, created_at: '2026-11-12 07:05:00' }],
+          emails: [
+            { kind: 'password_reset', status: 'failed', reason: 'rejected', http_status: 422, error: 'validation_error', at: '2026-11-12 07:20:00' },
+            { kind: 'verification', status: 'sent', provider_id: '4ef9a417-02e9-4d39-ad75-9611e0fcc33c', at: '2026-11-12 07:10:00' },
+            { kind: 'trip_report', status: 'pending', trip_id: 3, trip_name: hostile, attempts: 1, at: '2026-11-12 07:00:00' },
+            { kind: 'account_deletion', status: 'failed', reason: 'network', at: '2026-11-11 07:00:00' }] },
         admin_panel_user_sign_out_everywhere: { ok: true, revoked: 1 },
         admin_panel_system_health: { ok: true,
           jobs: [{ job: 'backup', label: 'Database & files backup', schedule: 'daily', state: 'failed', last_run: '2026-11-12 03:20:00', details: { db_bytes: 2048 } },
@@ -53,7 +58,10 @@ async function openPanel(browser, width) {
             { job: 'image_originals_cleanup', label: 'Image originals cleanup', schedule: 'weekly', state: 'unknown', last_run: null, details: [] }],
           system: { disk_total_bytes: 100, disk_free_bytes: 10, database_bytes: 1048576, php_version: '8.3', mysql_version: '8.4', commit: 'abc1234' },
           limits: { request_limits: true, upload_daily_usage: false },
-          push: { pending: 0, failed_24h: 0, oldest_pending_at: null, last_sent_at: null } },
+          push: { pending: 0, failed_24h: 0, oldest_pending_at: null, last_sent_at: null },
+          server_errors: { available: true, window_hours: 24, total: 4, counts: { fatal: 1, warning: 2, other: 0, notice: 1 }, complete: false,
+            top: [{ level: 'fatal', message: `PHP Fatal error: Uncaught PDOException ${hostile}`, count: 1, last_at: '2026-11-12T07:00:00Z' },
+              { level: 'warning', message: 'PHP Warning: Undefined array key "x" in /var/www/splyto/api/lib/actions/trips_actions.php on line 12 '.repeat(3), count: 2, last_at: '2026-11-12T06:00:00Z' }] } },
         admin_panel_features: { ok: true,
           flags: [{ key: 'receipt_ai', label: 'AI receipt reading', description: hostile, mode: 'allowlist',
             updated_at: '2026-11-20 08:00:00', updated_by: 'owner' },
@@ -104,7 +112,17 @@ for (const width of [1280, 390]) {
       assert.ok(attention.includes('Push notifications in the last 7 days: 1 failed, 0 dead'), attention);
       assert.ok(!attention.includes('4 failed'), attention);
       assert.ok(attention.includes('Sentry: 2 new issues in the last 24 hours'), attention);
-      assert.ok(attention.includes('Also checked: push, scheduled jobs, disk, security limits, AI budget, Sentry.'), attention);
+      assert.ok(attention.includes('Server: 3 errors in the last 24 hours, 1 fatal'), attention);
+      assert.ok(attention.includes('Also checked: push, scheduled jobs, disk, security limits, server errors, AI budget, Sentry.'), attention);
+
+      // Server errors: counts without notices, messages as text, the most serious first.
+      const server = page.locator('.server-errors');
+      const serverText = await server.textContent();
+      assert.ok(serverText.includes('3 errors: 1 fatal, 2 warnings, 0 logged by the app; 1 notice not counted'), serverText);
+      assert.ok(serverText.includes('Only the end of the log was read'), serverText);
+      assert.deepEqual(await server.locator('.row-sub').evaluateAll(rows => rows.map(r => r.textContent.split(' · ').slice(0, 2).join(' · '))),
+        ['Fatal · 1×', 'Warning · 2×']);
+      assert.ok(serverText.includes(`Uncaught PDOException ${hostile}`));
 
       // Sentry card: titles are text, links open sentry.io in a new tab; no incidents remain.
       const sentry = page.locator('.sentry-panel', { hasText: 'Sentry · last 24 hours' });
@@ -174,6 +192,16 @@ for (const width of [1280, 390]) {
       assert.equal(await page.locator('#user-panel-overview .danger-zone [data-action="deleteUser"]').count(), 1);
       await page.getByRole('tab', { name: /^Trips/ }).click();
       assert.ok((await page.locator('#user-panel-trips').textContent()).includes('3 members'));
+      // Emails: what was sent, why one failed, and the Resend id to look it up.
+      await page.getByRole('tab', { name: /^Emails/ }).click();
+      const emailsText = await page.locator('#user-panel-emails').textContent();
+      for (const label of ['Password reset link', 'Resend refused it (422 validation_error)', 'Failed',
+        'Email verification link', 'Resend id 4ef9a417-02e9-4d39-ad75-9611e0fcc33c', 'Sent',
+        `Trip report${hostile} · 1 attempt`, 'Waiting', 'Account deletion link', 'Resend could not be reached']) {
+        assert.ok(emailsText.includes(label), label);
+      }
+      assert.equal(await page.getByRole('tab', { name: /^Emails/ }).locator('.tab-count').textContent(), '4');
+      assert.ok(await noOverflow(page));
       await page.getByRole('tab', { name: /^Activity/ }).click();
       assert.equal(await page.evaluate(() => location.hash), '#/users/12?tab=activity');
       await page.reload();
