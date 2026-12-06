@@ -1,9 +1,9 @@
 // Security overview, admin audit log and app events.
-import { get } from '../core/api.js?v=30';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=30';
-import { registerActions, registerView } from '../core/router.js?v=30';
-import { can } from '../core/state.js?v=30';
-import { auditTone, clockTime, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=30';
+import { get } from '../core/api.js?v=31';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=31';
+import { registerActions, registerView } from '../core/router.js?v=31';
+import { can } from '../core/state.js?v=31';
+import { auditTone, clockTime, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=31';
 
 // ── Plain-language descriptions ───────────────────────────────────────────────
 

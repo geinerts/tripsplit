@@ -45,7 +45,7 @@ function admin_panel_create_admin_user_action(): void
     }
     $problem = admin_full_name_problem($fullName)
         ?? admin_username_problem($username)
-        ?? (filter_var($email, FILTER_VALIDATE_EMAIL) === false || strlen($email) > 255 ? 'Email address is not valid.' : null);
+        ?? admin_email_problem($email);
     if ($problem !== null) {
         json_out(['ok' => false, 'error' => $problem], 400);
     }
@@ -124,12 +124,30 @@ function admin_panel_update_admin_user_action(): void
         $changes['full_name'] = $fullName;
     }
 
+    if (isset($body['email'])) {
+        $email = trim((string) $body['email']);
+        $problem = admin_email_problem($email);
+        if ($problem !== null) {
+            json_out(['ok' => false, 'error' => $problem], 400);
+        }
+        if (strcasecmp($email, (string) ($existing['email'] ?? '')) !== 0) {
+            $taken = $pdo->prepare("SELECT id FROM {$userTable} WHERE email = ? AND id <> ? LIMIT 1");
+            $taken->execute([$email, $targetId]);
+            if ($taken->fetchColumn() !== false) {
+                json_out(['ok' => false, 'error' => 'Another admin already uses this email.'], 409);
+            }
+        }
+        if ($email !== (string) ($existing['email'] ?? '')) {
+            $changes['email'] = $email;
+        }
+    }
+
     if (isset($body['password'])) {
         $pw = (string) $body['password'];
         $problem = admin_password_problem($pw, [
             $changes['full_name'] ?? ($existing['full_name'] ?? ''),
             $existing['username'] ?? '',
-            $existing['email'] ?? '',
+            $changes['email'] ?? ($existing['email'] ?? ''),
         ]);
         if ($problem !== null) {
             json_out(['ok' => false, 'error' => $problem], 400);
@@ -164,6 +182,9 @@ function admin_panel_update_admin_user_action(): void
             $revoked = $revoke->rowCount();
         }
         $logDetails = array_diff_key($changes, ['password_hash' => null]); // Don't log hash
+        if (isset($changes['email'])) {
+            $logDetails['previous_email'] = (string) ($existing['email'] ?? '');
+        }
         if (isset($changes['password_hash'])) {
             $logDetails['password_changed'] = true;
         }
@@ -176,6 +197,9 @@ function admin_panel_update_admin_user_action(): void
     } catch (Throwable $error) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
+        }
+        if ($error instanceof PDOException && str_contains($error->getMessage(), 'Duplicate entry')) {
+            json_out(['ok' => false, 'error' => 'Another admin already uses this email.'], 409);
         }
         throw $error;
     }

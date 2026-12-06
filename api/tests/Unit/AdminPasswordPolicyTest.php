@@ -59,5 +59,8 @@ class AdminPasswordPolicyTest extends TestCase
         $this->assertNull(admin_username_problem('anna.b'));
         $this->assertNotNull(admin_username_problem('Anna B'));
         $this->assertNotNull(admin_username_problem('ab'));
+        $this->assertNull(admin_email_problem('anna@example.com'));
+        $this->assertNotNull(admin_email_problem('anna@'));
+        $this->assertNotNull(admin_email_problem(str_repeat('a', 250) . '@example.com'));
     }
 }

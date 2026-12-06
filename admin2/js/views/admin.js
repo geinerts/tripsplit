@@ -1,9 +1,9 @@
 // Admin accounts, admin sessions and the signed-in admin's own 2FA.
-import { get, post } from '../core/api.js?v=30';
-import { actionAttrs, html } from '../core/html.js?v=30';
-import { navigate, registerActions, registerView } from '../core/router.js?v=30';
-import { state } from '../core/state.js?v=30';
-import { askInModal, modal, relTime, roleBadge, secHead, sectionTabs, toast } from '../core/ui.js?v=30';
+import { get, post } from '../core/api.js?v=31';
+import { actionAttrs, html } from '../core/html.js?v=31';
+import { navigate, registerActions, registerView } from '../core/router.js?v=31';
+import { state } from '../core/state.js?v=31';
+import { askInModal, modal, relTime, roleBadge, secHead, sectionTabs, toast } from '../core/ui.js?v=31';
 
 const ROLES = ['readonly', 'support', 'ops', 'admin', 'superadmin'];
 const ROLE_HELP = {
@@ -211,6 +211,7 @@ function wireRoleHelp() {
 }
 
 const value = id => document.getElementById(id).value;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function showCreateAdminModal() {
   modal.open('Add admin', html`
@@ -264,7 +265,7 @@ function profileProblems() {
   return [
     ['af-name', [...name].length < 2 || [...name].length > 100 ? 'Enter the full name (2 to 100 characters).' : ''],
     ['af-username', /^[a-z0-9._-]{3,64}$/.test(username) ? '' : 'Use 3 to 64 of a–z, 0–9, dot, dash or underscore.'],
-    ['af-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Enter a valid email address.'],
+    ['af-email', EMAIL_PATTERN.test(email) ? '' : 'Enter a valid email address.'],
   ];
 }
 
@@ -305,11 +306,16 @@ function editAdminUser(id) {
   if (!user) return;
   modal.open(`Edit ${user.full_name || user.username}`, html`
     <form id="admin-form" class="admin-form" novalidate autocomplete="off">
-      <p class="form-note mono">${user.username} · ${user.email}</p>
+      <p class="form-note">Signs in as <span class="mono">${user.username}</span></p>
       <div class="form-group">
         <label class="form-label" for="af-name">Full name</label>
         <input class="form-input" id="af-name" maxlength="100" autocomplete="off" value="${user.full_name ?? ''}"/>
         ${fieldError('af-name')}
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="af-email">Email</label>
+        <input class="form-input" id="af-email" type="email" maxlength="255" autocomplete="off" value="${user.email ?? ''}"/>
+        ${fieldError('af-email')}
       </div>
         ${roleSelectHtml(user.role)}
         <div class="form-group">
@@ -331,9 +337,11 @@ function editAdminUser(id) {
     <button class="btn btn-ghost" type="button" ${actionAttrs('closeModal')}>Cancel</button>
     <button class="btn btn-primary" type="submit" form="admin-form">Save</button>
   `);
-  const checkPassword = wirePasswordFields(() => [value('af-name'), user.username, user.email], true);
+  const checkPassword = wirePasswordFields(() => [value('af-name'), user.username, value('af-email')], true);
   wireRoleHelp();
-  document.getElementById('af-name').addEventListener('input', () => setFieldError('af-name', ''));
+  for (const field of ['af-name', 'af-email']) {
+    document.getElementById(field).addEventListener('input', () => setFieldError(field, ''));
+  }
   document.getElementById('admin-form').addEventListener('submit', e => { e.preventDefault(); saveAdminUser(user, checkPassword); });
 }
 
@@ -342,8 +350,12 @@ async function saveAdminUser(user, checkPassword) {
   const name = value('af-name').trim();
   const nameChanged = name !== (user.full_name ?? '');
   const nameProblem = nameChanged && ([...name].length < 2 || [...name].length > 100) ? 'Enter the full name (2 to 100 characters).' : '';
+  const email = value('af-email').trim();
+  const emailChanged = email !== (user.email ?? '');
+  const emailProblem = emailChanged && !EMAIL_PATTERN.test(email) ? 'Enter a valid email address.' : '';
   setFieldError('af-name', nameProblem);
-  if (nameProblem) { document.getElementById('af-name').focus(); return; }
+  setFieldError('af-email', emailProblem);
+  if (nameProblem || emailProblem) { document.getElementById(nameProblem ? 'af-name' : 'af-email').focus(); return; }
   if (!checkPassword()) {
     showFormError('The new password does not meet every rule above.');
     document.getElementById('af-password').focus();
@@ -351,6 +363,7 @@ async function saveAdminUser(user, checkPassword) {
   }
   const payload = { id: user.id, role: value('af-role'), is_active: parseInt(value('af-active'), 10) };
   if (nameChanged) payload.full_name = name;
+  if (emailChanged) payload.email = email;
   if (value('af-password')) payload.password = value('af-password');
   if (document.getElementById('af-reset-2fa')?.checked) payload.reset_totp = true;
   saving = true;

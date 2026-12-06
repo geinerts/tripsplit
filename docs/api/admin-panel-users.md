@@ -125,8 +125,11 @@ follow one rule set (`api/lib/helpers/helper_admin_password.php`; the form in
   `username` is lower-cased, then must be 3–64 of `a-z 0-9 . _ -`; `email` must be a
   valid address. The audit entry `admin_user.create` records `username`, `full_name`
   and `role`.
-- `admin_panel_update_admin_user` also accepts `full_name` (same rule); it is logged in
-  `admin_user.update`.
+- `admin_panel_update_admin_user` also accepts `full_name` (same rule) and, since
+  2026-12-06, `email` (valid address, at most 255 bytes; `409` "Another admin already
+  uses this email." when taken). Both are logged in `admin_user.update`; an email change
+  also records `previous_email`. Changing the email does not sign the admin out: admins
+  sign in with the username, and nothing is sent to the address.
 - Password rule for create and update: at least 12 characters, at most 72 bytes
   (bcrypt ignores the rest), not containing a 3+ character piece of the account's name,
   username or email local part (case ignored), at least 5 different characters, and
