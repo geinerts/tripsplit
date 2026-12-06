@@ -11,60 +11,78 @@ extension _LoginPageWidgetsForm on _LoginPageState {
     final cardPadding = responsive.pick(compact: 16, medium: 20, expanded: 22);
     final colorScheme = Theme.of(context).colorScheme;
 
-    final content = Padding(
-      padding: EdgeInsets.all(cardPadding),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (!isLogin) ...[
-            ..._buildRegistrationFields(context),
-            const SizedBox(height: 16),
-          ],
-          _buildLabeledTextField(
-            context: context,
-            label: t.emailAddressLabel,
-            hint: t.emailHint,
-            leadingIcon: Icons.mail_outline_rounded,
-            controller: _emailController,
-            validator: _validateEmail,
-            keyboardType: TextInputType.emailAddress,
-            textInputAction: TextInputAction.next,
-            autocorrect: false,
-            fieldKey: const ValueKey(AppTestKeys.loginEmailField),
-          ),
-          const SizedBox(height: 16),
-          _buildPasswordField(context, isLogin),
-          if (!isLogin) ...[
-            const SizedBox(height: 10),
-            _buildPasswordStrengthIndicator(context),
-            const SizedBox(height: 16),
-            _buildRepeatPasswordField(context),
-          ],
-          const SizedBox(height: 12),
-          if (isLogin) _buildForgotPasswordRow(context),
-          if (_errorText != null) ...[
-            const SizedBox(height: 2),
-            Text(
-              _errorText!,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: colorScheme.error,
-                fontWeight: FontWeight.w700,
+    // A new subtree per mode, so switching clears the other form's errors. The
+    // controllers keep what was typed.
+    final content = KeyedSubtree(
+      key: ValueKey(_mode),
+      child: Padding(
+        padding: EdgeInsets.all(cardPadding),
+        // Lets iOS Keychain and password managers fill and save the fields.
+        // Saving is confirmed only after a successful sign-in.
+        child: AutofillGroup(
+          onDisposeAction: AutofillContextAction.cancel,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (!isLogin) ...[
+                ..._buildRegistrationFields(context),
+                const SizedBox(height: 16),
+              ],
+              _buildLabeledTextField(
+                context: context,
+                label: t.emailAddressLabel,
+                hint: t.emailHint,
+                leadingIcon: Icons.mail_outline_rounded,
+                controller: _emailController,
+                validator: _validateEmail,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                // iOS reads only the first hint: the email is the account name.
+                autofillHints: const [
+                  AutofillHints.username,
+                  AutofillHints.email,
+                ],
+                autocorrect: false,
+                fieldKey: const ValueKey(AppTestKeys.loginEmailField),
               ),
-            ),
-          ],
-          const SizedBox(height: 12),
-          _buildSubmitButton(context),
-          if (isLogin) ...[
-            const SizedBox(height: 14),
-            _buildOrRow(context),
-            const SizedBox(height: 12),
-            _buildSocialButtons(context),
-          ],
-          if (!widget.compactSheet) ...[
-            const SizedBox(height: 14),
-            _buildModeSwitchRow(context),
-          ],
-        ],
+              const SizedBox(height: 16),
+              _buildPasswordField(context, isLogin),
+              if (!isLogin) ...[
+                const SizedBox(height: 10),
+                _buildPasswordStrengthIndicator(context),
+                const SizedBox(height: 16),
+                _buildRepeatPasswordField(context),
+              ],
+              const SizedBox(height: 12),
+              if (isLogin) _buildForgotPasswordRow(context),
+              if (_errorText != null) ...[
+                const SizedBox(height: 2),
+                // Read out by screen readers as soon as it appears.
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    _errorText!,
+                    key: const ValueKey('auth-error-text'),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: colorScheme.error,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 12),
+              _buildSubmitButton(context),
+              if (isLogin) ...[
+                const SizedBox(height: 14),
+                _buildOrRow(context),
+                const SizedBox(height: 12),
+                _buildSocialButtons(context),
+              ],
+              const SizedBox(height: 14),
+              _buildModeSwitchRow(context),
+            ],
+          ),
+        ),
       ),
     );
 
@@ -85,6 +103,9 @@ extension _LoginPageWidgetsForm on _LoginPageState {
         leadingIcon: Icons.person_outline_rounded,
         controller: _fullNameController,
         validator: _validateFullName,
+        keyboardType: TextInputType.name,
+        textCapitalization: TextCapitalization.words,
+        autofillHints: const [AutofillHints.name],
         autocorrect: false,
       ),
     ];
@@ -203,27 +224,29 @@ extension _LoginPageWidgetsForm on _LoginPageState {
   }
 
   Widget _buildPasswordField(BuildContext context, bool isLogin) {
+    final t = context.l10n;
     return _buildLabeledTextField(
       context: context,
-      label: context.l10n.passwordLabel,
-      hint: '••••••••',
+      label: t.passwordLabel,
+      // The rules are shown before the first try, not only after an error.
+      helperText: isLogin ? null : t.authPasswordRulesHint,
       leadingIcon: Icons.lock_outline_rounded,
       controller: _passwordController,
       validator: _validatePassword,
       obscureText: _obscurePassword,
       textInputAction: isLogin ? TextInputAction.done : TextInputAction.next,
+      autofillHints: [
+        isLogin ? AutofillHints.password : AutofillHints.newPassword,
+      ],
       fieldKey: const ValueKey(AppTestKeys.loginPasswordField),
-      suffixIcon: IconButton(
+      suffixIcon: _buildObscureToggle(
+        context,
+        obscured: _obscurePassword,
         onPressed: () {
           _updateState(() {
             _obscurePassword = !_obscurePassword;
           });
         },
-        icon: Icon(
-          _obscurePassword
-              ? Icons.visibility_outlined
-              : Icons.visibility_off_outlined,
-        ),
       ),
       onChanged: isLogin
           ? null
@@ -238,25 +261,38 @@ extension _LoginPageWidgetsForm on _LoginPageState {
     return _buildLabeledTextField(
       context: context,
       label: context.l10n.repeatPasswordLabel,
-      hint: '••••••••',
       leadingIcon: Icons.lock_outline_rounded,
       controller: _repeatController,
       validator: _validateRepeat,
       obscureText: _obscureRepeat,
       textInputAction: TextInputAction.done,
-      suffixIcon: IconButton(
+      autofillHints: const [AutofillHints.newPassword],
+      fieldKey: const ValueKey('auth-repeat-password-field'),
+      suffixIcon: _buildObscureToggle(
+        context,
+        obscured: _obscureRepeat,
         onPressed: () {
           _updateState(() {
             _obscureRepeat = !_obscureRepeat;
           });
         },
-        icon: Icon(
-          _obscureRepeat
-              ? Icons.visibility_outlined
-              : Icons.visibility_off_outlined,
-        ),
       ),
       onFieldSubmitted: (_) => _onSubmitPressed(),
+    );
+  }
+
+  Widget _buildObscureToggle(
+    BuildContext context, {
+    required bool obscured,
+    required VoidCallback onPressed,
+  }) {
+    final t = context.l10n;
+    return IconButton(
+      tooltip: obscured ? t.authShowPassword : t.authHidePassword,
+      onPressed: onPressed,
+      icon: Icon(
+        obscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+      ),
     );
   }
 
@@ -430,7 +466,9 @@ extension _LoginPageWidgetsForm on _LoginPageState {
             elevation: 0,
             backgroundColor: Colors.transparent,
             shadowColor: Colors.transparent,
-            foregroundColor: AppDesign.darkForeground,
+            foregroundColor: AppDesign.authOnButton,
+            disabledBackgroundColor: Colors.transparent,
+            disabledForegroundColor: AppDesign.authOnButton,
             padding: const EdgeInsets.symmetric(vertical: 16),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(18),
@@ -442,7 +480,7 @@ extension _LoginPageWidgetsForm on _LoginPageState {
                   height: 18,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: AppDesign.darkForeground,
+                    color: AppDesign.authOnButton,
                   ),
                 )
               : Text(
@@ -453,6 +491,7 @@ extension _LoginPageWidgetsForm on _LoginPageState {
                       medium: 18,
                       expanded: 19,
                     ),
+                    color: AppDesign.authOnButton,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -501,15 +540,20 @@ extension _LoginPageWidgetsForm on _LoginPageState {
     );
   }
 
+  /// The label stays visible: inside the empty field, above it once focused or
+  /// filled. It is also what screen readers announce.
   Widget _buildLabeledTextField({
     required BuildContext context,
     required String label,
-    required String hint,
+    String? hint,
+    String? helperText,
     required IconData leadingIcon,
     required TextEditingController controller,
     required String? Function(String?)? validator,
     TextInputAction textInputAction = TextInputAction.next,
     TextInputType? keyboardType,
+    TextCapitalization textCapitalization = TextCapitalization.none,
+    Iterable<String>? autofillHints,
     bool autocorrect = true,
     bool obscureText = false,
     Widget? suffixIcon,
@@ -518,45 +562,62 @@ extension _LoginPageWidgetsForm on _LoginPageState {
     ValueChanged<String>? onChanged,
     EdgeInsetsGeometry? contentPadding,
   }) {
-    return Semantics(
-      label: label,
-      textField: true,
-      child: TextFormField(
-        key: fieldKey,
-        controller: controller,
-        keyboardType: keyboardType,
-        textInputAction: textInputAction,
-        autocorrect: autocorrect,
-        obscureText: obscureText,
-        decoration: _buildInputDecoration(
-          context,
-          hint: hint,
-          leadingIcon: leadingIcon,
-          suffixIcon: suffixIcon,
-          contentPadding: contentPadding,
-        ),
-        validator: validator,
-        onFieldSubmitted: onFieldSubmitted,
-        onChanged: onChanged,
+    return TextFormField(
+      key: fieldKey,
+      controller: controller,
+      keyboardType: keyboardType,
+      textInputAction: textInputAction,
+      textCapitalization: textCapitalization,
+      autofillHints: autofillHints,
+      autocorrect: autocorrect,
+      obscureText: obscureText,
+      decoration: _buildInputDecoration(
+        context,
+        label: label,
+        hint: hint,
+        helperText: helperText,
+        leadingIcon: leadingIcon,
+        suffixIcon: suffixIcon,
+        contentPadding: contentPadding,
       ),
+      validator: validator,
+      onFieldSubmitted: onFieldSubmitted,
+      onChanged: onChanged,
     );
   }
 
   InputDecoration _buildInputDecoration(
     BuildContext context, {
-    required String hint,
+    required String label,
+    String? hint,
+    String? helperText,
     required IconData leadingIcon,
     Widget? suffixIcon,
     EdgeInsetsGeometry? contentPadding,
   }) {
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final muted = AppDesign.mutedColor(context).withValues(alpha: 0.72);
+    final labelMuted = AppDesign.mutedColor(context);
     return InputDecoration(
+      labelText: label,
+      labelStyle: textTheme.titleMedium?.copyWith(
+        color: labelMuted,
+        fontWeight: FontWeight.w500,
+      ),
+      floatingLabelStyle: textTheme.bodyMedium?.copyWith(
+        color: colorScheme.primary,
+        fontWeight: FontWeight.w600,
+      ),
       hintText: hint,
-      hintStyle: Theme.of(context).textTheme.titleMedium?.copyWith(
+      hintStyle: textTheme.titleMedium?.copyWith(
         color: muted,
         fontWeight: FontWeight.w500,
       ),
+      helperText: helperText,
+      helperMaxLines: 3,
+      helperStyle: textTheme.bodySmall?.copyWith(color: labelMuted),
+      errorMaxLines: 3,
       filled: false,
       isDense: true,
       prefixIcon: Icon(leadingIcon, color: muted, size: 22),
@@ -583,7 +644,7 @@ extension _LoginPageWidgetsForm on _LoginPageState {
       ),
       contentPadding:
           contentPadding ??
-          const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
+          const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
       suffixIcon: suffixIcon,
     );
   }

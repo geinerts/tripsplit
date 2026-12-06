@@ -56,6 +56,9 @@ class AppDesign {
   static const Color authDashedPath = Color(0xCC2EAF6E);
   static const Color authButtonShadow = Color(0x4A2EAF6E);
 
+  /// Text and icons on [authButtonGradient]: 6.7:1 contrast at its darker end.
+  static const Color authOnButton = Color(0xFF07211A);
+
   static const LinearGradient authButtonGradient = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,

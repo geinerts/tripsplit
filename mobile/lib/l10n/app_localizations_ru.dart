@@ -483,7 +483,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get fullNameHint => 'John Smith';
+  String get fullNameHint => 'Иван Петров';
 
   @override
   String get fullNameLabel => 'Полное имя';
@@ -1364,6 +1364,47 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get authIntroCreateAccount => 'Создайте аккаунт.';
+
+  @override
+  String get authErrorInvalidCredentials => 'Неверная эл. почта или пароль.';
+
+  @override
+  String get authErrorTooManyAttempts => 'Слишком много попыток. Подождите несколько минут и повторите попытку.';
+
+  @override
+  String get authErrorNoConnection => 'Нет подключения к интернету. Проверьте подключение и повторите попытку.';
+
+  @override
+  String get authErrorRegistrationConflict => 'Эта эл. почта уже привязана к аккаунту. Войдите или сбросьте пароль.';
+
+  @override
+  String get authPasswordRulesHint => 'Не менее 8 символов, включая заглавную букву, цифру и спецсимвол.';
+
+  @override
+  String get authFullNameLettersOnly => 'Используйте в имени только буквы, пробелы, дефисы и апострофы.';
+
+  @override
+  String get authPasswordRequired => 'Введите пароль.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'Продолжая, вы соглашаетесь с $terms. Наша $privacy объясняет, как мы обрабатываем ваши данные.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'Условиями использования';
+
+  @override
+  String get authLegalPrivacyLink => 'Политика конфиденциальности';
+
+  @override
+  String get profileTermsOfUse => 'Условия использования';
+
+  @override
+  String get authShowPassword => 'Показать пароль';
+
+  @override
+  String get authHidePassword => 'Скрыть пароль';
 
   @override
   String get authIntroContinueGoogle => 'Продолжить с Google';

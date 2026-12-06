@@ -479,7 +479,7 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String get fullNameHint => 'John Smith';
+  String get fullNameHint => 'Jan Novák';
 
   @override
   String get fullNameLabel => 'Celé jméno';
@@ -1357,6 +1357,47 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get authIntroCreateAccount => 'Vytvoř si účet.';
+
+  @override
+  String get authErrorInvalidCredentials => 'Nesprávný e-mail nebo heslo.';
+
+  @override
+  String get authErrorTooManyAttempts => 'Příliš mnoho pokusů. Počkej pár minut a zkus to znovu.';
+
+  @override
+  String get authErrorNoConnection => 'Chybí připojení k internetu. Zkontroluj připojení a zkus to znovu.';
+
+  @override
+  String get authErrorRegistrationConflict => 'Tento e-mail už patří k účtu. Přihlas se nebo si obnov heslo.';
+
+  @override
+  String get authPasswordRulesHint => 'Alespoň 8 znaků, z toho velké písmeno, číslice a symbol.';
+
+  @override
+  String get authFullNameLettersOnly => 'Ve jménu používej jen písmena, mezery, spojovníky a apostrofy.';
+
+  @override
+  String get authPasswordRequired => 'Zadej heslo.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'Pokračováním souhlasíš s $terms. Naše $privacy vysvětlují, jak zpracováváme tvé údaje.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'podmínkami použití';
+
+  @override
+  String get authLegalPrivacyLink => 'Zásady ochrany osobních údajů';
+
+  @override
+  String get profileTermsOfUse => 'Podmínky použití';
+
+  @override
+  String get authShowPassword => 'Zobrazit heslo';
+
+  @override
+  String get authHidePassword => 'Skrýt heslo';
 
   @override
   String get authIntroContinueGoogle => 'Pokračovat s Google';

@@ -1352,6 +1352,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authIntroCreateAccount => 'Create your account.';
 
   @override
+  String get authErrorInvalidCredentials => 'Wrong email or password.';
+
+  @override
+  String get authErrorTooManyAttempts => 'Too many attempts. Wait a few minutes and try again.';
+
+  @override
+  String get authErrorNoConnection => 'No internet connection. Check your connection and try again.';
+
+  @override
+  String get authErrorRegistrationConflict => 'This email is already linked to an account. Log in or reset your password.';
+
+  @override
+  String get authPasswordRulesHint => 'At least 8 characters, with an uppercase letter, a number and a symbol.';
+
+  @override
+  String get authFullNameLettersOnly => 'Use only letters, spaces, hyphens and apostrophes in your name.';
+
+  @override
+  String get authPasswordRequired => 'Enter your password.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'By continuing, you agree to the $terms. Our $privacy explains how we handle your data.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'Terms of Use';
+
+  @override
+  String get authLegalPrivacyLink => 'Privacy Policy';
+
+  @override
+  String get profileTermsOfUse => 'Terms of use';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
   String get authIntroContinueGoogle => 'Continue with Google';
 
   @override

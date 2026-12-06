@@ -90,6 +90,12 @@ Bottom bar labels no longer break inside a word, the Quick Start logo gives way 
 a long Skip label, the Spanish Home tab is "Inicio", and the empty Friends text no
 longer offers search by name or email.
 
+On 6 December 2026 the sign-in screens got 13 new messages (server error texts,
+password rules, the terms line and Help links, show/hide password) and a local
+example for `fullNameHint` in each language. They were written by AI in the
+agreed address forms and passed the structural check, but they are not in the
+review ledger yet: include them in the next review of new strings.
+
 ## Traceable AI review
 
 See [the review workflow](localization-review/README.md),

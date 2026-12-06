@@ -1,6 +1,10 @@
 part of 'login_page.dart';
 
 extension _LoginPageWidgets on _LoginPageState {
+  AutovalidateMode get _autovalidateMode => _submitAttempted
+      ? AutovalidateMode.onUserInteraction
+      : AutovalidateMode.disabled;
+
   Widget _buildLoginScaffold(BuildContext context) {
     final responsive = context.responsive;
     final horizontalPadding = responsive.pageHorizontalPadding;
@@ -12,62 +16,86 @@ extension _LoginPageWidgets on _LoginPageState {
       final colorScheme = Theme.of(context).colorScheme;
       final bottomSafe = MediaQuery.viewPaddingOf(context).bottom;
       final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
-      return Scaffold(
-        backgroundColor: Colors.transparent,
-        resizeToAvoidBottomInset: false,
-        body: Form(
-          key: _formKey,
-          child: SafeArea(
-            top: false,
-            bottom: false,
-            child: AnimatedPadding(
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeOutCubic,
-              padding: EdgeInsets.only(bottom: keyboardInset),
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: AppDesign.authCanvasSoft,
-                    borderRadius: const BorderRadius.vertical(
-                      top: Radius.circular(30),
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: colorScheme.shadow.withValues(alpha: 0.22),
-                        blurRadius: 20,
-                        offset: const Offset(0, -4),
-                      ),
-                    ],
+      // The sheet route is this whole transparent page, so a tap on the dimmed
+      // space above the sheet is caught here and closes it, as on other sheets.
+      // While a request runs, the sheet stays.
+      return PopScope(
+        canPop: !_isSubmitting,
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          resizeToAvoidBottomInset: false,
+          body: Form(
+            key: _formKey,
+            autovalidateMode: _autovalidateMode,
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: GestureDetector(
+                    key: const ValueKey('auth-sheet-outside'),
+                    behavior: HitTestBehavior.opaque,
+                    excludeFromSemantics: true,
+                    onTap: _isSubmitting
+                        ? null
+                        : () => Navigator.of(context).maybePop(),
                   ),
-                  child: SingleChildScrollView(
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    padding: EdgeInsets.fromLTRB(
-                      horizontalPadding,
-                      10,
-                      horizontalPadding,
-                      bottomSafe + 10,
-                    ),
-                    child: Column(
-                      children: [
-                        Container(
-                          width: 42,
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: semantic.cardGlassBorder.withValues(
-                              alpha: 0.8,
+                ),
+                SafeArea(
+                  top: false,
+                  bottom: false,
+                  child: AnimatedPadding(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    padding: EdgeInsets.only(bottom: keyboardInset),
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: AppDesign.authCanvasSoft,
+                          borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(30),
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: colorScheme.shadow.withValues(alpha: 0.22),
+                              blurRadius: 20,
+                              offset: const Offset(0, -4),
                             ),
-                            borderRadius: BorderRadius.circular(999),
+                          ],
+                        ),
+                        child: SingleChildScrollView(
+                          keyboardDismissBehavior:
+                              ScrollViewKeyboardDismissBehavior.onDrag,
+                          padding: EdgeInsets.fromLTRB(
+                            horizontalPadding,
+                            10,
+                            horizontalPadding,
+                            bottomSafe + 10,
+                          ),
+                          child: Column(
+                            children: [
+                              Container(
+                                width: 42,
+                                height: 4,
+                                decoration: BoxDecoration(
+                                  color: semantic.cardGlassBorder.withValues(
+                                    alpha: 0.8,
+                                  ),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              _buildAuthCard(
+                                context,
+                                asStandaloneContent: true,
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: 12),
-                        _buildAuthCard(context, asStandaloneContent: true),
-                      ],
+                      ),
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
@@ -79,6 +107,7 @@ extension _LoginPageWidgets on _LoginPageState {
         child: SafeArea(
           child: Form(
             key: _formKey,
+            autovalidateMode: _autovalidateMode,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return Center(

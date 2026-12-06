@@ -475,7 +475,7 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get fullNameHint => 'John Smith';
+  String get fullNameHint => 'Mette Hansen';
 
   @override
   String get fullNameLabel => 'Fulde navn';
@@ -1350,6 +1350,47 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get authIntroCreateAccount => 'Opret din konto.';
+
+  @override
+  String get authErrorInvalidCredentials => 'Forkert e-mail eller adgangskode.';
+
+  @override
+  String get authErrorTooManyAttempts => 'For mange forsøg. Vent et par minutter, og prøv igen.';
+
+  @override
+  String get authErrorNoConnection => 'Ingen internetforbindelse. Tjek din forbindelse, og prøv igen.';
+
+  @override
+  String get authErrorRegistrationConflict => 'Denne e-mail er allerede knyttet til en konto. Log ind, eller nulstil din adgangskode.';
+
+  @override
+  String get authPasswordRulesHint => 'Mindst 8 tegn med et stort bogstav, et tal og et symbol.';
+
+  @override
+  String get authFullNameLettersOnly => 'Brug kun bogstaver, mellemrum, bindestreger og apostroffer i navnet.';
+
+  @override
+  String get authPasswordRequired => 'Indtast din adgangskode.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'Ved at fortsætte accepterer du $terms. Vores $privacy forklarer, hvordan vi behandler dine data.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'brugsbetingelserne';
+
+  @override
+  String get authLegalPrivacyLink => 'privatlivspolitik';
+
+  @override
+  String get profileTermsOfUse => 'Brugsbetingelser';
+
+  @override
+  String get authShowPassword => 'Vis adgangskode';
+
+  @override
+  String get authHidePassword => 'Skjul adgangskode';
 
   @override
   String get authIntroContinueGoogle => 'Fortsæt med Google';

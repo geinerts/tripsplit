@@ -2469,6 +2469,84 @@ abstract class AppLocalizations {
   /// **'Create your account.'**
   String get authIntroCreateAccount;
 
+  /// No description provided for @authErrorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password.'**
+  String get authErrorInvalidCredentials;
+
+  /// No description provided for @authErrorTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a few minutes and try again.'**
+  String get authErrorTooManyAttempts;
+
+  /// No description provided for @authErrorNoConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your connection and try again.'**
+  String get authErrorNoConnection;
+
+  /// No description provided for @authErrorRegistrationConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already linked to an account. Log in or reset your password.'**
+  String get authErrorRegistrationConflict;
+
+  /// No description provided for @authPasswordRulesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters, with an uppercase letter, a number and a symbol.'**
+  String get authPasswordRulesHint;
+
+  /// No description provided for @authFullNameLettersOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Use only letters, spaces, hyphens and apostrophes in your name.'**
+  String get authFullNameLettersOnly;
+
+  /// No description provided for @authPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get authPasswordRequired;
+
+  /// Under the sign-up buttons on the welcome screen. {terms} and {privacy} are links; their text is authLegalTermsLink and authLegalPrivacyLink, inflected to fit this sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to the {terms}. Our {privacy} explains how we handle your data.'**
+  String authLegalNotice(String terms, String privacy);
+
+  /// No description provided for @authLegalTermsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get authLegalTermsLink;
+
+  /// No description provided for @authLegalPrivacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get authLegalPrivacyLink;
+
+  /// No description provided for @profileTermsOfUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get profileTermsOfUse;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
   /// No description provided for @authIntroContinueGoogle.
   ///
   /// In en, this message translates to:

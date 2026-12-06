@@ -479,7 +479,7 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String get fullNameHint => 'John Smith';
+  String get fullNameHint => 'Jānis Bērziņš';
 
   @override
   String get fullNameLabel => 'Vārds un uzvārds';
@@ -1357,6 +1357,47 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get authIntroCreateAccount => 'Izveido savu kontu.';
+
+  @override
+  String get authErrorInvalidCredentials => 'Nepareizs e-pasts vai parole.';
+
+  @override
+  String get authErrorTooManyAttempts => 'Pārāk daudz mēģinājumu. Pagaidi dažas minūtes un mēģini vēlreiz.';
+
+  @override
+  String get authErrorNoConnection => 'Nav interneta savienojuma. Pārbaudi savienojumu un mēģini vēlreiz.';
+
+  @override
+  String get authErrorRegistrationConflict => 'Šis e-pasts jau ir piesaistīts kontam. Ienāc vai atjauno paroli.';
+
+  @override
+  String get authPasswordRulesHint => 'Vismaz 8 rakstzīmes, tostarp lielais burts, cipars un simbols.';
+
+  @override
+  String get authFullNameLettersOnly => 'Vārdā izmanto tikai burtus, atstarpes, defises un apostrofus.';
+
+  @override
+  String get authPasswordRequired => 'Ievadi paroli.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'Turpinot tu piekrīti $terms. Mūsu $privacy skaidro, kā apstrādājam tavus datus.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'Lietošanas noteikumiem';
+
+  @override
+  String get authLegalPrivacyLink => 'Privātuma politika';
+
+  @override
+  String get profileTermsOfUse => 'Lietošanas noteikumi';
+
+  @override
+  String get authShowPassword => 'Rādīt paroli';
+
+  @override
+  String get authHidePassword => 'Slēpt paroli';
 
   @override
   String get authIntroContinueGoogle => 'Turpināt ar Google';

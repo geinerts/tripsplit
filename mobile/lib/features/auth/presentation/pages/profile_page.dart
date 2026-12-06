@@ -31,6 +31,7 @@ import '../../../subscriptions/presentation/widgets/premium_status_tile.dart';
 import '../../domain/entities/notification_preferences.dart';
 import '../controllers/auth_controller.dart';
 import '../widgets/account_deletion_page.dart';
+import '../widgets/legal_links.dart';
 import '../widgets/profile_avatar_button.dart';
 import 'forgot_password_page.dart';
 

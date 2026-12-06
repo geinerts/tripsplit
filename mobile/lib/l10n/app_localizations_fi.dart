@@ -475,7 +475,7 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get fullNameHint => 'John Smith';
+  String get fullNameHint => 'Matti Virtanen';
 
   @override
   String get fullNameLabel => 'Koko nimi';
@@ -1350,6 +1350,47 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get authIntroCreateAccount => 'Luo tili.';
+
+  @override
+  String get authErrorInvalidCredentials => 'Väärä sähköpostiosoite tai salasana.';
+
+  @override
+  String get authErrorTooManyAttempts => 'Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.';
+
+  @override
+  String get authErrorNoConnection => 'Ei internetyhteyttä. Tarkista yhteys ja yritä uudelleen.';
+
+  @override
+  String get authErrorRegistrationConflict => 'Tämä sähköpostiosoite on jo liitetty tiliin. Kirjaudu sisään tai nollaa salasana.';
+
+  @override
+  String get authPasswordRulesHint => 'Vähintään 8 merkkiä, joista yksi iso kirjain, yksi numero ja yksi erikoismerkki.';
+
+  @override
+  String get authFullNameLettersOnly => 'Käytä nimessä vain kirjaimia, välilyöntejä, yhdysmerkkejä ja heittomerkkejä.';
+
+  @override
+  String get authPasswordRequired => 'Anna salasanasi.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'Jatkamalla hyväksyt $terms. $privacy kertoo, miten käsittelemme tietojasi.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'käyttöehdot';
+
+  @override
+  String get authLegalPrivacyLink => 'Tietosuojakäytäntömme';
+
+  @override
+  String get profileTermsOfUse => 'Käyttöehdot';
+
+  @override
+  String get authShowPassword => 'Näytä salasana';
+
+  @override
+  String get authHidePassword => 'Piilota salasana';
 
   @override
   String get authIntroContinueGoogle => 'Jatka Googlen avulla';

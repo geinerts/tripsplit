@@ -8,6 +8,7 @@
 	<array>
 		<string>applinks:splyto.eu</string>
 		<string>applinks:www.splyto.eu</string>
+		<string>webcredentials:splyto.eu</string>
 	</array>
 	<key>com.apple.developer.applesignin</key>
 	<array>

@@ -483,7 +483,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get fullNameHint => 'John Smith';
+  String get fullNameHint => 'Олена Шевчук';
 
   @override
   String get fullNameLabel => 'Повне ім’я';
@@ -1364,6 +1364,47 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get authIntroCreateAccount => 'Створіть свій обліковий запис.';
+
+  @override
+  String get authErrorInvalidCredentials => 'Неправильна електронна адреса або пароль.';
+
+  @override
+  String get authErrorTooManyAttempts => 'Забагато спроб. Зачекайте кілька хвилин і спробуйте ще раз.';
+
+  @override
+  String get authErrorNoConnection => 'Немає з’єднання з інтернетом. Перевірте з’єднання і спробуйте ще раз.';
+
+  @override
+  String get authErrorRegistrationConflict => 'Ця електронна адреса вже прив’язана до облікового запису. Увійдіть або скиньте пароль.';
+
+  @override
+  String get authPasswordRulesHint => 'Щонайменше 8 символів, зокрема велика літера, цифра і спеціальний символ.';
+
+  @override
+  String get authFullNameLettersOnly => 'Використовуйте в імені лише літери, пробіли, дефіси та апострофи.';
+
+  @override
+  String get authPasswordRequired => 'Введіть пароль.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'Продовжуючи, ви погоджуєтеся з $terms. Наша $privacy пояснює, як ми обробляємо ваші дані.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'Умовами використання';
+
+  @override
+  String get authLegalPrivacyLink => 'Політика конфіденційності';
+
+  @override
+  String get profileTermsOfUse => 'Умови використання';
+
+  @override
+  String get authShowPassword => 'Показати пароль';
+
+  @override
+  String get authHidePassword => 'Приховати пароль';
 
   @override
   String get authIntroContinueGoogle => 'Продовжити з Google';
