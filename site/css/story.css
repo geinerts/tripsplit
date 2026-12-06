@@ -62,33 +62,33 @@
   transform: none;
 }
 
+/* Dark behind the screens, as in iOS: it shows round a screen that steps back for a sheet. */
 .story__phone .phone__screen {
   isolation: isolate;
+  background: #000;
 }
 
-/* Screens slide like one long page: earlier ones wait above, later ones below.
+/* Screens change like the app itself: a tap marker shows what was pressed, then a sheet
+   rises or drops, a page pushes in from the right, or a tab switches in place (story.js).
    Each screenshot carries its own status bar (top 80 of 540 px = 40 px here). It is clipped
-   off and one fixed bar is drawn instead; screens move by their height minus the bar, so the
-   bottom of one meets the top of the next with no gap. The screenshots' bottom corners are
-   plain white (not rounded), so where two screens meet there is no visible edge. */
+   off and one fixed bar is drawn instead, so the clock and island never move. */
 .story__phone {
   --status-h: 40px;
 }
 
 .story__shot {
   position: absolute;
+  z-index: 0;
   inset: 0;
+  visibility: hidden;
   overflow: hidden;
   clip-path: inset(var(--status-h) 0 0 0);
-  transition: transform .9s cubic-bezier(.77, 0, .18, 1);
+  background: #fff;
 }
 
-.story__shot.is-above {
-  transform: translateY(calc(var(--status-h) - 100%));
-}
-
-.story__shot.is-below {
-  transform: translateY(calc(100% - var(--status-h)));
+.story__shot.is-active,
+.story__shot.is-moving {
+  visibility: visible;
 }
 
 .story__status {
@@ -102,8 +102,21 @@
   pointer-events: none;
 }
 
-.story__shot.no-anim {
-  transition: none;
+/* A finger tap, like the touch marker in a screen recording. Placed and played by story.js. */
+.story__tap {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 2px solid rgba(255, 255, 255, .85);
+  border-radius: 50%;
+  background: rgba(60, 60, 67, .32);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .story__floats {
@@ -804,7 +817,10 @@
     animation: none !important;
   }
 
-  .story__shot,
+  .story__tap {
+    display: none;
+  }
+
   .story__ribbon,
   .story__dot::before,
   .settle-viz *,
