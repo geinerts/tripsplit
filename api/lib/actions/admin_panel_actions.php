@@ -6,6 +6,7 @@ require_once __DIR__ . '/../helpers/helper_feature_usage.php';
 require_once __DIR__ . '/../helpers/helper_password_capability.php';
 require_once __DIR__ . '/../helpers/helper_php_error_log.php';
 require_once __DIR__ . '/../helpers/helper_trip_report_delivery.php';
+require_once __DIR__ . '/../helpers/helper_user_data_export.php';
 
 // ══════════════════════════════════════════════════════════════════════════════
 // Admin Panel v2 Actions

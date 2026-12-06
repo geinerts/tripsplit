@@ -52,6 +52,8 @@ async function openPanel(browser, width) {
             { kind: 'trip_report', status: 'pending', trip_id: 3, trip_name: hostile, attempts: 1, at: '2026-11-12 07:00:00' },
             { kind: 'account_deletion', status: 'failed', reason: 'network', at: '2026-11-11 07:00:00' }] },
         admin_panel_user_sign_out_everywhere: { ok: true, revoked: 1 },
+        admin_panel_user_data_export: { ok: true, export: { export: { format: 'splyto-user-data-export', generated_at: '2026-12-06T12:00:00Z',
+          unavailable_sections: [], truncated_sections: ['notifications'] }, account: { id: 12, nickname: hostile } } },
         admin_panel_system_health: { ok: true,
           jobs: [{ job: 'backup', label: 'Database & files backup', schedule: 'daily', state: 'failed', last_run: '2026-11-12 03:20:00', details: { db_bytes: 2048 } },
             { job: 'push_delivery', label: 'Push delivery', schedule: 'every minute', state: 'ok', last_run: '2026-11-12 07:59:00', details: {} },
@@ -213,6 +215,18 @@ for (const width of [1280, 390]) {
       await page.locator('#modal-footer [type="submit"]').click();
       await page.waitForFunction(() => [...document.querySelectorAll('.toast')].some(t => t.textContent.includes('1 session(s) signed out')));
       assert.deepEqual(requests.find(r => r.action === 'admin_panel_user_sign_out_everywhere').body, { user_id: 12 });
+
+      // Export data: asks for a reason, then saves the server's JSON as a file.
+      await page.click('[data-action="exportUserData"]');
+      await page.locator('#modal-footer [type="submit"]').click();
+      assert.equal(requests.filter(r => r.action === 'admin_panel_user_data_export').length, 0, 'no export without a reason');
+      await page.fill('#modal-body input', 'Request by email on 6 Dec');
+      const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#modal-footer [type="submit"]').click()]);
+      assert.equal(download.suggestedFilename(), 'splyto-user-12-2026-12-06.json');
+      const saved = JSON.parse(fs.readFileSync(await download.path(), 'utf8'));
+      assert.equal(saved.account.nickname, hostile);
+      assert.deepEqual(requests.find(r => r.action === 'admin_panel_user_data_export').body, { user_id: 12, reason: 'Request by email on 6 Dec' });
+      await page.waitForFunction(() => [...document.querySelectorAll('.toast')].some(t => t.textContent.includes('incomplete: notifications (newest 5000)')));
       await page.goBack();
       await page.locator('#user-results .user-card').first().waitFor();
       assert.equal(await page.evaluate(() => location.hash), '#/users');

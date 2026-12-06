@@ -149,6 +149,7 @@ function api_action_handlers(): array
         'admin_panel_user_delete'       => 'admin_panel_user_delete_action',
         'admin_panel_clear_push_tokens' => 'admin_panel_clear_push_tokens_action',
         'admin_panel_user_sign_out_everywhere' => 'admin_panel_user_sign_out_everywhere_action',
+        'admin_panel_user_data_export' => 'admin_panel_user_data_export_action',
         'admin_panel_features'          => 'admin_panel_features_action',
         'admin_panel_feature_set_mode'  => 'admin_panel_feature_set_mode_action',
         'admin_panel_user_feature_set'  => 'admin_panel_user_feature_set_action',

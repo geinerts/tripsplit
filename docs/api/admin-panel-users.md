@@ -60,6 +60,34 @@ POST `{user_id}`, support roles. Revokes every refresh session of the user
 (`revoke_refresh_tokens_for_user`), which also ends their access tokens. The account
 stays active. Audit `user.sessions.revoke_all` with the number of sessions. Returns `revoked`.
 
+## `admin_panel_user_data_export` (added 2026-12-06)
+
+POST `{user_id, reason}`, superadmin and admin only, at most 10 per admin in 15 minutes.
+A copy of the user's personal data for an access or portability request (GDPR articles
+15 and 20), built by `helper_user_data_export.php`. `reason` (1–300 characters) is
+required. Every export is written to the audit log as `user.data_export` with the
+reason; if that write fails, nothing is returned. Returns `export`; 404 for an unknown
+user.
+
+`export.export` holds `format` (`splyto-user-data-export`), `version` (1),
+`generated_at`, `user_id`, `unavailable_sections` (sections that could not be read; the
+rest is still returned), `truncated_sections` (notifications and activity keep the
+newest 5000 rows) and `notes`. The sections: `account`, `payment_details`,
+`sign_in_methods` (provider, email, last sign-in), `sessions` (times, user agent, IP
+address), `devices` (platform, app, locale), `notification_settings`, `friends`, `trips`,
+`expenses` (paid by the user or shared with them, with their share), `expense_comments`,
+`reactions`, `settlements`, `payment_requests`, `trip_invitations`, `quick_splits` (with
+people, items and share links), `travel_map`, `live_location`, `receipt_readings`,
+`premium`, `features`, `feedback`, `email_changes`, `notifications`, `emails_sent`,
+`trip_reports`, `activity` (event types only) and `files` (profile photo, covers of the
+user's trips, receipts of expenses they paid and of their quick splits, visit photos,
+feedback screenshots: listed by path, not included).
+
+Never included: password and token hashes, push tokens, device and provider identifiers,
+encrypted provider tokens, event payloads, receipt reading results, or other people's
+details beyond the names shown next to the user's own records. The panel saves the
+result as `splyto-user-<id>-<date>.json`; send it only to the account's own address.
+
 ## Dashboard, System and Security
 
 - `admin_panel_dashboard` adds `stats.growth`: 30 daily rows (`date`, `signups`

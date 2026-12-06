@@ -1,10 +1,10 @@
 // Feature flags (docs/api/feature-flags.md) and the receipt AI budget.
-import { get, post } from '../core/api.js?v=32';
-import { actionAttrs, html } from '../core/html.js?v=32';
-import { navigate, registerActions, registerView } from '../core/router.js?v=32';
-import { can, state } from '../core/state.js?v=32';
-import { askInModal, clockTime, meter, relTime, secHead, toast } from '../core/ui.js?v=32';
-import { openUserDetail } from './users.js?v=32';
+import { get, post } from '../core/api.js?v=33';
+import { actionAttrs, html } from '../core/html.js?v=33';
+import { navigate, registerActions, registerView } from '../core/router.js?v=33';
+import { can, state } from '../core/state.js?v=33';
+import { askInModal, clockTime, meter, relTime, secHead, toast } from '../core/ui.js?v=33';
+import { openUserDetail } from './users.js?v=33';
 
 const FEATURE_MODE_LABELS = { off: 'Off for everyone', allowlist: 'Allowed accounts only', everyone: 'Everyone' };
 const FEATURE_MODE_BADGES = { off: 'badge-gray', allowlist: 'badge-amber', everyone: 'badge-green' };
