@@ -111,3 +111,27 @@ the backend. The 2FA login check reads the new column, so deploying the code fir
 breaks admin login. Existing admins start with the window closed (NULL). An existing
 admin who has not enrolled yet needs `scripts/admin_totp.php reset --username=NAME --apply`
 (or a superadmin's "Reset 2FA"), which opens a new 24-hour window.
+
+## Admin accounts (superadmin)
+
+Changed 2026-12-06 (owner request): admin accounts have a full name, and passwords
+follow one rule set (`api/lib/helpers/helper_admin_password.php`; the form in
+`admin2/js/views/admin.js` shows the same rules live).
+
+- `admin_panel_admin_users` returns `full_name` (string or `null` for accounts made
+  before 2026-12-06) with each admin.
+- `admin_panel_create_admin_user` POST `{full_name, username, email, password, role}`.
+  All are required. `full_name` 2–100 characters without control characters;
+  `username` is lower-cased, then must be 3–64 of `a-z 0-9 . _ -`; `email` must be a
+  valid address. The audit entry `admin_user.create` records `username`, `full_name`
+  and `role`.
+- `admin_panel_update_admin_user` also accepts `full_name` (same rule); it is logged in
+  `admin_user.update`.
+- Password rule for create and update: at least 12 characters, at most 72 bytes
+  (bcrypt ignores the rest), not containing a 3+ character piece of the account's name,
+  username or email local part (case ignored), at least 5 different characters, and
+  not a common root (`password`, `qwerty`, `admin`, `splyto`, `123456`, …) padded with
+  fewer than 4 other letters. No forced upper case, digits or symbols (NIST SP 800-63B).
+  Errors are `400` with one `error` sentence, as before.
+- Needs the migration `sql/migrations/2026-12-06-admin-full-name.sql` before the backend
+  that reads `full_name` is deployed.

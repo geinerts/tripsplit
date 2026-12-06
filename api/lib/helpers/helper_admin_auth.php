@@ -490,3 +490,4 @@ function admin_totp_uri(string $secret, string $username, string $issuer = 'Sply
 }
 
 require_once __DIR__ . '/helper_admin_totp.php';
+require_once __DIR__ . '/helper_admin_password.php';

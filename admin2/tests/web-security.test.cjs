@@ -179,8 +179,8 @@ test('admin actions render and operate under CSP without executing untrusted dat
     await page.locator('.user-page-head').waitFor();
     await page.evaluate(() => admin.navigate('admin-users'));
     await page.locator('[data-action="editAdminUser"]').click();
-    assert.equal(await page.locator('#modal-title').textContent(), 'Edit: ' + name);
-    await page.locator('[data-action="saveAdminUser"]').click();
+    assert.equal(await page.locator('#modal-title').textContent(), 'Edit ' + name);
+    await page.locator('#modal-footer [type="submit"]').click();
     await page.locator('#modal-backdrop').waitFor({ state: 'hidden' });
     assert.equal(requests.find(r => r.action === 'admin_panel_update_admin_user').body.id, 42);
     await page.evaluate(() => admin.navigate('sessions'));

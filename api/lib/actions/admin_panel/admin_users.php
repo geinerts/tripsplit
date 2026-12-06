@@ -14,7 +14,7 @@ function admin_panel_admin_users_action(): void
     $sessTable = table_name('admin_sessions');
 
     $stmt = $pdo->query("
-        SELECT u.id, u.username, u.email, u.role, u.is_active,
+        SELECT u.id, u.username, u.full_name, u.email, u.role, u.is_active,
                u.totp_enabled, u.last_login_at, u.locked_until, u.created_at,
                COUNT(s.token) AS active_sessions
         FROM {$userTable} u
@@ -34,19 +34,27 @@ function admin_panel_create_admin_user_action(): void
     $pdo       = db();
     $body      = read_json();
 
-    $username = trim((string) ($body['username'] ?? ''));
+    $fullName = trim((string) ($body['full_name'] ?? ''));
+    $username = strtolower(trim((string) ($body['username'] ?? '')));
     $email    = trim((string) ($body['email']    ?? ''));
     $password = (string) ($body['password']      ?? '');
     $role     = trim((string) ($body['role']     ?? 'readonly'));
 
-    if ($username === '' || $email === '' || $password === '') {
-        json_out(['ok' => false, 'error' => 'Username, email and password are required.'], 400);
+    if ($fullName === '' || $username === '' || $email === '' || $password === '') {
+        json_out(['ok' => false, 'error' => 'Name, username, email and password are required.'], 400);
+    }
+    $problem = admin_full_name_problem($fullName)
+        ?? admin_username_problem($username)
+        ?? (filter_var($email, FILTER_VALIDATE_EMAIL) === false || strlen($email) > 255 ? 'Email address is not valid.' : null);
+    if ($problem !== null) {
+        json_out(['ok' => false, 'error' => $problem], 400);
     }
     if (!in_array($role, ['superadmin', 'admin', 'support', 'ops', 'readonly'], true)) {
         json_out(['ok' => false, 'error' => 'Invalid role.'], 400);
     }
-    if (strlen($password) < 12) {
-        json_out(['ok' => false, 'error' => 'Password must be at least 12 characters.'], 400);
+    $problem = admin_password_problem($password, [$fullName, $username, $email]);
+    if ($problem !== null) {
+        json_out(['ok' => false, 'error' => $problem], 400);
     }
 
     $hash      = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
@@ -54,9 +62,9 @@ function admin_panel_create_admin_user_action(): void
 
     try {
         $pdo->prepare("
-            INSERT INTO {$userTable} (username, email, password_hash, role, totp_enroll_until)
-            VALUES (?, ?, ?, ?, ?)
-        ")->execute([$username, $email, $hash, $role, admin_totp_enroll_until(time())]);
+            INSERT INTO {$userTable} (username, full_name, email, password_hash, role, totp_enroll_until)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ")->execute([$username, $fullName, $email, $hash, $role, admin_totp_enroll_until(time())]);
     } catch (PDOException $e) {
         if (str_contains($e->getMessage(), 'Duplicate entry')) {
             json_out(['ok' => false, 'error' => 'Username or email already exists.'], 409);
@@ -66,8 +74,9 @@ function admin_panel_create_admin_user_action(): void
 
     $newId = (int) $pdo->lastInsertId();
     admin_audit($pdo, $sess, 'admin_user.create', 'admin_user', $newId, [
-        'username' => $username,
-        'role'     => $role,
+        'username'  => $username,
+        'full_name' => $fullName,
+        'role'      => $role,
     ]);
     json_out(['ok' => true, 'id' => $newId]);
 }
@@ -106,10 +115,24 @@ function admin_panel_update_admin_user_action(): void
         $changes['is_active'] = (int) (bool) $body['is_active'];
     }
 
+    if (isset($body['full_name'])) {
+        $fullName = trim((string) $body['full_name']);
+        $problem = admin_full_name_problem($fullName);
+        if ($problem !== null) {
+            json_out(['ok' => false, 'error' => $problem], 400);
+        }
+        $changes['full_name'] = $fullName;
+    }
+
     if (isset($body['password'])) {
         $pw = (string) $body['password'];
-        if (strlen($pw) < 12) {
-            json_out(['ok' => false, 'error' => 'Password must be at least 12 characters.'], 400);
+        $problem = admin_password_problem($pw, [
+            $changes['full_name'] ?? ($existing['full_name'] ?? ''),
+            $existing['username'] ?? '',
+            $existing['email'] ?? '',
+        ]);
+        if ($problem !== null) {
+            json_out(['ok' => false, 'error' => $problem], 400);
         }
         $changes['password_hash'] = password_hash($pw, PASSWORD_BCRYPT, ['cost' => 12]);
     }
