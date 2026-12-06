@@ -36,6 +36,22 @@ and the badge always agree: a placeholder hash from an Apple/Google sign-up does
 `timeline` (the latest 25 app events: `event_type`, `entity_type`, `entity_id`,
 `trip_id`, `trip_name`, `created_at`) and `members_count` for each trip.
 
+`emails` (added 2026-12-06): up to 15 emails to the user, newest first, for support
+cases such as "I did not get the email". Each row has `kind` (`verification`,
+`password_reset`, `existing_account`, `account_deletion`, `trip_report`), `status`
+(`sent` or `failed`; trip reports also `pending` or `skipped`) and `at`. A failed account
+email has `reason`: `not_configured`, `network`, `bad_response` or `rejected` with
+Resend's `http_status` and `error` name. A sent one has `provider_id`, Resend's message
+id: `sent` means Resend accepted it, and delivery, bounces and spam reports are looked up
+in Resend under that id. Trip reports add `trip_id`, `trip_name` and `attempts`. No
+addresses, subjects or provider messages are returned or stored.
+
+Account emails are recorded as app events `email.sent` and `email.failed` (entity
+`email`, payload `kind` plus the codes above) from 2026-12-06; trip reports come from
+their delivery queue, which keeps 30 days. These events are not user activity: the
+Growth `active` count leaves them out, and the trip activity feed never shows them,
+because they have no trip.
+
 ## `admin_panel_user_sign_out_everywhere`
 
 POST `{user_id}`, support roles. Revokes every refresh session of the user
@@ -45,7 +61,7 @@ stays active. Audit `user.sessions.revoke_all` with the number of sessions. Retu
 ## Dashboard, System and Security
 
 - `admin_panel_dashboard` adds `stats.growth`: 30 daily rows (`date`, `signups`
-  excluding guests, `active` = distinct users with an app event, `trips`).
+  excluding guests, `active` = distinct users with an app event other than `email.*`, `trips`).
   `stats.push_failures_7d` (`failed`, `dead`, `days`) counts pushes whose status became
   failed or dead in the last 7 days; the Today card uses it, so old failures do not keep
   it amber. `stats.push_queue` still holds all-time counts per status.
@@ -53,6 +69,16 @@ stays active. Audit `user.sessions.revoke_all` with the number of sessions. Retu
   `system` (disk, database size, PHP/MySQL versions, deployed commit) and `push`
   (pending, oldest pending, failed in 24 h, last sent). See
   [job heartbeats](../../scripts/README.md#job-heartbeats).
+  `server_errors` (added 2026-12-06) summarizes the PHP error log of the last 24 hours,
+  because the server does not report to Sentry: `available`, `window_hours`, `total`,
+  `counts` (`fatal`, `warning`, `notice` for notices and deprecations, `other` for lines
+  the app writes with `error_log()`), up to 5 `top` groups (`level`, `message`, `count`,
+  `last_at`; messages differing only in numbers are one group) and `complete` (false when
+  only the last 1 MB was read and it starts inside the window). Messages are cut to 200
+  characters, and email addresses, IPv4 addresses and token-like strings are replaced with
+  `[email]`, `[ip]` and `[token]`. The log is `TRIP_PHP_ERROR_LOG` when set, otherwise
+  PHP's `error_log` setting; `{"available": false}` when it is missing or unreadable.
+  Today counts fatal, warning and other entries; notices are shown but not counted.
 - `admin_panel_sentry_summary` (superadmin, admin, ops, added 2026-12-05): a read-only
   summary of Sentry for the Today page. The server asks Sentry's organization issues API
   (`is:unresolved`, last 24 hours, newest first, 25 at most) on each call, with a 5-second

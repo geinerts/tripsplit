@@ -143,14 +143,15 @@ function send_existing_account_notice(PDO $pdo, string $email): void
     }
     try {
         $nameSelect = users_name_columns_available($pdo) ? 'first_name' : 'nickname AS first_name';
-        $stmt = $pdo->prepare('SELECT email, ' . users_account_status_select_sql($pdo) . $nameSelect
+        $stmt = $pdo->prepare('SELECT id, email, ' . users_account_status_select_sql($pdo) . $nameSelect
             . ' FROM ' . table_name('users') . ' WHERE email = :email LIMIT 1');
         $stmt->execute(['email' => $email]);
         $owner = $stmt->fetch();
         if (!is_array($owner) || user_account_status($owner) === 'deleted') {
             return;
         }
-        send_email_via_resend((string) $owner['email'], 'Someone tried to sign up with your email',
+        send_account_email($pdo, (int) $owner['id'], 'existing_account', (string) $owner['email'],
+            'Someone tried to sign up with your email',
             build_existing_account_notice_email(rtrim((string) APP_BASE_URL, '/') . '/',
                 (string) ($owner['first_name'] ?? '')));
     } catch (Throwable $error) {

@@ -201,7 +201,8 @@ function request_account_deletion_link_action(): void
     if ($proof !== null) {
         $url = app_base_url() . '/api/delete-account.php?token=' . urlencode($proof['token']);
         try {
-            $sent = send_email_via_resend((string) $user['email'], 'Confirm permanent account deletion',
+            $sent = send_account_email($pdo, $userId, 'account_deletion', (string) $user['email'],
+                'Confirm permanent account deletion',
                 build_account_delete_email($url, (string) $user['nickname']));
         } catch (Throwable $error) { $sent = false; }
         if (!$sent) {

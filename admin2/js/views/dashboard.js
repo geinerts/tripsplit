@@ -1,9 +1,9 @@
-import { get } from '../core/api.js?v=31';
-import { actionAttrs, html } from '../core/html.js?v=31';
-import { registerView } from '../core/router.js?v=31';
-import { can } from '../core/state.js?v=31';
-import { formatBytes, timeAgo } from '../core/ui.js?v=31';
-import { describeAudit, describeEvent } from './logs.js?v=31';
+import { get } from '../core/api.js?v=32';
+import { actionAttrs, html } from '../core/html.js?v=32';
+import { registerView } from '../core/router.js?v=32';
+import { can } from '../core/state.js?v=32';
+import { formatBytes, timeAgo } from '../core/ui.js?v=32';
+import { describeAudit, describeEvent } from './logs.js?v=32';
 
 // Monthly totals of feature use (docs/api/feature-usage-counters.md), not people.
 export function renderFeatureUsage(usage) {
@@ -180,6 +180,11 @@ function attentionItems(stats, health, features, sentry) {
     const missing = Object.keys(health.limits || {}).filter(key => !health.limits[key]);
     if (missing.length) items.push(['red', `Security limits not working: ${missing.join(', ')}`, 'system']);
     const sys = health.system || {};
+    const errors = serverErrorCount(health.server_errors);
+    if (errors) {
+      const fatal = health.server_errors.counts?.fatal ?? 0;
+      items.push([fatal ? 'red' : 'amber', `Server: ${errors} error${errors === 1 ? '' : 's'} in the last 24 hours${fatal ? `, ${fatal} fatal` : ''}`, null]);
+    }
     if (sys.disk_total_bytes && sys.disk_free_bytes !== null && sys.disk_free_bytes !== undefined) {
       const usedPct = Math.round((sys.disk_total_bytes - sys.disk_free_bytes) / sys.disk_total_bytes * 100);
       if (usedPct >= 85) items.push(['amber', `Disk ${usedPct}% full (${formatBytes(sys.disk_free_bytes)} free)`, 'system']);
@@ -202,8 +207,16 @@ function attentionItems(stats, health, features, sentry) {
   return items;
 }
 
+// Errors, warnings and our own error_log lines; notices and deprecations are not counted.
+function serverErrorCount(summary) {
+  if (!summary?.available) return 0;
+  const c = summary.counts || {};
+  return (c.fatal ?? 0) + (c.warning ?? 0) + (c.other ?? 0);
+}
+
 function checkedList(health, features, sentry) {
-  return ['push', health?.ok ? 'scheduled jobs, disk, security limits' : null, features?.ok ? 'AI budget' : null,
+  return ['push', health?.ok ? 'scheduled jobs, disk, security limits' : null,
+    health?.server_errors?.available ? 'server errors' : null, features?.ok ? 'AI budget' : null,
     sentry?.available ? 'Sentry' : null].filter(Boolean).join(', ');
 }
 
@@ -238,6 +251,36 @@ function sentryCard(sentry) {
   return html`<section class="panel sentry-panel">${head}
     ${rows.length ? html`<div class="panel-note">${count} unresolved issue${count === 1 ? '' : 's'} with events, ${sentry.new_24h ?? 0}${sentry.new_complete ? '' : '+'} new</div>${rows}`
       : html`<div class="panel-empty">No unresolved issues in the last 24 hours.</div>`}
+  </section>`;
+}
+
+const SERVER_LEVELS = { fatal: ['Fatal', 'bg-red'], warning: ['Warning', 'bg-amber'], other: ['Logged', 'bg-amber'], notice: ['Notice', 'bg-dim'] };
+
+// The PHP error log of the last 24 hours: the server does not report to Sentry.
+function serverErrorsCard(health) {
+  if (!health?.ok) return '';
+  const summary = health.server_errors;
+  const head = html`<div class="panel-head"><h2 class="panel-title">Server errors · last 24 hours</h2>
+    <span class="sec-meta">PHP error log</span></div>`;
+  if (!summary?.available) {
+    return html`<section class="panel server-errors">${head}
+      <div class="panel-empty">The PHP error log could not be read. Set TRIP_PHP_ERROR_LOG on the server (docs/api/admin-panel-users.md).</div></section>`;
+  }
+  const c = summary.counts || {};
+  const errors = serverErrorCount(summary);
+  const rows = (summary.top || []).map(entry => {
+    const [label, dot] = SERVER_LEVELS[entry.level] || SERVER_LEVELS.other;
+    return html`<div class="panel-row sentry-issue">
+      <span class="attention-dot ${dot}" aria-hidden="true"></span>
+      <div class="grow">
+        <div class="issue-title mono">${entry.message}</div>
+        <div class="row-sub">${label} · ${entry.count}× · last ${timeAgo(entry.last_at)}</div>
+      </div>
+    </div>`;
+  });
+  const counts = html`<div class="panel-note">${errors} error${errors === 1 ? '' : 's'}: ${c.fatal ?? 0} fatal, ${c.warning ?? 0} warnings, ${c.other ?? 0} logged by the app${c.notice ? html`; ${c.notice} notice${c.notice === 1 ? '' : 's'} not counted` : ''}${summary.complete === false ? html`. Only the end of the log was read, so there may be more.` : ''}</div>`;
+  return html`<section class="panel server-errors">${head}
+    ${summary.total ? html`${counts}${rows}` : html`<div class="panel-empty">No errors in the last 24 hours.</div>`}
   </section>`;
 }
 
@@ -301,6 +344,7 @@ registerView('dashboard', {
       <div class="sec-grid">
         <div class="stack">
           ${sentryCard(sentry)}
+          ${serverErrorsCard(health)}
           ${ops ? feedPanel('App activity', 'app-events', events, 'No recent activity') : ''}
         </div>
         <div class="stack">

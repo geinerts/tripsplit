@@ -120,6 +120,9 @@ function send_email_via_resend(string $to, string $subject, string $html): bool 
     $GLOBALS['mail'][] = ['to' => $to, 'body' => $html];
     return $GLOBALS['mailSucceeds'];
 }
+function send_account_email(PDO $pdo, int $userId, string $kind, string $to, string $subject, string $html): bool {
+    return send_email_via_resend($to, $subject, $html);
+}
 function credential_test_response(callable $action): array {
     try { $action(); } catch (ApiResponseException $response) {
         return ['status' => $response->statusCode, 'payload' => $response->payload];

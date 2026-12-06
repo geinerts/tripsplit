@@ -250,6 +250,7 @@ function admin_panel_user_detail_action(): void
         'unread_notifs'  => $unreadNotifs,
         'sessions'       => admin_user_sessions($pdo, $userId, gmdate('Y-m-d H:i:s')),
         'timeline'       => admin_user_timeline($pdo, $userId),
+        'emails'         => admin_user_emails($pdo, $userId),
         'features'       => admin_user_features($pdo, $userId),
     ]);
 }
@@ -277,6 +278,66 @@ function admin_user_timeline(PDO $pdo, int $userId, int $limit = 25): array
         WHERE e.user_id = ? ORDER BY e.created_at DESC, e.id DESC LIMIT ' . max(1, min(100, $limit)));
     $stmt->execute([$userId]);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+/**
+ * Emails to the user, newest first: account emails (recorded as email.sent or
+ * email.failed app events) and trip report emails (their delivery queue keeps
+ * 30 days). No addresses or contents; provider_id is Resend's message id.
+ */
+function admin_user_emails(PDO $pdo, int $userId, int $limit = 15): array
+{
+    $rows = [];
+    try {
+        $payloadSelect = app_events_column_available($pdo, 'payload_json') ? 'payload_json' : 'NULL AS payload_json';
+        $stmt = $pdo->prepare('SELECT event_type, ' . $payloadSelect . ', created_at FROM ' . table_name('app_events')
+            . " WHERE user_id = ? AND event_type IN ('email.sent', 'email.failed')"
+            . ' ORDER BY created_at DESC, id DESC LIMIT ' . $limit);
+        $stmt->execute([$userId]);
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $payload = json_decode((string) ($row['payload_json'] ?? ''), true);
+            $payload = is_array($payload) ? $payload : [];
+            $text = static fn(string $key, string $pattern): ?string
+                => is_string($payload[$key] ?? null) && preg_match($pattern, $payload[$key]) ? $payload[$key] : null;
+            $rows[] = [
+                'kind' => in_array($payload['kind'] ?? null, account_email_kinds(), true) ? $payload['kind'] : 'unknown',
+                'status' => $row['event_type'] === 'email.sent' ? 'sent' : 'failed',
+                'reason' => $text('reason', '/^[a-z_]{1,32}$/D'),
+                'http_status' => is_int($payload['status'] ?? null) ? $payload['status'] : null,
+                'error' => $text('error', '/^[a-z_]{1,40}$/D'),
+                'provider_id' => $text('provider_id', '/^[A-Za-z0-9-]{1,64}$/D'),
+                'trip_id' => null,
+                'trip_name' => null,
+                'attempts' => null,
+                'at' => $row['created_at'],
+            ];
+        }
+    } catch (Throwable) {
+        // The list is a support aid; the rest of the page still loads.
+    }
+    if (trip_report_queue_available($pdo)) {
+        $stmt = $pdo->prepare('SELECT d.trip_id, t.name AS trip_name, d.status, d.attempts, d.created_at, d.finished_at
+            FROM ' . table_name('report_deliveries') . ' d
+            LEFT JOIN ' . table_name('trips') . ' t ON t.id = d.trip_id
+            WHERE d.user_id = ? ORDER BY d.id DESC LIMIT ' . $limit);
+        $stmt->execute([$userId]);
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $rows[] = [
+                'kind' => 'trip_report',
+                'status' => (string) $row['status'],
+                'reason' => null,
+                'http_status' => null,
+                'error' => null,
+                'provider_id' => null,
+                'trip_id' => (int) $row['trip_id'],
+                'trip_name' => $row['trip_name'],
+                'attempts' => (int) $row['attempts'],
+                'at' => $row['finished_at'] ?? $row['created_at'],
+            ];
+        }
+    }
+    usort($rows, static fn(array $a, array $b): int => strcmp((string) $b['at'], (string) $a['at']));
+    return array_slice($rows, 0, $limit);
 }
 
 /** Support action: ends every app session of the user; they must sign in again on each device. */

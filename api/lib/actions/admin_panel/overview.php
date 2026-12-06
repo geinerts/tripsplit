@@ -72,7 +72,8 @@ function admin_growth_series(PDO $pdo, string $today, int $days = 30): array
         'signups' => 'SELECT DATE(created_at) AS d, COUNT(*) AS n FROM ' . table_name('users')
             . ' WHERE created_at >= ? AND guest_trip_id IS NULL GROUP BY DATE(created_at)',
         'active' => 'SELECT DATE(created_at) AS d, COUNT(DISTINCT user_id) AS n FROM ' . table_name('app_events')
-            . ' WHERE created_at >= ? AND user_id IS NOT NULL GROUP BY DATE(created_at)',
+            // Emails sent to someone are not something they did.
+            . ' WHERE created_at >= ? AND user_id IS NOT NULL AND event_type NOT LIKE \'email.%\' GROUP BY DATE(created_at)',
         'trips' => 'SELECT DATE(created_at) AS d, COUNT(*) AS n FROM ' . table_name('trips')
             . ' WHERE created_at >= ? GROUP BY DATE(created_at)',
     ];
@@ -100,7 +101,8 @@ function admin_panel_system_health_action(): void
         'system' => ops_system_snapshot($pdo, dirname(__DIR__, 3)),
         // Tables that hold security limits; a missing one makes those actions answer 503.
         'limits' => security_limit_storage_status($pdo),
-        'push' => admin_push_queue_health($pdo, gmdate('Y-m-d H:i:s', $now))]);
+        'push' => admin_push_queue_health($pdo, gmdate('Y-m-d H:i:s', $now)),
+        'server_errors' => php_error_log_summary($now)]);
 }
 
 /** Backlog and recent failures of the push queue. */
