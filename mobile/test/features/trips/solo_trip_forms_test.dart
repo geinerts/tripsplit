@@ -67,7 +67,6 @@ const _snapshot = WorkspaceSnapshot(
   unreadNotifications: 0,
   notifications: [],
   expenses: [],
-  orders: [],
 );
 
 class _Workspace implements WorkspaceController {

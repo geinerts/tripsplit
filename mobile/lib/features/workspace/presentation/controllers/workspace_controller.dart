@@ -5,7 +5,6 @@ import '../../domain/entities/expense_comment_reaction.dart';
 import '../../domain/entities/expense_reaction.dart';
 import '../../domain/entities/mutation_result.dart';
 import '../../domain/entities/queued_mutation.dart';
-import '../../domain/entities/random_draw_result.dart';
 import '../../domain/entities/expense_item.dart';
 import '../../domain/entities/expense_split_value.dart';
 import '../../domain/entities/receipt_scan.dart';
@@ -435,13 +434,6 @@ class WorkspaceController {
     required int expenseId,
   }) {
     return _repository.deleteExpense(tripId: tripId, expenseId: expenseId);
-  }
-
-  Future<RandomDrawResult> generateOrder({
-    required int tripId,
-    required List<int> members,
-  }) {
-    return _repository.generateOrder(tripId: tripId, members: members);
   }
 
   Future<List<ExpenseReaction>> listExpenseReactions({

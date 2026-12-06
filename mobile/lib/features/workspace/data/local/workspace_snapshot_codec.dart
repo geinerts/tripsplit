@@ -2,8 +2,6 @@ import '../../domain/entities/balance_item.dart';
 import '../../domain/entities/expense_item.dart';
 import '../../domain/entities/expense_participant.dart';
 import '../../domain/entities/payment_item.dart';
-import '../../domain/entities/random_order.dart';
-import '../../domain/entities/random_order_member.dart';
 import '../../domain/entities/settlement_item.dart';
 import '../../domain/entities/trip_expense.dart';
 import '../../domain/entities/workspace_notification.dart';
@@ -161,24 +159,6 @@ class WorkspaceSnapshotCodec {
                       'nickname': participant.nickname,
                       'owed': participant.owedAmount,
                       'split_value': participant.splitValue,
-                    },
-                  )
-                  .toList(growable: false),
-            },
-          )
-          .toList(growable: false),
-      'orders': snapshot.orders
-          .map(
-            (order) => <String, dynamic>{
-              'id': order.id,
-              'created_at': order.createdAt,
-              'created_by': order.createdBy,
-              'created_by_nickname': order.createdByNickname,
-              'members': order.members
-                  .map(
-                    (member) => <String, dynamic>{
-                      'position': member.position,
-                      'nickname': member.nickname,
                     },
                   )
                   .toList(growable: false),
@@ -385,29 +365,6 @@ class WorkspaceSnapshotCodec {
             )
             .toList(growable: false);
 
-    final orders = (map['orders'] as List<dynamic>? ?? <dynamic>[])
-        .whereType<Map<String, dynamic>>()
-        .map((item) {
-          final members = (item['members'] as List<dynamic>? ?? <dynamic>[])
-              .whereType<Map<String, dynamic>>()
-              .map(
-                (member) => RandomOrderMember(
-                  position: (member['position'] as num?)?.toInt() ?? 0,
-                  nickname: member['nickname'] as String? ?? '',
-                ),
-              )
-              .toList(growable: false);
-
-          return RandomOrder(
-            id: (item['id'] as num?)?.toInt() ?? 0,
-            createdAt: item['created_at'] as String? ?? '',
-            createdBy: (item['created_by'] as num?)?.toInt() ?? 0,
-            createdByNickname: item['created_by_nickname'] as String? ?? '',
-            members: members,
-          );
-        })
-        .toList(growable: false);
-
     return WorkspaceSnapshot(
       tripStatus: tripStatus,
       budgetCents: (map['budget_cents'] as num?)?.toInt(),
@@ -428,7 +385,6 @@ class WorkspaceSnapshotCodec {
           notifications.where((item) => !item.isRead).length,
       notifications: notifications,
       expenses: expenses,
-      orders: orders,
     );
   }
 

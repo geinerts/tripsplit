@@ -10,11 +10,9 @@ import '../../domain/entities/expense_comment_reaction.dart';
 import '../../domain/entities/expense_reaction.dart';
 import '../../domain/entities/expense_item.dart';
 import '../../domain/entities/expense_split_value.dart';
-import '../../domain/entities/random_draw_result.dart';
 import '../../domain/entities/receipt_scan.dart';
 import '../../domain/entities/receipt_upload_payload.dart';
 import '../../domain/entities/uploaded_receipt.dart';
-import 'workspace_remote_parsers.dart';
 
 /// How long the app waits for one receipt reading: the AI call may take up to
 /// 30 s on the server (docs/api/receipt-scan.md), plus upload and checks.
@@ -455,29 +453,6 @@ class WorkspaceRemoteMutationApi {
       method: HttpMethod.post,
       headers: _tripHeaders(tripId, clientMutationId: clientMutationId),
       body: <String, dynamic>{'id': expenseId},
-    );
-  }
-
-  Future<RandomDrawResult> generateOrder({
-    required int tripId,
-    required List<int> members,
-  }) async {
-    final response = await _apiClient.request(
-      path: ApiEndpoints.legacyAction('generate_order'),
-      method: HttpMethod.post,
-      headers: _tripHeaders(tripId),
-      body: <String, dynamic>{'members': members},
-    );
-
-    return RandomDrawResult(
-      pickedUserId: (response['picked_user_id'] as num?)?.toInt() ?? 0,
-      pickedUserNickname: response['picked_user_nickname'] as String? ?? '',
-      membersIds: WorkspaceRemoteParsers.toIntList(response['members_ids']),
-      remainingIds: WorkspaceRemoteParsers.toIntList(response['remaining_ids']),
-      remainingCount: (response['remaining_count'] as num?)?.toInt() ?? 0,
-      cycleNo: (response['cycle_no'] as num?)?.toInt() ?? 1,
-      drawNo: (response['draw_no'] as num?)?.toInt() ?? 1,
-      cycleCompleted: response['cycle_completed'] == true,
     );
   }
 

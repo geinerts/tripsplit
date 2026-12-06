@@ -34,6 +34,12 @@ aren't counted. No request or response changes.
 | `random_pick` | `generate_order` | draws |
 | `analytics_open` | `analytics_summary` | screen loads, including refreshes |
 
+`random_pick` will stay near zero. Since the main-shell redesign the random picker could not be
+opened, and on 6 December 2026 it was removed from the app (builds after 1.1.1+202612062 never call
+`generate_order` or `list_orders`). The server keeps both actions, the `orders` field of
+`workspace_snapshot` and this counter for older app versions; removing them is a separate API
+change that needs approval.
+
 `analytics_open` only appears from app builds that use `analytics_summary`. `list_orders`,
 `list_trip_live_locations` and `update_trip_live_location` aren't counted, because the app
 calls them repeatedly on its own.

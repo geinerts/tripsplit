@@ -1,53 +1,6 @@
 part of 'workspace_page.dart';
 
 extension _WorkspacePageTripActions on _WorkspacePageState {
-  Future<void> _onGeneratePressed() async {
-    if (_snapshot == null || _isMutating) {
-      return;
-    }
-    if (!_snapshot!.isActive) {
-      _showSnack(context.l10n.tripClosedRandomDisabled, isError: true);
-      return;
-    }
-
-    final members = _randomSelection.toList(growable: false)..sort();
-    if (members.length < 2) {
-      _showSnack(context.l10n.selectAtLeastTwoMembers, isError: true);
-      return;
-    }
-
-    await _runMutation(
-      action: () async {
-        final result = await widget.workspaceController.generateOrder(
-          tripId: widget.trip.id,
-          members: members,
-        );
-        if (!mounted) {
-          return;
-        }
-        _updateState(() {
-          _lastDraw = result;
-          final next = result.remainingIds.isNotEmpty
-              ? result.remainingIds.toSet()
-              : result.membersIds.toSet();
-          _randomSelection = next;
-        });
-
-        await _loadData(showLoader: false);
-        if (mounted) {
-          final label = result.pickedUserNickname.isNotEmpty
-              ? result.pickedUserNickname
-              : context.l10n.userWithId(result.pickedUserId);
-          if (result.cycleCompleted) {
-            _showSnack(context.l10n.pickedCycleCompleted(label));
-          } else {
-            _showSnack(context.l10n.pickedUser(label));
-          }
-        }
-      },
-    );
-  }
-
   Future<void> _onEndTripPressed() async {
     final snapshot = _snapshot;
     if (snapshot == null || _isMutating) {
@@ -954,11 +907,6 @@ extension _WorkspacePageTripActions on _WorkspacePageState {
               onTap: () => Navigator.of(sheetContext).pop('language'),
             ),
             AppActionSheetTile(
-              icon: Icons.casino_outlined,
-              title: context.l10n.workspaceRandomPicker,
-              onTap: () => Navigator.of(sheetContext).pop('random_picker'),
-            ),
-            AppActionSheetTile(
               icon: Icons.logout,
               title: t.logOutButton,
               onTap: () => Navigator.of(sheetContext).pop('logout'),
@@ -992,9 +940,6 @@ extension _WorkspacePageTripActions on _WorkspacePageState {
         return;
       case 'language':
         showAppLocalePicker(context);
-        return;
-      case 'random_picker':
-        await _openRandomPickerSheet();
         return;
       case 'logout':
         await _onLogoutPressed();
@@ -1067,40 +1012,6 @@ extension _WorkspacePageTripActions on _WorkspacePageState {
         });
       }
     }
-  }
-
-  Future<void> _openRandomPickerSheet() async {
-    final snapshot = _snapshot;
-    if (snapshot == null || !mounted) {
-      return;
-    }
-    await showAppBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (sheetContext) {
-        final maxHeight = MediaQuery.sizeOf(sheetContext).height * 0.88;
-        return ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: maxHeight),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    context.l10n.workspaceRandomPicker,
-                    style: Theme.of(sheetContext).textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ),
-              Expanded(child: _buildRandomTab(snapshot)),
-            ],
-          ),
-        );
-      },
-    );
   }
 
   Future<void> _onDeleteCurrentTripPressed() async {

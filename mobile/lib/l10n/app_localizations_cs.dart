@@ -230,11 +230,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get createTripAction => 'Vytvořit výlet';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date -  Vytvořil $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Aktuální potvrzení je přiloženo.';
 
   @override
@@ -396,9 +391,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get forgotPasswordTitle => 'Obnovit heslo';
 
   @override
-  String get generateTurnAction => 'Vylosovat další osobu';
-
-  @override
   String get hasAccountQuestion => 'Už máš účet?';
 
   @override
@@ -469,9 +461,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Potvrď až poté, co se peníze objeví na tvém účtu. Tímto krokem může být vypořádání dokončeno.';
-
-  @override
-  String get membersLabel => 'Členové';
 
   @override
   String moreCount(Object count) {
@@ -562,9 +551,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'Zatím žádná oznámení.';
-
-  @override
-  String get noPicksYet => 'Zatím žádné výběry.';
 
   @override
   String get noSettlements => 'Žádná vyrovnání';
@@ -915,19 +901,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Vyber alespoň jednoho účastníka.';
 
   @override
-  String get pickMembersGenerateTurn => 'Vyber účastníky a vylosuj další osobu.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return 'Vybrán $name. Cyklus dokončen.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return 'Vybrán $name.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Nepodařilo se aktualizovat profil. Zobrazují se data z mezipaměti.';
 
   @override
@@ -993,18 +966,10 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Cyklus $cycleNo, čerpání $drawNo – zbývá $remaining';
-  }
-
-  @override
   String get receiptFallbackName => 'účtenka';
 
   @override
   String get receiptLinkInvalid => 'Odkaz na potvrzení je neplatný.';
-
-  @override
-  String get recentPicksTitle => 'Poslední losování';
 
   @override
   String get repeatNewPasswordLabel => 'Nové heslo znovu';
@@ -1035,12 +1000,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get savingButton => 'Ukládání...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Vyber alespoň dva členy.';
-
-  @override
-  String get selectedLabel => 'Vybrané';
 
   @override
   String get settings => 'Nastavení';
@@ -1134,9 +1093,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'Cesta je uzavřena. Výdaje jsou pouze pro čtení.';
-
-  @override
-  String get tripClosedRandomDisabled => 'Výlet je uzavřen. Náhodné losování je deaktivováno.';
 
   @override
   String tripCreated(Object name) {
@@ -2300,9 +2256,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Bez připojení k internetu. Výdaj bude uložen bez snímku účtenky.';
-
-  @override
-  String get workspaceRandomPicker => 'Náhodný výběr';
 
   @override
   String get workspaceCurrency => 'Měna';

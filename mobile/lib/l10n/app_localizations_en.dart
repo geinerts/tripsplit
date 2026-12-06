@@ -227,11 +227,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get createTripAction => 'Create trip';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date  -  Created by $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Current receipt is attached.';
 
   @override
@@ -392,9 +387,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get forgotPasswordTitle => 'Reset password';
 
   @override
-  String get generateTurnAction => 'Generate turn';
-
-  @override
   String get hasAccountQuestion => 'Already have an account?';
 
   @override
@@ -465,9 +457,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Confirm only after the money is visible in your account. This action may complete the settlement.';
-
-  @override
-  String get membersLabel => 'Members';
 
   @override
   String moreCount(Object count) {
@@ -558,9 +547,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'No notifications yet.';
-
-  @override
-  String get noPicksYet => 'No picks yet.';
 
   @override
   String get noSettlements => 'No settlements';
@@ -910,19 +896,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Pick at least one participant.';
 
   @override
-  String get pickMembersGenerateTurn => 'Pick members and generate a turn.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return '$name picked. Cycle completed.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return '$name picked.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Could not refresh profile. Showing cached data.';
 
   @override
@@ -988,18 +961,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Cycle $cycleNo, draw $drawNo - $remaining left';
-  }
-
-  @override
   String get receiptFallbackName => 'receipt';
 
   @override
   String get receiptLinkInvalid => 'Receipt link is invalid.';
-
-  @override
-  String get recentPicksTitle => 'Recent picks';
 
   @override
   String get repeatNewPasswordLabel => 'Repeat new password';
@@ -1030,12 +995,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savingButton => 'Saving...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Select at least two members.';
-
-  @override
-  String get selectedLabel => 'Selected';
 
   @override
   String get settings => 'Settings';
@@ -1128,9 +1087,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'Trip is closed. Expenses are read-only.';
-
-  @override
-  String get tripClosedRandomDisabled => 'Trip is closed. Random draw is disabled.';
 
   @override
   String tripCreated(Object name) {
@@ -2293,9 +2249,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'No internet. Expense will be saved without receipt image.';
-
-  @override
-  String get workspaceRandomPicker => 'Random picker';
 
   @override
   String get workspaceCurrency => 'Currency';

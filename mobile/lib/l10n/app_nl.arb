@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Aanmaken",
   "createNewTripTitle": "Maak een nieuwe reis aan",
   "createTripAction": "Reis aanmaken",
-  "createdByLine": "{date}  -  Aangemaakt door {creator}",
   "currentReceiptAttached": "Het huidige ontvangstbewijs is bijgevoegd.",
   "dateLabel": "Datum",
   "dateMustMatchFormat": "De datum moet in de notatie YYYY-MM-DD worden opgegeven.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Controleer je inbox",
   "passwordResetSentHint": "De link is 1 uur geldig. Zie je de e-mail niet, kijk dan in je spammap.",
   "forgotPasswordTitle": "Wachtwoord opnieuw instellen",
-  "generateTurnAction": "Volgende persoon loten",
   "hasAccountQuestion": "Heb je al een account?",
   "iSentAction": "Ik heb verzonden",
   "invalidEmailFormat": "Ongeldig e-mailformaat.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Gemarkeerd als niet ontvangen.",
   "confirmSettlementReceivedConfirmTitle": "Bevestiging ontvangen?",
   "confirmSettlementReceivedConfirmText": "Bevestig pas nadat het geld op je rekening zichtbaar is. Deze handeling kan de afwikkeling voltooien.",
-  "membersLabel": "Leden",
   "moreCount": "+ {count} meer",
   "fullNameHint": "Jan Jansen",
   "fullNameLabel": "Volledige naam",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Ongelezen",
   "noNotificationsYet": "Nog geen meldingen.",
-  "noPicksYet": "Nog geen selecties.",
   "noSettlements": "Geen verrekeningen",
   "noTripDataLoaded": "Er zijn geen reisgegevens geladen.",
   "notSetValue": "Niet ingesteld",
@@ -416,9 +389,6 @@
   "percentLabel": "Procent",
   "percentagesLabel": "Percentages",
   "pickAtLeastOneParticipant": "Kies ten minste één deelnemer.",
-  "pickMembersGenerateTurn": "Kies deelnemers en loot de volgende persoon.",
-  "pickedCycleCompleted": "{name}, geselecteerd. Cyclus voltooid.",
-  "pickedUser": "{name}, gekozen.",
   "profileRefreshCachedData": "Profiel kon niet worden vernieuwd. Er worden gegevens uit de cache weergegeven.",
   "profileTitle": "Profiel",
   "profileUpdated": "Profiel bijgewerkt.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "In de wachtrij: uitgave #{id} bijwerken",
   "queuedChange": "Wijzigingen in de wachtrij",
   "queuedChangesTitle": "Wijzigingen in de wachtrij ({count})",
-  "randomCycleDrawLeft": "Cyclus {cycleNo}, tekening {drawNo} - {remaining} over",
   "receiptFallbackName": "bon",
   "receiptLinkInvalid": "De link naar de ontvangstbevestiging is ongeldig.",
-  "recentPicksTitle": "Recente lotingen",
   "repeatNewPasswordLabel": "Herhaal het nieuwe wachtwoord",
   "repeatPasswordLabel": "Wachtwoord herhalen",
   "requestFailedTryAgain": "Het verzoek is mislukt. Probeer het opnieuw.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Resetlink verzenden",
   "selectedPeopleLabel": "Geselecteerde personen",
   "savingButton": "Bezig met opslaan...",
-  "selectAtLeastTwoMembers": "Selecteer ten minste twee deelnemers.",
-  "selectedLabel": "Geselecteerd",
   "settings": "Instellingen",
   "settledLabel": "Vereffend",
   "settledStatus": "Vereffend",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "De reis wordt gearchiveerd. Alleen-lezenmodus.",
   "tripClosedExpenseEditingDisabled": "De reis is afgesloten. Het bewerken van onkosten is uitgeschakeld.",
   "tripClosedExpensesReadOnly": "De reis is afgesloten. Uitgaven zijn alleen-lezen.",
-  "tripClosedRandomDisabled": "De reis is afgesloten. De willekeurige loting is uitgeschakeld.",
   "tripCreated": "Reis „{name}“ aangemaakt.",
   "tripFinished": "Reis voltooid.",
   "tripFinishedCompleteSettlements": "De reis is voltooid. Rond de afrekeningen af.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Reis bijgewerkt.",
   "workspaceFailedToUpdateTrip": "Het bijwerken van de reis is mislukt.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Geen internet. De uitgave wordt opgeslagen zonder afbeelding van de bon.",
-  "workspaceRandomPicker": "Willekeurige selectie",
   "workspaceCurrency": "Valuta",
   "workspaceCategory": "Categorie",
   "workspaceCustomCategory": "Aangepaste categorie",

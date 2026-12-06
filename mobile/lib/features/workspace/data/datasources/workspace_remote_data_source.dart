@@ -6,7 +6,6 @@ import '../../domain/entities/expense_comment_reaction.dart';
 import '../../domain/entities/expense_reaction.dart';
 import '../../domain/entities/expense_item.dart';
 import '../../domain/entities/expense_split_value.dart';
-import '../../domain/entities/random_draw_result.dart';
 import '../../domain/entities/receipt_scan.dart';
 import '../../domain/entities/receipt_upload_payload.dart';
 import '../../domain/entities/trip_expenses_page.dart';
@@ -186,11 +185,6 @@ abstract class WorkspaceRemoteDataSource {
     required int tripId,
     required int expenseId,
     String? clientMutationId,
-  });
-
-  Future<RandomDrawResult> generateOrder({
-    required int tripId,
-    required List<int> members,
   });
 
   Future<List<ExpenseReaction>> listExpenseReactions({
@@ -654,14 +648,6 @@ class WorkspaceRemoteDataSourceImpl implements WorkspaceRemoteDataSource {
       expenseId: expenseId,
       clientMutationId: clientMutationId,
     );
-  }
-
-  @override
-  Future<RandomDrawResult> generateOrder({
-    required int tripId,
-    required List<int> members,
-  }) {
-    return _mutationApi.generateOrder(tripId: tripId, members: members);
   }
 
   @override

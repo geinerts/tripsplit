@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Opprett",
   "createNewTripTitle": "Opprett ny tur",
   "createTripAction": "Opprett tur",
-  "createdByLine": "{date} - Opprettet av {creator}",
   "currentReceiptAttached": "Gjeldende kvittering er vedlagt.",
   "dateLabel": "Dato",
   "dateMustMatchFormat": "Datoen må være i formatet YYYY-MM-DD.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Sjekk innboksen din",
   "passwordResetSentHint": "Lenken er gyldig i 1 time. Hvis du ikke ser e-posten, sjekk søppelpostmappen.",
   "forgotPasswordTitle": "Tilbakestill passord",
-  "generateTurnAction": "Trekk neste person",
   "hasAccountQuestion": "Har du allerede en konto?",
   "iSentAction": "Jeg sendte",
   "invalidEmailFormat": "Ugyldig e-postformat.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Merkes som ikke mottatt.",
   "confirmSettlementReceivedConfirmTitle": "Bekreftet mottatt?",
   "confirmSettlementReceivedConfirmText": "Bekreft først etter at pengene er synlige på kontoen din. Denne handlingen kan fullføre oppgjøret.",
-  "membersLabel": "Medlemmer",
   "moreCount": "+ {count} flere",
   "fullNameHint": "Ola Nordmann",
   "fullNameLabel": "Fullt navn",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Ulest",
   "noNotificationsYet": "Ingen varsler ennå.",
-  "noPicksYet": "Ingen valg ennå.",
   "noSettlements": "Ingen oppgjør",
   "noTripDataLoaded": "Ingen reisedata lastet inn.",
   "notSetValue": "Ikke angitt",
@@ -416,9 +389,6 @@
   "percentLabel": "Prosent",
   "percentagesLabel": "Prosentandeler",
   "pickAtLeastOneParticipant": "Velg minst én deltaker.",
-  "pickMembersGenerateTurn": "Velg deltakere og trekk neste person.",
-  "pickedCycleCompleted": "{name} valgt. Syklus fullført.",
-  "pickedUser": "{name} valgt.",
   "profileRefreshCachedData": "Kunne ikke oppdatere profilen. Viser data fra hurtigbufferen.",
   "profileTitle": "Profil",
   "profileUpdated": "Profilen er oppdatert.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "I kø: oppdater utgift nr. {id}",
   "queuedChange": "Endring i kø",
   "queuedChangesTitle": "Endringer i køen ({count})",
-  "randomCycleDrawLeft": "Syklus {cycleNo}, trekk {drawNo} – {remaining} igjen",
   "receiptFallbackName": "kvittering",
   "receiptLinkInvalid": "Kvitteringslenken er ugyldig.",
-  "recentPicksTitle": "Siste trekninger",
   "repeatNewPasswordLabel": "Gjenta nytt passord",
   "repeatPasswordLabel": "Gjenta passord",
   "requestFailedTryAgain": "Forespørselen mislyktes. Prøv på nytt.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Send tilbakestillingslenke",
   "selectedPeopleLabel": "Utvalgte personer",
   "savingButton": "Lagrer...",
-  "selectAtLeastTwoMembers": "Velg minst to medlemmer.",
-  "selectedLabel": "Valgt",
   "settings": "Innstillinger",
   "settledLabel": "Gjort opp",
   "settledStatus": "Gjort opp",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "Turen er arkivert. Skrivebeskyttet modus.",
   "tripClosedExpenseEditingDisabled": "Turen er avsluttet. Redigering av utgifter er deaktivert.",
   "tripClosedExpensesReadOnly": "Turen er avsluttet. Utgiftene er skrivebeskyttet.",
-  "tripClosedRandomDisabled": "Turen er avsluttet. Tilfeldig trekning er deaktivert.",
   "tripCreated": "Turen «{name}» er opprettet.",
   "tripFinished": "Turen er avsluttet.",
   "tripFinishedCompleteSettlements": "Turen er avsluttet. Fullfør oppgjørene.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Turen er oppdatert.",
   "workspaceFailedToUpdateTrip": "Kunne ikke oppdatere turen.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Ingen internettilgang. Utgiften lagres uten bilde av kvitteringen.",
-  "workspaceRandomPicker": "Tilfeldig valg",
   "workspaceCurrency": "Valuta",
   "workspaceCategory": "Kategori",
   "workspaceCustomCategory": "Egendefinert kategori",

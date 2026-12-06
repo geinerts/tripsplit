@@ -230,11 +230,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get createTripAction => 'Izveidot ceļojumu';
 
   @override
-  String createdByLine(Object creator, Object date) {
-    return '$date - Izveidoja $creator';
-  }
-
-  @override
   String get currentReceiptAttached => 'Esošais čeks ir pievienots.';
 
   @override
@@ -396,9 +391,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get forgotPasswordTitle => 'Atiestatīt paroli';
 
   @override
-  String get generateTurnAction => 'Izlozēt nākamo dalībnieku';
-
-  @override
   String get hasAccountQuestion => 'Jau ir konts?';
 
   @override
@@ -469,9 +461,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get confirmSettlementReceivedConfirmText => 'Apstiprini tikai tad, ja nauda ir redzama tavā kontā. Šī darbība var pabeigt norēķinu.';
-
-  @override
-  String get membersLabel => 'Dalībnieki';
 
   @override
   String moreCount(Object count) {
@@ -562,9 +551,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get noNotificationsYet => 'Paziņojumu vēl nav.';
-
-  @override
-  String get noPicksYet => 'Izložu vēl nav.';
 
   @override
   String get noSettlements => 'Nav norēķinu';
@@ -915,19 +901,6 @@ class AppLocalizationsLv extends AppLocalizations {
   String get pickAtLeastOneParticipant => 'Izvēlies vismaz vienu dalībnieku.';
 
   @override
-  String get pickMembersGenerateTurn => 'Izvēlies dalībniekus un izlozē nākamo personu.';
-
-  @override
-  String pickedCycleCompleted(Object name) {
-    return 'Izlozēts $name. Cikls pabeigts.';
-  }
-
-  @override
-  String pickedUser(Object name) {
-    return 'Izlozēts $name.';
-  }
-
-  @override
   String get profileRefreshCachedData => 'Neizdevās atjaunot profilu. Tiek rādīti saglabātie dati.';
 
   @override
@@ -993,18 +966,10 @@ class AppLocalizationsLv extends AppLocalizations {
   }
 
   @override
-  String randomCycleDrawLeft(Object cycleNo, Object drawNo, Object remaining) {
-    return 'Cikls $cycleNo, izloze $drawNo - atlikuši $remaining';
-  }
-
-  @override
   String get receiptFallbackName => 'čeks';
 
   @override
   String get receiptLinkInvalid => 'Čeka saite nav derīga.';
-
-  @override
-  String get recentPicksTitle => 'Pēdējās izlozes';
 
   @override
   String get repeatNewPasswordLabel => 'Atkārtot jauno paroli';
@@ -1035,12 +1000,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get savingButton => 'Saglabā...';
-
-  @override
-  String get selectAtLeastTwoMembers => 'Izvēlies vismaz divus dalībniekus.';
-
-  @override
-  String get selectedLabel => 'Izvēlēts';
 
   @override
   String get settings => 'Iestatījumi';
@@ -1134,9 +1093,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get tripClosedExpensesReadOnly => 'Ceļojums ir slēgts. Izdevumi ir tikai lasāmi.';
-
-  @override
-  String get tripClosedRandomDisabled => 'Ceļojums ir slēgts. Izloze ir atslēgta.';
 
   @override
   String tripCreated(Object name) {
@@ -2300,9 +2256,6 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get workspaceNoInternetExpenseSavedWithoutReceiptImage => 'Nav interneta. Izdevums tiks saglabāts bez čeka attēla.';
-
-  @override
-  String get workspaceRandomPicker => 'Izloze';
 
   @override
   String get workspaceCurrency => 'Valūta';

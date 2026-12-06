@@ -70,12 +70,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -111,16 +105,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -139,13 +123,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -205,7 +182,6 @@
   "createAction": "Opret",
   "createNewTripTitle": "Opret ny tur",
   "createTripAction": "Opret tur",
-  "createdByLine": "{date} -  Oprettet af {creator}",
   "currentReceiptAttached": "Den aktuelle kvittering er vedhæftet.",
   "dateLabel": "Dato",
   "dateMustMatchFormat": "Datoen skal være i formatet YYYY-MM-DD.",
@@ -256,7 +232,6 @@
   "passwordResetSentTitle": "Tjek din indbakke",
   "passwordResetSentHint": "Linket er gyldigt i 1 time. Kan du ikke finde e-mailen, så tjek din spam-mappe.",
   "forgotPasswordTitle": "Nulstil adgangskode",
-  "generateTurnAction": "Træk næste person",
   "hasAccountQuestion": "Har du allerede en konto?",
   "iSentAction": "Jeg sendte",
   "invalidEmailFormat": "Ugyldigt e-mail-format.",
@@ -281,7 +256,6 @@
   "settlementMarkedNotReceived": "Markeret som ikke modtaget.",
   "confirmSettlementReceivedConfirmTitle": "Er du sikker på, at du har modtaget det?",
   "confirmSettlementReceivedConfirmText": "Bekræft først, når pengene er synlige på din konto. Denne handling kan afslutte afregningen.",
-  "membersLabel": "Medlemmer",
   "moreCount": "+ {count} flere",
   "fullNameHint": "Mette Hansen",
   "fullNameLabel": "Fulde navn",
@@ -324,7 +298,6 @@
   },
   "notificationsUnread": "Ulæst",
   "noNotificationsYet": "Ingen meddelelser endnu.",
-  "noPicksYet": "Ingen valg endnu.",
   "noSettlements": "Ingen afregninger",
   "noTripDataLoaded": "Der er ikke indlæst nogen rejseoplysninger.",
   "notSetValue": "Ikke angivet",
@@ -416,9 +389,6 @@
   "percentLabel": "Procent",
   "percentagesLabel": "Procenter",
   "pickAtLeastOneParticipant": "Vælg mindst én deltager.",
-  "pickMembersGenerateTurn": "Vælg deltagere, og træk den næste person.",
-  "pickedCycleCompleted": "{name} valgt. Cyklus afsluttet.",
-  "pickedUser": "{name} valgt.",
   "profileRefreshCachedData": "Det var ikke muligt at opdatere profilen. Der vises data fra cachen.",
   "profileTitle": "Profil",
   "profileUpdated": "Profil opdateret.",
@@ -438,10 +408,8 @@
   "queueUpdateExpenseWithId": "I kø: opdater udgift nr. {id}",
   "queuedChange": "Ændringer i køen",
   "queuedChangesTitle": "Ændringer i køen ({count})",
-  "randomCycleDrawLeft": "Cyklus {cycleNo}, træk {drawNo} – {remaining} tilbage",
   "receiptFallbackName": "kvittering",
   "receiptLinkInvalid": "Kvitteringslinket er ugyldigt.",
-  "recentPicksTitle": "Seneste lodtrækninger",
   "repeatNewPasswordLabel": "Gentag den nye adgangskode",
   "repeatPasswordLabel": "Gentag adgangskode",
   "requestFailedTryAgain": "Anmodningen mislykkedes. Prøv igen.",
@@ -452,8 +420,6 @@
   "sendResetLinkButton": "Send link til nulstilling",
   "selectedPeopleLabel": "Udvalgte personer",
   "savingButton": "Gemmer...",
-  "selectAtLeastTwoMembers": "Vælg mindst to deltagere.",
-  "selectedLabel": "Udvalgte",
   "settings": "Indstillinger",
   "settledLabel": "Afregnet",
   "settledStatus": "Afregnet",
@@ -482,7 +448,6 @@
   "tripArchivedReadOnly": "Turen er arkiveret. Skrivebeskyttet tilstand.",
   "tripClosedExpenseEditingDisabled": "Turen er afsluttet. Redigering af udgifter er deaktiveret.",
   "tripClosedExpensesReadOnly": "Turen er afsluttet. Udgifterne er skrivebeskyttede.",
-  "tripClosedRandomDisabled": "Turen er afsluttet. Tilfældig lodtrækning er deaktiveret.",
   "tripCreated": "Turen »{name}« er oprettet.",
   "tripFinished": "Turen er afsluttet.",
   "tripFinishedCompleteSettlements": "Turen er afsluttet. Afslut afregningerne.",
@@ -862,7 +827,6 @@
   "workspaceTripUpdated": "Turen er opdateret.",
   "workspaceFailedToUpdateTrip": "Det lykkedes ikke at opdatere rejsen.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Intet internet. Udgiften gemmes uden kvitteringsbillede.",
-  "workspaceRandomPicker": "Lodtrækning",
   "workspaceCurrency": "Valuta",
   "workspaceCategory": "Kategori",
   "workspaceCustomCategory": "Brugerdefineret kategori",

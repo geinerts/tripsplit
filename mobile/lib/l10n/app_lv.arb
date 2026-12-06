@@ -42,12 +42,6 @@
       "count": {}
     }
   },
-  "@createdByLine": {
-    "placeholders": {
-      "creator": {},
-      "date": {}
-    }
-  },
   "@exactSplitMustMatchTotal": {
     "placeholders": {
       "amount": {}
@@ -83,16 +77,6 @@
       "name": {}
     }
   },
-  "@pickedCycleCompleted": {
-    "placeholders": {
-      "name": {}
-    }
-  },
-  "@pickedUser": {
-    "placeholders": {
-      "name": {}
-    }
-  },
   "@queueAddExpenseAmount": {
     "placeholders": {
       "amount": {}
@@ -111,13 +95,6 @@
   "@queuedChangesTitle": {
     "placeholders": {
       "count": {}
-    }
-  },
-  "@randomCycleDrawLeft": {
-    "placeholders": {
-      "cycleNo": {},
-      "drawNo": {},
-      "remaining": {}
     }
   },
   "@suggestedTransferRows": {
@@ -177,7 +154,6 @@
   "createAction": "Izveidot",
   "createNewTripTitle": "Izveidot jaunu ceļojumu",
   "createTripAction": "Izveidot ceļojumu",
-  "createdByLine": "{date} - Izveidoja {creator}",
   "currentReceiptAttached": "Esošais čeks ir pievienots.",
   "dateLabel": "Datums",
   "dateMustMatchFormat": "Datumam jāatbilst formātam YYYY-MM-DD.",
@@ -228,7 +204,6 @@
   "passwordResetSentTitle": "Pārbaudi savu pastkasti",
   "passwordResetSentHint": "Saite ir derīga 1 stundu. Ja neredzi e-pastu, pārbaudi surogātpasta mapi.",
   "forgotPasswordTitle": "Atiestatīt paroli",
-  "generateTurnAction": "Izlozēt nākamo dalībnieku",
   "hasAccountQuestion": "Jau ir konts?",
   "iSentAction": "Es nosūtīju",
   "invalidEmailFormat": "Nederīgs e-pasta formāts.",
@@ -253,7 +228,6 @@
   "settlementMarkedNotReceived": "Atzīmēts kā nesaņemts.",
   "confirmSettlementReceivedConfirmTitle": "Apstiprināt saņemšanu?",
   "confirmSettlementReceivedConfirmText": "Apstiprini tikai tad, ja nauda ir redzama tavā kontā. Šī darbība var pabeigt norēķinu.",
-  "membersLabel": "Dalībnieki",
   "missingTripRouteArgument": "Trūkst ceļojuma maršruta arguments.",
   "moreCount": "+vēl {count}",
   "fullNameHint": "Jānis Bērziņš",
@@ -297,7 +271,6 @@
   },
   "notificationsUnread": "Nelasīts",
   "noNotificationsYet": "Paziņojumu vēl nav.",
-  "noPicksYet": "Izložu vēl nav.",
   "noSettlements": "Nav norēķinu",
   "noTripDataLoaded": "Ceļojuma dati nav ielādēti.",
   "notSetValue": "Nav iestatīts",
@@ -389,9 +362,6 @@
   "percentLabel": "Procenti",
   "percentagesLabel": "Procenti",
   "pickAtLeastOneParticipant": "Izvēlies vismaz vienu dalībnieku.",
-  "pickMembersGenerateTurn": "Izvēlies dalībniekus un izlozē nākamo personu.",
-  "pickedCycleCompleted": "Izlozēts {name}. Cikls pabeigts.",
-  "pickedUser": "Izlozēts {name}.",
   "profileRefreshCachedData": "Neizdevās atjaunot profilu. Tiek rādīti saglabātie dati.",
   "profileTitle": "Profils",
   "profileUpdated": "Profils atjaunināts.",
@@ -411,10 +381,8 @@
   "queueUpdateExpenseWithId": "Rindā: atjaunināt izdevumu #{id}",
   "queuedChange": "Rindā esoša izmaiņa",
   "queuedChangesTitle": "Rindā esošās izmaiņas ({count})",
-  "randomCycleDrawLeft": "Cikls {cycleNo}, izloze {drawNo} - atlikuši {remaining}",
   "receiptFallbackName": "čeks",
   "receiptLinkInvalid": "Čeka saite nav derīga.",
-  "recentPicksTitle": "Pēdējās izlozes",
   "repeatNewPasswordLabel": "Atkārtot jauno paroli",
   "repeatPasswordLabel": "Atkārtot paroli",
   "requestFailedTryAgain": "Pieprasījums neizdevās. Mēģini vēlreiz.",
@@ -425,8 +393,6 @@
   "sendResetLinkButton": "Nosūtīt atiestatīšanas saiti",
   "selectedPeopleLabel": "Izvēlētie cilvēki",
   "savingButton": "Saglabā...",
-  "selectAtLeastTwoMembers": "Izvēlies vismaz divus dalībniekus.",
-  "selectedLabel": "Izvēlēts",
   "settings": "Iestatījumi",
   "settledLabel": "Norēķināts",
   "settledStatus": "Norēķināts",
@@ -455,7 +421,6 @@
   "tripArchivedReadOnly": "Ceļojums ir arhivēts. Tikai lasīšanas režīms.",
   "tripClosedExpenseEditingDisabled": "Ceļojums ir slēgts. Izdevumu rediģēšana ir atslēgta.",
   "tripClosedExpensesReadOnly": "Ceļojums ir slēgts. Izdevumi ir tikai lasāmi.",
-  "tripClosedRandomDisabled": "Ceļojums ir slēgts. Izloze ir atslēgta.",
   "tripCreated": "Ceļojums \"{name}\" izveidots.",
   "tripFinished": "Ceļojums pabeigts.",
   "tripFinishedCompleteSettlements": "Ceļojums ir pabeigts. Pabeidz norēķinus.",
@@ -834,7 +799,6 @@
   "workspaceTripUpdated": "Ceļojums atjaunināts.",
   "workspaceFailedToUpdateTrip": "Neizdevās atjaunināt ceļojumu.",
   "workspaceNoInternetExpenseSavedWithoutReceiptImage": "Nav interneta. Izdevums tiks saglabāts bez čeka attēla.",
-  "workspaceRandomPicker": "Izloze",
   "workspaceCurrency": "Valūta",
   "workspaceCategory": "Kategorija",
   "workspaceCustomCategory": "Sava kategorija",

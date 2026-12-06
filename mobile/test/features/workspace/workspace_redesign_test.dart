@@ -279,7 +279,6 @@ WorkspaceSnapshot snapshot({
   unreadNotifications: 0,
   notifications: [],
   expenses: expenses ?? [expense(1), expense(2, name: 'Dinner', payer: 8)],
-  orders: [],
 );
 
 var _testGuests = const <WorkspaceUser>[];
