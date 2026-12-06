@@ -475,7 +475,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get fullNameHint => 'John Smith';
+  String get fullNameHint => 'Jan Jansen';
 
   @override
   String get fullNameLabel => 'Volledige naam';
@@ -1350,6 +1350,47 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get authIntroCreateAccount => 'Maak je account aan.';
+
+  @override
+  String get authErrorInvalidCredentials => 'Onjuist e-mailadres of wachtwoord.';
+
+  @override
+  String get authErrorTooManyAttempts => 'Te veel pogingen. Wacht een paar minuten en probeer het opnieuw.';
+
+  @override
+  String get authErrorNoConnection => 'Geen internetverbinding. Controleer je verbinding en probeer het opnieuw.';
+
+  @override
+  String get authErrorRegistrationConflict => 'Dit e-mailadres hoort al bij een account. Log in of stel je wachtwoord opnieuw in.';
+
+  @override
+  String get authPasswordRulesHint => 'Minimaal 8 tekens, met een hoofdletter, een cijfer en een symbool.';
+
+  @override
+  String get authFullNameLettersOnly => 'Gebruik in je naam alleen letters, spaties, koppeltekens en apostroffen.';
+
+  @override
+  String get authPasswordRequired => 'Voer je wachtwoord in.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'Door verder te gaan, ga je akkoord met de $terms. Ons $privacy legt uit hoe we met je gegevens omgaan.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'Gebruiksvoorwaarden';
+
+  @override
+  String get authLegalPrivacyLink => 'Privacybeleid';
+
+  @override
+  String get profileTermsOfUse => 'Gebruiksvoorwaarden';
+
+  @override
+  String get authShowPassword => 'Wachtwoord tonen';
+
+  @override
+  String get authHidePassword => 'Wachtwoord verbergen';
 
   @override
   String get authIntroContinueGoogle => 'Doorgaan met Google';

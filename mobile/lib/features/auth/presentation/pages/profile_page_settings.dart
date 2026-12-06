@@ -340,6 +340,18 @@ class _ProfileHelpPage extends StatelessWidget {
               icon: Icons.star_outline_rounded,
               onTap: onRateTap,
             ),
+            Divider(height: 1, color: AppDesign.cardStroke(context)),
+            AppSettingsRow(
+              title: t.profilePrivacyPolicy,
+              icon: Icons.privacy_tip_outlined,
+              onTap: () => openLegalPage(LegalPage.privacy),
+            ),
+            Divider(height: 1, color: AppDesign.cardStroke(context)),
+            AppSettingsRow(
+              title: t.profileTermsOfUse,
+              icon: Icons.description_outlined,
+              onTap: () => openLegalPage(LegalPage.terms),
+            ),
             const SizedBox(height: 28),
             Center(
               child: Text(

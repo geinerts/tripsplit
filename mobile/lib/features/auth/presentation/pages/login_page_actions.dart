@@ -9,7 +9,7 @@ extension _LoginPageActions on _LoginPageState {
       if (!mounted) {
         return;
       }
-      _goAfterAuth(user);
+      _goAfterAuth(user, Navigator.of(context));
     } on TimeoutException {
       // Keep auth form open if restore takes too long.
     } on ApiException catch (_) {
@@ -20,11 +20,24 @@ extension _LoginPageActions on _LoginPageState {
   }
 
   Future<void> _onSubmitPressed() async {
+    if (_isSubmitting) {
+      return;
+    }
+    // After the first try, each field re-checks itself as it is corrected.
+    if (!_submitAttempted) {
+      _updateState(() {
+        _submitAttempted = true;
+      });
+    }
     final isValid = _formKey.currentState?.validate() ?? false;
-    if (!isValid || _isSubmitting) {
+    if (!isValid) {
       return;
     }
 
+    // Kept for after the request: the sheet may be dragged away meanwhile,
+    // and a signed-in account must still leave the welcome screen.
+    final navigator = Navigator.of(context);
+    final isPasswordSignIn = _mode == _AuthMode.login;
     FocusScope.of(context).unfocus();
     _updateState(() {
       _isSubmitting = true;
@@ -58,10 +71,7 @@ extension _LoginPageActions on _LoginPageState {
         );
       }
 
-      if (!mounted) {
-        return;
-      }
-      _goAfterAuth(user);
+      _goAfterAuth(user, navigator, saveCredentials: true);
     } on ApiException catch (error) {
       if (!mounted) {
         return;
@@ -79,7 +89,11 @@ extension _LoginPageActions on _LoginPageState {
         return;
       }
       _updateState(() {
-        _errorText = error.message;
+        _errorText = authErrorText(
+          context.l10n,
+          error,
+          passwordSignIn: isPasswordSignIn,
+        );
       });
     } on StateError catch (error) {
       if (!mounted) {
@@ -109,6 +123,7 @@ extension _LoginPageActions on _LoginPageState {
       return;
     }
 
+    final navigator = Navigator.of(context);
     FocusScope.of(context).unfocus();
     _updateState(() {
       _isSubmitting = true;
@@ -127,10 +142,7 @@ extension _LoginPageActions on _LoginPageState {
         email: credential.email,
         authorizationCode: credential.authorizationCode,
       );
-      if (!mounted) {
-        return;
-      }
-      _goAfterAuth(user);
+      _goAfterAuth(user, navigator);
     } on _SocialAuthCancelled {
       // User cancelled sign-in flow — keep form unchanged.
     } on ApiException catch (error) {
@@ -138,7 +150,7 @@ extension _LoginPageActions on _LoginPageState {
         return;
       }
       _updateState(() {
-        _errorText = error.message;
+        _errorText = authErrorText(context.l10n, error);
       });
     } on StateError catch (error) {
       if (!mounted) {
@@ -235,15 +247,28 @@ extension _LoginPageActions on _LoginPageState {
     return context.l10n.authIntroGoogleSignFailedPleaseTryAgain;
   }
 
-  void _goAfterAuth(AuthUser user) {
-    if (!mounted || _isNavigatingAway) {
+  /// [navigator] is read before the request, so this works even when the sheet
+  /// was closed while waiting. [saveCredentials] offers to save the typed email
+  /// and password to iOS Keychain or the password manager.
+  void _goAfterAuth(
+    AuthUser user,
+    NavigatorState navigator, {
+    bool saveCredentials = false,
+  }) {
+    if (_isNavigatingAway) {
       return;
     }
     _isNavigatingAway = true;
+    if (saveCredentials) {
+      TextInput.finishAutofillContext();
+    }
+    if (!navigator.mounted) {
+      return;
+    }
     final nextRoute = user.needsCredentials
         ? AppRouter.credentials
         : AppRouter.trips;
-    Navigator.of(context).pushNamedAndRemoveUntil(nextRoute, (route) => false);
+    navigator.pushNamedAndRemoveUntil(nextRoute, (route) => false);
   }
 
   void _onModeChanged(_AuthMode mode) {
@@ -254,10 +279,9 @@ extension _LoginPageActions on _LoginPageState {
     _updateState(() {
       _mode = mode;
       _errorText = null;
+      _submitAttempted = false;
       _repeatController.clear();
     });
-
-    _formKey.currentState?.validate();
   }
 
   void _showSnack(String message) {

@@ -475,7 +475,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get fullNameHint => 'John Smith';
+  String get fullNameHint => 'Mario Rossi';
 
   @override
   String get fullNameLabel => 'Nome completo';
@@ -1350,6 +1350,47 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get authIntroCreateAccount => 'Crea il tuo account.';
+
+  @override
+  String get authErrorInvalidCredentials => 'E-mail o password non corretti.';
+
+  @override
+  String get authErrorTooManyAttempts => 'Troppi tentativi. Attendi qualche minuto e riprova.';
+
+  @override
+  String get authErrorNoConnection => 'Nessuna connessione a internet. Controlla la connessione e riprova.';
+
+  @override
+  String get authErrorRegistrationConflict => 'Questa e-mail è già associata a un account. Accedi o reimposta la password.';
+
+  @override
+  String get authPasswordRulesHint => 'Almeno 8 caratteri, con una lettera maiuscola, un numero e un simbolo.';
+
+  @override
+  String get authFullNameLettersOnly => 'Usa solo lettere, spazi, trattini e apostrofi nel nome.';
+
+  @override
+  String get authPasswordRequired => 'Inserisci la password.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'Continuando, accetti i $terms. La nostra $privacy spiega come trattiamo i tuoi dati.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'Termini di utilizzo';
+
+  @override
+  String get authLegalPrivacyLink => 'Informativa sulla privacy';
+
+  @override
+  String get profileTermsOfUse => 'Termini di utilizzo';
+
+  @override
+  String get authShowPassword => 'Mostra password';
+
+  @override
+  String get authHidePassword => 'Nascondi password';
 
   @override
   String get authIntroContinueGoogle => 'Continua con Google';

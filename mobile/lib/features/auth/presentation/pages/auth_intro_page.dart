@@ -14,7 +14,10 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/ui/app_sheet.dart';
 import '../../data/datasources/google_identity_source.dart';
 import '../../domain/entities/auth_user.dart';
+import '../auth_error_text.dart';
 import '../controllers/auth_controller.dart';
+import '../widgets/auth_gradient_button.dart';
+import '../widgets/legal_links.dart';
 import 'auth_intro_background.dart';
 import 'login_page.dart';
 
@@ -177,7 +180,7 @@ class _AuthIntroPageState extends State<AuthIntroPage> {
       if (!mounted) {
         return;
       }
-      _showSnack(error.message);
+      _showSnack(authErrorText(context.l10n, error));
     } on StateError catch (error) {
       if (!mounted) {
         return;
@@ -483,6 +486,12 @@ class _AuthIntroPageState extends State<AuthIntroPage> {
           _buildChoiceEmailButton(),
           const SizedBox(height: 10),
           _buildSignInRow(muted),
+          const SizedBox(height: 6),
+          // Under every way to sign up, so it is seen before any account is made.
+          AuthLegalNotice(
+            textColor: muted,
+            linkColor: AppDesign.darkForeground.withValues(alpha: 0.88),
+          ),
         ],
       ),
     );
@@ -516,39 +525,14 @@ class _AuthIntroPageState extends State<AuthIntroPage> {
   }
 
   Widget _buildChoiceEmailButton() {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: AppDesign.authButtonGradient,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: const [
-          BoxShadow(
-            color: AppDesign.authButtonShadow,
-            blurRadius: 30,
-            offset: Offset(0, 10),
-          ),
-        ],
-      ),
-      child: ElevatedButton.icon(
-        onPressed: _isSubmitting ? null : _openSignUpWithEmail,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
-          elevation: 0,
-          minimumSize: const Size.fromHeight(58),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
-          ),
-        ),
-        icon: const Icon(Icons.mail_outline_rounded, color: Color(0xFF07211A)),
-        label: Text(
-          context.l10n.authIntroSignUpWithEmail,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            color: const Color(0xFF07211A),
-            fontWeight: FontWeight.w700,
-            letterSpacing: 0.2,
-          ),
-        ),
-      ),
+    return AuthGradientButton(
+      onPressed: _isSubmitting ? null : _openSignUpWithEmail,
+      label: context.l10n.authIntroSignUpWithEmail,
+      icon: const Icon(Icons.mail_outline_rounded),
+      radius: 24,
+      minHeight: 58,
+      letterSpacing: 0.2,
+      shadow: true,
     );
   }
 

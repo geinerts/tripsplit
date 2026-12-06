@@ -475,7 +475,7 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get fullNameHint => 'John Smith';
+  String get fullNameHint => 'Anna Andersson';
 
   @override
   String get fullNameLabel => 'Fullständigt namn';
@@ -1350,6 +1350,47 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get authIntroCreateAccount => 'Skapa ditt konto.';
+
+  @override
+  String get authErrorInvalidCredentials => 'Fel e-postadress eller lösenord.';
+
+  @override
+  String get authErrorTooManyAttempts => 'För många försök. Vänta några minuter och försök igen.';
+
+  @override
+  String get authErrorNoConnection => 'Ingen internetanslutning. Kontrollera anslutningen och försök igen.';
+
+  @override
+  String get authErrorRegistrationConflict => 'Den här e-postadressen hör redan till ett konto. Logga in eller återställ lösenordet.';
+
+  @override
+  String get authPasswordRulesHint => 'Minst 8 tecken, med en versal, en siffra och en symbol.';
+
+  @override
+  String get authFullNameLettersOnly => 'Använd bara bokstäver, mellanslag, bindestreck och apostrofer i namnet.';
+
+  @override
+  String get authPasswordRequired => 'Ange ditt lösenord.';
+
+  @override
+  String authLegalNotice(String terms, String privacy) {
+    return 'Genom att fortsätta godkänner du $terms. Vår $privacy förklarar hur vi hanterar dina uppgifter.';
+  }
+
+  @override
+  String get authLegalTermsLink => 'användarvillkoren';
+
+  @override
+  String get authLegalPrivacyLink => 'integritetspolicy';
+
+  @override
+  String get profileTermsOfUse => 'Användarvillkor';
+
+  @override
+  String get authShowPassword => 'Visa lösenord';
+
+  @override
+  String get authHidePassword => 'Dölj lösenord';
 
   @override
   String get authIntroContinueGoogle => 'Fortsätt med Google';

@@ -666,6 +666,30 @@
   "authIntroAppleSignFailedPleaseTryAgain": "Apple sign-in failed. Please try again.",
   "authIntroGoogleSignFailedPleaseTryAgain": "Google sign-in failed. Please try again.",
   "authIntroCreateAccount": "Create your account.",
+  "authErrorInvalidCredentials": "Wrong email or password.",
+  "authErrorTooManyAttempts": "Too many attempts. Wait a few minutes and try again.",
+  "authErrorNoConnection": "No internet connection. Check your connection and try again.",
+  "authErrorRegistrationConflict": "This email is already linked to an account. Log in or reset your password.",
+  "authPasswordRulesHint": "At least 8 characters, with an uppercase letter, a number and a symbol.",
+  "authFullNameLettersOnly": "Use only letters, spaces, hyphens and apostrophes in your name.",
+  "authPasswordRequired": "Enter your password.",
+  "authLegalNotice": "By continuing, you agree to the {terms}. Our {privacy} explains how we handle your data.",
+  "@authLegalNotice": {
+    "description": "Under the sign-up buttons on the welcome screen. {terms} and {privacy} are links; their text is authLegalTermsLink and authLegalPrivacyLink, inflected to fit this sentence.",
+    "placeholders": {
+      "terms": {
+        "type": "String"
+      },
+      "privacy": {
+        "type": "String"
+      }
+    }
+  },
+  "authLegalTermsLink": "Terms of Use",
+  "authLegalPrivacyLink": "Privacy Policy",
+  "profileTermsOfUse": "Terms of use",
+  "authShowPassword": "Show password",
+  "authHidePassword": "Hide password",
   "authIntroContinueGoogle": "Continue with Google",
   "authIntroContinueApple": "Continue with Apple",
   "authIntroAlreadyHaveAccount": "Already have an account? ",

@@ -21,19 +21,20 @@ class AuthIntroBackground extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         const RepaintBoundary(child: CustomPaint(painter: _RibbonPainter())),
-        // Keeps the buttons readable over the lower ribbons.
+        // Keeps the buttons readable over the lower ribbons: the canvas is solid
+        // from about 70% of the height, above the OR line and the buttons.
         const IgnorePointer(
           child: Align(
             alignment: Alignment.bottomCenter,
             child: FractionallySizedBox(
-              heightFactor: .28,
+              heightFactor: .45,
               widthFactor: 1,
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    stops: [0, .45],
+                    stops: [0, .35],
                     colors: [Color(0x00141E30), authIntroCanvas],
                   ),
                 ),

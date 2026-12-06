@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -20,7 +21,9 @@ import '../../../../core/ui/splyto_illustration.dart';
 import '../../../../core/ui/test_keys.dart';
 import '../../data/datasources/google_identity_source.dart';
 import '../../domain/entities/auth_user.dart';
+import '../auth_error_text.dart';
 import '../controllers/auth_controller.dart';
+import '../widgets/auth_gradient_button.dart';
 
 part 'login_page_actions.dart';
 part 'login_page_validators.dart';
@@ -90,6 +93,7 @@ class _LoginPageState extends State<LoginPage> {
   bool _isNavigatingAway = false;
   bool _obscurePassword = true;
   bool _obscureRepeat = true;
+  bool _submitAttempted = false;
   String? _errorText;
   bool _didApplyInitialModeFromRoute = false;
   _SocialAuthProvider? _pendingSocialProvider;
