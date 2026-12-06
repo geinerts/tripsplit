@@ -66,21 +66,40 @@
   isolation: isolate;
 }
 
-/* Earlier screens wait above, later ones below; the active one sits in the screen */
+/* Earlier screens wait above, later ones below; the active one sits in the screen.
+   Each screenshot carries its own status bar (top 80 of 540 px = 40 px here). It is clipped
+   off, and one fixed bar is drawn instead, so a sliding screen never shows a second island.
+   Screens move by their height minus the bar, so the outgoing and incoming content meet. */
+.story__phone {
+  --status-h: 40px;
+}
+
 .story__shot {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  clip-path: inset(var(--status-h) 0 0 0);
   transition: transform .9s cubic-bezier(.77, 0, .18, 1), filter .9s ease;
 }
 
 .story__shot.is-above {
-  transform: translateY(-100%);
+  transform: translateY(calc(var(--status-h) - 100%));
   filter: brightness(.85);
 }
 
 .story__shot.is-below {
-  transform: translateY(100%);
+  transform: translateY(calc(100% - var(--status-h)));
+}
+
+.story__status {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--status-h);
+  background: #fff url('/site/images/screens/home.webp') top center / 100% auto no-repeat;
+  pointer-events: none;
 }
 
 .story__shot.no-anim {

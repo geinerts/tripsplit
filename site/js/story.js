@@ -47,6 +47,10 @@
       phone.className = 'phone story__phone';
       phone.innerHTML = '<div class="phone__bezel"><div class="phone__screen"></div></div>';
       var screen = phone.querySelector('.phone__screen');
+      // One status bar stays put; screens slide underneath it without their own (see story.css).
+      var status = document.createElement('div');
+      status.className = 'story__status';
+      screen.appendChild(status);
       sections.forEach(function (sec) {
         var src = sourcePhone(sec);
         var shot = document.createElement('div');
