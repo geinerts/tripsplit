@@ -1,9 +1,9 @@
 // Security overview, admin audit log and app events.
-import { get } from '../core/api.js?v=32';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=32';
-import { registerActions, registerView } from '../core/router.js?v=32';
-import { can } from '../core/state.js?v=32';
-import { auditTone, clockTime, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=32';
+import { get } from '../core/api.js?v=33';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=33';
+import { registerActions, registerView } from '../core/router.js?v=33';
+import { can } from '../core/state.js?v=33';
+import { auditTone, clockTime, dayLabel, eventTone, sectionTabs, timeAgo } from '../core/ui.js?v=33';
 
 // ── Plain-language descriptions ───────────────────────────────────────────────
 
@@ -30,6 +30,7 @@ const EVENT_TEXT = {
 const AUDIT_TEXT = {
   'user.suspend': 'suspended', 'user.reactivate': 'reactivated', 'user.delete': 'deleted',
   'user.push_tokens.clear': 'cleared push tokens of', 'user.sessions.revoke_all': 'signed out everywhere:',
+  'user.data_export': 'exported the personal data of',
   'push.retry': 'retried', 'incident.create': 'opened', 'incident.update': 'updated',
   'admin_user.create': 'created admin', 'admin_user.update': 'changed admin', 'admin_user.delete': 'deleted admin',
   'admin.session.revoke': 'revoked an admin session', 'admin.auth.logout': 'signed out',
@@ -89,6 +90,7 @@ const SECURITY_ACTION_LABELS = {
   'admin.totp.replace': ['2FA replaced', 'badge-blue'],
   'admin.totp.reset': ['2FA reset', 'badge-red'],
   'user.sessions.revoke_all': ['User signed out everywhere', 'badge-purple'],
+  'user.data_export': ['User data exported', 'badge-purple'],
 };
 
 registerView('security', {

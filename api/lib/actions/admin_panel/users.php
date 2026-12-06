@@ -360,6 +360,37 @@ function admin_panel_user_sign_out_everywhere_action(): void
     json_out(['ok' => true, 'revoked' => $active]);
 }
 
+/**
+ * POST {user_id, reason}: a copy of the user's personal data (helper_user_data_export.php)
+ * for an access or portability request. Admins only. Every export is written to the
+ * audit log with its reason; if that fails, nothing is returned.
+ */
+function admin_panel_user_data_export_action(): void
+{
+    require_post();
+    $sess   = require_admin_role(...admin_roles_write());
+    $pdo    = db();
+    $body   = read_json();
+    $userId = (int) ($body['user_id'] ?? 0);
+    $reason = trim((string) ($body['reason'] ?? ''));
+    if ($userId <= 0) {
+        json_out(['ok' => false, 'error' => 'Invalid user_id.'], 400);
+    }
+    if ($reason === '' || mb_strlen($reason) > 300) {
+        json_out(['ok' => false, 'error' => 'A reason of up to 300 characters is required.'], 400);
+    }
+    enforce_rate_limit($pdo, 'admin_user_data_export', (string) ((int) $sess['admin_user_id']), 10, 900);
+    $export = user_data_export($pdo, $userId, time());
+    if ($export === null) {
+        json_out(['ok' => false, 'error' => 'User not found.'], 404);
+    }
+    admin_audit($pdo, $sess, 'user.data_export', 'user', $userId, [
+        'reason' => $reason,
+        'unavailable_sections' => $export['export']['unavailable_sections'],
+    ], true);
+    json_out(['ok' => true, 'export' => $export]);
+}
+
 function admin_panel_user_suspend_action(): void
 {
     require_post();

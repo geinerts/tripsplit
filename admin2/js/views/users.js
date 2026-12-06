@@ -1,10 +1,10 @@
-import { get, post } from '../core/api.js?v=32';
-import { actionAttrs, html, join, setHtml } from '../core/html.js?v=32';
-import { navigate, registerActions, registerView, reloadView, routePath } from '../core/router.js?v=32';
-import { can, state } from '../core/state.js?v=32';
-import { askInModal, relTime, statusBadge, toast } from '../core/ui.js?v=32';
-import { userFeaturesHtml } from './features.js?v=32';
-import { premiumDetailHtml } from './premium.js?v=32';
+import { get, post } from '../core/api.js?v=33';
+import { actionAttrs, html, join, setHtml } from '../core/html.js?v=33';
+import { navigate, registerActions, registerView, reloadView, routePath } from '../core/router.js?v=33';
+import { can, state } from '../core/state.js?v=33';
+import { askInModal, relTime, statusBadge, toast } from '../core/ui.js?v=33';
+import { userFeaturesHtml } from './features.js?v=33';
+import { premiumDetailHtml } from './premium.js?v=33';
 
 // Remembered per browser; falls back to the list when storage is unavailable.
 function usersLayout() {
@@ -235,6 +235,7 @@ async function renderUserPage(data) {
   const quick = [];
   if (support) quick.push(html`<button class="btn btn-ghost btn-sm" ${actionAttrs('clearPushTokens', u.id)}>Clear push tokens</button>`);
   if (support && sessions.length) quick.push(html`<button class="btn btn-ghost btn-sm" ${actionAttrs('signOutEverywhere', u.id, u.nickname)}>Sign out everywhere</button>`);
+  if (can('superadmin', 'admin')) quick.push(html`<button class="btn btn-ghost btn-sm" ${actionAttrs('exportUserData', u.id, u.nickname)}>Export data</button>`);
 
   const danger = [];
   if (u.account_status === 'active' && support)
@@ -439,6 +440,29 @@ async function deleteUser(userId, name) {
   else toast(res.error || 'Failed', 'error');
 }
 
+// A copy of the user's personal data for an access or portability request, saved as a
+// JSON file. The server records each export with its reason in the audit log.
+async function exportUserData(userId, name) {
+  const reason = await askInModal({ title: `Export ${name}'s data?`, confirmLabel: 'Download',
+    message: 'A JSON file with the account, sign-in methods, trips, expenses, settlements, quick splits, travel map, notifications and the rest of the user\'s personal data. Photos are listed, not included. Send it only to the account\'s own email address. The export is recorded in the audit log.',
+    input: { label: 'Reason (for example: request by email on 6 Dec)', required: true } });
+  if (!reason) return;
+  const res = await post('admin_panel_user_data_export', { user_id: userId, reason });
+  if (!res.ok) { toast(res.error || 'Failed', 'error'); return; }
+  const meta = res.export.export;
+  const url = URL.createObjectURL(new Blob([JSON.stringify(res.export, null, 2)], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `splyto-user-${userId}-${meta.generated_at.slice(0, 10)}.json`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  const gaps = [...meta.unavailable_sections, ...meta.truncated_sections.map(name => `${name} (newest 5000)`)];
+  if (gaps.length) toast(`Downloaded, but incomplete: ${gaps.join(', ')}`, 'error');
+  else toast('Data downloaded', 'success');
+}
+
 async function clearPushTokens(userId) {
   if (!await askInModal({ title: 'Clear push tokens?', confirmLabel: 'Clear',
     message: 'The user stops receiving push notifications until the app registers again.' })) return;
@@ -447,4 +471,4 @@ async function clearPushTokens(userId) {
   else toast(res.error || 'Failed', 'error');
 }
 
-registerActions({ userSearch, openUserDetail, suspendUser, reactivateUser, deleteUser, clearPushTokens, signOutEverywhere });
+registerActions({ userSearch, openUserDetail, suspendUser, reactivateUser, deleteUser, clearPushTokens, signOutEverywhere, exportUserData });
