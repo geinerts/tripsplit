@@ -47,8 +47,10 @@ in Resend under that id. Trip reports add `trip_id`, `trip_name` and `attempts`.
 addresses, subjects or provider messages are returned or stored.
 
 Account emails are recorded as app events `email.sent` and `email.failed` (entity
-`email`, payload `kind` plus the codes above) from 2026-12-06; trip reports come from
-their delivery queue, which keeps 30 days. These events are not user activity: the
+`email`, payload `kind` plus the codes above) from 2026-12-06 and kept 30 days, like the
+trip report queue they are shown with: `scripts/run_email_verification_cleanup.php` removes
+older ones (`purge_old_account_emails`), and erasing an account removes all of its records
+(`delete_account_emails`). The privacy policy states both. These events are not user activity: the
 Growth `active` count leaves them out, and the trip activity feed never shows them,
 because they have no trip.
 
