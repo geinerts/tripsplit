@@ -1,9 +1,9 @@
 // System health and the push queue.
-import { get, post } from '../core/api.js?v=28';
-import { actionAttrs, html, setHtml } from '../core/html.js?v=28';
-import { navigate, registerActions, registerView } from '../core/router.js?v=28';
-import { can } from '../core/state.js?v=28';
-import { formatBytes, relTime, sectionTabs, statusBadge, toast } from '../core/ui.js?v=28';
+import { get, post } from '../core/api.js?v=29';
+import { actionAttrs, html, setHtml } from '../core/html.js?v=29';
+import { navigate, registerActions, registerView } from '../core/router.js?v=29';
+import { can } from '../core/state.js?v=29';
+import { formatBytes, meter, relTime, sectionTabs, statusBadge, toast } from '../core/ui.js?v=29';
 
 // ── System health (api/lib/helpers/helper_ops_status.php) ─────────────────────
 
@@ -37,22 +37,18 @@ registerView('system', {
     const jobRows = jobs.map(j => {
       const details = jobDetails(j.details);
       return html`
-      <div class="cl-item">
-        <div class="cl-row">
-          <div class="flex-fill">
-            <div class="cl-title">${j.label}</div>
-            <div class="cl-sub">${j.schedule}${j.last_run ? ` · last run ${relTime(j.last_run)}` : ''}</div>
-          </div>
-          <span class="badge ${JOB_STATE_BADGES[j.state] || 'badge-gray'}">${JOB_STATE_LABELS[j.state] || j.state}</span>
-        </div>
-        ${details ? html`<div class="user-facts">${details}</div>` : ''}
-      </div>`;
+      <tr class="cl-item">
+        <td class="main" data-label="">${j.label}<div class="row-sub">${j.schedule}</div></td>
+        <td data-label="Last run">${j.last_run ? relTime(j.last_run) : '—'}</td>
+        <td data-label="Details" class="mono">${details || '—'}</td>
+        <td data-label="State" class="r"><span class="badge ${JOB_STATE_BADGES[j.state] || 'badge-gray'}">${JOB_STATE_LABELS[j.state] || j.state}</span></td>
+      </tr>`;
     });
 
     return html`
       ${sectionTabs(OPS_TABS, 'system')}
       <div class="stats-grid">
-        <div class="stat-card ${problems ? 'red' : 'green'}">
+        <div class="stat-card ${problems ? 'red' : ''}">
           <div class="stat-label">Scheduled jobs</div>
           <div class="stat-value">${problems ? `${problems} need attention` : 'All OK'}</div>
           <div class="stat-sub">${jobs.filter(j => j.state === 'unknown').length} without data yet</div>
@@ -67,7 +63,7 @@ registerView('system', {
           <div class="stat-value">${formatBytes(sys.database_bytes)}</div>
           <div class="stat-sub">MySQL ${sys.mysql_version || '—'}</div>
         </div>
-        <div class="stat-card ${missingLimits.length ? 'red' : 'green'}">
+        <div class="stat-card ${missingLimits.length ? 'red' : ''}">
           <div class="stat-label">Security limits</div>
           <div class="stat-value">${missingLimits.length ? 'Not working' : 'Working'}</div>
           <div class="stat-sub">${missingLimits.length ? `Missing: ${missingLimits.join(', ')}` : 'Limit tables in place'}</div>
@@ -78,17 +74,22 @@ registerView('system', {
           <div class="stat-sub">${push.failed_24h ?? 0} failed in 24 h · oldest ${oldestAge}</div>
         </div>
       </div>
-      <div class="table-card">
-        <div class="table-card-header">
-          <div class="table-card-title">⏱ Scheduled jobs</div>
-          <span class="table-card-link" ${actionAttrs('navigate', 'system')}>Refresh</span>
-        </div>
-        ${jobRows}
-      </div>
-      <div class="card system-facts">
-        <div class="detail-row"><span class="detail-label">Deployed commit</span><span class="detail-value">${sys.commit || '—'}</span></div>
-        <div class="detail-row"><span class="detail-label">PHP</span><span class="detail-value">${sys.php_version || '—'}</span></div>
-        <div class="detail-row"><span class="detail-label">Last push sent</span><span class="detail-value">${relTime(push.last_sent_at)}</span></div>
+      <div class="sec-grid wide-left">
+        <section class="panel" aria-labelledby="jobs-title">
+          <div class="panel-head"><h2 class="panel-title" id="jobs-title">Scheduled jobs</h2>
+            <button type="button" class="link-btn table-card-link" ${actionAttrs('navigate', 'system')}>Refresh</button></div>
+          ${jobRows.length ? html`<div class="ctable-wrap"><table class="ctable stackable">
+            <thead><tr><th>Job</th><th>Last run</th><th>Details</th><th class="r">State</th></tr></thead>
+            <tbody>${jobRows}</tbody></table></div>` : html`<div class="panel-empty">No scheduled jobs reported.</div>`}
+        </section>
+        <section class="panel system-facts" aria-labelledby="server-title">
+          <div class="panel-head"><h2 class="panel-title" id="server-title">Server</h2></div>
+          <div class="meter-row"><span>Deployed commit</span><span>${sys.commit || '—'}</span></div>
+          <div class="meter-row"><span>PHP</span><span>${sys.php_version || '—'}</span></div>
+          <div class="meter-row"><span>MySQL</span><span>${sys.mysql_version || '—'}</span></div>
+          <div class="meter-row"><span>Disk used</span><span>${usedPct !== null ? `${usedPct}%` : '—'}</span>${usedPct !== null ? meter(usedPct, usedPct >= 85 ? 'amber' : '') : ''}</div>
+          <div class="meter-row"><span>Last push sent</span><span>${relTime(push.last_sent_at)}</span></div>
+        </section>
       </div>
     `;
   },
@@ -111,31 +112,28 @@ registerView('push-queue', {
       </div>
     `);
 
-    const cards = res.rows.map(r => html`
-      <div class="cl-item">
-        <div class="cl-row mb-6">
-          <span class="queue-type">${r.type ?? '—'}</span>
-          ${statusBadge(r.status)}
-          <span class="queue-id">#${r.id}</span>
-        </div>
-        <div class="queue-title">${r.title ?? '—'}</div>
-        ${r.last_error ? html`<div class="queue-error">${r.last_error}</div>` : ''}
-        <div class="cl-row">
-          <span class="cl-meta">${r.attempts} attempt${r.attempts !== 1 ? 's' : ''} · ${relTime(r.created_at)}</span>
-          ${r.status !== 'sent' && can('superadmin','admin','ops')
-            ? html`<button class="btn btn-ghost btn-sm ml-auto" ${actionAttrs('retryPush', r.id)}>Retry</button>` : ''}
-        </div>
-      </div>
+    const rows = res.rows.map(r => html`
+      <tr>
+        <td class="main" data-label="">${r.title ?? '—'}
+          <div class="row-sub"><span class="mono">#${r.id} · ${r.type ?? '—'}</span></div>
+          ${r.last_error ? html`<div class="row-sub t-red mono queue-error">${r.last_error}</div>` : ''}</td>
+        <td data-label="Attempts" class="r num">${r.attempts}</td>
+        <td data-label="Created">${relTime(r.created_at)}</td>
+        <td data-label="Status">${statusBadge(r.status)}</td>
+        <td class="actions" data-label="">${r.status !== 'sent' && can('superadmin','admin','ops')
+          ? html`<button class="btn btn-ghost btn-sm" ${actionAttrs('retryPush', r.id)}>Retry</button>` : ''}</td>
+      </tr>
     `);
 
     return html`
       ${sectionTabs(OPS_TABS, 'push-queue')}
-      <div class="stats-grid compact">
-        ${healthCards.length ? healthCards : html`<div class="empty-state">No queue data</div>`}
-      </div>
-      <div class="table-card flush">
-        ${cards.length ? cards : html`<div class="empty-state pad-32">Queue is empty</div>`}
-      </div>
+      ${healthCards.length ? html`<div class="stats-grid">${healthCards}</div>` : ''}
+      <section class="panel" aria-labelledby="queue-title">
+        <div class="panel-head"><h2 class="panel-title" id="queue-title">Latest notifications</h2><span class="sec-meta">newest 50</span></div>
+        ${rows.length ? html`<div class="ctable-wrap"><table class="ctable stackable">
+          <thead><tr><th>Notification</th><th class="r">Attempts</th><th>Created</th><th>Status</th><th></th></tr></thead>
+          <tbody>${rows}</tbody></table></div>` : html`<div class="panel-empty">Queue is empty</div>`}
+      </section>
     `;
   },
 });

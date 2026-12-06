@@ -1,6 +1,6 @@
 // The signed-in frame: sidebar by role, topbar clock and user search.
-import { navigate } from './core/router.js?v=28';
-import { can, state } from './core/state.js?v=28';
+import { navigate } from './core/router.js?v=29';
+import { can, state } from './core/state.js?v=29';
 
 function updateClock() {
   const el = document.getElementById('topbar-time');
@@ -27,6 +27,18 @@ export function showApp() {
   document.getElementById('sidebar-username').textContent = state.user.username;
   document.getElementById('sidebar-role').textContent     = state.user.role;
 }
+
+// "/" focuses the user search from anywhere except while typing.
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+  const target = e.target;
+  if (target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+  if (document.getElementById('modal-backdrop')?.classList.contains('open')) return;
+  const input = document.getElementById('global-search-input');
+  if (!input || input.offsetParent === null) return;
+  e.preventDefault();
+  input.focus();
+});
 
 // Find a user from any page: a number (optionally #12) opens that user, text searches names and emails.
 document.getElementById('global-search').addEventListener('submit', e => {

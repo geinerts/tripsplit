@@ -1,6 +1,6 @@
-import { html, setHtml } from './html.js?v=28';
-import { state } from './state.js?v=28';
-import { modal, toast } from './ui.js?v=28';
+import { html, setHtml } from './html.js?v=29';
+import { state } from './state.js?v=29';
+import { modal, toast } from './ui.js?v=29';
 
 // ── Views ─────────────────────────────────────────────────────────────────────
 
@@ -82,7 +82,9 @@ export function navigate(name, data = {}, { history: mode = 'push' } = {}) {
 
   const v = views[name];
   document.querySelectorAll('.nav-item').forEach(el => {
-    el.classList.toggle('active', el.dataset.view === (v?.nav ?? name));
+    const active = el.dataset.view === (v?.nav ?? name);
+    el.classList.toggle('active', active);
+    if (active) el.setAttribute('aria-current', 'page'); else el.removeAttribute('aria-current');
   });
 
   if (!v) { setContent(html`<div class="empty-state">Unknown view.</div>`); return; }

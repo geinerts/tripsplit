@@ -44,6 +44,9 @@ function applyDynamicStyles(root) {
   for (const el of root.querySelectorAll('[data-bar-height]')) {
     el.style.height = `${Math.min(100, Math.max(0, Number(el.dataset.barHeight) || 0))}%`;
   }
+  for (const el of root.querySelectorAll('[data-bar-width]')) {
+    el.style.width = `${Math.min(100, Math.max(0, Number(el.dataset.barWidth) || 0))}%`;
+  }
   for (const el of root.querySelectorAll('[data-hue]')) {
     el.style.setProperty('--hue', String(Number(el.dataset.hue) || 0));
   }
