@@ -1,0 +1,30 @@
+# PHP error logs of the PHP-FPM pools. scripts/apply_php_error_log.sh installs this
+# file as /etc/logrotate.d/splyto-php.
+#
+# PHP opens the error log for every message, so the file is renamed and a new one
+# created; no reload is needed. delaycompress keeps yesterday's file readable for the
+# admin panel's Today page, whose 24-hour window can begin there.
+
+# Production pool (www): written by www-data, readable by the adm group.
+/var/log/splyto-php/error.log {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 www-data adm
+    su www-data adm
+}
+
+# Staging pool: stays inside the staging user's own directory.
+/var/lib/splyto-staging/php-error.log {
+    weekly
+    rotate 4
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 splyto-staging splyto-staging
+    su splyto-staging splyto-staging
+}

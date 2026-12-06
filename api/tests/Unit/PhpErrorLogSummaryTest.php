@@ -17,7 +17,9 @@ final class PhpErrorLogSummaryTest extends TestCase
 
     protected function tearDown(): void
     {
-        @unlink($this->file);
+        foreach (['', '.1', '.2.gz'] as $suffix) {
+            @unlink($this->file . $suffix);
+        }
     }
 
     private function now(): int
@@ -80,6 +82,37 @@ final class PhpErrorLogSummaryTest extends TestCase
         self::assertSame(1, $summary['counts']['warning']);
         // The part read starts on 5 Dec at 14:00, after the window began at 13:00.
         self::assertFalse($summary['complete']);
+    }
+
+    public function test_after_a_rotation_the_window_also_reads_the_previous_file(): void
+    {
+        file_put_contents($this->file . '.1', implode("\n", [
+            '[05-Dec-2026 10:00:00 UTC] PHP Warning:  before the window',
+            '[05-Dec-2026 20:00:00 UTC] PHP Warning:  yesterday evening',
+            '',
+        ]));
+        file_put_contents($this->file, "[06-Dec-2026 09:00:00 UTC] PHP Fatal error:  this morning\n");
+
+        $summary = php_error_log_summary($this->now(), $this->file);
+
+        self::assertSame(['fatal' => 1, 'warning' => 1, 'notice' => 0, 'other' => 0], $summary['counts']);
+        self::assertTrue($summary['complete']);
+    }
+
+    public function test_a_fresh_log_after_a_rotation_counts_the_previous_file(): void
+    {
+        // Rotated a minute ago: the new file is still empty.
+        file_put_contents($this->file . '.1', "[06-Dec-2026 12:00:00 UTC] PHP Warning:  just before\n");
+        file_put_contents($this->file, '');
+
+        $summary = php_error_log_summary($this->now(), $this->file);
+
+        self::assertSame(1, $summary['counts']['warning']);
+        self::assertTrue($summary['complete']);
+
+        // With an older compressed file, entries of the window may sit there too.
+        file_put_contents($this->file . '.2.gz', '');
+        self::assertFalse(php_error_log_summary($this->now(), $this->file)['complete']);
     }
 
     public function test_a_missing_log_is_unavailable(): void
