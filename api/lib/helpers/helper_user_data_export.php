@@ -13,9 +13,11 @@ declare(strict_types=1);
 // is named in export.unavailable_sections instead of failing the whole export.
 
 const USER_DATA_EXPORT_FORMAT = 'splyto-user-data-export';
-const USER_DATA_EXPORT_VERSION = 1;
+const USER_DATA_EXPORT_VERSION = 2;
 // Long histories (notifications, activity) are cut to the newest rows.
 const USER_DATA_EXPORT_ROW_LIMIT = 5000;
+// Field names that hold a yes or no: is_personal, has_photo, push_..._enabled, paid_by_me and the like.
+const USER_DATA_EXPORT_BOOLEAN_FIELDS = '/^(is_|has_)|_enabled$|_by_me$|^(email_verified|show_receipt|share_payment_details_with_trips)$/';
 
 /**
  * The export for one user, or null when the user does not exist. $now is a Unix time.
@@ -63,7 +65,7 @@ function user_data_export(PDO $pdo, int $userId, int $now): ?array
     ]));
     $section('sign_in_methods', static fn(): array => $q('SELECT provider, email, email_verified, last_login_at, created_at FROM '
         . table_name('user_identities') . ' WHERE user_id = ? ORDER BY id', $id));
-    $section('sessions', static fn(): array => $q('SELECT created_at, last_used_at, expires_at, revoked_at, user_agent, ip_address FROM '
+    $section('sign_in_tokens', static fn(): array => $q('SELECT created_at, last_used_at, expires_at, revoked_at, user_agent, ip_address FROM '
         . table_name('refresh_tokens') . ' WHERE user_id = ? ORDER BY id DESC', $id));
     $section('devices', static fn(): array => $q('SELECT provider, platform, app_bundle, locale, is_active, last_seen_at, created_at FROM '
         . table_name('push_tokens') . ' WHERE user_id = ? ORDER BY id', $id));
@@ -161,6 +163,7 @@ function user_data_export(PDO $pdo, int $userId, int $now): ?array
         ORDER BY id DESC LIMIT " . (USER_DATA_EXPORT_ROW_LIMIT + 1), $id)));
 
     $sections['files'] = user_data_export_files($sections);
+    $sections = user_data_export_readable($sections);
 
     return [
         'export' => [
@@ -173,10 +176,57 @@ function user_data_export(PDO $pdo, int $userId, int $now): ?array
             'notes' => [
                 'Times are UTC. Amounts ending in _cents are in hundredths of the currency.',
                 'Photo files are listed under files and sent separately on request.',
+                'Each row under sign_in_tokens is one sign-in token. The app swaps its token for a new one regularly, '
+                    . 'so one signed-in device leaves many rows; a row without revoked_at is still signed in.',
                 'Trips, expenses and settlements are shared records: other members see them too.',
             ],
         ],
     ] + $sections;
+}
+
+/**
+ * Shapes database values for a reader: trip destinations as a list instead of JSON text,
+ * and yes/no fields as true or false instead of 1 or 0. A null stays null (not known).
+ */
+function user_data_export_readable(array $sections): array
+{
+    foreach ($sections['trips'] ?? [] as $i => $trip) {
+        if (!is_array($trip) || !array_key_exists('destinations_json', $trip)) {
+            continue;
+        }
+        $renamed = [];
+        foreach ($trip as $key => $value) {
+            if ($key === 'destinations_json') {
+                $decoded = is_string($value) ? json_decode($value, true) : null;
+                $renamed['destinations'] = is_array($decoded) ? $decoded : null;
+            } else {
+                $renamed[$key] = $value;
+            }
+        }
+        $sections['trips'][$i] = $renamed;
+    }
+    return user_data_export_booleans($sections);
+}
+
+/** Turns 0/1 into false/true in every field whose name marks it as yes or no. */
+function user_data_export_booleans(mixed $value, ?string $key = null): mixed
+{
+    if (is_array($value)) {
+        foreach ($value as $k => $v) {
+            $value[$k] = user_data_export_booleans($v, is_string($k) ? $k : null);
+        }
+        return $value;
+    }
+    if ($key === null || !preg_match(USER_DATA_EXPORT_BOOLEAN_FIELDS, $key)) {
+        return $value;
+    }
+    if ($value === 0 || $value === '0' || $value === false) {
+        return false;
+    }
+    if ($value === 1 || $value === '1' || $value === true) {
+        return true;
+    }
+    return $value;
 }
 
 /** @return list<array<string, mixed>> */
