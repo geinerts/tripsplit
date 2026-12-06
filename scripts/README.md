@@ -26,6 +26,7 @@ Available:
 - `backup_retention.py` defaults to a read-only cleanup plan. It preserves a verified recent backup, rejects unsafe paths and stops if no complete valid backup from the last 48 hours exists. Only manifest-linked routine sets are eligible; partial/manual/provider backups are excluded.
 - `backup_restore_check.sh` performs restore smoke-test from latest DB backup into temp DB.
 - `weekly_maintenance.sh` runs weekly apt maintenance (upgrade/autoremove/autoclean) with alerts.
+- `apply_php_error_log.sh` puts the production PHP-FPM error log in `/var/log/splyto-php/error.log` (www-data:adm 0640, no longer world-writable) and installs `ops/logrotate/splyto-php` (production daily, 14 days; staging weekly). Shows the plan unless `--apply`; restores the pool file if a check fails.
 
 Alerts (Telegram only, in Latvian; since 2026-11-30):
 - Set `TRIP_ALERT_TELEGRAM_BOT_TOKEN` + `TRIP_ALERT_TELEGRAM_CHAT_ID` in the env file. The token is

@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 // The PHP error log's entries of the last 24 hours, for the admin panel's Today
 // page. The server reports nothing to Sentry, so this is where its own errors
-// show. Only the end of the file is read. Messages are shortened, and addresses,
+// show. Only the end of the file is read, and of the file rotated before it when
+// the window begins there. Messages are shortened, and addresses,
 // IP addresses and token-like strings are masked, because a log line can quote
 // request data.
 
@@ -23,7 +24,7 @@ function php_error_log_path(): string
 
 /**
  * Counts per level (fatal, warning, notice, other) and the most frequent
- * messages. complete is false when the window starts before the part read.
+ * messages. complete is false when the window may start before the part read.
  */
 function php_error_log_summary(int $now, ?string $path = null, int $windowSeconds = 86_400): array
 {
@@ -31,27 +32,30 @@ function php_error_log_summary(int $now, ?string $path = null, int $windowSecond
     if ($path === '' || !is_file($path) || !is_readable($path)) {
         return ['available' => false];
     }
-    $size = (int) @filesize($path);
-    $start = max(0, $size - PHP_ERROR_LOG_TAIL_BYTES);
-    $handle = @fopen($path, 'rb');
-    if ($handle === false) {
+    $tail = php_error_log_tail($path);
+    if ($tail === null) {
         return ['available' => false];
     }
-    if ($start > 0) {
-        fseek($handle, $start);
-    }
-    $data = (string) stream_get_contents($handle);
-    fclose($handle);
-    if ($start > 0) {
-        // The first line read is cut; skip it.
-        $newline = strpos($data, "\n");
-        $data = $newline === false ? '' : substr($data, $newline + 1);
+    $from = $now - $windowSeconds;
+    $data = $tail['data'];
+    $first = php_error_log_first_time($data);
+    $complete = $first !== null && $first <= $from;
+    if (!$complete && !$tail['cut']) {
+        // The log is rotated daily (ops/logrotate/splyto-php), so the window can begin in
+        // the previous file, which stays uncompressed for a day.
+        $previous = is_file($path . '.1') && is_readable($path . '.1') ? php_error_log_tail($path . '.1') : null;
+        if ($previous === null) {
+            $complete = !is_file($path . '.1');
+        } else {
+            $data = rtrim($previous['data'], "\n") . "\n" . $data;
+            $first = php_error_log_first_time($previous['data']) ?? $first;
+            $older = is_file($path . '.2') || is_file($path . '.2.gz');
+            $complete = ($first !== null && $first <= $from) || (!$previous['cut'] && !$older);
+        }
     }
 
-    $from = $now - $windowSeconds;
     $counts = ['fatal' => 0, 'warning' => 0, 'notice' => 0, 'other' => 0];
     $groups = [];
-    $earliest = null;
     foreach (explode("\n", $data) as $line) {
         // Entries start with "[06-Dec-2026 14:28:00 UTC] "; stack trace lines do not.
         if (!preg_match('/^\[([^\]]{10,48})\] (.+)$/D', rtrim($line, "\r"), $match)) {
@@ -61,7 +65,6 @@ function php_error_log_summary(int $now, ?string $path = null, int $windowSecond
         if ($time === null) {
             continue;
         }
-        $earliest ??= $time;
         if ($time < $from || $time > $now + 300) {
             continue;
         }
@@ -94,8 +97,48 @@ function php_error_log_summary(int $now, ?string $path = null, int $windowSecond
         'total' => array_sum($counts),
         'counts' => $counts,
         'top' => $top,
-        'complete' => $start === 0 || ($earliest !== null && $earliest <= $from),
+        'complete' => $complete,
     ];
+}
+
+/**
+ * The last PHP_ERROR_LOG_TAIL_BYTES of a log; cut is true when it starts later than
+ * the file does (its first, partial line is dropped).
+ *
+ * @return array{data: string, cut: bool}|null
+ */
+function php_error_log_tail(string $file): ?array
+{
+    $size = (int) @filesize($file);
+    $start = max(0, $size - PHP_ERROR_LOG_TAIL_BYTES);
+    $handle = @fopen($file, 'rb');
+    if ($handle === false) {
+        return null;
+    }
+    if ($start > 0) {
+        fseek($handle, $start);
+    }
+    $data = (string) stream_get_contents($handle);
+    fclose($handle);
+    if ($start > 0) {
+        $newline = strpos($data, "\n");
+        $data = $newline === false ? '' : substr($data, $newline + 1);
+    }
+    return ['data' => $data, 'cut' => $start > 0];
+}
+
+/** The time of the first entry, if any. */
+function php_error_log_first_time(string $data): ?int
+{
+    foreach (explode("\n", $data) as $line) {
+        if (preg_match('/^\[([^\]]{10,48})\] /', $line, $match)) {
+            $time = php_error_log_time($match[1]);
+            if ($time !== null) {
+                return $time;
+            }
+        }
+    }
+    return null;
 }
 
 /** "06-Dec-2026 14:28:00 UTC" (or a zone name such as Europe/Riga) as a Unix time. */

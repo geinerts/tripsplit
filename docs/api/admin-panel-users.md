@@ -74,10 +74,13 @@ stays active. Audit `user.sessions.revoke_all` with the number of sessions. Retu
   `counts` (`fatal`, `warning`, `notice` for notices and deprecations, `other` for lines
   the app writes with `error_log()`), up to 5 `top` groups (`level`, `message`, `count`,
   `last_at`; messages differing only in numbers are one group) and `complete` (false when
-  only the last 1 MB was read and it starts inside the window). Messages are cut to 200
+  only the last 1 MB was read and it starts inside the window). The log is rotated daily
+  (`ops/logrotate/splyto-php`); when the window begins before the current file does, the
+  end of the previous file (`.1`) is read too. Messages are cut to 200
   characters, and email addresses, IPv4 addresses and token-like strings are replaced with
   `[email]`, `[ip]` and `[token]`. The log is `TRIP_PHP_ERROR_LOG` when set, otherwise
-  PHP's `error_log` setting; `{"available": false}` when it is missing or unreadable.
+  PHP's `error_log` setting (production: `/var/log/splyto-php/error.log`, set up by
+  `scripts/apply_php_error_log.sh`); `{"available": false}` when it is missing or unreadable.
   Today counts fatal, warning and other entries; notices are shown but not counted.
 - `admin_panel_sentry_summary` (superadmin, admin, ops, added 2026-12-05): a read-only
   summary of Sentry for the Today page. The server asks Sentry's organization issues API
